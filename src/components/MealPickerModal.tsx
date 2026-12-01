@@ -1,5 +1,5 @@
 import { useMemo, useState, type FormEvent } from 'react';
-import { Clock, Heart, Plus, Search, ShieldCheck, Sparkles, X } from 'lucide-react';
+import { ChefHat, Clock, Heart, Plus, Search, ShieldCheck, Sparkles, X } from 'lucide-react';
 import { APPLIANCE_META, getRecipeAppliances } from '../lib/appliances';
 import { DAY_LABELS } from '../lib/constants';
 import { resolveAssetUrl } from '../lib/storage';
@@ -26,6 +26,7 @@ interface MealPickerModalProps {
 
 type PickerFilter =
   | 'all'
+  | 'elaborate'
   | 'favorites'
   | 'quick'
   | 'allergen_safe'
@@ -72,8 +73,13 @@ export function MealPickerModal({
         );
         if (!matchesTitle && !matchesIng) return false;
       }
+      if (filter === 'elaborate') {
+        const isElaborate =
+          r.difficulty === 'elaborada' || r.steps.length >= 7;
+        if (!isElaborate) return false;
+      }
       if (filter === 'favorites' && !favSet.has(r.id)) return false;
-      if (filter === 'quick' && r.prep_minutes + r.cook_minutes > 20) return false;
+      if (filter === 'quick' && r.prep_minutes + r.cook_minutes > 25) return false;
       if (filter === 'allergen_safe') {
         if (excludedAllergens.length > 0) {
           if (r.allergens.some((a) => excludedAllergens.includes(a))) return false;
@@ -170,10 +176,11 @@ export function MealPickerModal({
             {(
               [
                 { key: 'all', label: `Todas (${recipes.length})` },
+                { key: 'elaborate', label: 'Elaboradas' },
                 { key: 'favorites', label: 'Favoritas' },
                 { key: 'ninja-crispi-pro-xl', label: 'Crispi Pro XL' },
                 { key: 'ninja-foodi-power', label: 'Foodi Power' },
-                { key: 'quick', label: '≤ 20 min' },
+                { key: 'quick', label: '≤ 25 min' },
                 { key: 'allergen_safe', label: 'Sem Alergénios' },
               ] as Array<{ key: PickerFilter; label: string }>
             ).map((chip) => {
@@ -190,6 +197,7 @@ export function MealPickerModal({
                       : 'bg-[#F2EFE9] text-[#5C6862] hover:bg-[#E7E2D8]'
                   }`}
                 >
+                  {chip.key === 'elaborate' && <ChefHat className="h-3 w-3" />}
                   {chip.key === 'allergen_safe' && <ShieldCheck className="h-3 w-3" />}
                   {chip.label}
                 </button>
@@ -316,6 +324,12 @@ export function MealPickerModal({
                           Atual
                         </span>
                       )}
+                      {recipe.difficulty === 'elaborada' && (
+                        <span className="inline-flex items-center gap-0.5 rounded-full bg-[#FDF0EB] px-2 py-0.5 text-[10px] font-bold text-[#B84C27]">
+                          <ChefHat className="h-2.5 w-2.5" />
+                          Elaborada
+                        </span>
+                      )}
                       {recipe.id.startsWith('custom-') && (
                         <span className="rounded-full bg-[#E8F2EC] px-2 py-0.5 text-[10px] font-bold text-[#2F6F4E]">
                           Própria
@@ -323,7 +337,7 @@ export function MealPickerModal({
                       )}
                       <span className="inline-flex items-center gap-0.5 text-[11px] font-semibold text-[#5C6862]">
                         <Clock className="h-3 w-3 text-[#2F6F4E]" />
-                        {totalMins}m
+                        {totalMins}m · {recipe.steps.length} passos
                       </span>
                     </div>
 

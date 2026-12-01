@@ -52,7 +52,7 @@ export const weekGenerationJsonSchema = {
     recipes: {
       type: 'array',
       minItems: 16,
-      maxItems: 140,
+      maxItems: 200,
       items: {
         type: 'object',
         additionalProperties: false,
@@ -79,6 +79,8 @@ export const weekGenerationJsonSchema = {
             type: 'array',
             items: { type: 'string', enum: ['ninja-foodi-power', 'ninja-crispi-pro-xl'] },
           },
+          difficulty: { type: 'string', enum: ['simples', 'media', 'elaborada'] },
+          chef_tip: { type: 'string' },
           prep_minutes: { type: 'number' },
           cook_minutes: { type: 'number' },
           base_servings: { type: 'number' },
@@ -113,7 +115,7 @@ export const weekGenerationJsonSchema = {
           },
           steps: {
             type: 'array',
-            minItems: 3,
+            minItems: 4,
             items: {
               type: 'object',
               additionalProperties: false,

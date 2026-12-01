@@ -17,14 +17,14 @@ export function parseStepTimers(stepText: string, stepOrder: number): ParsedStep
     const first = Number.parseInt(match[1], 10);
     const second = match[2] ? Number.parseInt(match[2], 10) : null;
     const unitRaw = match[3].toLowerCase();
-    const isSeconds = unitRaw.startsWith('sec');
+    const isSeconds = unitRaw.startsWith('sec') || unitRaw.startsWith('seg');
 
     const numericValue = second ?? first;
     if (!Number.isFinite(numericValue) || numericValue <= 0) continue;
 
     const seconds = isSeconds ? numericValue : numericValue * 60;
     const displayRange = second ? `${first}–${second}` : `${first}`;
-    const displayUnit = isSeconds ? 'sec' : 'min';
+    const displayUnit = isSeconds ? 'seg' : 'min';
     const label = `${displayRange} ${displayUnit}`;
     const dedupKey = `${seconds}`;
 

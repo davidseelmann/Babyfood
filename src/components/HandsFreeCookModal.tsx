@@ -308,14 +308,13 @@ export function HandsFreeCookModal({ recipe, onClose }: HandsFreeCookModalProps)
       </div>
 
       {/* Step Progress Bar */}
-      <div className="grid grid-cols-12 gap-1 px-4 pt-2">
+      <div className="flex gap-1 px-4 pt-2">
         {steps.map((s, idx) => (
           <div
             key={s.order}
-            className={`h-1.5 rounded-full transition-colors ${
+            className={`h-1.5 flex-1 rounded-full transition-colors ${
               idx <= stepIdx ? 'bg-[#56B87F]' : 'bg-white/15'
             }`}
-            style={{ gridColumn: `span ${Math.max(1, Math.floor(12 / steps.length))}` }}
           />
         ))}
       </div>

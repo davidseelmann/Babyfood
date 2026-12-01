@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { validateRecipe, validateRecipes, validateWeekData } from '../src/lib/validateRecipes';
@@ -8,20 +8,27 @@ const weekPath = resolve(process.cwd(), 'public/data/week-current.json');
 const weekData = JSON.parse(readFileSync(weekPath, 'utf-8')) as WeekData;
 
 describe('validateRecipes & seeded week-current.json', () => {
-  it('validates week-current.json with zero issues across all 4 slots', () => {
+  it('validates week-current.json with zero issues across all 4 slots and thorough multi-step depth', () => {
     const result = validateWeekData(weekData);
     expect(result.issues).toEqual([]);
     expect(result.valid).toBe(true);
-    expect(weekData.recipes.length).toBeGreaterThanOrEqual(16);
+    expect(weekData.recipes.length).toBeGreaterThanOrEqual(130);
     expect(weekData.planned_ids).toHaveLength(7);
-    expect(weekData.breakfast_ids?.length).toBeGreaterThanOrEqual(2);
-    expect(weekData.lunch_ids?.length).toBeGreaterThanOrEqual(2);
-    expect(weekData.snack_ids?.length).toBeGreaterThanOrEqual(2);
+    expect(weekData.breakfast_ids?.length).toBeGreaterThanOrEqual(20);
+    expect(weekData.lunch_ids?.length).toBeGreaterThanOrEqual(20);
+    expect(weekData.snack_ids?.length).toBeGreaterThanOrEqual(20);
 
+    let elaborateCount = 0;
     for (const r of weekData.recipes) {
       expect(['breakfast', 'lunch', 'snack', 'dinner']).toContain(r.meal_slot);
       expect(r.age_adaptations['6_9m'].cut_shape).toBeDefined();
+      expect(r.steps.length, `${r.id} should have >= 5 thorough steps`).toBeGreaterThanOrEqual(5);
+      expect(['simples', 'media', 'elaborada']).toContain(r.difficulty);
+      expect(r.chef_tip?.trim().length, `${r.id} should have chef_tip`).toBeGreaterThan(20);
+      expect(existsSync(resolve(process.cwd(), 'public', r.image_url)), `Missing image ${r.image_url}`).toBe(true);
+      if (r.difficulty === 'elaborada') elaborateCount += 1;
     }
+    expect(elaborateCount).toBeGreaterThanOrEqual(30);
   });
 
   it('rejects non-metric units', () => {

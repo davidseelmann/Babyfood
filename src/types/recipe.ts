@@ -56,12 +56,16 @@ export interface AgeAdaptation {
   cut_shape?: CutShape;
 }
 
+export type RecipeDifficulty = 'simples' | 'media' | 'elaborada';
+
 export interface Recipe {
   id: string;
   title: string;
   image_url: string;
   meal_slot?: MealSlotType;
   appliances?: ApplianceId[];
+  difficulty?: RecipeDifficulty;
+  chef_tip?: string;
   prep_minutes: number;
   cook_minutes: number;
   base_servings: number;
@@ -116,6 +120,17 @@ export type FirstFoodCategory =
   | 'Dairy & Fats'
   | 'Allergens';
 
+export type ChokingRiskLevel = 'low' | 'moderate' | 'high';
+
+export interface FirstFoodDetailedGuide {
+  prep9m: string;
+  prep12m: string;
+  nutritionTip: string;
+  chokingRisk: ChokingRiskLevel;
+  chokingNote?: string;
+  pairings: string[];
+}
+
 export interface FirstFoodItem {
   id: string;
   name: string;
@@ -124,6 +139,52 @@ export interface FirstFoodItem {
   allergen?: Allergen;
   prep6m: string;
   canonicalIds: string[];
+}
+
+export type GuideCategory =
+  | 'seguranca'
+  | 'progressao'
+  | 'nutricao'
+  | 'cozinha';
+
+export interface FeedingGuideSection {
+  heading: string;
+  body: string;
+  bullets?: string[];
+  callout?: {
+    tone: 'tip' | 'warning' | 'info';
+    title: string;
+    text: string;
+  };
+}
+
+export interface FeedingGuideComparisonRow {
+  topic: string;
+  left: string;
+  right: string;
+}
+
+export interface FeedingGuide {
+  id: string;
+  title: string;
+  subtitle: string;
+  category: GuideCategory;
+  ageRange: string;
+  readMinutes: number;
+  summary: string;
+  keyTakeaways: string[];
+  sections: FeedingGuideSection[];
+  comparisonTable?: {
+    leftHeader: string;
+    rightHeader: string;
+    rows: FeedingGuideComparisonRow[];
+  };
+  cutShapes?: Array<{
+    shape: CutShape;
+    ageLabel: string;
+    examples: string;
+  }>;
+  sources: string[];
 }
 
 export type TriedFoodReaction = 'loved' | 'neutral' | 'watch';

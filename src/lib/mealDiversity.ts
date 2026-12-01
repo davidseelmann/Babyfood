@@ -34,13 +34,22 @@ const BASE_STAPLE_IDS = new Set([
   'parsley',
   'fresh_coriander',
   'coriander',
+  'fresh_mint',
+  'fresh_basil',
+  'fresh_sage',
   'cinnamon',
   'ground_cinnamon',
   'ground_cumin',
   'cumin',
+  'sweet_paprika',
+  'ground_turmeric',
+  'ground_coriander',
+  'fresh_ginger',
   'nutmeg',
   'bay_leaf',
   'cornstarch',
+  'wheat_flour',
+  'unsalted_butter',
   'water',
   'salt',
 ]);
@@ -49,6 +58,7 @@ const DISTINCTIVE_INGREDIENT_MAP: Record<string, { key: string; family?: string 
   sweet_potato: { key: 'sweet_potato', family: 'tuber' },
   butternut_squash: { key: 'butternut_squash', family: 'squash' },
   beetroot: { key: 'beetroot', family: 'root' },
+  eggplant: { key: 'eggplant', family: 'nightshade' },
   broccoli_florets: { key: 'broccoli_florets', family: 'crucifer' },
   cauliflower: { key: 'cauliflower', family: 'crucifer' },
   green_peas: { key: 'peas', family: 'peas' },
@@ -60,6 +70,7 @@ const DISTINCTIVE_INGREDIENT_MAP: Record<string, { key: string; family?: string 
   avocado: { key: 'avocado' },
   dates: { key: 'dates' },
   medjool_dates: { key: 'dates' },
+  dried_apricots: { key: 'dried_apricots' },
   coconut_milk: { key: 'coconut_milk' },
   peanut_butter: { key: 'peanut_butter', family: 'nut_butter' },
   almond_butter: { key: 'almond_butter', family: 'nut_butter' },
@@ -100,6 +111,7 @@ const FRUIT_KEYS = new Set([
 const RICE_VARIETY_KEYS = new Set([
   'carolino_rice',
   'basmati_rice',
+  'arborio_rice',
   'rice',
   'brown_rice',
 ]);
@@ -107,11 +119,13 @@ const RICE_VARIETY_KEYS = new Set([
 const FLEXIBLE_STAPLE_MAP: Record<string, string> = {
   carolino_rice: 'carolino_rice',
   basmati_rice: 'basmati_rice',
+  arborio_rice: 'arborio_rice',
   rice: 'rice',
   brown_rice: 'brown_rice',
   white_potato: 'potato',
   potato: 'potato',
   pasta_penne: 'pasta',
+  lasagna_sheets: 'pasta',
   sourdough_bread: 'bread',
   whole_wheat_bread: 'bread',
   crushed_tomatoes: 'tomato',
@@ -179,6 +193,9 @@ export function classifyIngredientForDiversity(
   if (id === 'squid_calamari') {
     return { key: 'squid', tier: 'distinctive_protein', family: 'seafood' };
   }
+  if (id === 'shrimp') {
+    return { key: 'shrimp', tier: 'distinctive_protein', family: 'seafood' };
+  }
   if (id === 'chicken_breast' || id === 'chicken_thigh') {
     return { key: 'chicken', tier: 'weekly_anchor_protein', family: 'poultry' };
   }
@@ -190,6 +207,9 @@ export function classifyIngredientForDiversity(
   }
   if (id === 'ground_beef' || id === 'lean_beef') {
     return { key: 'beef', tier: 'distinctive_protein', family: 'red_meat' };
+  }
+  if (id === 'ground_lamb') {
+    return { key: 'lamb', tier: 'distinctive_protein', family: 'red_meat' };
   }
   if (id === 'canned_chickpeas' || id === 'chickpeas') {
     return { key: 'chickpeas', tier: 'distinctive_protein', family: 'legume' };

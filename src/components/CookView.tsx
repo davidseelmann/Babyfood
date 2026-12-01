@@ -2,6 +2,7 @@ import { useState } from 'react';
 import {
   ArrowLeft,
   Check,
+  ChefHat,
   Clock,
   Heart,
   PlayCircle,
@@ -27,7 +28,21 @@ import { resolveAssetUrl } from '../lib/storage';
 import { useWakeLock } from '../hooks/useWakeLock';
 import { ChildPrepCard } from './ChildPrepCard';
 import { HandsFreeCookModal } from './HandsFreeCookModal';
-import type { FirstFoodItem, HouseholdConfig, Recipe } from '../types/recipe';
+import type {
+  FirstFoodItem,
+  HouseholdConfig,
+  Recipe,
+  RecipeDifficulty,
+} from '../types/recipe';
+
+const DIFFICULTY_META: Record<
+  RecipeDifficulty,
+  { label: string; badgeClass: string }
+> = {
+  simples: { label: 'Simples', badgeClass: 'bg-white/20 text-white' },
+  media: { label: 'Média', badgeClass: 'bg-[#E8F2EC]/95 text-[#1F4E36]' },
+  elaborada: { label: 'Elaborada', badgeClass: 'bg-[#D96B43] text-white' },
+};
 
 interface CookViewProps {
   recipe: Recipe;
@@ -67,6 +82,9 @@ export function CookView({
     untriedFoods.length > 0 &&
     (household.activeBrackets.includes('6_9m') ||
       household.activeBrackets.includes('9_12m'));
+  const difficultyMeta = recipe.difficulty
+    ? DIFFICULTY_META[recipe.difficulty]
+    : null;
 
   return (
     <section className="mx-auto max-w-md pb-24">
@@ -107,7 +125,7 @@ export function CookView({
           alt={recipe.title}
           className="h-full w-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#1C2420]/78 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#1C2420]/82 via-transparent to-transparent" />
 
         {/* Top Header Controls: Favorite + Screen Wake Lock */}
         <div className="absolute inset-x-4 top-3 flex items-center justify-between gap-2">
@@ -145,15 +163,24 @@ export function CookView({
         </div>
 
         <div className="absolute inset-x-0 bottom-0 p-4 text-white">
-          <div className="mb-1 flex items-center gap-2 text-xs font-semibold text-white/90">
+          <div className="mb-1.5 flex flex-wrap items-center gap-1.5 text-xs font-semibold text-white/90">
             <span className="inline-flex items-center gap-1">
               <Clock className="h-3.5 w-3.5" />
-              {recipe.prep_minutes + recipe.cook_minutes} min total
+              {recipe.prep_minutes + recipe.cook_minutes} min
             </span>
             <span>•</span>
             <span>
               Prep. {recipe.prep_minutes}m / Cozedura {recipe.cook_minutes}m
             </span>
+            {difficultyMeta && (
+              <span
+                data-testid="cook-difficulty-badge"
+                className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold backdrop-blur-xs ${difficultyMeta.badgeClass}`}
+              >
+                <ChefHat className="h-2.5 w-2.5" />
+                {difficultyMeta.label}
+              </span>
+            )}
           </div>
           <h2 className="text-xl font-extrabold leading-tight">{recipe.title}</h2>
         </div>
@@ -170,6 +197,20 @@ export function CookView({
           <PlayCircle className="h-4 w-4 text-[#90CFA9]" />
           Modo Mãos Livres (Temporizadores &amp; Voz)
         </button>
+
+        {/* Chef Tip & Storage Card */}
+        {recipe.chef_tip && (
+          <div
+            data-testid="cook-chef-tip"
+            className="rounded-2xl bg-[#FAF4EB] p-3.5 text-xs leading-relaxed text-[#5C462A]"
+          >
+            <p className="mb-1 flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#9C5C00]">
+              <ChefHat className="h-3.5 w-3.5" />
+              Dica de Chef &amp; Conservação
+            </p>
+            <p>{recipe.chef_tip}</p>
+          </div>
+        )}
 
         {/* Ninja Foodi Power / Crispi Pro XL Prep Card */}
         {getRecipeAppliances(recipe).length > 0 && (
@@ -304,7 +345,12 @@ export function CookView({
 
         {/* Cooking Steps with High-Contrast Seasoning Split Banner */}
         <div className="flex flex-col gap-3 pt-1">
-          <h3 className="text-sm font-bold text-[#1C2420]">Passo a Passo</h3>
+          <div className="flex items-center justify-between">
+            <h3 className="text-sm font-bold text-[#1C2420]">Passo a Passo</h3>
+            <span className="tabular-nums rounded-full bg-[#F2EFE9] px-2.5 py-0.5 text-[11px] font-semibold text-[#5C6862]">
+              {recipe.steps.length} passos
+            </span>
+          </div>
 
           {recipe.steps.map((step) => {
             const done = Boolean(stepsChecked[step.order]);

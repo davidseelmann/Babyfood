@@ -1,7 +1,11 @@
 import { useMemo, useState, type FormEvent } from 'react';
 import {
+  AlertTriangle,
+  BookOpen,
   CalendarCheck,
   Check,
+  ChevronDown,
+  ChevronUp,
   Copy,
   Plus,
   ShieldAlert,
@@ -10,12 +14,15 @@ import {
   Trash2,
 } from 'lucide-react';
 import { ALLERGEN_LABELS, DAY_LABELS, FIRST_FOOD_CATEGORY_LABELS } from '../lib/constants';
+import { FEEDING_GUIDES } from '../lib/feedingGuides';
 import {
   FIRST_FOODS_CATALOG,
   FIRST_FOOD_CATEGORIES,
   TOP_9_ALLERGENS,
   getTriedAllergenExposures,
 } from '../lib/firstFoods';
+import { getDetailedFirstFoodGuide } from '../lib/firstFoodsGuides';
+import { FeedingGuidesPanel } from './FeedingGuidesPanel';
 import type {
   CustomFirstFood,
   FirstFoodCategory,
@@ -25,6 +32,7 @@ import type {
 } from '../types/recipe';
 
 type FilterMode = 'all' | 'to_try' | 'in_plan' | 'tried' | 'allergens';
+type IntroSection = 'foods' | 'guides';
 
 export interface FirstFoodsViewProps {
   plannedRecipes: Recipe[];
@@ -59,11 +67,17 @@ export function FirstFoodsView({
   onRemoveCustomFood,
   onOpenCook,
 }: FirstFoodsViewProps) {
+  const [section, setSection] = useState<IntroSection>('foods');
   const [filter, setFilter] = useState<FilterMode>('all');
+  const [expandedFoodIds, setExpandedFoodIds] = useState<Record<string, boolean>>({});
   const [customName, setCustomName] = useState('');
   const [customCategory, setCustomCategory] =
     useState<FirstFoodCategory>('Fruits');
   const [exportedReport, setExportedReport] = useState(false);
+
+  const toggleFoodGuide = (foodId: string) => {
+    setExpandedFoodIds((prev) => ({ ...prev, [foodId]: !prev[foodId] }));
+  };
 
   const foodPlanMatches = useMemo(() => {
     const map = new Map<string, Array<{ label: string; recipeId: string }>>();
@@ -202,13 +216,49 @@ export function FirstFoodsView({
 
   return (
     <section className="mx-auto max-w-md px-4 pt-4 pb-24">
-      {/* Progress Card (relocated from global header) */}
-      <div className="mb-4 rounded-2xl bg-[#E8F2EC]/75 p-4 shadow-[0_2px_10px_rgba(0,0,0,0.04)]">
-        <div className="flex items-start justify-between gap-2">
-          <div className="flex items-center gap-2.5">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#2F6F4E] text-white">
-              <Sprout className="h-5 w-5" />
-            </span>
+      {/* Section Switcher: 100 Alimentos vs Guias Completos */}
+      <div className="mb-4 grid grid-cols-2 gap-1.5 rounded-2xl bg-[#F2EFE9] p-1">
+        <button
+          type="button"
+          data-testid="intro-subtab-foods"
+          onClick={() => setSection('foods')}
+          aria-pressed={section === 'foods'}
+          className={`inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl px-3 text-xs font-bold transition-all ${
+            section === 'foods'
+              ? 'bg-white text-[#1C2420] shadow-[0_1px_4px_rgba(0,0,0,0.06)]'
+              : 'text-[#5C6862] hover:text-[#1C2420]'
+          }`}
+        >
+          <Sprout className="h-3.5 w-3.5 text-[#2F6F4E]" />
+          100 Alimentos
+        </button>
+        <button
+          type="button"
+          data-testid="intro-subtab-guides"
+          onClick={() => setSection('guides')}
+          aria-pressed={section === 'guides'}
+          className={`inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl px-3 text-xs font-bold transition-all ${
+            section === 'guides'
+              ? 'bg-white text-[#1C2420] shadow-[0_1px_4px_rgba(0,0,0,0.06)]'
+              : 'text-[#5C6862] hover:text-[#1C2420]'
+          }`}
+        >
+          <BookOpen className="h-3.5 w-3.5 text-[#2F6F4E]" />
+          Guias ({FEEDING_GUIDES.length})
+        </button>
+      </div>
+
+      {section === 'guides' ? (
+        <FeedingGuidesPanel />
+      ) : (
+        <>
+          {/* Progress Card (relocated from global header) */}
+          <div className="mb-4 rounded-2xl bg-[#E8F2EC]/75 p-4 shadow-[0_2px_10px_rgba(0,0,0,0.04)]">
+            <div className="flex items-start justify-between gap-2">
+              <div className="flex items-center gap-2.5">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#2F6F4E] text-white">
+                  <Sprout className="h-5 w-5" />
+                </span>
             <div>
               <h2 className="text-base font-extrabold text-[#1C2420]">
                 100 Primeiros Alimentos
@@ -402,6 +452,8 @@ export function FirstFoodsView({
                   const isTried = Boolean(entry);
                   const planDays = foodPlanMatches.get(food.id);
                   const exposures = entry?.exposures ?? (isTried ? 1 : 0);
+                  const foodGuide = getDetailedFirstFoodGuide(food);
+                  const isGuideOpen = Boolean(expandedFoodIds[food.id]);
 
                   return (
                     <li
@@ -445,11 +497,84 @@ export function FirstFoodsView({
                                 {ALLERGEN_LABELS[food.allergen]}
                               </span>
                             )}
+                            {foodGuide.chokingRisk === 'high' && (
+                              <span className="inline-flex items-center gap-0.5 rounded-full bg-[#FEF5E6] px-2 py-0.5 text-[10px] font-semibold text-[#9C5C00]">
+                                <AlertTriangle className="h-2.5 w-2.5" />
+                                Corte seguro
+                              </span>
+                            )}
                           </div>
 
                           <p className="mt-1 text-xs leading-relaxed text-[#5C6862]">
+                            <span className="font-semibold text-[#1C2420]">6–9m: </span>
                             {food.prep6m}
                           </p>
+
+                          <button
+                            type="button"
+                            data-testid={`first-food-guide-btn-${food.id}`}
+                            onClick={() => toggleFoodGuide(food.id)}
+                            aria-expanded={isGuideOpen}
+                            className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-bold text-[#2F6F4E] hover:underline"
+                          >
+                            {isGuideOpen ? (
+                              <>
+                                Ocultar guia completo
+                                <ChevronUp className="h-3.5 w-3.5" />
+                              </>
+                            ) : (
+                              <>
+                                Guia por idade, nutrição &amp; combinações
+                                <ChevronDown className="h-3.5 w-3.5" />
+                              </>
+                            )}
+                          </button>
+
+                          {isGuideOpen && (
+                            <div
+                              data-testid={`first-food-guide-detail-${food.id}`}
+                              className="mt-2 space-y-2 rounded-xl bg-[#FAF8F5] p-3 text-xs"
+                            >
+                              <div className="space-y-1">
+                                <p className="leading-relaxed text-[#37423C]">
+                                  <span className="font-bold text-[#2F6F4E]">9–12m: </span>
+                                  {foodGuide.prep9m}
+                                </p>
+                                <p className="leading-relaxed text-[#37423C]">
+                                  <span className="font-bold text-[#2F6F4E]">12m+: </span>
+                                  {foodGuide.prep12m}
+                                </p>
+                              </div>
+
+                              <p className="leading-relaxed text-[#44594E]">
+                                <span className="font-bold text-[#1C2420]">Nutrição: </span>
+                                {foodGuide.nutritionTip}
+                              </p>
+
+                              {foodGuide.chokingNote && (
+                                <p className="rounded-lg bg-[#FDF0EB] px-2.5 py-1.5 text-[11px] font-medium leading-relaxed text-[#7A2A10]">
+                                  <strong className="font-bold">Segurança: </strong>
+                                  {foodGuide.chokingNote}
+                                </p>
+                              )}
+
+                              {foodGuide.pairings.length > 0 && (
+                                <div className="flex flex-wrap items-center gap-1 pt-0.5">
+                                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#8A948E]">
+                                    Combina com:
+                                  </span>
+                                  {foodGuide.pairings.map((pair) => (
+                                    <span
+                                      key={pair}
+                                      className="rounded-full bg-white px-2 py-0.5 text-[10px] font-semibold text-[#5C6862]"
+                                    >
+                                      {pair}
+                                    </span>
+                                  ))}
+                                </div>
+                              )}
+                            </div>
+                          )}
 
                           {planDays && planDays.length > 0 && (
                             <div className="mt-2 flex flex-wrap items-center gap-1">
@@ -544,6 +669,8 @@ export function FirstFoodsView({
             </div>
           ))}
         </div>
+      )}
+        </>
       )}
     </section>
   );

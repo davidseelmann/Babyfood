@@ -211,7 +211,7 @@ export function BottomNav({
     },
     {
       key: 'intro',
-      label: 'Alimentos',
+      label: 'Guias',
       renderIcon: (active) => <IntroIcon active={active} />,
     },
   ];
