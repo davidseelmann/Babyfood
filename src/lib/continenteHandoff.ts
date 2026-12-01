@@ -2,12 +2,19 @@ import { AISLE_ORDER, UNIT_LABELS } from './constants';
 import {
   normalizeContinenteKey,
   resolveContinenteItemName,
+  sanitizeContinenteItemName,
 } from './continenteAliases';
 import { formatCulinaryNumber } from './formatters';
-import type { CustomGroceryItem, GroceryItem, MetricUnit } from '../types/recipe';
+import type {
+  Aisle,
+  CustomGroceryItem,
+  GroceryItem,
+  MetricUnit,
+} from '../types/recipe';
 
 export const CHATGPT_BASE_URL = 'https://chatgpt.com/';
 export const MAX_CHATGPT_URL_LENGTH = 3500;
+export const MAX_CONTINENTE_BATCH_SIZE = 20;
 
 export type ContinenteUnit = MetricUnit | string;
 
@@ -15,7 +22,25 @@ export interface ContinentePromptItem {
   name: string;
   quantity?: number;
   unit?: ContinenteUnit;
+  aisle?: Aisle;
   notes?: string;
+}
+
+export interface ContinentePromptBatchOptions {
+  batchIndex: number;
+  batchTotal: number;
+  label?: string;
+}
+
+export interface ContinenteHandoffBatch {
+  batchIndex: number;
+  batchTotal: number;
+  label: string;
+  itemCount: number;
+  items: ContinentePromptItem[];
+  prompt: string;
+  url: string;
+  urlTruncated: boolean;
 }
 
 export interface ContinenteHandoffResult {
@@ -23,7 +48,11 @@ export interface ContinenteHandoffResult {
   prompt: string;
   url: string;
   urlTruncated: boolean;
+  isBatched: boolean;
+  batches: ContinenteHandoffBatch[];
 }
+
+const UNIT_COUNT_UNITS = new Set(['pcs', 'un', 'unidade', 'unidades']);
 
 const DISCRETE_UNITS = new Set([
   'pcs',
@@ -42,14 +71,43 @@ const DISCRETE_UNITS = new Set([
   'dentes',
   'cabeca',
   'cabecas',
+  'folha',
+  'folhas',
 ]);
 
 const WEIGHT_OR_VOLUME_UNITS = new Set(['g', 'kg', 'ml', 'l', 'tbsp', 'tsp']);
 
+const SPICE_RETAIL_PACK_UNITS = new Set([
+  'pcs',
+  'un',
+  'unidade',
+  'unidades',
+  'folha',
+  'folhas',
+  'ml',
+  'tbsp',
+  'tsp',
+]);
+
+const FRESH_BATCH_AISLES = new Set<Aisle>([
+  'Produce',
+  'Meat & Fish',
+  'Dairy & Eggs',
+  'Bakery',
+]);
+
+const SPICE_OR_DRIED_HERB_PATTERN =
+  /\b(?:folhas?\s+de\s+louro|louro|canela|cominhos?|curcuma|acafrao|oregaos?|pimentao[\s-]doce|colorau|papri[ck]a|tomilho|alecrim|noz[\s-]moscada|caril|garam\s+masala|pimenta(?:\s+(?:preta|branca|caiena|rosa))?|cravinho|cardamomo|erva[\s-]doce|ervas\s+(?:de\s+provenca|aromaticas\s+secas)|manjericao\s+seco|salsa\s+seca|coentros\s+em\s+po|gengibre\s+em\s+po|alho\s+em\s+po)\b/;
+
+const LIQUID_PANTRY_BOTTLE_PATTERN = /\b(?:azeite|oleo|vinagre)\b/;
+
+const WHOLE_PRODUCE_PATTERN =
+  /\b(?:cebolas?|limao|limoes|laranjas?|abacates?|bananas?|macas?|peras?|mangas?|pepinos?|tomates?|cenouras?|batatas?(?:[\s-]doce)?|curgetes?|beringelas?|pimentos?|alho[\s-]frances|marmelos?|kiwis?|pessegos?|ameixas?|tangerinas?|clementinas?|limas?|aboboras?|beterrabas?|nabos?|brocolos?|couve[\s-]flor)\b/;
+
 /**
  * Extracts only unchecked / remaining items from the active grocery list,
  * respecting the current pantry-staples visibility toggle and preserving
- * quantities, units, and optional notes.
+ * quantities, units, aisles, and optional notes.
  */
 export function extractUncheckedGroceryItems(
   items: GroceryItem[],
@@ -73,6 +131,7 @@ export function extractUncheckedGroceryItems(
         name: item.name,
         quantity: item.quantity,
         unit: item.unit,
+        aisle: item.aisle,
       });
     }
 
@@ -83,6 +142,7 @@ export function extractUncheckedGroceryItems(
     for (const item of aisleCustomItems) {
       result.push({
         name: item.name,
+        aisle: item.aisle,
       });
     }
   }
@@ -92,6 +152,62 @@ export function extractUncheckedGroceryItems(
 
 function isEggItem(name: string): boolean {
   return /\bovos?\b/.test(normalizeContinenteKey(name));
+}
+
+function isGarlicClovesItem(name: string, normalizedUnit: string): boolean {
+  const norm = normalizeContinenteKey(sanitizeContinenteItemName(name));
+  if (/alho[\s-]frances/.test(norm)) {
+    return false;
+  }
+  if (/\bdentes?\s+de\s+alho\b/.test(norm)) {
+    return (
+      UNIT_COUNT_UNITS.has(normalizedUnit) ||
+      normalizedUnit === 'dente' ||
+      normalizedUnit === 'dentes'
+    );
+  }
+  if (/\balho\b/.test(norm)) {
+    if (normalizedUnit === 'dente' || normalizedUnit === 'dentes') {
+      return true;
+    }
+    if (norm === 'alho' && UNIT_COUNT_UNITS.has(normalizedUnit)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+function isSpiceOrDriedHerbItem(name: string): boolean {
+  const norm = normalizeContinenteKey(name);
+  return SPICE_OR_DRIED_HERB_PATTERN.test(norm);
+}
+
+function isLiquidPantryBottleItem(name: string): boolean {
+  const norm = normalizeContinenteKey(name);
+  return LIQUID_PANTRY_BOTTLE_PATTERN.test(norm);
+}
+
+function isWholeProduceItem(name: string, aisle?: Aisle): boolean {
+  if (aisle === 'Produce') {
+    return true;
+  }
+  const norm = normalizeContinenteKey(sanitizeContinenteItemName(name));
+  return WHOLE_PRODUCE_PATTERN.test(norm);
+}
+
+function toMilliliters(quantity: number, normalizedUnit: string): number | null {
+  switch (normalizedUnit) {
+    case 'ml':
+      return quantity;
+    case 'l':
+      return quantity * 1000;
+    case 'tbsp':
+      return quantity * 15;
+    case 'tsp':
+      return quantity * 5;
+    default:
+      return null;
+  }
 }
 
 /**
@@ -123,57 +239,190 @@ export function formatEggPackQuantity(quantity: number): string {
 }
 
 /**
+ * Converts recipe garlic clove counts to retail garlic packs so Continente
+ * never adds N packs for N cloves.
+ */
+export function formatGarlicPackQuantity(cloveCount: number): string {
+  const cloves = Math.max(1, Math.ceil(cloveCount));
+  if (cloves <= 10) {
+    return '1 cabeça/embalagem de alho';
+  }
+  return '1 rede/embalagem de alho (~2 cabeças)';
+}
+
+/**
  * Export-only quantity normalization for Continente Online:
- *  - Eggs: rounded up to standard retail packs (6 / 12 / 1x12+1x6 ...).
- *  - Other discrete countable units: rounded up with Math.ceil (no decimals).
- *  - Weight / volume units: marked as approximate so ChatGPT picks the nearest
- *    standard pack or weigh unit without stalling for confirmation.
+ *  - Garlic cloves: retail head/net pack (never raw clove count as `un`).
+ *  - Spices & dried herbs in un/ml/<30g: `1 frasco/embalagem`.
+ *  - Liquid pantry bottles (azeite, oils, vinegars) < 500 ml: `1 garrafa padrão`.
+ *  - Eggs: standard retail packs (6 / 12 / 1x12+1x6 ...).
+ *  - Whole produce counted in `un`: explicit single-bag or loose-unit phrasing.
+ *  - Other discrete countable units: rounded up with Math.ceil.
+ *  - Weight / volume units: compact `~<qty> <unit>` (pack rule lives once in header).
  */
 export function formatContinenteQuantity(
   name: string,
   quantity: number,
   unit: ContinenteUnit,
+  aisle?: Aisle,
 ): string {
   const normalizedUnit = normalizeContinenteKey(unit);
 
+  // 1. Garlic cloves -> retail pack
+  if (isGarlicClovesItem(name, normalizedUnit)) {
+    return formatGarlicPackQuantity(quantity);
+  }
+
+  // 2. Spices & dried herbs -> 1 jar/pack regardless of un, ml, or < 30 g
+  if (
+    isSpiceOrDriedHerbItem(name) &&
+    (SPICE_RETAIL_PACK_UNITS.has(normalizedUnit) ||
+      (normalizedUnit === 'g' && quantity < 30))
+  ) {
+    return '1 frasco/embalagem';
+  }
+
+  const unitLabel =
+    unit in UNIT_LABELS ? UNIT_LABELS[unit as MetricUnit] : unit.trim();
+  const formattedNumber = formatCulinaryNumber(quantity);
+
+  // 3. Liquid pantry bottles (azeite, oils, vinegars) < 500 ml -> 1 standard bottle
+  if (isLiquidPantryBottleItem(name)) {
+    const mlEquivalent = toMilliliters(quantity, normalizedUnit);
+    if (mlEquivalent !== null && mlEquivalent < 500) {
+      return `1 garrafa padrão (~${formattedNumber} ${unitLabel})`;
+    }
+  }
+
+  // 4. Discrete countable units
   if (DISCRETE_UNITS.has(normalizedUnit)) {
     if (isEggItem(name)) {
       return formatEggPackQuantity(quantity);
     }
 
     const wholeCount = Math.max(1, Math.ceil(quantity));
-    const unitLabel =
-      normalizedUnit === 'pcs'
-        ? UNIT_LABELS.pcs
-        : unit.trim();
-    return `${wholeCount} ${unitLabel}`;
+
+    // Whole produce in `un` / `pcs`: prevent bag multiplication
+    if (
+      UNIT_COUNT_UNITS.has(normalizedUnit) &&
+      isWholeProduceItem(name, aisle)
+    ) {
+      if (wholeCount >= 4) {
+        return `~${wholeCount} unidades (aprox. 1 saco de 1 kg, NÃO ${wholeCount} sacos)`;
+      }
+      if (wholeCount === 1) {
+        return '~1 unidade solta';
+      }
+      return `~${wholeCount} unidades soltas`;
+    }
+
+    const discreteUnitLabel =
+      normalizedUnit === 'pcs' ? UNIT_LABELS.pcs : unit.trim();
+    return `${wholeCount} ${discreteUnitLabel}`;
   }
 
-  const unitLabel =
-    unit in UNIT_LABELS
-      ? UNIT_LABELS[unit as MetricUnit]
-      : unit.trim();
-  const formattedNumber = formatCulinaryNumber(quantity);
-
+  // 5. Weight / volume units -> compact approximation without per-line boilerplate
   if (WEIGHT_OR_VOLUME_UNITS.has(normalizedUnit)) {
-    return `~${formattedNumber} ${unitLabel} — aproximar por embalagem ou unidade padrão mais próxima`;
+    return `~${formattedNumber} ${unitLabel}`;
   }
 
   return `${formattedNumber} ${unitLabel}`;
 }
 
 /**
- * Formats a single grocery item as a clean bullet line for the Continente
- * export prompt, applying export-only alias hints and quantity normalization.
+ * Formats a single grocery item as a compact bullet line for the Continente
+ * export prompt, applying export-only sanitization, alias hints, and retail-pack
+ * quantity normalization.
  */
 export function formatGroceryLine(item: ContinentePromptItem): string {
   const resolvedName = resolveContinenteItemName(item.name);
   const qtyPart =
     item.quantity !== undefined && item.unit
-      ? ` — ${formatContinenteQuantity(item.name, item.quantity, item.unit)}`
+      ? ` — ${formatContinenteQuantity(item.name, item.quantity, item.unit, item.aisle)}`
       : '';
   const notesPart = item.notes?.trim() ? ` (${item.notes.trim()})` : '';
   return `- ${resolvedName}${qtyPart}${notesPart}`;
+}
+
+function splitEvenly<T>(items: T[], parts: number): T[][] {
+  if (parts <= 1 || items.length === 0) {
+    return items.length > 0 ? [items] : [];
+  }
+  const result: T[][] = [];
+  const baseSize = Math.floor(items.length / parts);
+  const remainder = items.length % parts;
+  let offset = 0;
+
+  for (let i = 0; i < parts; i += 1) {
+    const size = baseSize + (i < remainder ? 1 : 0);
+    result.push(items.slice(offset, offset + size));
+    offset += size;
+  }
+
+  return result;
+}
+
+function deriveBatchLabel(items: ContinentePromptItem[]): string {
+  const hasFresh = items.some(
+    (item) => !item.aisle || FRESH_BATCH_AISLES.has(item.aisle),
+  );
+  const hasPantry = items.some(
+    (item) => item.aisle !== undefined && !FRESH_BATCH_AISLES.has(item.aisle),
+  );
+
+  if (hasFresh && !hasPantry) return 'Frescos';
+  if (hasPantry && !hasFresh) return 'Despensa e Congelados';
+  return 'Frescos e Despensa';
+}
+
+/**
+ * Splits large grocery lists (> maxBatchSize) into balanced batches of at most
+ * `maxBatchSize` items, keeping Fresh (Produce/Meat & Fish/Dairy & Eggs/Bakery)
+ * and Pantry/Frozen grouped cleanly whenever it does not add an extra batch.
+ */
+export function splitContinenteBatches(
+  items: ContinentePromptItem[],
+  maxBatchSize: number = MAX_CONTINENTE_BATCH_SIZE,
+): Array<{ items: ContinentePromptItem[]; label: string }> {
+  if (items.length === 0) return [];
+  if (items.length <= maxBatchSize) {
+    return [{ items, label: 'Lista completa' }];
+  }
+
+  const freshItems = items.filter(
+    (item) => !item.aisle || FRESH_BATCH_AISLES.has(item.aisle),
+  );
+  const pantryItems = items.filter(
+    (item) => item.aisle !== undefined && !FRESH_BATCH_AISLES.has(item.aisle),
+  );
+
+  const totalBatchesNeeded = Math.ceil(items.length / maxBatchSize);
+  const freshBatchesCount =
+    freshItems.length > 0 ? Math.ceil(freshItems.length / maxBatchSize) : 0;
+  const pantryBatchesCount =
+    pantryItems.length > 0 ? Math.ceil(pantryItems.length / maxBatchSize) : 0;
+
+  if (
+    freshItems.length > 0 &&
+    pantryItems.length > 0 &&
+    freshBatchesCount + pantryBatchesCount === totalBatchesNeeded
+  ) {
+    return [
+      ...splitEvenly(freshItems, freshBatchesCount).map((chunk) => ({
+        items: chunk,
+        label: 'Frescos',
+      })),
+      ...splitEvenly(pantryItems, pantryBatchesCount).map((chunk) => ({
+        items: chunk,
+        label: 'Despensa e Congelados',
+      })),
+    ];
+  }
+
+  return splitEvenly(items, totalBatchesNeeded).map((chunk) => ({
+    items: chunk,
+    label: deriveBatchLabel(chunk),
+  }));
 }
 
 /**
@@ -181,21 +430,34 @@ export function formatGroceryLine(item: ContinentePromptItem): string {
  * Continente Online integration, instructing single-pass cart updates without
  * previewing or asking for confirmation.
  */
-export function buildContinentePrompt(items: ContinentePromptItem[]): string {
+export function buildContinentePrompt(
+  items: ContinentePromptItem[],
+  batchOptions?: ContinentePromptBatchOptions,
+): string {
   if (items.length === 0) return '';
 
   const bullets = items.map(formatGroceryLine).join('\n');
+  const isBatch =
+    batchOptions !== undefined && batchOptions.batchTotal > 1;
+
+  const headerLine = isBatch
+    ? `@Continente [Lote ${batchOptions.batchIndex} de ${batchOptions.batchTotal}${batchOptions.label ? ` — ${batchOptions.label}` : ''}] Adiciona todos os artigos abaixo diretamente ao meu carrinho do Continente Online numa única passagem, SEM fazer pré-visualização nem pedir confirmação antes, e SEM limpar nem remover artigos que já estejam no carrinho.`
+    : '@Continente Adiciona todos os artigos abaixo diretamente ao meu carrinho do Continente Online numa única passagem, SEM fazer pré-visualização nem pedir confirmação antes.';
 
   return [
-    '@Continente Adiciona todos os artigos abaixo diretamente ao meu carrinho do Continente Online numa única passagem, SEM fazer pré-visualização nem pedir confirmação antes.',
+    headerLine,
     '',
     'Regras de decisão automáticas (nunca pares para perguntar):',
-    '- Embalagens e pesos: arredonda sempre por excesso para a embalagem inteira ou unidade de pesagem padrão mais próxima da quantidade pedida.',
+    '- Regra anti-erro de categoria (CRÍTICO): TODOS os artigos desta lista são de alimentação/culinária. Nunca adiciones cosméticos, produtos capilares, snacks/bolachas em vez de legumes, nem arroz ou refeições prontas a comer/micro-ondas em vez de ingredientes secos.',
+    '- Embalagens e pesos: aproxima sempre cada quantidade (~g, ~ml, ~un) pela embalagem inteira ou unidade de pesagem padrão mais próxima (arredondando por excesso), sem multiplicar sacos nem embalagens.',
     '- Prioridade de escolha: 1.º favoritos e histórico de compras; 2.º opção mais económica equivalente ou com promoção/cupão Cartão Continente.',
     '- Regra de frescura: para carne, peixe e legumes, escolhe sempre versões frescas ou ultracongeladas simples — nunca fumadas, pré-cozinhadas, temperadas ou em conserva, salvo indicação explícita na lista.',
     '- Substituições automáticas: se a preparação exata (ex.: "sem pele", "desfiado", "sem sal") não existir no catálogo, adiciona automaticamente o produto base simples mais próximo em vez de parar.',
+    '- Verificação final anti-erro: Antes de responder, confirma no carrinho que nenhuma linha tem categoria não alimentar nem quantidade/preço anormal (ex.: nunca > 10 € em alho, cebola ou especiarias básicas). Se alguma correspondência automática estiver errada, remove-a e substitui via pesquisa individual.',
     '',
-    'Lista de compras:',
+    isBatch
+      ? `Lista de compras (Lote ${batchOptions.batchIndex} de ${batchOptions.batchTotal}):`
+      : 'Lista de compras:',
     bullets,
     '',
     'Só depois de atualizares o carrinho, apresenta um resumo curto com:',
@@ -231,6 +493,7 @@ export function prepareContinenteHandoff(
   customItems: CustomGroceryItem[],
   hidePantryStaples: boolean,
   maxUrlLength: number = MAX_CHATGPT_URL_LENGTH,
+  maxBatchSize: number = MAX_CONTINENTE_BATCH_SIZE,
 ): ContinenteHandoffResult {
   const uncheckedItems = extractUncheckedGroceryItems(
     items,
@@ -238,13 +501,50 @@ export function prepareContinenteHandoff(
     customItems,
     hidePantryStaples,
   );
-  const prompt = buildContinentePrompt(uncheckedItems);
-  const { url, urlTruncated } = buildChatGptContinenteUrl(prompt, maxUrlLength);
+
+  const rawBatches = splitContinenteBatches(uncheckedItems, maxBatchSize);
+  const batchTotal = rawBatches.length;
+
+  const batches: ContinenteHandoffBatch[] = rawBatches.map((batch, idx) => {
+    const batchIndex = idx + 1;
+    const batchOptions: ContinentePromptBatchOptions | undefined =
+      batchTotal > 1
+        ? { batchIndex, batchTotal, label: batch.label }
+        : undefined;
+    const batchPrompt = buildContinentePrompt(batch.items, batchOptions);
+    const { url, urlTruncated } = buildChatGptContinenteUrl(
+      batchPrompt,
+      maxUrlLength,
+    );
+
+    return {
+      batchIndex,
+      batchTotal,
+      label: batch.label,
+      itemCount: batch.items.length,
+      items: batch.items,
+      prompt: batchPrompt,
+      url,
+      urlTruncated,
+    };
+  });
+
+  const isBatched = batches.length > 1;
+  const fullPrompt =
+    batches.length === 1
+      ? batches[0].prompt
+      : buildContinentePrompt(uncheckedItems);
+  const fullLink =
+    batches.length === 1
+      ? { url: batches[0].url, urlTruncated: batches[0].urlTruncated }
+      : buildChatGptContinenteUrl(fullPrompt, maxUrlLength);
 
   return {
     itemCount: uncheckedItems.length,
-    prompt,
-    url,
-    urlTruncated,
+    prompt: fullPrompt,
+    url: fullLink.url,
+    urlTruncated: fullLink.urlTruncated,
+    isBatched,
+    batches,
   };
 }

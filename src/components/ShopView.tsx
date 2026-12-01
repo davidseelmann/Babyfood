@@ -12,7 +12,10 @@ import {
 } from 'lucide-react';
 import { AISLE_LABELS, AISLE_ORDER } from '../lib/constants';
 import { copyTextToClipboard } from '../lib/clipboard';
-import { prepareContinenteHandoff } from '../lib/continenteHandoff';
+import {
+  prepareContinenteHandoff,
+  type ContinenteHandoffBatch,
+} from '../lib/continenteHandoff';
 import { formatQuantity, groupGroceriesByAisle } from '../lib/groceryAggregator';
 import type { Aisle, CustomGroceryItem, GroceryItem } from '../types/recipe';
 
@@ -46,7 +49,8 @@ export function ShopView({
   const [customName, setCustomName] = useState('');
   const [customAisle, setCustomAisle] = useState<Aisle>('Produce');
   const [toastMessage, setToastMessage] = useState<string | null>(null);
-  const [copiedOnly, setCopiedOnly] = useState(false);
+  const [copiedKey, setCopiedKey] = useState<string | null>(null);
+  const [sentBatchPrompts, setSentBatchPrompts] = useState<Record<string, boolean>>({});
   const toastTimerRef = useRef<number | null>(null);
   const copiedTimerRef = useRef<number | null>(null);
 
@@ -126,6 +130,17 @@ export function ShopView({
     setCustomName('');
   };
 
+  const markCopiedKey = (key: string) => {
+    setCopiedKey(key);
+    if (copiedTimerRef.current !== null) {
+      window.clearTimeout(copiedTimerRef.current);
+    }
+    copiedTimerRef.current = window.setTimeout(() => {
+      setCopiedKey(null);
+      copiedTimerRef.current = null;
+    }, 2000);
+  };
+
   const handleSendToContinente = () => {
     if (continenteHandoff.itemCount === 0) {
       showToast('Não há artigos por comprar.');
@@ -148,16 +163,33 @@ export function ShopView({
     }
 
     copyTextToClipboard(continenteHandoff.prompt);
-    setCopiedOnly(true);
-    if (copiedTimerRef.current !== null) {
-      window.clearTimeout(copiedTimerRef.current);
-    }
-    copiedTimerRef.current = window.setTimeout(() => {
-      setCopiedOnly(false);
-      copiedTimerRef.current = null;
-    }, 2000);
+    markCopiedKey('single');
     showToast('Prompt copiado — pronto para colar no ChatGPT.');
   };
+
+  const handleSendBatchToContinente = (batch: ContinenteHandoffBatch) => {
+    copyTextToClipboard(batch.prompt);
+    window.open(batch.url, '_blank', 'noopener,noreferrer');
+    setSentBatchPrompts((prev) => ({ ...prev, [batch.prompt]: true }));
+    showToast(
+      batch.urlTruncated
+        ? `Lote ${batch.batchIndex}/${batch.batchTotal} copiado — cola no ChatGPT para enviar ao Continente.`
+        : `Lote ${batch.batchIndex}/${batch.batchTotal} copiado — a abrir ChatGPT. Cola se a mensagem não vier preenchida.`,
+    );
+  };
+
+  const handleCopyBatchPrompt = (batch: ContinenteHandoffBatch) => {
+    copyTextToClipboard(batch.prompt);
+    markCopiedKey(`batch-${batch.batchIndex}`);
+    showToast(
+      `Lote ${batch.batchIndex}/${batch.batchTotal} copiado — pronto para colar no ChatGPT.`,
+    );
+  };
+
+  const sentBatchesCount = continenteHandoff.isBatched
+    ? continenteHandoff.batches.filter((b) => Boolean(sentBatchPrompts[b.prompt]))
+        .length
+    : 0;
 
   return (
     <section className="mx-auto max-w-md px-4 pt-3 pb-24">
@@ -184,39 +216,127 @@ export function ShopView({
         </div>
 
         {/* Send to Continente Online action bar */}
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            data-testid="send-continente-btn"
-            disabled={continenteHandoff.itemCount === 0}
-            onClick={handleSendToContinente}
-            className="inline-flex min-h-[42px] flex-1 items-center justify-center gap-2 rounded-2xl bg-[#D96B43] px-4 text-xs font-bold text-white shadow-[0_2px_8px_rgba(217,107,67,0.22)] transition-colors hover:bg-[#C05934] disabled:cursor-not-allowed disabled:opacity-45"
+        {continenteHandoff.isBatched ? (
+          <div
+            data-testid="continente-batch-bar"
+            className="space-y-1.5 rounded-2xl bg-white p-2.5 shadow-[0_2px_10px_rgba(0,0,0,0.04)]"
           >
-            <ShoppingCart className="h-4 w-4 shrink-0" />
-            <span>Enviar p/ Continente</span>
-            {continenteHandoff.itemCount > 0 && (
-              <span className="tabular-nums rounded-full bg-white/20 px-1.5 py-0.5 text-[11px] font-bold">
-                {continenteHandoff.itemCount}
+            <div className="flex items-center justify-between gap-2 px-0.5">
+              <span className="text-[11px] font-bold text-[#5C6862]">
+                Enviar p/ Continente em {continenteHandoff.batches.length} lotes
               </span>
-            )}
-          </button>
+              {sentBatchesCount > 0 && (
+                <span
+                  data-testid="continente-batches-sent-count"
+                  className="tabular-nums rounded-full bg-[#E8F2EC] px-2 py-0.5 text-[10px] font-bold text-[#2F6F4E]"
+                >
+                  {sentBatchesCount}/{continenteHandoff.batches.length}{' '}
+                  {sentBatchesCount === 1 ? 'enviado' : 'enviados'}
+                </span>
+              )}
+            </div>
 
-          <button
-            type="button"
-            data-testid="copy-continente-prompt-btn"
-            disabled={continenteHandoff.itemCount === 0}
-            onClick={handleCopyContinentePrompt}
-            aria-label="Copiar prompt para o Continente"
-            title="Copiar prompt"
-            className="inline-flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-2xl bg-[#F2EFE9] text-[#5C6862] transition-colors hover:bg-[#E7E2D8] hover:text-[#1C2420] disabled:cursor-not-allowed disabled:opacity-45"
-          >
-            {copiedOnly ? (
-              <Check className="h-4 w-4 text-[#2F6F4E]" strokeWidth={2.5} />
-            ) : (
-              <Copy className="h-4 w-4" />
-            )}
-          </button>
-        </div>
+            <div className="flex flex-col gap-1.5">
+              {continenteHandoff.batches.map((batch) => {
+                const isSent = Boolean(sentBatchPrompts[batch.prompt]);
+                const copyBtnKey = `batch-${batch.batchIndex}`;
+                const isCopied = copiedKey === copyBtnKey;
+
+                return (
+                  <div
+                    key={`${batch.batchIndex}-${batch.batchTotal}`}
+                    className="flex items-center gap-1.5"
+                  >
+                    <button
+                      type="button"
+                      data-testid={`send-continente-batch-${batch.batchIndex}`}
+                      data-sent={isSent ? 'true' : 'false'}
+                      onClick={() => handleSendBatchToContinente(batch)}
+                      className={`inline-flex min-h-[40px] min-w-0 flex-1 items-center justify-between gap-2 rounded-xl px-3 text-xs font-bold transition-colors ${
+                        isSent
+                          ? 'bg-[#E8F2EC] text-[#2F6F4E] ring-1 ring-[#2F6F4E]/25 hover:bg-[#DCECE3]'
+                          : 'bg-[#D96B43] text-white shadow-[0_2px_8px_rgba(217,107,67,0.22)] hover:bg-[#C05934]'
+                      }`}
+                    >
+                      <span className="inline-flex min-w-0 items-center gap-1.5">
+                        {isSent ? (
+                          <Check className="h-3.5 w-3.5 shrink-0" strokeWidth={2.5} />
+                        ) : (
+                          <ShoppingCart className="h-3.5 w-3.5 shrink-0" />
+                        )}
+                        <span className="truncate">
+                          Continente {batch.batchIndex}/{batch.batchTotal} ({batch.itemCount})
+                        </span>
+                        <span
+                          className={`hidden truncate text-[11px] font-semibold sm:inline ${
+                            isSent ? 'text-[#2F6F4E]/75' : 'text-white/80'
+                          }`}
+                        >
+                          · {batch.label}
+                        </span>
+                      </span>
+
+                      {isSent && (
+                        <span className="shrink-0 rounded-full bg-[#2F6F4E]/12 px-1.5 py-0.5 text-[10px] font-bold text-[#2F6F4E]">
+                          Enviado
+                        </span>
+                      )}
+                    </button>
+
+                    <button
+                      type="button"
+                      data-testid={`copy-continente-batch-${batch.batchIndex}`}
+                      onClick={() => handleCopyBatchPrompt(batch)}
+                      aria-label={`Copiar lote ${batch.batchIndex} de ${batch.batchTotal} para o Continente`}
+                      title={`Copiar lote ${batch.batchIndex}/${batch.batchTotal}`}
+                      className="inline-flex h-[40px] w-[40px] shrink-0 items-center justify-center rounded-xl bg-[#F2EFE9] text-[#5C6862] transition-colors hover:bg-[#E7E2D8] hover:text-[#1C2420]"
+                    >
+                      {isCopied ? (
+                        <Check className="h-4 w-4 text-[#2F6F4E]" strokeWidth={2.5} />
+                      ) : (
+                        <Copy className="h-4 w-4" />
+                      )}
+                    </button>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        ) : (
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              data-testid="send-continente-btn"
+              disabled={continenteHandoff.itemCount === 0}
+              onClick={handleSendToContinente}
+              className="inline-flex min-h-[42px] flex-1 items-center justify-center gap-2 rounded-2xl bg-[#D96B43] px-4 text-xs font-bold text-white shadow-[0_2px_8px_rgba(217,107,67,0.22)] transition-colors hover:bg-[#C05934] disabled:cursor-not-allowed disabled:opacity-45"
+            >
+              <ShoppingCart className="h-4 w-4 shrink-0" />
+              <span>Enviar p/ Continente</span>
+              {continenteHandoff.itemCount > 0 && (
+                <span className="tabular-nums rounded-full bg-white/20 px-1.5 py-0.5 text-[11px] font-bold">
+                  {continenteHandoff.itemCount}
+                </span>
+              )}
+            </button>
+
+            <button
+              type="button"
+              data-testid="copy-continente-prompt-btn"
+              disabled={continenteHandoff.itemCount === 0}
+              onClick={handleCopyContinentePrompt}
+              aria-label="Copiar prompt para o Continente"
+              title="Copiar prompt"
+              className="inline-flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-2xl bg-[#F2EFE9] text-[#5C6862] transition-colors hover:bg-[#E7E2D8] hover:text-[#1C2420] disabled:cursor-not-allowed disabled:opacity-45"
+            >
+              {copiedKey === 'single' ? (
+                <Check className="h-4 w-4 text-[#2F6F4E]" strokeWidth={2.5} />
+              ) : (
+                <Copy className="h-4 w-4" />
+              )}
+            </button>
+          </div>
+        )}
 
         <div className="flex items-center gap-2">
           <button
