@@ -1,6 +1,18 @@
-import { useMemo, useState, type FormEvent } from 'react';
-import { Check, Eye, EyeOff, Plus, Share2, Trash2 } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
+import {
+  Check,
+  Copy,
+  Eye,
+  EyeOff,
+  Plus,
+  Share2,
+  ShoppingCart,
+  Trash2,
+  X,
+} from 'lucide-react';
 import { AISLE_LABELS, AISLE_ORDER } from '../lib/constants';
+import { copyTextToClipboard } from '../lib/clipboard';
+import { prepareContinenteHandoff } from '../lib/continenteHandoff';
 import { formatQuantity, groupGroceriesByAisle } from '../lib/groceryAggregator';
 import type { Aisle, CustomGroceryItem, GroceryItem } from '../types/recipe';
 
@@ -33,6 +45,32 @@ export function ShopView({
 }: ShopViewProps) {
   const [customName, setCustomName] = useState('');
   const [customAisle, setCustomAisle] = useState<Aisle>('Produce');
+  const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [copiedOnly, setCopiedOnly] = useState(false);
+  const toastTimerRef = useRef<number | null>(null);
+  const copiedTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current !== null) {
+        window.clearTimeout(toastTimerRef.current);
+      }
+      if (copiedTimerRef.current !== null) {
+        window.clearTimeout(copiedTimerRef.current);
+      }
+    };
+  }, []);
+
+  const showToast = (message: string) => {
+    setToastMessage(message);
+    if (toastTimerRef.current !== null) {
+      window.clearTimeout(toastTimerRef.current);
+    }
+    toastTimerRef.current = window.setTimeout(() => {
+      setToastMessage(null);
+      toastTimerRef.current = null;
+    }, 4500);
+  };
 
   const pantryCount = useMemo(
     () => items.filter((i) => i.is_pantry_staple).length,
@@ -42,6 +80,17 @@ export function ShopView({
   const visibleItems = useMemo(
     () => (hidePantryStaples ? items.filter((i) => !i.is_pantry_staple) : items),
     [items, hidePantryStaples],
+  );
+
+  const continenteHandoff = useMemo(
+    () =>
+      prepareContinenteHandoff(
+        items,
+        checkedGroceries,
+        customItems,
+        hidePantryStaples,
+      ),
+    [items, checkedGroceries, customItems, hidePantryStaples],
   );
 
   const aisleGroups = useMemo(() => {
@@ -77,6 +126,39 @@ export function ShopView({
     setCustomName('');
   };
 
+  const handleSendToContinente = () => {
+    if (continenteHandoff.itemCount === 0) {
+      showToast('Não há artigos por comprar.');
+      return;
+    }
+
+    copyTextToClipboard(continenteHandoff.prompt);
+    window.open(continenteHandoff.url, '_blank', 'noopener,noreferrer');
+    showToast(
+      continenteHandoff.urlTruncated
+        ? 'Lista grande copiada — cola no ChatGPT para enviar ao Continente.'
+        : 'Lista copiada — a abrir ChatGPT. Cola se a mensagem não vier preenchida.',
+    );
+  };
+
+  const handleCopyContinentePrompt = () => {
+    if (continenteHandoff.itemCount === 0) {
+      showToast('Não há artigos por comprar.');
+      return;
+    }
+
+    copyTextToClipboard(continenteHandoff.prompt);
+    setCopiedOnly(true);
+    if (copiedTimerRef.current !== null) {
+      window.clearTimeout(copiedTimerRef.current);
+    }
+    copiedTimerRef.current = window.setTimeout(() => {
+      setCopiedOnly(false);
+      copiedTimerRef.current = null;
+    }, 2000);
+    showToast('Prompt copiado — pronto para colar no ChatGPT.');
+  };
+
   return (
     <section className="mx-auto max-w-md px-4 pt-3 pb-24">
       <div className="mb-3 space-y-2.5">
@@ -98,6 +180,41 @@ export function ShopView({
           >
             <Share2 className="h-3.5 w-3.5" />
             <span>Partilhar</span>
+          </button>
+        </div>
+
+        {/* Send to Continente Online action bar */}
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            data-testid="send-continente-btn"
+            disabled={continenteHandoff.itemCount === 0}
+            onClick={handleSendToContinente}
+            className="inline-flex min-h-[42px] flex-1 items-center justify-center gap-2 rounded-2xl bg-[#D96B43] px-4 text-xs font-bold text-white shadow-[0_2px_8px_rgba(217,107,67,0.22)] transition-colors hover:bg-[#C05934] disabled:cursor-not-allowed disabled:opacity-45"
+          >
+            <ShoppingCart className="h-4 w-4 shrink-0" />
+            <span>Enviar p/ Continente</span>
+            {continenteHandoff.itemCount > 0 && (
+              <span className="tabular-nums rounded-full bg-white/20 px-1.5 py-0.5 text-[11px] font-bold">
+                {continenteHandoff.itemCount}
+              </span>
+            )}
+          </button>
+
+          <button
+            type="button"
+            data-testid="copy-continente-prompt-btn"
+            disabled={continenteHandoff.itemCount === 0}
+            onClick={handleCopyContinentePrompt}
+            aria-label="Copiar prompt para o Continente"
+            title="Copiar prompt"
+            className="inline-flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-2xl bg-[#F2EFE9] text-[#5C6862] transition-colors hover:bg-[#E7E2D8] hover:text-[#1C2420] disabled:cursor-not-allowed disabled:opacity-45"
+          >
+            {copiedOnly ? (
+              <Check className="h-4 w-4 text-[#2F6F4E]" strokeWidth={2.5} />
+            ) : (
+              <Copy className="h-4 w-4" />
+            )}
           </button>
         </div>
 
@@ -289,6 +406,27 @@ export function ShopView({
           </div>
         ))}
       </div>
+
+      {toastMessage && (
+        <div
+          role="status"
+          aria-live="polite"
+          data-testid="continente-toast"
+          className="fixed bottom-20 left-1/2 z-40 w-[calc(100%-2rem)] max-w-md -translate-x-1/2"
+        >
+          <div className="flex items-center justify-between gap-2.5 rounded-2xl bg-[#1C2420] px-4 py-3 text-xs font-semibold text-white shadow-[0_8px_24px_rgba(28,36,32,0.28)]">
+            <span>{toastMessage}</span>
+            <button
+              type="button"
+              onClick={() => setToastMessage(null)}
+              aria-label="Fechar notificação"
+              className="shrink-0 rounded-lg p-1 text-white/70 hover:bg-white/10 hover:text-white"
+            >
+              <X className="h-3.5 w-3.5" />
+            </button>
+          </div>
+        </div>
+      )}
     </section>
   );
 }
