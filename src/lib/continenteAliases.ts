@@ -141,10 +141,24 @@ export const CONTINENTE_EXACT_ALIASES: Record<string, string> = {
   'coxas de frango sem pele nem osso': 'Coxas de frango frescas',
   'coxas de pato ou frango desfiado': 'Coxas de frango ou peito de frango fresco',
 
+  // Eggs (unify variants so post-normalization merging sums them into a single egg-pack line)
+  ovo: 'Ovos',
+  ovos: 'Ovos',
+  'ovos m': 'Ovos',
+  'ovos l': 'Ovos',
+  'ovos xl': 'Ovos',
+  'ovos s': 'Ovos',
+  'ovos frescos': 'Ovos',
+  'ovos cozidos': 'Ovos',
+  'ovo batido': 'Ovos',
+
   // Bakery
   'pao alentejano / mistura': 'Pão alentejano',
   'pao alentejano/mistura': 'Pão alentejano',
   'pao alentejano ou mistura': 'Pão alentejano',
+
+  // Juices & beverages
+  'sumo de laranja natural': 'Sumo de laranja natural 100%',
 
   // Spices, pantry & culinary staples
   curcuma: 'Açafrão-das-Índias moído (curcuma)',
@@ -161,6 +175,12 @@ export const CONTINENTE_EXACT_ALIASES: Record<string, string> = {
   'arroz carolino': 'Arroz carolino seco 1kg',
   'arroz carolino ou bomba': 'Arroz carolino seco 1kg',
   'alperces secos': 'Alperces secos',
+  'flocos de aveia moidos': 'Farinha de aveia ou flocos de aveia',
+  'flocos de aveia triturados': 'Farinha de aveia ou flocos de aveia',
+  'aveia moida': 'Farinha de aveia ou flocos de aveia',
+  'aveia fina moida': 'Farinha de aveia ou flocos de aveia',
+  'tomate triturado': 'Tomate triturado natural',
+  'tomate triturado ou polpa': 'Tomate triturado natural',
   'tomate triturado sem sal': 'Tomate triturado natural',
   'polpa de tomate natural sem sal': 'Polpa de tomate natural',
   'polpa de tomate sem sal': 'Polpa de tomate natural',
@@ -199,6 +219,10 @@ export const CONTINENTE_CONTAINS_ALIASES: Array<{
   {
     match: 'tomate triturado sem sal',
     target: 'Tomate triturado natural',
+  },
+  {
+    match: 'flocos de aveia moidos',
+    target: 'Farinha de aveia ou flocos de aveia',
   },
   {
     match: 'miolo de camarao',

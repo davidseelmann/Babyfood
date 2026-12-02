@@ -112,6 +112,27 @@ const LIQUID_PANTRY_BOTTLE_PATTERN = /\b(?:azeite|oleo|vinagre)\b/;
 const WHOLE_PRODUCE_PATTERN =
   /\b(?:cebolas?|limao|limoes|laranjas?|abacates?|bananas?|macas?|peras?|mangas?|pepinos?|tomates?|cenouras?|batatas?(?:[\s-]doce)?|curgetes?|beringelas?|pimentos?|alho[\s-]frances|marmelos?|kiwis?|pessegos?|ameixas?|tangerinas?|clementinas?|limas?|aboboras?|beterrabas?|nabos?|brocolos?|couve[\s-]flor)\b/;
 
+const CANNED_TUNA_PATTERN = /\batum\s+(?:ao\s+natural|em\s+(?:azeite|oleo))\b/;
+
+const COOKED_LEGUME_PATTERN =
+  /\b(?:grao[\s-]de[\s-]bico|feijao[\s-](?:branco|preto|encarnado|frade|manteiga|vermelho)|ervilhas(?:\s+doces)?)\s+cozid[ao]s?\b/;
+
+const LIQUID_OR_JUICE_PATTERN = /\b(?:sumo|leite|bebida|caldo|natas)\b/;
+
+const BREAD_PATTERN = /\bpao\b/;
+
+const BREAD_ROLL_PATTERN =
+  /\b(?:carcacas?|papo[\s-]secos?|paozinhos?|mini[\s-]pao|bola\s+de\s+pao)\b/;
+
+const BREAD_SLICE_UNITS = new Set([
+  'pcs',
+  'un',
+  'unidade',
+  'unidades',
+  'fatia',
+  'fatias',
+]);
+
 /**
  * Extracts only unchecked / remaining items from the active grocery list,
  * respecting the current pantry-staples visibility toggle and preserving
@@ -178,7 +199,10 @@ function isGarlicClovesItem(name: string, normalizedUnit: string): boolean {
     if (normalizedUnit === 'dente' || normalizedUnit === 'dentes') {
       return true;
     }
-    if (norm === 'alho' && UNIT_COUNT_UNITS.has(normalizedUnit)) {
+    if (
+      (norm === 'alho' || norm === 'alho seco') &&
+      UNIT_COUNT_UNITS.has(normalizedUnit)
+    ) {
       return true;
     }
   }
@@ -195,7 +219,41 @@ function isLiquidPantryBottleItem(name: string): boolean {
   return LIQUID_PANTRY_BOTTLE_PATTERN.test(norm);
 }
 
+function isLiquidOrJuiceItem(name: string): boolean {
+  const norm = normalizeContinenteKey(sanitizeContinenteItemName(name));
+  return LIQUID_OR_JUICE_PATTERN.test(norm);
+}
+
+function isCannedTunaItem(name: string): boolean {
+  const norm = normalizeContinenteKey(sanitizeContinenteItemName(name));
+  return CANNED_TUNA_PATTERN.test(norm);
+}
+
+function isCookedLegumeItem(name: string, aisle?: Aisle): boolean {
+  if (aisle === 'Frozen') {
+    return false;
+  }
+  const norm = normalizeContinenteKey(sanitizeContinenteItemName(name));
+  return COOKED_LEGUME_PATTERN.test(norm);
+}
+
+function isBreadItem(name: string): boolean {
+  const norm = normalizeContinenteKey(sanitizeContinenteItemName(name));
+  if (/\bpao\s+ralado\b/.test(norm)) {
+    return false;
+  }
+  return BREAD_PATTERN.test(norm);
+}
+
+function isBreadRollItem(name: string): boolean {
+  const norm = normalizeContinenteKey(sanitizeContinenteItemName(name));
+  return BREAD_ROLL_PATTERN.test(norm);
+}
+
 function isWholeProduceItem(name: string, aisle?: Aisle): boolean {
+  if (isLiquidOrJuiceItem(name)) {
+    return false;
+  }
   if (aisle === 'Produce') {
     return true;
   }
@@ -216,6 +274,146 @@ function toMilliliters(quantity: number, normalizedUnit: string): number | null 
     default:
       return null;
   }
+}
+
+/**
+ * Post-normalization deduplication & quantity merging:
+ *  1. Sanitizes and maps each item to its canonical Continente target name.
+ *  2. Merges items that share the same canonical target name AND compatible
+ *     unit (summing raw quantities: g+g/kg, ml+ml/l, un/pcs+un/pcs, garlic cloves)
+ *     BEFORE retail-pack rounding so egg packs, meat totals, and canned fish
+ *     are rounded once on the combined total.
+ */
+export function mergeNormalizedContinenteItems(
+  items: ContinentePromptItem[],
+): ContinentePromptItem[] {
+  interface MergeBucket {
+    name: string;
+    aisle?: Aisle;
+    notes: string[];
+    hasQuantity: boolean;
+    quantity: number;
+    unitGroup: string;
+    originalUnit?: ContinenteUnit;
+    allOriginalUnitSame: boolean;
+  }
+
+  const buckets = new Map<string, MergeBucket>();
+  const orderedKeys: string[] = [];
+
+  for (const item of items) {
+    const resolvedName = resolveContinenteItemName(item.name);
+    const canonicalKey = normalizeContinenteKey(resolvedName);
+    const trimmedNotes = item.notes?.trim() ?? '';
+
+    let unitGroup = '__no_qty__';
+    let baseQty = 0;
+    let hasQuantity = false;
+    let normalizedUnit = '';
+
+    if (item.quantity !== undefined && item.unit) {
+      hasQuantity = true;
+      normalizedUnit = normalizeContinenteKey(item.unit);
+
+      if (
+        isGarlicClovesItem(item.name, normalizedUnit) ||
+        isGarlicClovesItem(resolvedName, normalizedUnit)
+      ) {
+        unitGroup = 'dentes';
+        baseQty = item.quantity;
+      } else if (UNIT_COUNT_UNITS.has(normalizedUnit)) {
+        unitGroup = 'pcs';
+        baseQty = item.quantity;
+      } else if (normalizedUnit === 'g' || normalizedUnit === 'kg') {
+        unitGroup = 'weight_g';
+        baseQty = normalizedUnit === 'kg' ? item.quantity * 1000 : item.quantity;
+      } else if (normalizedUnit === 'ml' || normalizedUnit === 'l') {
+        unitGroup = 'volume_ml';
+        baseQty = normalizedUnit === 'l' ? item.quantity * 1000 : item.quantity;
+      } else {
+        unitGroup = normalizedUnit;
+        baseQty = item.quantity;
+      }
+    }
+
+    const mergeKey = `${canonicalKey}::${unitGroup}`;
+    const existing = buckets.get(mergeKey);
+
+    if (existing) {
+      if (hasQuantity) {
+        existing.quantity += baseQty;
+        if (
+          existing.originalUnit !== undefined &&
+          normalizeContinenteKey(existing.originalUnit) !== normalizedUnit
+        ) {
+          existing.allOriginalUnitSame = false;
+        }
+      }
+      if (!existing.aisle && item.aisle) {
+        existing.aisle = item.aisle;
+      }
+      if (trimmedNotes && !existing.notes.includes(trimmedNotes)) {
+        existing.notes.push(trimmedNotes);
+      }
+    } else {
+      orderedKeys.push(mergeKey);
+      buckets.set(mergeKey, {
+        name: resolvedName,
+        aisle: item.aisle,
+        notes: trimmedNotes ? [trimmedNotes] : [],
+        hasQuantity,
+        quantity: baseQty,
+        unitGroup,
+        originalUnit: item.unit,
+        allOriginalUnitSame: true,
+      });
+    }
+  }
+
+  return orderedKeys.map((key) => {
+    const bucket = buckets.get(key)!;
+    const merged: ContinentePromptItem = {
+      name: bucket.name,
+      ...(bucket.aisle ? { aisle: bucket.aisle } : {}),
+      ...(bucket.notes.length > 0 ? { notes: bucket.notes.join('; ') } : {}),
+    };
+
+    if (bucket.hasQuantity) {
+      if (bucket.unitGroup === 'weight_g') {
+        if (
+          bucket.allOriginalUnitSame &&
+          bucket.originalUnit &&
+          normalizeContinenteKey(bucket.originalUnit) === 'kg'
+        ) {
+          merged.quantity = bucket.quantity / 1000;
+          merged.unit = 'kg';
+        } else {
+          merged.quantity = bucket.quantity;
+          merged.unit = 'g';
+        }
+      } else if (bucket.unitGroup === 'volume_ml') {
+        if (
+          bucket.allOriginalUnitSame &&
+          bucket.originalUnit &&
+          normalizeContinenteKey(bucket.originalUnit) === 'l'
+        ) {
+          merged.quantity = bucket.quantity / 1000;
+          merged.unit = 'l';
+        } else {
+          merged.quantity = bucket.quantity;
+          merged.unit = 'ml';
+        }
+      } else if (bucket.unitGroup === 'dentes') {
+        merged.quantity = bucket.quantity;
+        merged.unit = 'dentes';
+      } else {
+        merged.quantity = bucket.quantity;
+        merged.unit = bucket.originalUnit;
+      }
+    }
+
+    return merged;
+  });
 }
 
 /**
@@ -262,7 +460,11 @@ export function formatGarlicPackQuantity(cloveCount: number): string {
  * Export-only quantity normalization for Continente Online:
  *  - Garlic cloves: retail head/net pack (never raw clove count as `un`).
  *  - Spices & dried herbs in un/ml/<30g: `1 frasco/embalagem`.
+ *  - Canned fish (tuna) in g/kg: drained-weight can count (~85 g drained/can).
+ *  - Cooked jarred/canned legumes in g/kg: drained-weight jar/can sizing (~240 g small / ~400 g large).
  *  - Liquid pantry bottles (azeite, oils, vinegars) < 500 ml: `1 garrafa padrão`.
+ *  - Juices & liquids in `un`/`pcs`: `1 garrafa` / `1 embalagem/garrafa` (never `unidade solta`).
+ *  - Bread in `un`/`pcs`/`fatias`: sliced pack (`1 embalagem / pão fatiado (~N fatias)`) or explicit rolls.
  *  - Eggs: standard retail packs (6 / 12 / 1x12+1x6 ...).
  *  - Whole produce counted in `un`: explicit single-bag or loose-unit phrasing.
  *  - Other discrete countable units: rounded up with Math.ceil.
@@ -290,11 +492,42 @@ export function formatContinenteQuantity(
     return '1 frasco/embalagem';
   }
 
+  // 3. Canned tuna drained-weight conversion (~85 g drained per standard ~120 g can)
+  if (
+    isCannedTunaItem(name) &&
+    (normalizedUnit === 'g' || normalizedUnit === 'kg')
+  ) {
+    const grams = normalizedUnit === 'kg' ? quantity * 1000 : quantity;
+    const cans = Math.max(1, Math.ceil(grams / 85));
+    const formattedGrams = formatCulinaryNumber(grams);
+    return `${cans} ${cans === 1 ? 'lata' : 'latas'} (~${formattedGrams} g peso escorrido)`;
+  }
+
+  // 4. Cooked jarred/canned legumes drained-weight sizing (~240 g small can/jar, ~400 g large jar)
+  if (
+    isCookedLegumeItem(name, aisle) &&
+    (normalizedUnit === 'g' || normalizedUnit === 'kg')
+  ) {
+    const grams = normalizedUnit === 'kg' ? quantity * 1000 : quantity;
+    const formattedGrams = formatCulinaryNumber(grams);
+    if (grams <= 240) {
+      return `1 lata/frasco de ~400 g (~${formattedGrams} g peso escorrido)`;
+    }
+    if (grams <= 400) {
+      return `1 frasco grande de ~540 g (~${formattedGrams} g peso escorrido)`;
+    }
+    if (grams <= 480) {
+      return `2 latas/frascos de ~400 g (~${formattedGrams} g peso escorrido)`;
+    }
+    const largeJars = Math.ceil(grams / 400);
+    return `${largeJars} frascos grandes de ~540 g (~${formattedGrams} g peso escorrido)`;
+  }
+
   const unitLabel =
     unit in UNIT_LABELS ? UNIT_LABELS[unit as MetricUnit] : unit.trim();
   const formattedNumber = formatCulinaryNumber(quantity);
 
-  // 3. Liquid pantry bottles (azeite, oils, vinegars) < 500 ml -> 1 standard bottle
+  // 5. Liquid pantry bottles (azeite, oils, vinegars) < 500 ml -> 1 standard bottle
   if (isLiquidPantryBottleItem(name)) {
     const mlEquivalent = toMilliliters(quantity, normalizedUnit);
     if (mlEquivalent !== null && mlEquivalent < 500) {
@@ -302,13 +535,37 @@ export function formatContinenteQuantity(
     }
   }
 
-  // 4. Discrete countable units
+  // 6. Bread in `un`/`pcs`/`fatias`: sliced pack vs individual rolls
+  if (isBreadItem(name) && BREAD_SLICE_UNITS.has(normalizedUnit)) {
+    const wholeCount = Math.max(1, Math.ceil(quantity));
+    if (isBreadRollItem(name)) {
+      return `~${wholeCount} ${wholeCount === 1 ? 'pão individual' : 'pães individuais'} (padaria)`;
+    }
+    const packs = Math.max(1, Math.ceil(wholeCount / 16));
+    const sliceLabel = wholeCount === 1 ? 'fatia' : 'fatias';
+    return packs === 1
+      ? `1 embalagem / pão fatiado (~${wholeCount} ${sliceLabel})`
+      : `${packs} embalagens / pão fatiado (~${wholeCount} ${sliceLabel})`;
+  }
+
+  // 7. Discrete countable units
   if (DISCRETE_UNITS.has(normalizedUnit)) {
     if (isEggItem(name)) {
       return formatEggPackQuantity(quantity);
     }
 
     const wholeCount = Math.max(1, Math.ceil(quantity));
+
+    // Juices & liquids in `un`/`pcs`: never emit `unidade(s) solta(s)`
+    if (UNIT_COUNT_UNITS.has(normalizedUnit) && isLiquidOrJuiceItem(name)) {
+      const norm = normalizeContinenteKey(sanitizeContinenteItemName(name));
+      if (/\bsumo\s+de\s+laranja\b/.test(norm)) {
+        return wholeCount === 1 ? '1 garrafa' : `${wholeCount} garrafas`;
+      }
+      return wholeCount === 1
+        ? '1 embalagem/garrafa'
+        : `${wholeCount} embalagens/garrafas`;
+    }
 
     // Whole produce in `un` / `pcs`: prevent bag multiplication without negative clauses
     if (
@@ -329,7 +586,7 @@ export function formatContinenteQuantity(
     return `${wholeCount} ${discreteUnitLabel}`;
   }
 
-  // 5. Weight / volume units -> compact approximation without per-line boilerplate
+  // 8. Weight / volume units -> compact approximation without per-line boilerplate
   if (WEIGHT_OR_VOLUME_UNITS.has(normalizedUnit)) {
     return `~${formattedNumber} ${unitLabel}`;
   }
@@ -499,7 +756,8 @@ export function buildContinentePrompt(
 ): string {
   if (items.length === 0) return '';
 
-  const bullets = items.map(formatGroceryLine).join('\n');
+  const mergedItems = mergeNormalizedContinenteItems(items);
+  const bullets = mergedItems.map(formatGroceryLine).join('\n');
   const isBatch =
     batchOptions !== undefined && batchOptions.batchTotal > 1;
 
@@ -564,8 +822,9 @@ export function prepareContinenteHandoff(
     customItems,
     hidePantryStaples,
   );
+  const mergedItems = mergeNormalizedContinenteItems(uncheckedItems);
 
-  const rawBatches = splitContinenteBatches(uncheckedItems, maxBatchSize);
+  const rawBatches = splitContinenteBatches(mergedItems, maxBatchSize);
   const batchTotal = rawBatches.length;
 
   const batches: ContinenteHandoffBatch[] = rawBatches.map((batch, idx) => {
@@ -596,14 +855,14 @@ export function prepareContinenteHandoff(
   const fullPrompt =
     batches.length === 1
       ? batches[0].prompt
-      : buildContinentePrompt(uncheckedItems);
+      : buildContinentePrompt(mergedItems);
   const fullLink =
     batches.length === 1
       ? { url: batches[0].url, urlTruncated: batches[0].urlTruncated }
       : buildChatGptContinenteUrl(fullPrompt, maxUrlLength);
 
   return {
-    itemCount: uncheckedItems.length,
+    itemCount: mergedItems.length,
     prompt: fullPrompt,
     url: fullLink.url,
     urlTruncated: fullLink.urlTruncated,

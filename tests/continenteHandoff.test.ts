@@ -17,6 +17,7 @@ import {
   formatGroceryLine,
   MAX_CHATGPT_URL_LENGTH,
   MAX_CONTINENTE_BATCH_SIZE,
+  mergeNormalizedContinenteItems,
   prepareContinenteHandoff,
   splitContinenteBatches,
 } from '../src/lib/continenteHandoff';
@@ -684,6 +685,160 @@ describe('continenteHandoff', () => {
       items44.map((i) => ({ name: i.name, quantity: i.quantity, unit: i.unit, aisle: i.aisle })),
     );
     expect(rawSplit.every((b) => b.items.length <= MAX_CONTINENTE_BATCH_SIZE)).toBe(true);
+  });
+
+  it('merges duplicate canonical items (eggs, chicken, tuna) before retail-pack rounding', () => {
+    const mergedEggs = mergeNormalizedContinenteItems([
+      { name: 'Ovos', quantity: 7, unit: 'un', aisle: 'Dairy & Eggs' },
+      { name: 'Ovos M', quantity: 2, unit: 'un', aisle: 'Dairy & Eggs' },
+    ]);
+    expect(mergedEggs).toHaveLength(1);
+    expect(mergedEggs[0]).toMatchObject({ name: 'Ovos', quantity: 9 });
+
+    const eggPrompt = buildContinentePrompt([
+      { name: 'Ovos', quantity: 7, unit: 'un', aisle: 'Dairy & Eggs' },
+      { name: 'Ovos M', quantity: 2, unit: 'un', aisle: 'Dairy & Eggs' },
+    ]);
+    expect(eggPrompt).toContain('- Ovos — 1 embalagem de 12 ovos');
+    expect(eggPrompt).not.toContain('1 embalagem de 6 ovos');
+    expect(eggPrompt.match(/- Ovos —/g)).toHaveLength(1);
+
+    // Split chicken variants merge into a single weight line
+    const chickenPrompt = buildContinentePrompt([
+      { name: 'Coxas de frango', quantity: 400, unit: 'g', aisle: 'Meat & Fish' },
+      { name: 'Coxas de frango sem pele', quantity: 300, unit: 'g', aisle: 'Meat & Fish' },
+    ]);
+    expect(chickenPrompt).toContain('- Coxas de frango frescas — ~700 g');
+    expect(chickenPrompt.match(/- Coxas de frango frescas —/g)).toHaveLength(1);
+
+    // Also verify end-to-end through prepareContinenteHandoff
+    const handoff = prepareContinenteHandoff(
+      [
+        {
+          key: 'egg::pcs',
+          canonical_id: 'egg',
+          name: 'Ovos',
+          quantity: 7,
+          unit: 'pcs',
+          aisle: 'Dairy & Eggs',
+          is_pantry_staple: false,
+          meals: ['A'],
+        },
+        {
+          key: 'eggs::pcs',
+          canonical_id: 'eggs',
+          name: 'Ovos cozidos',
+          quantity: 2,
+          unit: 'pcs',
+          aisle: 'Dairy & Eggs',
+          is_pantry_staple: false,
+          meals: ['B'],
+        },
+      ],
+      {},
+      [],
+      false,
+    );
+    expect(handoff.itemCount).toBe(1);
+    expect(handoff.prompt).toContain('- Ovos — 1 embalagem de 12 ovos');
+  });
+
+  it('converts canned tuna and cooked jarred/canned legumes using drained weight', () => {
+    expect(
+      formatGroceryLine({
+        name: 'Atum ao natural',
+        quantity: 170,
+        unit: 'g',
+        aisle: 'Pantry',
+      }),
+    ).toBe('- Atum ao natural — 2 latas (~170 g peso escorrido)');
+
+    expect(
+      formatGroceryLine({
+        name: 'Atum ao natural',
+        quantity: 85,
+        unit: 'g',
+        aisle: 'Pantry',
+      }),
+    ).toBe('- Atum ao natural — 1 lata (~85 g peso escorrido)');
+
+    expect(
+      formatGroceryLine({
+        name: 'Atum em azeite',
+        quantity: 240,
+        unit: 'g',
+        aisle: 'Pantry',
+      }),
+    ).toBe('- Atum em azeite — 3 latas (~240 g peso escorrido)');
+
+    // Cooked jarred/canned legumes: small vs large jar/can sizing
+    expect(
+      formatContinenteQuantity('Grão-de-bico cozido sem sal', 240, 'g', 'Pantry'),
+    ).toBe('1 lata/frasco de ~400 g (~240 g peso escorrido)');
+    expect(
+      formatContinenteQuantity('Feijão-branco cozido sem sal', 320, 'g', 'Pantry'),
+    ).toBe('1 frasco grande de ~540 g (~320 g peso escorrido)');
+    expect(
+      formatContinenteQuantity('Grão-de-bico cozido sem sal', 480, 'g', 'Pantry'),
+    ).toBe('2 latas/frascos de ~400 g (~480 g peso escorrido)');
+
+    // Frozen peas remain weight-based (not jarred/canned)
+    expect(
+      formatContinenteQuantity('Ervilhas cozidas', 150, 'g', 'Frozen'),
+    ).toBe('~150 g');
+  });
+
+  it('formats juices/liquids and bread cleanly without loose-unit or whole-loaf bugs', () => {
+    const ojLine = formatGroceryLine({
+      name: 'Sumo de laranja natural',
+      quantity: 1,
+      unit: 'un',
+      aisle: 'Produce',
+    });
+    expect(ojLine).toBe('- Sumo de laranja natural 100% — 1 garrafa');
+    expect(ojLine).not.toMatch(/unidade solta/i);
+
+    const brothLine = formatGroceryLine({
+      name: 'Caldo de legumes',
+      quantity: 1,
+      unit: 'un',
+      aisle: 'Pantry',
+    });
+    expect(brothLine).toBe('- Caldo de legumes — 1 embalagem/garrafa');
+    expect(brothLine).not.toMatch(/unidade solta/i);
+
+    const slicedBreadLine = formatGroceryLine({
+      name: 'Pão de mistura fatiado',
+      quantity: 5,
+      unit: 'un',
+      aisle: 'Bakery',
+    });
+    expect(slicedBreadLine).toBe(
+      '- Pão de mistura — 1 embalagem / pão fatiado (~5 fatias)',
+    );
+
+    const rollsLine = formatGroceryLine({
+      name: 'Pão carcaça',
+      quantity: 4,
+      unit: 'un',
+      aisle: 'Bakery',
+    });
+    expect(rollsLine).toBe('- Pão carcaça — ~4 pães individuais (padaria)');
+  });
+
+  it('resolves Tomate maduro triturado and Flocos de aveia moídos cleanly', () => {
+    expect(resolveContinenteItemName('Tomate maduro triturado')).toBe(
+      'Tomate triturado natural',
+    );
+    expect(resolveContinenteItemName('Tomate maduro triturado ou polpa')).toBe(
+      'Tomate triturado natural',
+    );
+    expect(resolveContinenteItemName('Flocos de aveia moídos')).toBe(
+      'Farinha de aveia ou flocos de aveia',
+    );
+    expect(resolveContinenteItemName('Flocos de aveia moídos')).not.toMatch(
+      /mo[ií]dos/i,
+    );
   });
 
   it('falls back to bare ChatGPT URL when encoded URL exceeds the length limit', () => {
