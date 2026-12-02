@@ -133,6 +133,8 @@ const BREAD_SLICE_UNITS = new Set([
   'fatias',
 ]);
 
+const TORTILLA_OR_WRAP_PATTERN = /\b(?:tortilhas?|wraps?)\b/;
+
 /**
  * Extracts only unchecked / remaining items from the active grocery list,
  * respecting the current pantry-staples visibility toggle and preserving
@@ -248,6 +250,11 @@ function isBreadItem(name: string): boolean {
 function isBreadRollItem(name: string): boolean {
   const norm = normalizeContinenteKey(sanitizeContinenteItemName(name));
   return BREAD_ROLL_PATTERN.test(norm);
+}
+
+function isTortillaOrWrapItem(name: string): boolean {
+  const norm = normalizeContinenteKey(sanitizeContinenteItemName(name));
+  return TORTILLA_OR_WRAP_PATTERN.test(norm);
 }
 
 function isWholeProduceItem(name: string, aisle?: Aisle): boolean {
@@ -556,6 +563,14 @@ export function formatContinenteQuantity(
 
     const wholeCount = Math.max(1, Math.ceil(quantity));
 
+    // Tortillas / wraps in `un`/`pcs`: retail packs (~6 per pack)
+    if (UNIT_COUNT_UNITS.has(normalizedUnit) && isTortillaOrWrapItem(name)) {
+      const packs = Math.max(1, Math.ceil(wholeCount / 6));
+      const packLabel = packs === 1 ? 'embalagem' : 'embalagens';
+      const tortillaLabel = wholeCount === 1 ? 'tortilha' : 'tortilhas';
+      return `${packs} ${packLabel} (~${wholeCount} ${tortillaLabel})`;
+    }
+
     // Juices & liquids in `un`/`pcs`: never emit `unidade(s) solta(s)`
     if (UNIT_COUNT_UNITS.has(normalizedUnit) && isLiquidOrJuiceItem(name)) {
       const norm = normalizeContinenteKey(sanitizeContinenteItemName(name));
@@ -772,7 +787,7 @@ export function buildContinentePrompt(
     '- Verificação antes de adicionar (CRÍTICO): Antes de adicionar cada artigo (especialmente frescos e legumes), confirma internamente o título e categoria do produto via favoritos/histórico ou pesquisa individual. NUNCA deixes o motor de correspondência automática adicionar artigos cujo título não corresponda claramente ao ingrediente (ex.: livros, massas recheadas como ravioli/tortellini, bolachas, cosméticos ou refeições prontas).',
     "- Evitar duplicados: consulta primeiro o carrinho atual. Se um artigo igual ou equivalente já lá estiver (de um lote anterior ou pedido prévio), NÃO o adiciones novamente nem dupliques a quantidade — regista-o apenas em 'Já no carrinho'.",
     '- Embalagens e pesos: aproxima cada quantidade (~g, ~ml, ~un) pela embalagem ou unidade padrão mais próxima (por excesso), sem multiplicar sacos.',
-    '- Prioridade de escolha: 1.º favoritos/histórico; 2.º opção mais económica equivalente ou com promoção/cupão Cartão Continente.',
+    '- Prioridade de escolha: 1.º favoritos/histórico; 2.º opção mais económica equivalente ou com promoção/cupão Cartão Continente — em laticínios/iogurtes, prefere embalagens padrão de marca própria (ex.: marca Continente ou melhor preço/kg) em vez de copos individuais gourmet pequenos.',
     '- Frescura e substituições: prefere versões frescas ou ultracongeladas simples (NÃO fumadas, pré-cozinhadas, temperadas ou pronto a comer); se a variante exata não existir, escolhe o produto base simples.',
     '',
     isBatch

@@ -415,7 +415,7 @@ describe('continenteHandoff', () => {
     expect(formatContinenteQuantity('Queijo fresco', 1.2, 'embalagens')).toBe(
       '2 embalagens',
     );
-    expect(formatContinenteQuantity('Tortilhas de trigo', 3.5, 'pcs', 'Bakery')).toBe(
+    expect(formatContinenteQuantity('Iogurte natural', 3.5, 'pcs', 'Dairy & Eggs')).toBe(
       '4 un',
     );
 
@@ -522,6 +522,9 @@ describe('continenteHandoff', () => {
     expect(handoff.prompt).toContain('Verificação antes de adicionar (CRÍTICO):');
     expect(handoff.prompt).toContain('Embalagens e pesos:');
     expect(handoff.prompt).toContain('Prioridade de escolha:');
+    expect(handoff.prompt).toContain(
+      'em laticínios/iogurtes, prefere embalagens padrão de marca própria',
+    );
     expect(handoff.prompt).toContain('Frescura e substituições:');
     expect(handoff.prompt).toContain('1. Artigos adicionados + total estimado.');
     expect(handoff.prompt).toContain('4. Já no carrinho');
@@ -855,5 +858,79 @@ describe('continenteHandoff', () => {
     const { url, urlTruncated } = buildChatGptContinenteUrl(prompt);
     expect(urlTruncated).toBe(true);
     expect(url).toBe(CHATGPT_BASE_URL);
+  });
+
+  it('maps cooked/shredded poultry to fresh chicken breast while preserving cozidas on legumes', () => {
+    expect(
+      formatGroceryLine({
+        name: 'Peito de frango desfiado cozido',
+        quantity: 220,
+        unit: 'g',
+        aisle: 'Meat & Fish',
+      }),
+    ).toBe('- Peito de frango fresco — ~220 g');
+
+    expect(resolveContinenteItemName('Peito de frango cozido')).toBe(
+      'Peito de frango fresco',
+    );
+    expect(resolveContinenteItemName('Frango desfiado cozido')).toBe(
+      'Peito de frango fresco',
+    );
+    expect(resolveContinenteItemName('Frango desfiado')).toBe(
+      'Peito de frango fresco',
+    );
+
+    expect(
+      formatGroceryLine({
+        name: 'Lentilhas cozidas',
+        quantity: 180,
+        unit: 'g',
+        aisle: 'Pantry',
+      }),
+    ).toBe('- Lentilhas cozidas — ~180 g');
+
+    expect(
+      formatGroceryLine({
+        name: 'Ervilhas cozidas',
+        quantity: 85,
+        unit: 'g',
+        aisle: 'Frozen',
+      }),
+    ).toBe('- Ervilhas cozidas — ~85 g');
+  });
+
+  it('normalizes tortillas and wraps from un to retail packs (~6 per pack)', () => {
+    expect(
+      formatGroceryLine({
+        name: 'Tortilhas macias de trigo',
+        quantity: 3,
+        unit: 'un',
+        aisle: 'Bakery',
+      }),
+    ).toBe('- Tortilhas de trigo — 1 embalagem (~3 tortilhas)');
+
+    expect(
+      formatGroceryLine({
+        name: 'Tortilhas macias de trigo',
+        quantity: 8,
+        unit: 'un',
+        aisle: 'Bakery',
+      }),
+    ).toBe('- Tortilhas de trigo — 2 embalagens (~8 tortilhas)');
+
+    expect(
+      formatGroceryLine({
+        name: 'Wraps integrais',
+        quantity: 4,
+        unit: 'un',
+        aisle: 'Bakery',
+      }),
+    ).toBe('- Wraps integrais — 1 embalagem (~4 tortilhas)');
+  });
+
+  it('disambiguates Requeijão para barrar to Queijo creme natural (ou requeijão tradicional)', () => {
+    expect(resolveContinenteItemName('Requeijão para barrar')).toBe(
+      'Queijo creme natural (ou requeijão tradicional)',
+    );
   });
 });

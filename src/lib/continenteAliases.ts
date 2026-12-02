@@ -134,6 +134,10 @@ export const CONTINENTE_EXACT_ALIASES: Record<string, string> = {
   'carne de peru picada':
     'Picado de peru (ou carne picada de frango / peito de peru)',
   'peru picado': 'Picado de peru (ou carne picada de frango / peito de peru)',
+  'peito de frango desfiado cozido': 'Peito de frango fresco',
+  'peito de frango cozido': 'Peito de frango fresco',
+  'frango desfiado cozido': 'Peito de frango fresco',
+  'frango desfiado': 'Peito de frango fresco',
   'coxas de frango': 'Coxas de frango frescas',
   'coxas de frango sem pele': 'Coxas de frango frescas',
   'coxas ou pernas de frango sem pele': 'Coxas de frango frescas',
@@ -141,7 +145,7 @@ export const CONTINENTE_EXACT_ALIASES: Record<string, string> = {
   'coxas de frango sem pele nem osso': 'Coxas de frango frescas',
   'coxas de pato ou frango desfiado': 'Coxas de frango ou peito de frango fresco',
 
-  // Eggs (unify variants so post-normalization merging sums them into a single egg-pack line)
+  // Dairy & Eggs (unify egg variants so post-normalization merging sums them into a single egg-pack line)
   ovo: 'Ovos',
   ovos: 'Ovos',
   'ovos m': 'Ovos',
@@ -151,11 +155,14 @@ export const CONTINENTE_EXACT_ALIASES: Record<string, string> = {
   'ovos frescos': 'Ovos',
   'ovos cozidos': 'Ovos',
   'ovo batido': 'Ovos',
+  'requeijao para barrar': 'Queijo creme natural (ou requeijão tradicional)',
 
   // Bakery
   'pao alentejano / mistura': 'Pão alentejano',
   'pao alentejano/mistura': 'Pão alentejano',
   'pao alentejano ou mistura': 'Pão alentejano',
+  'tortilhas macias de trigo': 'Tortilhas de trigo',
+  'tortilha macia de trigo': 'Tortilhas de trigo',
 
   // Juices & beverages
   'sumo de laranja natural': 'Sumo de laranja natural 100%',
