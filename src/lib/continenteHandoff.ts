@@ -14,7 +14,7 @@ import type {
 
 export const CHATGPT_BASE_URL = 'https://chatgpt.com/';
 export const MAX_CHATGPT_URL_LENGTH = 3500;
-export const MAX_CONTINENTE_BATCH_SIZE = 20;
+export const MAX_CONTINENTE_BATCH_SIZE = 12;
 
 export type ContinenteUnit = MetricUnit | string;
 
@@ -87,6 +87,14 @@ const SPICE_RETAIL_PACK_UNITS = new Set([
   'ml',
   'tbsp',
   'tsp',
+]);
+
+const PRODUCE_BATCH_AISLES = new Set<Aisle>(['Produce']);
+
+const PROTEIN_DAIRY_BATCH_AISLES = new Set<Aisle>([
+  'Meat & Fish',
+  'Dairy & Eggs',
+  'Bakery',
 ]);
 
 const FRESH_BATCH_AISLES = new Set<Aisle>([
@@ -302,13 +310,13 @@ export function formatContinenteQuantity(
 
     const wholeCount = Math.max(1, Math.ceil(quantity));
 
-    // Whole produce in `un` / `pcs`: prevent bag multiplication
+    // Whole produce in `un` / `pcs`: prevent bag multiplication without negative clauses
     if (
       UNIT_COUNT_UNITS.has(normalizedUnit) &&
       isWholeProduceItem(name, aisle)
     ) {
       if (wholeCount >= 4) {
-        return `~${wholeCount} unidades (aprox. 1 saco de 1 kg, NÃO ${wholeCount} sacos)`;
+        return `~${wholeCount} unidades (aprox. 1 saco de 1 kg)`;
       }
       if (wholeCount === 1) {
         return '~1 unidade solta';
@@ -363,6 +371,13 @@ function splitEvenly<T>(items: T[], parts: number): T[][] {
 }
 
 function deriveBatchLabel(items: ContinentePromptItem[]): string {
+  const hasProduce = items.some(
+    (item) => item.aisle !== undefined && PRODUCE_BATCH_AISLES.has(item.aisle),
+  );
+  const hasProteinDairy = items.some(
+    (item) =>
+      item.aisle !== undefined && PROTEIN_DAIRY_BATCH_AISLES.has(item.aisle),
+  );
   const hasFresh = items.some(
     (item) => !item.aisle || FRESH_BATCH_AISLES.has(item.aisle),
   );
@@ -370,6 +385,12 @@ function deriveBatchLabel(items: ContinentePromptItem[]): string {
     (item) => item.aisle !== undefined && !FRESH_BATCH_AISLES.has(item.aisle),
   );
 
+  if (hasProduce && !hasProteinDairy && !hasPantry && items.every((i) => i.aisle === 'Produce')) {
+    return 'Hortícolas e Fruta';
+  }
+  if (hasProteinDairy && !hasProduce && !hasPantry && items.every((i) => i.aisle !== undefined && PROTEIN_DAIRY_BATCH_AISLES.has(i.aisle))) {
+    return 'Carne, Peixe e Lacticínios';
+  }
   if (hasFresh && !hasPantry) return 'Frescos';
   if (hasPantry && !hasFresh) return 'Despensa e Congelados';
   return 'Frescos e Despensa';
@@ -377,8 +398,8 @@ function deriveBatchLabel(items: ContinentePromptItem[]): string {
 
 /**
  * Splits large grocery lists (> maxBatchSize) into balanced batches of at most
- * `maxBatchSize` items, keeping Fresh (Produce/Meat & Fish/Dairy & Eggs/Bakery)
- * and Pantry/Frozen grouped cleanly whenever it does not add an extra batch.
+ * `maxBatchSize` items, keeping Fresh/Produce, Meat/Fish/Dairy, and
+ * Pantry/Frozen grouped cleanly whenever it does not add an extra batch.
  */
 export function splitContinenteBatches(
   items: ContinentePromptItem[],
@@ -389,14 +410,55 @@ export function splitContinenteBatches(
     return [{ items, label: 'Lista completa' }];
   }
 
-  const freshItems = items.filter(
-    (item) => !item.aisle || FRESH_BATCH_AISLES.has(item.aisle),
+  const totalBatchesNeeded = Math.ceil(items.length / maxBatchSize);
+
+  // 1. Try 3-way semantic grouping: Produce, Meat/Fish/Dairy/Bakery, Pantry/Frozen
+  const produceItems = items.filter(
+    (item) => item.aisle !== undefined && PRODUCE_BATCH_AISLES.has(item.aisle),
+  );
+  const proteinDairyItems = items.filter(
+    (item) =>
+      item.aisle !== undefined && PROTEIN_DAIRY_BATCH_AISLES.has(item.aisle),
   );
   const pantryItems = items.filter(
     (item) => item.aisle !== undefined && !FRESH_BATCH_AISLES.has(item.aisle),
   );
+  const unassignedItems = items.filter((item) => item.aisle === undefined);
 
-  const totalBatchesNeeded = Math.ceil(items.length / maxBatchSize);
+  if (
+    unassignedItems.length === 0 &&
+    produceItems.length > 0 &&
+    proteinDairyItems.length > 0 &&
+    pantryItems.length > 0
+  ) {
+    const produceBatches = Math.ceil(produceItems.length / maxBatchSize);
+    const proteinDairyBatches = Math.ceil(
+      proteinDairyItems.length / maxBatchSize,
+    );
+    const pantryBatches = Math.ceil(pantryItems.length / maxBatchSize);
+
+    if (produceBatches + proteinDairyBatches + pantryBatches === totalBatchesNeeded) {
+      return [
+        ...splitEvenly(produceItems, produceBatches).map((chunk) => ({
+          items: chunk,
+          label: 'Hortícolas e Fruta',
+        })),
+        ...splitEvenly(proteinDairyItems, proteinDairyBatches).map((chunk) => ({
+          items: chunk,
+          label: 'Carne, Peixe e Lacticínios',
+        })),
+        ...splitEvenly(pantryItems, pantryBatches).map((chunk) => ({
+          items: chunk,
+          label: 'Despensa e Congelados',
+        })),
+      ];
+    }
+  }
+
+  // 2. Try 2-way semantic grouping: Fresh vs Pantry/Frozen
+  const freshItems = items.filter(
+    (item) => !item.aisle || FRESH_BATCH_AISLES.has(item.aisle),
+  );
   const freshBatchesCount =
     freshItems.length > 0 ? Math.ceil(freshItems.length / maxBatchSize) : 0;
   const pantryBatchesCount =
@@ -419,6 +481,7 @@ export function splitContinenteBatches(
     ];
   }
 
+  // 3. Balanced aisle-ordered fallback
   return splitEvenly(items, totalBatchesNeeded).map((chunk) => ({
     items: chunk,
     label: deriveBatchLabel(chunk),
@@ -427,8 +490,8 @@ export function splitContinenteBatches(
 
 /**
  * Builds a concise European Portuguese prompt tailored for ChatGPT's official
- * Continente Online integration, instructing single-pass cart updates without
- * previewing or asking for confirmation.
+ * Continente Online integration, enforcing an autonomous verify-then-add
+ * workflow with cart deduplication and centralized category guardrails.
  */
 export function buildContinentePrompt(
   items: ContinentePromptItem[],
@@ -441,19 +504,18 @@ export function buildContinentePrompt(
     batchOptions !== undefined && batchOptions.batchTotal > 1;
 
   const headerLine = isBatch
-    ? `@Continente [Lote ${batchOptions.batchIndex} de ${batchOptions.batchTotal}${batchOptions.label ? ` — ${batchOptions.label}` : ''}] Adiciona todos os artigos abaixo diretamente ao meu carrinho do Continente Online numa única passagem, SEM fazer pré-visualização nem pedir confirmação antes, e SEM limpar nem remover artigos que já estejam no carrinho.`
-    : '@Continente Adiciona todos os artigos abaixo diretamente ao meu carrinho do Continente Online numa única passagem, SEM fazer pré-visualização nem pedir confirmação antes.';
+    ? `@Continente [Lote ${batchOptions.batchIndex} de ${batchOptions.batchTotal}${batchOptions.label ? ` — ${batchOptions.label}` : ''}] Adiciona os artigos abaixo ao meu carrinho do Continente Online de forma totalmente autónoma — NUNCA pares para me pedir confirmação nem para mostrar pré-visualizações, e SEM limpar nem remover artigos que já estejam no carrinho.`
+    : '@Continente Adiciona os artigos abaixo ao meu carrinho do Continente Online de forma totalmente autónoma — NUNCA pares para me pedir confirmação nem para mostrar pré-visualizações.';
 
   return [
     headerLine,
     '',
-    'Regras de decisão automáticas (nunca pares para perguntar):',
-    '- Regra anti-erro de categoria (CRÍTICO): TODOS os artigos desta lista são de alimentação/culinária. Nunca adiciones cosméticos, produtos capilares, snacks/bolachas em vez de legumes, nem arroz ou refeições prontas a comer/micro-ondas em vez de ingredientes secos.',
-    '- Embalagens e pesos: aproxima sempre cada quantidade (~g, ~ml, ~un) pela embalagem inteira ou unidade de pesagem padrão mais próxima (arredondando por excesso), sem multiplicar sacos nem embalagens.',
-    '- Prioridade de escolha: 1.º favoritos e histórico de compras; 2.º opção mais económica equivalente ou com promoção/cupão Cartão Continente.',
-    '- Regra de frescura: para carne, peixe e legumes, escolhe sempre versões frescas ou ultracongeladas simples — nunca fumadas, pré-cozinhadas, temperadas ou em conserva, salvo indicação explícita na lista.',
-    '- Substituições automáticas: se a preparação exata (ex.: "sem pele", "desfiado", "sem sal") não existir no catálogo, adiciona automaticamente o produto base simples mais próximo em vez de parar.',
-    '- Verificação final anti-erro: Antes de responder, confirma no carrinho que nenhuma linha tem categoria não alimentar nem quantidade/preço anormal (ex.: nunca > 10 € em alho, cebola ou especiarias básicas). Se alguma correspondência automática estiver errada, remove-a e substitui via pesquisa individual.',
+    'Regras automáticas:',
+    '- Verificação antes de adicionar (CRÍTICO): Antes de adicionar cada artigo (especialmente frescos e legumes), confirma internamente o título e categoria do produto via favoritos/histórico ou pesquisa individual. NUNCA deixes o motor de correspondência automática adicionar artigos cujo título não corresponda claramente ao ingrediente (ex.: livros, massas recheadas como ravioli/tortellini, bolachas, cosméticos ou refeições prontas).',
+    "- Evitar duplicados: consulta primeiro o carrinho atual. Se um artigo igual ou equivalente já lá estiver (de um lote anterior ou pedido prévio), NÃO o adiciones novamente nem dupliques a quantidade — regista-o apenas em 'Já no carrinho'.",
+    '- Embalagens e pesos: aproxima cada quantidade (~g, ~ml, ~un) pela embalagem ou unidade padrão mais próxima (por excesso), sem multiplicar sacos.',
+    '- Prioridade de escolha: 1.º favoritos/histórico; 2.º opção mais económica equivalente ou com promoção/cupão Cartão Continente.',
+    '- Frescura e substituições: prefere versões frescas ou ultracongeladas simples (NÃO fumadas, pré-cozinhadas, temperadas ou pronto a comer); se a variante exata não existir, escolhe o produto base simples.',
     '',
     isBatch
       ? `Lista de compras (Lote ${batchOptions.batchIndex} de ${batchOptions.batchTotal}):`
@@ -462,8 +524,9 @@ export function buildContinentePrompt(
     '',
     'Só depois de atualizares o carrinho, apresenta um resumo curto com:',
     '1. Artigos adicionados + total estimado.',
-    '2. Substituições ou aproximações de peso feitas automaticamente.',
-    '3. Apenas artigos genuinamente indisponíveis/sem substituto.',
+    '2. Substituições ou aproximações de peso feitas.',
+    '3. Artigos indisponíveis/sem substituto.',
+    '4. Já no carrinho (se algum artigo foi ignorado por já existir).',
   ].join('\n');
 }
 

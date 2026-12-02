@@ -20,7 +20,8 @@ export function normalizeContinenteKey(value: string): string {
 }
 
 const PREP_PHRASE_PATTERNS: RegExp[] = [
-  // Cut/shape phrases: "em cubos", "em meias-luas finas", "em floretes pequenos", "em tiras e cubinhos", etc.
+  // Cut/shape phrases: "em cubos", "em juliana fina", "em meias-luas finas", "em floretes pequenos", "em tiras e cubinhos", etc.
+  /(?<![\p{L}\p{N}-])em\s+juliana(?:\s+fin[ao])?(?![\p{L}\p{N}-])/giu,
   /(?<![\p{L}\p{N}-])(?:em|aos?|[aà]s)\s+(?:cubos|cubinhos|meias-luas|floretes|rodelas|tiras|peda[cç]os|pedacinhos|gomos|palitos|quartos|lascas)(?:\s+e\s+(?:cubos|cubinhos|meias-luas|floretes|rodelas|tiras|peda[cç]os|pedacinhos|gomos|palitos|quartos|lascas))?(?:\s+(?:muito\s+pequen[ao]s?|pequen[ao]s?|fin[ao]s?|gross[ao]s?|maci[ao]s?))?(?![\p{L}\p{N}-])/giu,
   // Preparation & qualifier phrases
   /(?<![\p{L}\p{N}-])descascad[ao]s?(?![\p{L}\p{N}-])/giu,
@@ -30,7 +31,9 @@ const PREP_PHRASE_PATTERNS: RegExp[] = [
   /(?<![\p{L}\p{N}-])(?:e\s+)?espremid[ao]s?(?![\p{L}\p{N}-])/giu,
   /(?<![\p{L}\p{N}-])lavad[ao]s?(?![\p{L}\p{N}-])/giu,
   /(?<![\p{L}\p{N}-])(?:muito\s+bem\s+|bem\s+)?escorrid[ao]s?(?![\p{L}\p{N}-])/giu,
+  /(?<![\p{L}\p{N}-])(?:muito\s+)?bem\s+(?=demolhad)/giu,
   /(?<![\p{L}\p{N}-])muito\s+bem(?![\p{L}\p{N}-])/giu,
+  /(?<![\p{L}\p{N}-])madur[ao]s?(?![\p{L}\p{N}-])/giu,
   /(?<![\p{L}\p{N}-])cru[as]?\s+limp[ao]s?(?![\p{L}\p{N}-])/giu,
   /(?<![\p{L}\p{N}-])sem\s+sulfitos(?![\p{L}\p{N}-])/giu,
   /(?<![\p{L}\p{N}-])sem\s+espinhas(?![\p{L}\p{N}-])/giu,
@@ -63,8 +66,12 @@ export function sanitizeContinenteItemName(rawName: string): string {
     cleaned = cleaned.replace(pattern, ' ');
   }
 
-  // 3. Strip "picado/a(s)" unless referring to minced meat ("carne picada")
-  if (!/\bcarne\b/i.test(normalizeContinenteKey(cleaned))) {
+  // 3. Strip "picado/a(s)" unless referring to minced meat ("carne picada", "peru picado", etc.)
+  if (
+    !/\b(?:carne|peru|frango|vaca|novilho|porco|vitela)\b/i.test(
+      normalizeContinenteKey(cleaned),
+    )
+  ) {
     cleaned = cleaned.replace(CHOPPED_PATTERN, ' ');
   }
 
@@ -90,61 +97,73 @@ export function sanitizeContinenteItemName(rawName: string): string {
 /**
  * Exact normalized-name overrides (case- and accent-insensitive), checked
  * against the sanitized ingredient name.
+ *
+ * Values MUST be clean, real Continente Portugal catalog search terms with NO
+ * negative parenthetical clauses (all negative guardrails live in the prompt header).
  */
 export const CONTINENTE_EXACT_ALIASES: Record<string, string> = {
-  // Collision-prone fresh produce & aromatics
-  cebola: 'Cebola fresca (hortícolas, NÃO bolachas nem frita)',
-  cebolas: 'Cebola fresca (hortícolas, NÃO bolachas nem frita)',
-  'cebola inteira': 'Cebola fresca (hortícolas, NÃO bolachas nem frita)',
-  alho: 'Alho seco fresco (hortícolas, NÃO em pó nem pasta)',
-  'dentes de alho': 'Alho seco fresco (hortícolas, NÃO em pó nem pasta)',
-  'dente de alho': 'Alho seco fresco (hortícolas, NÃO em pó nem pasta)',
-  gengibre: 'Gengibre fresco inteiro (hortícolas)',
-  'gengibre fresco': 'Gengibre fresco inteiro (hortícolas)',
+  // Fresh produce & aromatics
+  cebola: 'Cebola nacional',
+  cebolas: 'Cebola nacional',
+  'cebola inteira': 'Cebola nacional',
+  alho: 'Alho seco',
+  'dentes de alho': 'Alho seco',
+  'dente de alho': 'Alho seco',
+  'couve-galega': 'Couve caldo verde',
+  'couve galega': 'Couve caldo verde',
+  espinafres: 'Espinafres em folha frescos',
+  'espinafres frescos': 'Espinafres em folha frescos',
+  espinafre: 'Espinafres em folha frescos',
+  'espinafre fresco': 'Espinafres em folha frescos',
+  gengibre: 'Gengibre fresco',
+  'gengibre fresco': 'Gengibre fresco',
 
   // Fish & seafood
-  'miolo de camarao': 'Miolo de camarão ultracongelado (congelados)',
+  'miolo de camarao': 'Miolo de camarão ultracongelado',
+  'bacalhau desfiado demolhado': 'Bacalhau desfiado demolhado ultracongelado',
+  'bacalhau desfiado': 'Bacalhau desfiado demolhado ultracongelado',
   'postas de bacalhau': 'Postas de bacalhau demolhado ultracongelado',
   'postas de bacalhau demolhado': 'Postas de bacalhau demolhado ultracongelado',
   bacalhau: 'Postas de bacalhau demolhado ultracongelado',
-  'lombos de pescada': 'Lombos de pescada ultracongelados',
-  'lombos de salmao':
-    'Lombos de salmão frescos ou ultracongelados (não fumado)',
+  'lombos de pescada': 'Lombos de pescada ultracongelados (ou filetes de pescada)',
+  'lombos ou filetes de pescada':
+    'Lombos de pescada ultracongelados (ou filetes de pescada)',
+  'lombos de salmao': 'Lombos de salmão ultracongelados ou frescos',
 
   // Meat
-  'coxas de frango sem pele':
-    'Coxas de frango frescas (se não houver sem pele, escolher normais)',
-  'coxas ou pernas de frango sem pele':
-    'Coxas de frango frescas (se não houver sem pele, escolher normais)',
-  'coxas de frango sem osso nem pele':
-    'Coxas de frango frescas (se não houver sem pele, escolher normais)',
-  'coxas de frango sem pele nem osso':
-    'Coxas de frango frescas (se não houver sem pele, escolher normais)',
-  'coxas de pato ou frango desfiado':
-    'Coxas de frango ou peito de frango fresco (inteiro, para cozinhar/desfiar)',
+  'carne de peru picada':
+    'Picado de peru (ou carne picada de frango / peito de peru)',
+  'peru picado': 'Picado de peru (ou carne picada de frango / peito de peru)',
+  'coxas de frango': 'Coxas de frango frescas',
+  'coxas de frango sem pele': 'Coxas de frango frescas',
+  'coxas ou pernas de frango sem pele': 'Coxas de frango frescas',
+  'coxas de frango sem osso nem pele': 'Coxas de frango frescas',
+  'coxas de frango sem pele nem osso': 'Coxas de frango frescas',
+  'coxas de pato ou frango desfiado': 'Coxas de frango ou peito de frango fresco',
 
-  // Spices, pantry & collision-prone culinary staples
-  curcuma: 'Curcuma ou Açafrão-das-Índias moído (especiarias)',
-  'curcuma moida': 'Curcuma ou Açafrão-das-Índias moído (especiarias)',
-  'curcuma em po': 'Curcuma ou Açafrão-das-Índias moído (especiarias)',
-  'pimentao-doce': 'Pimentão-doce / colorau (especiarias)',
-  'pimentao doce': 'Pimentão-doce / colorau (especiarias)',
-  'pimentao-doce suave': 'Pimentão-doce / colorau (especiarias)',
-  'pimentao doce suave': 'Pimentão-doce / colorau (especiarias)',
-  colorau: 'Pimentão-doce / colorau (especiarias)',
-  'leite de coco':
-    'Leite de coco para cozinhar (lata/pacote de mercearia, NÃO cosmético nem óleo capilar)',
-  'leite de coco gordo':
-    'Leite de coco para cozinhar (lata/pacote de mercearia, NÃO cosmético nem óleo capilar)',
-  'arroz basmati':
-    'Arroz basmati seco em grão 500g–1kg (NÃO pronto a comer / micro-ondas)',
-  'arroz carolino':
-    'Arroz carolino seco em grão 1kg (ou bomba; NÃO pronto a comer)',
-  'arroz carolino ou bomba':
-    'Arroz carolino seco em grão 1kg (ou bomba; NÃO pronto a comer)',
-  'alperces secos': 'Alperces secos ou damascos secos (frutos secos)',
-  'tomate triturado sem sal':
-    'Tomate triturado ou polpa de tomate natural (preferir sem sal adicionado; se não existir, tomate triturado simples)',
+  // Bakery
+  'pao alentejano / mistura': 'Pão alentejano',
+  'pao alentejano/mistura': 'Pão alentejano',
+  'pao alentejano ou mistura': 'Pão alentejano',
+
+  // Spices, pantry & culinary staples
+  curcuma: 'Açafrão-das-Índias moído (curcuma)',
+  'curcuma moida': 'Açafrão-das-Índias moído (curcuma)',
+  'curcuma em po': 'Açafrão-das-Índias moído (curcuma)',
+  'pimentao-doce': 'Pimentão-doce / colorau',
+  'pimentao doce': 'Pimentão-doce / colorau',
+  'pimentao-doce suave': 'Pimentão-doce / colorau',
+  'pimentao doce suave': 'Pimentão-doce / colorau',
+  colorau: 'Pimentão-doce / colorau',
+  'leite de coco': 'Leite de coco para cozinhar (lata)',
+  'leite de coco gordo': 'Leite de coco para cozinhar (lata)',
+  'arroz basmati': 'Arroz basmati seco 1kg',
+  'arroz carolino': 'Arroz carolino seco 1kg',
+  'arroz carolino ou bomba': 'Arroz carolino seco 1kg',
+  'alperces secos': 'Alperces secos',
+  'tomate triturado sem sal': 'Tomate triturado natural',
+  'polpa de tomate natural sem sal': 'Polpa de tomate natural',
+  'polpa de tomate sem sal': 'Polpa de tomate natural',
 };
 
 /**
@@ -159,50 +178,64 @@ export const CONTINENTE_CONTAINS_ALIASES: Array<{
 }> = [
   {
     match: 'lombos de salmao',
-    target: 'Lombos de salmão frescos ou ultracongelados (não fumado)',
+    target: 'Lombos de salmão ultracongelados ou frescos',
+  },
+  {
+    match: 'carne de peru picada',
+    target: 'Picado de peru (ou carne picada de frango / peito de peru)',
+  },
+  {
+    match: 'peru picado',
+    target: 'Picado de peru (ou carne picada de frango / peito de peru)',
   },
   {
     match: 'coxas de frango sem pele',
-    target: 'Coxas de frango frescas (se não houver sem pele, escolher normais)',
+    target: 'Coxas de frango frescas',
+  },
+  {
+    match: 'polpa de tomate natural sem sal',
+    target: 'Polpa de tomate natural',
   },
   {
     match: 'tomate triturado sem sal',
-    target:
-      'Tomate triturado ou polpa de tomate natural (preferir sem sal adicionado; se não existir, tomate triturado simples)',
+    target: 'Tomate triturado natural',
   },
   {
     match: 'miolo de camarao',
-    target: 'Miolo de camarão ultracongelado (congelados)',
+    target: 'Miolo de camarão ultracongelado',
   },
   {
-    match: 'curcuma',
-    target: 'Curcuma ou Açafrão-das-Índias moído (especiarias)',
-  },
-  {
-    match: 'leite de coco',
-    target:
-      'Leite de coco para cozinhar (lata/pacote de mercearia, NÃO cosmético nem óleo capilar)',
-    startsWithOnly: true,
+    match: 'bacalhau desfiado',
+    target: 'Bacalhau desfiado demolhado ultracongelado',
   },
   {
     match: 'postas de bacalhau',
     target: 'Postas de bacalhau demolhado ultracongelado',
   },
   {
+    match: 'curcuma',
+    target: 'Açafrão-das-Índias moído (curcuma)',
+  },
+  {
+    match: 'leite de coco',
+    target: 'Leite de coco para cozinhar (lata)',
+    startsWithOnly: true,
+  },
+  {
     match: 'alperces secos',
-    target: 'Alperces secos ou damascos secos (frutos secos)',
+    target: 'Alperces secos',
   },
   {
     match: 'pimentao-doce',
-    target: 'Pimentão-doce / colorau (especiarias)',
+    target: 'Pimentão-doce / colorau',
   },
   {
     match: 'pimentao doce',
-    target: 'Pimentão-doce / colorau (especiarias)',
+    target: 'Pimentão-doce / colorau',
   },
   {
     match: 'dentes de alho',
-    target: 'Alho seco fresco (hortícolas, NÃO em pó nem pasta)',
+    target: 'Alho seco',
   },
 ];
 
@@ -210,8 +243,9 @@ export const CONTINENTE_CONTAINS_ALIASES: Array<{
  * Resolves an ingredient name into a Continente-catalog-friendly search hint:
  *  1. Sanitizes recipe prep descriptors and parenthetical notes.
  *  2. Checks exact alias table, then safe keyword/canonical fallbacks.
- *  3. Falls back to rewriting "A ou B" as "A (ou alternativa: B)" so the
- *     assistant picks one item instead of pausing to ask.
+ *  3. Falls back to rewriting "A ou B de X" as "A de X (ou B de X)" and
+ *     generic "A ou B" as "A (ou alternativa: B)" so the assistant picks one
+ *     item instead of pausing to ask.
  */
 export function resolveContinenteItemName(rawName: string): string {
   const sanitized = sanitizeContinenteItemName(rawName);
@@ -234,12 +268,22 @@ export function resolveContinenteItemName(rawName: string): string {
     }
   }
 
-  // Fallback heuristic: rewrite "A ou B" -> "A (ou alternativa: B)"
+  // Fallback heuristic for "<A> ou <B>"
   const orMatch = sanitized.match(/^(.+?)\s+ou\s+(.+)$/i);
   if (orMatch) {
     const primary = orMatch[1].trim();
     const alternative = orMatch[2].trim();
     if (primary && alternative) {
+      // Preserve shared "<de/da/do/das/dos> <X>" qualifier on the first term:
+      // e.g. "Lombos ou filetes de pescada" -> "Lombos de pescada (ou filetes de pescada)"
+      const primaryHasQualifier = /\s+d[aeo]s?\s+/iu.test(primary);
+      const sharedQualifierMatch = !primaryHasQualifier
+        ? alternative.match(/^(.+?)\s+(d[aeo]s?\s+.+)$/iu)
+        : null;
+      if (sharedQualifierMatch) {
+        const sharedQualifier = sharedQualifierMatch[2].trim();
+        return `${primary} ${sharedQualifier} (ou ${alternative})`;
+      }
       return `${primary} (ou alternativa: ${alternative})`;
     }
   }

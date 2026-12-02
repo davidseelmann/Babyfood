@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
+  CONTINENTE_CONTAINS_ALIASES,
+  CONTINENTE_EXACT_ALIASES,
   normalizeContinenteKey,
   resolveContinenteItemName,
   sanitizeContinenteItemName,
@@ -75,6 +77,13 @@ describe('continenteAliases & sanitizer', () => {
     expect(normalizeContinenteKey(sanitizeContinenteItemName('Cebola fatiada fina'))).toBe(
       'cebola',
     );
+    expect(sanitizeContinenteItemName('Couve-galega em juliana fina')).toBe(
+      'Couve-galega',
+    );
+    expect(sanitizeContinenteItemName('Abacates maduros')).toBe('Abacates');
+    expect(sanitizeContinenteItemName('Bacalhau desfiado bem demolhado')).toBe(
+      'Bacalhau desfiado demolhado',
+    );
     expect(sanitizeContinenteItemName('Laranja (raspa e sumo)')).toBe('Laranja');
     expect(sanitizeContinenteItemName('Grão-de-bico cozido sem sal (escorrido)')).toBe(
       'Grão-de-bico cozido sem sal',
@@ -107,6 +116,10 @@ describe('continenteAliases & sanitizer', () => {
     expect(sanitizeContinenteItemName('Carne de vaca picada magra')).toBe(
       'Carne de vaca picada magra',
     );
+    expect(sanitizeContinenteItemName('Carne de peru picada')).toBe(
+      'Carne de peru picada',
+    );
+    expect(sanitizeContinenteItemName('Peru picado')).toBe('Peru picado');
     expect(sanitizeContinenteItemName('Pão ralado caseiro')).toBe(
       'Pão ralado caseiro',
     );
@@ -114,78 +127,116 @@ describe('continenteAliases & sanitizer', () => {
 
   it('matches known problem items case-insensitively and accent-insensitively after sanitization', () => {
     expect(resolveContinenteItemName('COXAS DE FRANGO SEM PELE')).toBe(
-      'Coxas de frango frescas (se não houver sem pele, escolher normais)',
+      'Coxas de frango frescas',
+    );
+    expect(resolveContinenteItemName('Coxas de frango')).toBe(
+      'Coxas de frango frescas',
     );
     expect(resolveContinenteItemName('Coxas de pato ou frango desfiado')).toBe(
-      'Coxas de frango ou peito de frango fresco (inteiro, para cozinhar/desfiar)',
+      'Coxas de frango ou peito de frango fresco',
     );
     expect(resolveContinenteItemName('lombos de salmao')).toBe(
-      'Lombos de salmão frescos ou ultracongelados (não fumado)',
+      'Lombos de salmão ultracongelados ou frescos',
     );
     expect(resolveContinenteItemName('Lombos de salmão sem espinhas')).toBe(
-      'Lombos de salmão frescos ou ultracongelados (não fumado)',
+      'Lombos de salmão ultracongelados ou frescos',
     );
     expect(resolveContinenteItemName('Tomate Triturado Sem Sal')).toBe(
-      'Tomate triturado ou polpa de tomate natural (preferir sem sal adicionado; se não existir, tomate triturado simples)',
+      'Tomate triturado natural',
+    );
+    expect(resolveContinenteItemName('Polpa de tomate natural sem sal')).toBe(
+      'Polpa de tomate natural',
+    );
+    expect(resolveContinenteItemName('Pão alentejano / mistura')).toBe(
+      'Pão alentejano',
     );
   });
 
-  it('resolves all live-test regression items with culinary disambiguation hints', () => {
-    expect(resolveContinenteItemName('Cebola fatiada fina')).toBe(
-      'Cebola fresca (hortícolas, NÃO bolachas nem frita)',
+  it('resolves all live-test regression items to clean Continente PT catalog terms', () => {
+    expect(resolveContinenteItemName('Cebola fatiada fina')).toBe('Cebola nacional');
+    expect(resolveContinenteItemName('Couve-galega em juliana fina')).toBe(
+      'Couve caldo verde',
     );
-    expect(resolveContinenteItemName('Dentes de alho picados')).toBe(
-      'Alho seco fresco (hortícolas, NÃO em pó nem pasta)',
+    expect(resolveContinenteItemName('Espinafres frescos')).toBe(
+      'Espinafres em folha frescos',
     );
+    expect(resolveContinenteItemName('Abacates maduros')).toBe('Abacates');
+    expect(resolveContinenteItemName('Bacalhau desfiado bem demolhado')).toBe(
+      'Bacalhau desfiado demolhado ultracongelado',
+    );
+    expect(resolveContinenteItemName('Carne de peru picada')).toBe(
+      'Picado de peru (ou carne picada de frango / peito de peru)',
+    );
+    expect(resolveContinenteItemName('Peru picado')).toBe(
+      'Picado de peru (ou carne picada de frango / peito de peru)',
+    );
+    expect(resolveContinenteItemName('Lombos ou filetes de pescada')).toBe(
+      'Lombos de pescada ultracongelados (ou filetes de pescada)',
+    );
+    expect(resolveContinenteItemName('Lombos ou filetes de pescada')).not.toMatch(
+      /^Lombos \(/,
+    );
+    expect(resolveContinenteItemName('Dentes de alho picados')).toBe('Alho seco');
     expect(resolveContinenteItemName('Miolo de camarão cru limpo')).toBe(
-      'Miolo de camarão ultracongelado (congelados)',
+      'Miolo de camarão ultracongelado',
     );
     expect(resolveContinenteItemName('Curcuma moída')).toBe(
-      'Curcuma ou Açafrão-das-Índias moído (especiarias)',
+      'Açafrão-das-Índias moído (curcuma)',
     );
     expect(resolveContinenteItemName('Cúrcuma')).toBe(
-      'Curcuma ou Açafrão-das-Índias moído (especiarias)',
+      'Açafrão-das-Índias moído (curcuma)',
     );
     expect(resolveContinenteItemName('Leite de coco cremoso')).toBe(
-      'Leite de coco para cozinhar (lata/pacote de mercearia, NÃO cosmético nem óleo capilar)',
+      'Leite de coco para cozinhar (lata)',
     );
     expect(resolveContinenteItemName('Arroz basmati')).toBe(
-      'Arroz basmati seco em grão 500g–1kg (NÃO pronto a comer / micro-ondas)',
+      'Arroz basmati seco 1kg',
     );
     expect(resolveContinenteItemName('Arroz carolino')).toBe(
-      'Arroz carolino seco em grão 1kg (ou bomba; NÃO pronto a comer)',
+      'Arroz carolino seco 1kg',
     );
     expect(resolveContinenteItemName('Postas de bacalhau muito bem demolhado')).toBe(
       'Postas de bacalhau demolhado ultracongelado',
     );
     expect(resolveContinenteItemName('Lombos de pescada em cubos (sem espinhas)')).toBe(
-      'Lombos de pescada ultracongelados',
+      'Lombos de pescada ultracongelados (ou filetes de pescada)',
     );
     expect(resolveContinenteItemName('Alperces secos sem sulfitos picados fino')).toBe(
-      'Alperces secos ou damascos secos (frutos secos)',
+      'Alperces secos',
     );
     expect(resolveContinenteItemName('Gengibre fresco ralado')).toBe(
-      'Gengibre fresco inteiro (hortícolas)',
+      'Gengibre fresco',
     );
     expect(resolveContinenteItemName('Pimentão-doce (colorau suave)')).toBe(
-      'Pimentão-doce / colorau (especiarias)',
+      'Pimentão-doce / colorau',
     );
   });
 
+  it('never includes negative "NÃO ..." clauses in any alias entry', () => {
+    for (const value of Object.values(CONTINENTE_EXACT_ALIASES)) {
+      expect(value).not.toMatch(/\bn[aã]o\b/i);
+    }
+    for (const rule of CONTINENTE_CONTAINS_ALIASES) {
+      expect(rule.target).not.toMatch(/\bn[aã]o\b/i);
+    }
+  });
+
   it('applies exact match for cebola and alho without overwriting cebola roxa or alho-francês', () => {
-    expect(resolveContinenteItemName('Cebola')).toBe(
-      'Cebola fresca (hortícolas, NÃO bolachas nem frita)',
-    );
-    expect(resolveContinenteItemName('CEBOLA')).toBe(
-      'Cebola fresca (hortícolas, NÃO bolachas nem frita)',
-    );
+    expect(resolveContinenteItemName('Cebola')).toBe('Cebola nacional');
+    expect(resolveContinenteItemName('CEBOLA')).toBe('Cebola nacional');
     expect(resolveContinenteItemName('Cebola roxa')).toBe('Cebola roxa');
     expect(resolveContinenteItemName('Alho-francês (parte branca) em rodelas')).toBe(
       'Alho-francês',
     );
   });
 
-  it('rewrites unmatched "A ou B" items as "A (ou alternativa: B)"', () => {
+  it('preserves shared "de <X>" qualifier in "<A> ou <B> de <X>" and rewrites generic "A ou B"', () => {
+    expect(resolveContinenteItemName('Lombos ou filetes de robalo')).toBe(
+      'Lombos de robalo (ou filetes de robalo)',
+    );
+    expect(resolveContinenteItemName('Peito ou coxas de peru')).toBe(
+      'Peito de peru (ou coxas de peru)',
+    );
     expect(resolveContinenteItemName('Massa espirais ou penne')).toBe(
       'Massa espirais (ou alternativa: penne)',
     );
@@ -220,9 +271,9 @@ describe('continenteHandoff', () => {
       unit: 'un',
       aisle: 'Produce',
     });
-    expect(garlicLine).toContain('Alho seco fresco (hortícolas, NÃO em pó nem pasta)');
-    expect(garlicLine).toContain('1 rede/embalagem de alho (~2 cabeças)');
+    expect(garlicLine).toBe('- Alho seco — 1 rede/embalagem de alho (~2 cabeças)');
     expect(garlicLine).not.toContain('15 un');
+    expect(garlicLine).not.toMatch(/\bN[AÃ]O\b/i);
 
     expect(formatContinenteQuantity('Alho', 1.5, 'dentes')).toBe(
       '1 cabeça/embalagem de alho',
@@ -248,7 +299,7 @@ describe('continenteHandoff', () => {
       aisle: 'Pantry',
     });
     expect(turmericLine).toBe(
-      '- Curcuma ou Açafrão-das-Índias moído (especiarias) — 1 frasco/embalagem',
+      '- Açafrão-das-Índias moído (curcuma) — 1 frasco/embalagem',
     );
     expect(turmericLine).toContain('Açafrão-das-Índias');
 
@@ -269,7 +320,7 @@ describe('continenteHandoff', () => {
     );
   });
 
-  it('formats whole produce counted in un cleanly to prevent bag multiplication', () => {
+  it('formats whole produce counted in un cleanly without negative clauses', () => {
     const onionLine = formatGroceryLine({
       name: 'Cebola fatiada fina',
       quantity: 6,
@@ -277,10 +328,11 @@ describe('continenteHandoff', () => {
       aisle: 'Produce',
     });
     expect(onionLine).toBe(
-      '- Cebola fresca (hortícolas, NÃO bolachas nem frita) — ~6 unidades (aprox. 1 saco de 1 kg, NÃO 6 sacos)',
+      '- Cebola nacional — ~6 unidades (aprox. 1 saco de 1 kg)',
     );
     expect(onionLine).not.toMatch(/fatiada fina/i);
     expect(onionLine).not.toMatch(/\b6 un\b/);
+    expect(onionLine).not.toMatch(/\bN[AÃ]O\b/i);
 
     expect(formatContinenteQuantity('Limão (raspa e sumo)', 2, 'pcs', 'Produce')).toBe(
       '~2 unidades soltas',
@@ -307,16 +359,16 @@ describe('continenteHandoff', () => {
     );
   });
 
-  it('covers live-test grocery lines for coconut milk, shrimp, and basmati rice', () => {
+  it('emits clean bullet lines with zero negative "NÃO ..." clauses for all problem items', () => {
     const coconutMilkLine = formatGroceryLine({
       name: 'Leite de coco cremoso',
       quantity: 130,
       unit: 'ml',
       aisle: 'Pantry',
     });
-    expect(coconutMilkLine).toContain('Leite de coco para cozinhar');
-    expect(coconutMilkLine).toContain('NÃO cosmético nem óleo capilar');
-    expect(coconutMilkLine).toContain('~130 ml');
+    expect(coconutMilkLine).toBe(
+      '- Leite de coco para cozinhar (lata) — ~130 ml',
+    );
     expect(coconutMilkLine).not.toMatch(/cremoso/i);
 
     const shrimpLine = formatGroceryLine({
@@ -325,9 +377,7 @@ describe('continenteHandoff', () => {
       unit: 'g',
       aisle: 'Meat & Fish',
     });
-    expect(shrimpLine).toBe(
-      '- Miolo de camarão ultracongelado (congelados) — ~140 g',
-    );
+    expect(shrimpLine).toBe('- Miolo de camarão ultracongelado — ~140 g');
     expect(shrimpLine).not.toMatch(/cru limpo/i);
 
     const basmatiLine = formatGroceryLine({
@@ -336,9 +386,26 @@ describe('continenteHandoff', () => {
       unit: 'g',
       aisle: 'Pantry',
     });
-    expect(basmatiLine).toBe(
-      '- Arroz basmati seco em grão 500g–1kg (NÃO pronto a comer / micro-ondas) — ~200 g',
-    );
+    expect(basmatiLine).toBe('- Arroz basmati seco 1kg — ~200 g');
+
+    const auditLines = [
+      coconutMilkLine,
+      shrimpLine,
+      basmatiLine,
+      formatGroceryLine({ name: 'Cebola fatiada fina', quantity: 6, unit: 'un', aisle: 'Produce' }),
+      formatGroceryLine({ name: 'Dentes de alho', quantity: 8, unit: 'un', aisle: 'Produce' }),
+      formatGroceryLine({ name: 'Couve-galega em juliana fina', quantity: 200, unit: 'g', aisle: 'Produce' }),
+      formatGroceryLine({ name: 'Espinafres frescos', quantity: 150, unit: 'g', aisle: 'Produce' }),
+      formatGroceryLine({ name: 'Abacates maduros', quantity: 2, unit: 'pcs', aisle: 'Produce' }),
+      formatGroceryLine({ name: 'Bacalhau desfiado bem demolhado', quantity: 300, unit: 'g', aisle: 'Meat & Fish' }),
+      formatGroceryLine({ name: 'Carne de peru picada', quantity: 400, unit: 'g', aisle: 'Meat & Fish' }),
+      formatGroceryLine({ name: 'Lombos ou filetes de pescada', quantity: 400, unit: 'g', aisle: 'Meat & Fish' }),
+      formatGroceryLine({ name: 'Arroz carolino', quantity: 300, unit: 'g', aisle: 'Pantry' }),
+    ];
+
+    for (const line of auditLines) {
+      expect(line).not.toMatch(/\bN[AÃ]O\b/i);
+    }
   });
 
   it('rounds non-produce discrete units up with Math.ceil and formats weight/volume compactly without boilerplate', () => {
@@ -406,7 +473,7 @@ describe('continenteHandoff', () => {
     expect(handoff.batches).toEqual([]);
   });
 
-  it('builds tightened @Continente prompt with anti-error guardrails and no per-line boilerplate without mutating UI items', () => {
+  it('builds @Continente prompt with verify-before-add and cart-deduplication rules without blind single-pass phrasing or mutating UI items', () => {
     const uiSnapshot = structuredClone(sampleItems);
 
     const lineWithNotes = formatGroceryLine({
@@ -437,22 +504,39 @@ describe('continenteHandoff', () => {
     expect(handoff.isBatched).toBe(false);
     expect(handoff.batches).toHaveLength(1);
     expect(handoff.prompt.startsWith('@Continente ')).toBe(true);
-    expect(handoff.prompt).toContain('SEM fazer pré-visualização nem pedir confirmação antes');
-    expect(handoff.prompt).toContain('Regra anti-erro de categoria (CRÍTICO):');
-    expect(handoff.prompt).toContain('Verificação final anti-erro:');
+
+    // Must NOT contain blind bulk-add triggers
+    expect(handoff.prompt).not.toContain('SEM fazer pré-visualização');
+    expect(handoff.prompt).not.toContain('numa única passagem');
+
+    // Must contain autonomous verify-before-add and cart-deduplication rules
+    expect(handoff.prompt).toContain(
+      'de forma totalmente autónoma — NUNCA pares para me pedir confirmação nem para mostrar pré-visualizações',
+    );
+    expect(handoff.prompt).toContain(
+      'Antes de adicionar cada artigo (especialmente frescos e legumes), confirma internamente o título e categoria do produto via favoritos/histórico ou pesquisa individual',
+    );
+    expect(handoff.prompt).toContain('Evitar duplicados: consulta primeiro o carrinho atual');
+    expect(handoff.prompt).toContain("regista-o apenas em 'Já no carrinho'");
+    expect(handoff.prompt).toContain('Verificação antes de adicionar (CRÍTICO):');
     expect(handoff.prompt).toContain('Embalagens e pesos:');
     expect(handoff.prompt).toContain('Prioridade de escolha:');
-    expect(handoff.prompt).toContain('Regra de frescura:');
-    expect(handoff.prompt).toContain('Substituições automáticas:');
+    expect(handoff.prompt).toContain('Frescura e substituições:');
     expect(handoff.prompt).toContain('1. Artigos adicionados + total estimado.');
+    expect(handoff.prompt).toContain('4. Já no carrinho');
     expect(handoff.prompt).toContain('- Batata-doce — ~450 g');
     expect(handoff.prompt).toContain('- Ovos biológicos — 1 embalagem de 6 ovos');
     expect(handoff.prompt).toContain('- Fraldas tamanho 4');
     expect(handoff.prompt).not.toContain('Azeite virgem extra');
     expect(handoff.prompt).not.toContain('Toalhitas');
-    expect(handoff.prompt).not.toContain(
-      'aproximar por embalagem ou unidade padrão mais próxima',
-    );
+
+    // No bullet line inside the shopping list section may contain negative "NÃO ..." clauses
+    const listSection = handoff.prompt.split('Lista de compras:\n')[1].split('\n\n')[0];
+    const bulletLines = listSection.split('\n');
+    expect(bulletLines).toHaveLength(3);
+    for (const line of bulletLines) {
+      expect(line).not.toMatch(/\bN[AÃ]O\b/i);
+    }
 
     expect(handoff.urlTruncated).toBe(false);
     expect(handoff.url.startsWith(`${CHATGPT_BASE_URL}?q=`)).toBe(true);
@@ -462,7 +546,9 @@ describe('continenteHandoff', () => {
     expect(decodedQuery).toBe(handoff.prompt);
   });
 
-  it('keeps <= 20 unchecked items unbatched and splits 36 items cleanly into Fresh vs Pantry batches', () => {
+  it('keeps <= 12 unchecked items unbatched and splits 36 items cleanly into 3 batches of <= 12 items', () => {
+    expect(MAX_CONTINENTE_BATCH_SIZE).toBe(12);
+
     const makeItems = (count: number, aisle: Aisle, prefix: string): GroceryItem[] =>
       Array.from({ length: count }, (_, idx) => ({
         key: `${prefix}_${idx}::g`,
@@ -475,42 +561,48 @@ describe('continenteHandoff', () => {
         meals: ['Refeição'],
       }));
 
-    // Exactly 20 items -> single unbatched export
-    const twentyItems = makeItems(20, 'Produce', 'Legume');
-    const handoff20 = prepareContinenteHandoff(twentyItems, {}, [], false);
-    expect(handoff20.isBatched).toBe(false);
-    expect(handoff20.batches).toHaveLength(1);
-    expect(handoff20.prompt).not.toContain('Lote 1 de');
+    // Exactly 12 items -> single unbatched export
+    const twelveItems = makeItems(12, 'Produce', 'Legume');
+    const handoff12 = prepareContinenteHandoff(twelveItems, {}, [], false);
+    expect(handoff12.isBatched).toBe(false);
+    expect(handoff12.batches).toHaveLength(1);
+    expect(handoff12.prompt).not.toContain('Lote 1 de');
 
-    // 36 items (19 Fresh + 17 Pantry/Frozen) -> 2 semantic batches <= 20
-    const fresh19 = [
-      ...makeItems(12, 'Produce', 'Legume'),
+    // 36 items (12 Produce + 12 Meat/Fish/Dairy + 12 Pantry/Frozen) -> 3 semantic batches <= 12
+    const produce12 = makeItems(12, 'Produce', 'Legume');
+    const proteinDairy12 = [
       ...makeItems(7, 'Meat & Fish', 'Peixe'),
+      ...makeItems(5, 'Dairy & Eggs', 'Lacticínio'),
     ];
-    const pantry17 = [
+    const pantry12 = [
       ...makeItems(3, 'Frozen', 'Congelado'),
-      ...makeItems(14, 'Pantry', 'Despensa'),
+      ...makeItems(9, 'Pantry', 'Despensa'),
     ];
     const handoff36 = prepareContinenteHandoff(
-      [...fresh19, ...pantry17],
+      [...produce12, ...proteinDairy12, ...pantry12],
       {},
       [],
       false,
     );
     expect(handoff36.isBatched).toBe(true);
-    expect(handoff36.batches).toHaveLength(2);
-    expect(handoff36.batches[0].itemCount).toBe(19);
-    expect(handoff36.batches[0].label).toBe('Frescos');
-    expect(handoff36.batches[1].itemCount).toBe(17);
-    expect(handoff36.batches[1].label).toBe('Despensa e Congelados');
-    expect(handoff36.batches[0].prompt).toContain('Lote 1 de 2');
-    expect(handoff36.batches[1].prompt).toContain('Lote 2 de 2');
+    expect(handoff36.batches).toHaveLength(3);
+    expect(handoff36.batches[0].itemCount).toBe(12);
+    expect(handoff36.batches[0].label).toBe('Hortícolas e Fruta');
+    expect(handoff36.batches[1].itemCount).toBe(12);
+    expect(handoff36.batches[1].label).toBe('Carne, Peixe e Lacticínios');
+    expect(handoff36.batches[2].itemCount).toBe(12);
+    expect(handoff36.batches[2].label).toBe('Despensa e Congelados');
+    expect(handoff36.batches[0].prompt).toContain('Lote 1 de 3');
+    expect(handoff36.batches[1].prompt).toContain('Lote 2 de 3');
+    expect(handoff36.batches[2].prompt).toContain('Lote 3 de 3');
     expect(handoff36.batches[0].prompt).toContain(
       'SEM limpar nem remover artigos que já estejam no carrinho',
     );
+    expect(handoff36.batches[0].prompt).not.toContain('SEM fazer pré-visualização');
+    expect(handoff36.batches[0].prompt).not.toContain('numa única passagem');
   });
 
-  it('splits a 44-item list cleanly into batches of <= 20 items with zero boilerplate', () => {
+  it('splits a 44-item list cleanly into 4 batches of <= 12 items with zero negative bullet clauses', () => {
     const items44: GroceryItem[] = [
       ...Array.from({ length: 15 }, (_, i) => ({
         key: `produce_${i}::g`,
@@ -569,7 +661,7 @@ describe('continenteHandoff', () => {
     const handoff = prepareContinenteHandoff(items44, {}, [], false);
     expect(handoff.itemCount).toBe(44);
     expect(handoff.isBatched).toBe(true);
-    expect(handoff.batches.length).toBeGreaterThanOrEqual(2);
+    expect(handoff.batches).toHaveLength(4);
 
     const totalAcrossBatches = handoff.batches.reduce(
       (sum, batch) => sum + batch.itemCount,
@@ -583,9 +675,8 @@ describe('continenteHandoff', () => {
       expect(batch.prompt).toContain(
         `Lote ${batch.batchIndex} de ${batch.batchTotal}`,
       );
-      expect(batch.prompt).not.toContain(
-        'aproximar por embalagem ou unidade padrão mais próxima',
-      );
+      expect(batch.prompt).not.toContain('SEM fazer pré-visualização');
+      expect(batch.prompt).not.toContain('numa única passagem');
     }
 
     // Verify helper directly as well
