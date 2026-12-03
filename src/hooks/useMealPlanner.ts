@@ -649,12 +649,7 @@ export function useMealPlanner() {
             isRecipeSafeForHousehold(r, week.household.excludedAllergens),
         );
         const fallback = pool.filter((r) => !blockedSet.has(r.id));
-        const finalPool =
-          nonBlocked.length > 0
-            ? nonBlocked
-            : fallback.length > 0
-              ? fallback
-              : pool;
+        const finalPool = nonBlocked.length > 0 ? nonBlocked : fallback;
         if (finalPool.length === 0) return week;
 
         const existingEntries = collectWeekEntries(
@@ -799,7 +794,9 @@ export function useMealPlanner() {
       });
 
       const resolvedPlanned = week.plannedIds.map((oldId, idx) =>
-        lockedSet.has(idx) ? oldId : nextPlanned[idx] || oldId,
+        lockedSet.has(idx)
+          ? oldId
+          : nextPlanned[idx] || (blockedSet.has(oldId) ? '' : oldId),
       );
 
       const nextGrid = week.weekGrid.map((d, idx) => ({
@@ -833,12 +830,8 @@ export function useMealPlanner() {
         const fallback = pool.filter(
           (r) => r.id !== currentId && !blockedSet.has(r.id),
         );
-        const candidates =
-          eligible.length > 0
-            ? eligible
-            : fallback.length > 0
-              ? fallback
-              : pool;
+        const candidates = eligible.length > 0 ? eligible : fallback;
+        if (candidates.length === 0) return week;
 
         const existingEntries = collectWeekEntries(
           week.weekGrid,
@@ -896,8 +889,7 @@ export function useMealPlanner() {
             isRecipeSafeForHousehold(r, week.household.excludedAllergens),
         );
         if (nonBlockedSafe.length > 0) return nonBlockedSafe;
-        const nonBlocked = pool.filter((r) => !blockedSet.has(r.id));
-        return nonBlocked.length > 0 ? nonBlocked : pool;
+        return pool.filter((r) => !blockedSet.has(r.id));
       };
 
       const scoreBase = (r: Recipe) =>
@@ -975,19 +967,25 @@ export function useMealPlanner() {
         jitter: 4,
       });
 
+      const resolveUnlocked = (nextId: string, oldId: string) =>
+        nextId || (blockedSet.has(oldId) ? '' : oldId);
+
       const nextGrid = week.weekGrid.map((oldDay, idx) => ({
         breakfast: lockedSet.has(idx)
           ? oldDay.breakfast
-          : breakfastsRes.ids[idx] || oldDay.breakfast,
+          : resolveUnlocked(breakfastsRes.ids[idx], oldDay.breakfast),
         lunch: lockedSet.has(idx)
           ? oldDay.lunch
-          : lunchesRes.ids[idx] || oldDay.lunch,
+          : resolveUnlocked(lunchesRes.ids[idx], oldDay.lunch),
         snack: lockedSet.has(idx)
           ? oldDay.snack
-          : snacksRes.ids[idx] || oldDay.snack,
+          : resolveUnlocked(snacksRes.ids[idx], oldDay.snack),
         dinner: lockedSet.has(idx)
           ? week.plannedIds[idx] || oldDay.dinner
-          : dinnersRes.ids[idx] || oldDay.dinner,
+          : resolveUnlocked(
+              dinnersRes.ids[idx],
+              week.plannedIds[idx] || oldDay.dinner,
+            ),
       }));
 
       return {

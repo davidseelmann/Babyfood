@@ -235,4 +235,94 @@ describe('two-week ISO calendar window & state separation', () => {
     expect(breakfasts.length).toBeLessThanOrEqual(7);
     expect(new Set(breakfasts.map((r) => r.id)).size).toBe(breakfasts.length);
   });
+
+  it('never places blocked recipes into current week, next week, or rolled-over weeks', () => {
+    // Pick recipes that would otherwise be selected first in default current & next weeks
+    const baseline = reconcileTwoWeeksState(getDefaultPersistedState(), weekData, {
+      currentWeekId: '2026-W49',
+      nextWeekId: '2026-W50',
+    });
+    const blockedIds = [
+      baseline.weeks['2026-W49'].plannedIds[0],
+      baseline.weeks['2026-W49'].weekGrid[0].breakfast,
+      baseline.weeks['2026-W50'].plannedIds[0],
+      baseline.weeks['2026-W50'].weekGrid[0].lunch,
+      baseline.weeks['2026-W50'].weekGrid[0].snack,
+    ];
+    const blockedSet = new Set(blockedIds);
+
+    // Fresh initialization with existing blockedIds (e.g. legacy v1 upgrade)
+    const stateWithBlocks = {
+      ...getDefaultPersistedState(),
+      blockedIds,
+    };
+    const reconciled = reconcileTwoWeeksState(stateWithBlocks, weekData, {
+      currentWeekId: '2026-W49',
+      nextWeekId: '2026-W50',
+    });
+
+    for (const weekId of ['2026-W49', '2026-W50']) {
+      const w = reconciled.weeks[weekId];
+      for (const id of w.plannedIds) {
+        expect(blockedSet.has(id)).toBe(false);
+        expect(id).toBeTruthy();
+      }
+      for (const day of w.weekGrid) {
+        expect(blockedSet.has(day.breakfast)).toBe(false);
+        expect(blockedSet.has(day.lunch)).toBe(false);
+        expect(blockedSet.has(day.snack)).toBe(false);
+        expect(blockedSet.has(day.dinner)).toBe(false);
+      }
+    }
+
+    // Stale persisted week that already had a blocked dish in an unlocked slot is healed on load
+    const polluted = {
+      ...reconciled,
+      weeks: {
+        ...reconciled.weeks,
+        '2026-W50': {
+          ...reconciled.weeks['2026-W50'],
+          plannedIds: [
+            blockedIds[2],
+            ...reconciled.weeks['2026-W50'].plannedIds.slice(1),
+          ],
+          weekGrid: reconciled.weeks['2026-W50'].weekGrid.map((d, idx) =>
+            idx === 0 ? { ...d, dinner: blockedIds[2], snack: blockedIds[4] } : d,
+          ),
+        },
+      },
+    };
+    const healed = reconcileTwoWeeksState(polluted, weekData, {
+      currentWeekId: '2026-W49',
+      nextWeekId: '2026-W50',
+    });
+    expect(blockedSet.has(healed.weeks['2026-W50'].plannedIds[0])).toBe(false);
+    expect(blockedSet.has(healed.weeks['2026-W50'].weekGrid[0].dinner)).toBe(false);
+    expect(blockedSet.has(healed.weeks['2026-W50'].weekGrid[0].snack)).toBe(false);
+
+    // Rollover into W51 also excludes all blockedIds
+    const rolled = reconcileTwoWeeksState(healed, weekData, {
+      currentWeekId: '2026-W50',
+      nextWeekId: '2026-W51',
+    });
+    for (const day of rolled.weeks['2026-W51'].weekGrid) {
+      expect(blockedSet.has(day.breakfast)).toBe(false);
+      expect(blockedSet.has(day.lunch)).toBe(false);
+      expect(blockedSet.has(day.snack)).toBe(false);
+      expect(blockedSet.has(day.dinner)).toBe(false);
+    }
+  });
+
+  it('never falls back to blocked recipes even if every recipe in a slot is blocked', () => {
+    const allIds = weekData.recipes.map((r) => r.id);
+    const plan = buildDistinctInitialWeekPlan(weekData, undefined, {
+      blockedIds: allIds,
+    });
+    expect(plan.plannedIds.every((id) => id === '')).toBe(true);
+    expect(
+      plan.weekGrid.every(
+        (d) => d.breakfast === '' && d.lunch === '' && d.snack === '' && d.dinner === '',
+      ),
+    ).toBe(true);
+  });
 });

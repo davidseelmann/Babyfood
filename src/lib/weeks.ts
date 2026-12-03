@@ -1,11 +1,13 @@
 import { DEFAULT_HOUSEHOLD } from './constants';
 import { selectDiverseSlotIds, type WeekPlanEntry } from './mealDiversity';
+import { scoreRecipeAlignment } from './preferences';
 import {
   cloneHousehold,
   getDefaultWeekPlanState,
   type PersistedState,
 } from './storage';
 import type {
+  Allergen,
   DayPlan,
   HouseholdConfig,
   MealSlotType,
@@ -19,6 +21,13 @@ const ISO_WEEK_RE = /^(\d{4})-W(\d{2})$/;
 export interface TwoWeekWindow {
   currentWeekId: string;
   nextWeekId: string;
+}
+
+export interface WeekGenerationOptions {
+  blockedIds?: string[];
+  favoriteIds?: string[];
+  excludedAllergens?: Allergen[];
+  customRecipes?: Recipe[];
 }
 
 export function isValidIsoWeekId(weekId: string): boolean {
@@ -115,6 +124,50 @@ export function getRecipesBySlot(data: WeekData, slot: MealSlotType): Recipe[] {
   return data.recipes.filter((r) => !nonDinner.has(r.id));
 }
 
+function isAllergenSafe(recipe: Recipe, excludedAllergens: Allergen[]): boolean {
+  if (excludedAllergens.length === 0) return true;
+  return !recipe.allergens.some((a) => excludedAllergens.includes(a));
+}
+
+/**
+ * Builds a strictly non-blocked candidate pool for a slot (preferring allergen-safe
+ * recipes, falling back to non-blocked recipes only — NEVER returning blocked recipes).
+ */
+function getEligibleSlotPool(
+  data: WeekData,
+  slot: MealSlotType,
+  blockedSet: Set<string>,
+  excludedAllergens: Allergen[],
+  customRecipes: Recipe[] = [],
+): Recipe[] {
+  const customFor = (s: MealSlotType) =>
+    customRecipes.filter((r) => r.meal_slot === s);
+
+  const primary = [...customFor(slot), ...getRecipesBySlot(data, slot)];
+  const secondary =
+    slot === 'dinner'
+      ? [...customFor('lunch'), ...getRecipesBySlot(data, 'lunch')]
+      : slot === 'lunch'
+        ? [...customFor('dinner'), ...getRecipesBySlot(data, 'dinner')]
+        : slot === 'breakfast'
+          ? [...customFor('snack'), ...getRecipesBySlot(data, 'snack')]
+          : [...customFor('breakfast'), ...getRecipesBySlot(data, 'breakfast')];
+
+  const primaryNonBlocked = primary.filter((r) => !blockedSet.has(r.id));
+  const primarySafe = primaryNonBlocked.filter((r) =>
+    isAllergenSafe(r, excludedAllergens),
+  );
+  if (primarySafe.length > 0) return primarySafe;
+  if (primaryNonBlocked.length > 0) return primaryNonBlocked;
+
+  const secondaryNonBlocked = secondary.filter((r) => !blockedSet.has(r.id));
+  const secondarySafe = secondaryNonBlocked.filter((r) =>
+    isAllergenSafe(r, excludedAllergens),
+  );
+  if (secondarySafe.length > 0) return secondarySafe;
+  return secondaryNonBlocked;
+}
+
 export function buildInitialWeekGrid(data: WeekData): DayPlan[] {
   const byId = new Map(data.recipes.map((r) => [r.id, r]));
   const pickSlotList = (
@@ -142,14 +195,139 @@ export function buildInitialWeekGrid(data: WeekData): DayPlan[] {
 }
 
 /**
+ * Replaces any blocked recipe IDs in unlocked days of a 7-day plan with diverse,
+ * strictly non-blocked replacements while keeping all unblocked & locked slots intact.
+ */
+export function purgeBlockedFromWeekPlan(
+  week: WeekPlanState,
+  data: WeekData,
+  options: WeekGenerationOptions = {},
+): WeekPlanState {
+  const blockedIds = options.blockedIds ?? [];
+  if (blockedIds.length === 0) return week;
+
+  const blockedSet = new Set(blockedIds);
+  const lockedSet = new Set(week.lockedIndices);
+  const favoriteIds = options.favoriteIds ?? [];
+  const excludedAllergens =
+    options.excludedAllergens ?? week.household.excludedAllergens;
+  const customRecipes = options.customRecipes ?? [];
+
+  const hasBlockedUnlocked = week.weekGrid.some((day, idx) => {
+    if (lockedSet.has(idx)) return false;
+    const dinnerId = week.plannedIds[idx] ?? day.dinner;
+    return (
+      blockedSet.has(dinnerId) ||
+      blockedSet.has(day.lunch) ||
+      blockedSet.has(day.breakfast) ||
+      blockedSet.has(day.snack)
+    );
+  });
+  if (!hasBlockedUnlocked) return week;
+
+  const allRecipes = [...customRecipes, ...data.recipes];
+  const recipeMap = new Map(allRecipes.map((r) => [r.id, r]));
+  const scoreBase = (r: Recipe) =>
+    scoreRecipeAlignment(r, favoriteIds, blockedIds, recipeMap);
+
+  const slots: MealSlotType[] = ['dinner', 'lunch', 'breakfast', 'snack'];
+  const anchoredBySlot: Record<MealSlotType, Map<number, Recipe>> = {
+    dinner: new Map(),
+    lunch: new Map(),
+    breakfast: new Map(),
+    snack: new Map(),
+  };
+  const anchoredEntries: WeekPlanEntry[] = [];
+
+  week.weekGrid.forEach((day, idx) => {
+    for (const slot of slots) {
+      const id = slot === 'dinner' ? (week.plannedIds[idx] ?? day.dinner) : day[slot];
+      if (!id) continue;
+      if (lockedSet.has(idx) || !blockedSet.has(id)) {
+        const recipe = recipeMap.get(id);
+        if (recipe) {
+          anchoredBySlot[slot].set(idx, recipe);
+          anchoredEntries.push({ recipe, slot, dayIndex: idx });
+        }
+      }
+    }
+  });
+
+  let accumulated: WeekPlanEntry[] = [...anchoredEntries];
+  const resolvedBySlot: Record<MealSlotType, string[]> = {
+    dinner: [],
+    lunch: [],
+    breakfast: [],
+    snack: [],
+  };
+
+  for (const slot of slots) {
+    const pool = getEligibleSlotPool(
+      data,
+      slot,
+      blockedSet,
+      excludedAllergens,
+      customRecipes,
+    );
+    const res = selectDiverseSlotIds({
+      pool,
+      slot,
+      count: 7,
+      existingEntries: accumulated.filter((e) => e.slot !== slot),
+      lockedByDay: anchoredBySlot[slot],
+      scoreBase,
+      jitter: 0,
+    });
+    resolvedBySlot[slot] = res.ids;
+    accumulated = res.entries;
+  }
+
+  const nextGrid: DayPlan[] = week.weekGrid.map((oldDay, idx) => {
+    const keepOrReplace = (slot: MealSlotType, oldId: string) => {
+      if (lockedSet.has(idx)) return oldId;
+      if (!oldId) return '';
+      if (!blockedSet.has(oldId)) return oldId;
+      return resolvedBySlot[slot][idx] || '';
+    };
+    return {
+      breakfast: keepOrReplace('breakfast', oldDay.breakfast),
+      lunch: keepOrReplace('lunch', oldDay.lunch),
+      snack: keepOrReplace('snack', oldDay.snack),
+      dinner: keepOrReplace('dinner', week.plannedIds[idx] ?? oldDay.dinner),
+    };
+  });
+
+  const nextPlannedIds = nextGrid.map((d) => d.dinner);
+  const nextSelectedCook =
+    week.selectedCookRecipeId && blockedSet.has(week.selectedCookRecipeId)
+      ? (nextPlannedIds.find(Boolean) ?? null)
+      : week.selectedCookRecipeId;
+
+  return {
+    ...week,
+    weekGrid: nextGrid,
+    plannedIds: nextPlannedIds,
+    selectedCookRecipeId: nextSelectedCook,
+  };
+}
+
+/**
  * Deterministically builds a balanced, diverse 7-day plan across all 4 slots
- * that avoids repeating recipes from `avoidPlan` (so current week & next week
+ * that strictly excludes blocked recipes, respects favorites & allergen exclusions,
+ * and avoids repeating recipes from `avoidPlan` (so current week & next week
  * start completely distinct whenever the catalog has enough recipes).
  */
 export function buildDistinctInitialWeekPlan(
   data: WeekData,
   avoidPlan?: { weekGrid: DayPlan[]; plannedIds: string[] },
+  options: WeekGenerationOptions = {},
 ): { plannedIds: string[]; weekGrid: DayPlan[] } {
+  const blockedIds = options.blockedIds ?? [];
+  const favoriteIds = options.favoriteIds ?? [];
+  const excludedAllergens = options.excludedAllergens ?? [];
+  const customRecipes = options.customRecipes ?? [];
+
+  const blockedSet = new Set(blockedIds);
   const avoidIds = new Set<string>();
   if (avoidPlan) {
     for (const id of avoidPlan.plannedIds) {
@@ -163,17 +341,46 @@ export function buildDistinctInitialWeekPlan(
     }
   }
 
-  const scoreBase = (r: Recipe) => (avoidIds.has(r.id) ? -250 : 0);
+  const allRecipes = [...customRecipes, ...data.recipes];
+  const recipeMap = new Map(allRecipes.map((r) => [r.id, r]));
 
-  const dinnerPool = getRecipesBySlot(data, 'dinner');
-  const lunchPool = getRecipesBySlot(data, 'lunch');
-  const breakfastPool = getRecipesBySlot(data, 'breakfast');
-  const snackPool = getRecipesBySlot(data, 'snack');
+  const scoreBase = (r: Recipe) =>
+    scoreRecipeAlignment(r, favoriteIds, blockedIds, recipeMap) +
+    (avoidIds.has(r.id) ? -250 : 0);
+
+  const dinnerPool = getEligibleSlotPool(
+    data,
+    'dinner',
+    blockedSet,
+    excludedAllergens,
+    customRecipes,
+  );
+  const lunchPool = getEligibleSlotPool(
+    data,
+    'lunch',
+    blockedSet,
+    excludedAllergens,
+    customRecipes,
+  );
+  const breakfastPool = getEligibleSlotPool(
+    data,
+    'breakfast',
+    blockedSet,
+    excludedAllergens,
+    customRecipes,
+  );
+  const snackPool = getEligibleSlotPool(
+    data,
+    'snack',
+    blockedSet,
+    excludedAllergens,
+    customRecipes,
+  );
 
   let accumulated: WeekPlanEntry[] = [];
 
   const dinnersRes = selectDiverseSlotIds({
-    pool: dinnerPool.length > 0 ? dinnerPool : data.recipes,
+    pool: dinnerPool,
     slot: 'dinner',
     count: 7,
     existingEntries: accumulated,
@@ -183,7 +390,7 @@ export function buildDistinctInitialWeekPlan(
   accumulated = dinnersRes.entries;
 
   const lunchesRes = selectDiverseSlotIds({
-    pool: lunchPool.length > 0 ? lunchPool : dinnerPool,
+    pool: lunchPool,
     slot: 'lunch',
     count: 7,
     existingEntries: accumulated,
@@ -193,7 +400,7 @@ export function buildDistinctInitialWeekPlan(
   accumulated = lunchesRes.entries;
 
   const breakfastsRes = selectDiverseSlotIds({
-    pool: breakfastPool.length > 0 ? breakfastPool : data.recipes,
+    pool: breakfastPool,
     slot: 'breakfast',
     count: 7,
     existingEntries: accumulated,
@@ -203,7 +410,7 @@ export function buildDistinctInitialWeekPlan(
   accumulated = breakfastsRes.entries;
 
   const snacksRes = selectDiverseSlotIds({
-    pool: snackPool.length > 0 ? snackPool : breakfastPool,
+    pool: snackPool,
     slot: 'snack',
     count: 7,
     existingEntries: accumulated,
@@ -211,13 +418,22 @@ export function buildDistinctInitialWeekPlan(
     jitter: 0,
   });
 
-  const plannedIds = dinnersRes.ids.map(
-    (id, idx) => id || data.planned_ids[idx] || '',
+  const plannedIds = dinnersRes.ids.map((id) =>
+    id && !blockedSet.has(id) ? id : '',
   );
   const weekGrid: DayPlan[] = Array.from({ length: 7 }, (_, idx) => ({
-    breakfast: breakfastsRes.ids[idx] || '',
-    lunch: lunchesRes.ids[idx] || '',
-    snack: snacksRes.ids[idx] || '',
+    breakfast:
+      breakfastsRes.ids[idx] && !blockedSet.has(breakfastsRes.ids[idx])
+        ? breakfastsRes.ids[idx]
+        : '',
+    lunch:
+      lunchesRes.ids[idx] && !blockedSet.has(lunchesRes.ids[idx])
+        ? lunchesRes.ids[idx]
+        : '',
+    snack:
+      snacksRes.ids[idx] && !blockedSet.has(snacksRes.ids[idx])
+        ? snacksRes.ids[idx]
+        : '',
     dinner: plannedIds[idx] || '',
   }));
 
@@ -268,6 +484,8 @@ function pickSeedHousehold(
  * Reconciles persisted state against the live two-week window (current + next).
  * - Preserves existing valid weeks (so a planned next week seamlessly rolls into
  *   current week when Monday arrives, with zero loss of edits, groceries, or progress).
+ * - Strictly excludes `prev.blockedIds` from newly initialized weeks and purges
+ *   any stale blocked dishes from unlocked slots.
  * - Initializes any missing week with a distinct, diverse 7-day plan.
  * - Prunes expired weeks outside the active two-week window.
  */
@@ -285,7 +503,7 @@ export function reconcileTwoWeeksState(
   const seedHousehold = pickSeedHousehold(prev, currentWeekId);
 
   const existingCurrent = prev.weeks[currentWeekId];
-  const resolvedCurrent: WeekPlanState = isWeekPlanValid(existingCurrent, validIds)
+  const baseCurrent: WeekPlanState = isWeekPlanValid(existingCurrent, validIds)
     ? { ...existingCurrent, weekId: currentWeekId }
     : {
         ...getDefaultWeekPlanState(currentWeekId, seedHousehold),
@@ -293,16 +511,39 @@ export function reconcileTwoWeeksState(
         weekGrid: buildInitialWeekGrid(data),
       };
 
+  const resolvedCurrent = purgeBlockedFromWeekPlan(baseCurrent, data, {
+    blockedIds: prev.blockedIds,
+    favoriteIds: prev.favoriteIds,
+    excludedAllergens: baseCurrent.household.excludedAllergens,
+    customRecipes: prev.customRecipes,
+  });
+
   const existingNext = prev.weeks[nextWeekId];
-  const resolvedNext: WeekPlanState = isWeekPlanValid(existingNext, validIds)
+  const baseNext: WeekPlanState = isWeekPlanValid(existingNext, validIds)
     ? { ...existingNext, weekId: nextWeekId }
     : {
         ...getDefaultWeekPlanState(nextWeekId, resolvedCurrent.household),
-        ...buildDistinctInitialWeekPlan(data, {
-          weekGrid: resolvedCurrent.weekGrid,
-          plannedIds: resolvedCurrent.plannedIds,
-        }),
+        ...buildDistinctInitialWeekPlan(
+          data,
+          {
+            weekGrid: resolvedCurrent.weekGrid,
+            plannedIds: resolvedCurrent.plannedIds,
+          },
+          {
+            blockedIds: prev.blockedIds,
+            favoriteIds: prev.favoriteIds,
+            excludedAllergens: resolvedCurrent.household.excludedAllergens,
+            customRecipes: prev.customRecipes,
+          },
+        ),
       };
+
+  const resolvedNext = purgeBlockedFromWeekPlan(baseNext, data, {
+    blockedIds: prev.blockedIds,
+    favoriteIds: prev.favoriteIds,
+    excludedAllergens: baseNext.household.excludedAllergens,
+    customRecipes: prev.customRecipes,
+  });
 
   return {
     ...prev,

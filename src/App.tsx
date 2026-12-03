@@ -89,13 +89,23 @@ export function App() {
         recipeMap.get(selectedId);
       if (found) return found;
     }
-    return plannedRecipes[0] ?? activeSlotRecipes[0] ?? allRecipes[0] ?? null;
+    const unblockedFallback = allRecipes.find(
+      (r) => !state.blockedIds.includes(r.id),
+    );
+    return (
+      plannedRecipes[0] ??
+      activeSlotRecipes[0] ??
+      unblockedFallback ??
+      allRecipes[0] ??
+      null
+    );
   }, [
     activeWeekState.selectedCookRecipeId,
     plannedRecipes,
     activeSlotRecipes,
     recipeMap,
     allRecipes,
+    state.blockedIds,
   ]);
 
   const remainingShopCount = useMemo(() => {
