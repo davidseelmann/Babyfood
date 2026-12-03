@@ -78,6 +78,8 @@ export interface Recipe {
 
 export type DayPlan = Record<MealSlotType, string>;
 
+export type WeekSlotKey = 'current' | 'next';
+
 export interface WeekData {
   week_id: string;
   generated_at: string;
@@ -92,6 +94,21 @@ export interface HouseholdConfig {
   adults: number;
   activeBrackets: BracketKey[];
   excludedAllergens: Allergen[];
+}
+
+export interface WeekPlanState {
+  weekId: string;
+  household: HouseholdConfig;
+  enabledSlots: EnabledSlots;
+  plannedIds: string[];
+  weekGrid: DayPlan[];
+  lockedIndices: number[];
+  checkedGroceries: Record<string, boolean>;
+  hidePantryStaples: boolean;
+  customItems: CustomGroceryItem[];
+  prepChecked: Record<string, Record<string, boolean>>;
+  stepsChecked: Record<string, Record<number, boolean>>;
+  selectedCookRecipeId: string | null;
 }
 
 export interface GroceryItem {

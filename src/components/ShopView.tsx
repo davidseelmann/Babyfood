@@ -16,10 +16,18 @@ import {
   prepareContinenteHandoff,
   type ContinenteHandoffBatch,
 } from '../lib/continenteHandoff';
+import { formatIsoWeekRangePt } from '../lib/formatters';
 import { formatQuantity, groupGroceriesByAisle } from '../lib/groceryAggregator';
-import type { Aisle, CustomGroceryItem, GroceryItem } from '../types/recipe';
+import type {
+  Aisle,
+  CustomGroceryItem,
+  GroceryItem,
+  WeekSlotKey,
+} from '../types/recipe';
 
 interface ShopViewProps {
+  activeWeek: WeekSlotKey;
+  activeWeekId: string;
   items: GroceryItem[];
   checkedGroceries: Record<string, boolean>;
   hidePantryStaples: boolean;
@@ -34,6 +42,8 @@ interface ShopViewProps {
 }
 
 export function ShopView({
+  activeWeek,
+  activeWeekId,
   items,
   checkedGroceries,
   hidePantryStaples,
@@ -50,9 +60,22 @@ export function ShopView({
   const [customAisle, setCustomAisle] = useState<Aisle>('Produce');
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
-  const [sentBatchPrompts, setSentBatchPrompts] = useState<Record<string, boolean>>({});
+  const [sentBatchPromptsByWeek, setSentBatchPromptsByWeek] = useState<
+    Record<string, Record<string, boolean>>
+  >({});
   const toastTimerRef = useRef<number | null>(null);
   const copiedTimerRef = useRef<number | null>(null);
+
+  const sentBatchPrompts = sentBatchPromptsByWeek[activeWeekId] ?? {};
+  const weekRangeLabel = formatIsoWeekRangePt(activeWeekId);
+  const weekTitleLabel =
+    activeWeek === 'next' ? 'Próxima semana' : 'Esta semana';
+
+  useEffect(() => {
+    setCustomName('');
+    setCopiedKey(null);
+    setToastMessage(null);
+  }, [activeWeekId]);
 
   useEffect(() => {
     return () => {
@@ -170,7 +193,13 @@ export function ShopView({
   const handleSendBatchToContinente = (batch: ContinenteHandoffBatch) => {
     copyTextToClipboard(batch.prompt);
     window.open(batch.url, '_blank', 'noopener,noreferrer');
-    setSentBatchPrompts((prev) => ({ ...prev, [batch.prompt]: true }));
+    setSentBatchPromptsByWeek((prev) => ({
+      ...prev,
+      [activeWeekId]: {
+        ...(prev[activeWeekId] ?? {}),
+        [batch.prompt]: true,
+      },
+    }));
     showToast(
       batch.urlTruncated
         ? `Lote ${batch.batchIndex}/${batch.batchTotal} copiado — cola no ChatGPT para enviar ao Continente.`
@@ -195,10 +224,18 @@ export function ShopView({
     <section className="mx-auto max-w-md px-4 pt-3 pb-24">
       <div className="mb-3 space-y-2.5">
         <div className="flex items-center justify-between gap-2">
-          <div>
+          <div className="min-w-0">
             <h2 className="text-xl font-extrabold tracking-tight text-[#1C2420]">
               Lista de Compras
             </h2>
+            <p
+              data-testid="shop-week-context"
+              className={`mt-0.5 text-[11px] font-bold ${
+                activeWeek === 'next' ? 'text-[#B84C27]' : 'text-[#2F6F4E]'
+              }`}
+            >
+              {weekTitleLabel} · {weekRangeLabel}
+            </p>
             <p className="tabular-nums text-xs text-[#5C6862]">
               Faltam {totalCount - checkedCount} de {totalCount} artigos
             </p>

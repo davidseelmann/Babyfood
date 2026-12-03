@@ -17,6 +17,7 @@ import {
   UtensilsCrossed,
 } from 'lucide-react';
 import { BRACKET_META, DAY_LABELS } from '../lib/constants';
+import { formatIsoWeekRangePt } from '../lib/formatters';
 import { resolveAssetUrl } from '../lib/storage';
 import { MealCard } from './MealCard';
 import { WeekGridView } from './WeekGridView';
@@ -28,9 +29,12 @@ import type {
   FirstFoodItem,
   MealSlotType,
   Recipe,
+  WeekSlotKey,
 } from '../types/recipe';
 
 interface PlanViewProps {
+  activeWeek: WeekSlotKey;
+  activeWeekId: string;
   weekGrid: DayPlan[];
   enabledSlots: EnabledSlots;
   recipeMap: Map<string, Recipe>;
@@ -186,6 +190,8 @@ function CompactSideSection({
 }
 
 export function PlanView({
+  activeWeek,
+  activeWeekId,
   weekGrid,
   enabledSlots,
   recipeMap,
@@ -217,6 +223,13 @@ export function PlanView({
 
   const activeSlotsCount = Object.values(enabledSlots).filter(Boolean).length;
   const prefsCount = favoriteIds.length + blockedIds.length;
+  const weekRangeLabel = formatIsoWeekRangePt(activeWeekId);
+  const weekTitleLabel =
+    activeWeek === 'next' ? 'Próxima semana' : 'Esta semana';
+
+  useEffect(() => {
+    setSlotsMenuOpen(false);
+  }, [activeWeekId]);
 
   useEffect(() => {
     if (!slotsMenuOpen) return;
@@ -229,11 +242,21 @@ export function PlanView({
 
   return (
     <section className="mx-auto max-w-md px-4 pt-3 pb-24">
-      {/* Page Header Row: Unbroken title + Share icon + Primary Re-simular pill */}
+      {/* Page Header Row: Unbroken title + active week badge + Share icon + Primary Re-simular pill */}
       <div className="mb-2.5 flex items-center justify-between gap-2">
-        <h2 className="whitespace-nowrap text-xl font-extrabold tracking-tight text-[#1C2420]">
-          Ementa Semanal
-        </h2>
+        <div className="min-w-0">
+          <h2 className="whitespace-nowrap text-xl font-extrabold tracking-tight text-[#1C2420]">
+            Ementa Semanal
+          </h2>
+          <p
+            data-testid="plan-week-context"
+            className={`mt-0.5 text-[11px] font-bold ${
+              activeWeek === 'next' ? 'text-[#B84C27]' : 'text-[#2F6F4E]'
+            }`}
+          >
+            {weekTitleLabel} · {weekRangeLabel}
+          </p>
+        </div>
 
         <div className="flex shrink-0 items-center gap-2">
           <button

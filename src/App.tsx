@@ -22,6 +22,13 @@ export function App() {
     weekData,
     allRecipes,
     state,
+    activeWeekKey,
+    activeWeekId,
+    currentWeekId,
+    nextWeekId,
+    activeWeekState,
+    setActiveWeek,
+    selectCookRecipe,
     plannedRecipes,
     weeklyBreakfasts,
     weeklyLunches,
@@ -63,7 +70,6 @@ export function App() {
   } = useMealPlanner();
 
   const [activeTab, setActiveTab] = useState<TabKey>('plan');
-  const [selectedRecipeId, setSelectedRecipeId] = useState<string | null>(null);
   const [shareModalOpen, setShareModalOpen] = useState(false);
   const [preferencesModalOpen, setPreferencesModalOpen] = useState(false);
   const [pickerTarget, setPickerTarget] = useState<{
@@ -72,63 +78,71 @@ export function App() {
   } | null>(null);
 
   useEffect(() => {
-    if (!selectedRecipeId && plannedRecipes.length > 0) {
-      setSelectedRecipeId(plannedRecipes[0].id);
-    }
-  }, [plannedRecipes, selectedRecipeId]);
+    setPickerTarget(null);
+  }, [activeWeekId]);
 
   const activeCookRecipe = useMemo(() => {
-    if (selectedRecipeId) {
+    const selectedId = activeWeekState.selectedCookRecipeId;
+    if (selectedId) {
       const found =
-        plannedRecipes.find((r) => r.id === selectedRecipeId) ??
-        weekData?.recipes.find((r) => r.id === selectedRecipeId);
+        plannedRecipes.find((r) => r.id === selectedId) ??
+        recipeMap.get(selectedId);
       if (found) return found;
     }
-    return plannedRecipes[0] ?? weekData?.recipes[0] ?? null;
-  }, [selectedRecipeId, plannedRecipes, weekData]);
+    return plannedRecipes[0] ?? activeSlotRecipes[0] ?? allRecipes[0] ?? null;
+  }, [
+    activeWeekState.selectedCookRecipeId,
+    plannedRecipes,
+    activeSlotRecipes,
+    recipeMap,
+    allRecipes,
+  ]);
 
   const remainingShopCount = useMemo(() => {
-    const visibleItems = state.hidePantryStaples
+    const visibleItems = activeWeekState.hidePantryStaples
       ? groceryItems.filter((i) => !i.is_pantry_staple)
       : groceryItems;
     const uncheckedRecipe = visibleItems.filter(
-      (i) => !state.checkedGroceries[i.key],
+      (i) => !activeWeekState.checkedGroceries[i.key],
     ).length;
-    const uncheckedCustom = state.customItems.filter((c) => !c.checked).length;
+    const uncheckedCustom = activeWeekState.customItems.filter(
+      (c) => !c.checked,
+    ).length;
     return uncheckedRecipe + uncheckedCustom;
   }, [
     groceryItems,
-    state.hidePantryStaples,
-    state.checkedGroceries,
-    state.customItems,
+    activeWeekState.hidePantryStaples,
+    activeWeekState.checkedGroceries,
+    activeWeekState.customItems,
   ]);
 
   const shareUrl = useMemo(() => {
     if (!shareModalOpen || !weekData || typeof window === 'undefined') return '';
     return buildShareUrl(window.location.href, {
-      weekId: weekData.week_id,
-      household: state.household,
-      enabledSlots: state.enabledSlots,
-      weekGrid: state.weekGrid,
-      plannedIds: state.plannedIds,
-      customItems: state.customItems,
+      weekId: activeWeekId,
+      household: activeWeekState.household,
+      enabledSlots: activeWeekState.enabledSlots,
+      weekGrid: activeWeekState.weekGrid,
+      plannedIds: activeWeekState.plannedIds,
+      customItems: activeWeekState.customItems,
       groceryItems,
-      checkedGroceries: state.checkedGroceries,
+      checkedGroceries: activeWeekState.checkedGroceries,
     });
   }, [
     shareModalOpen,
     weekData,
-    state.household,
-    state.enabledSlots,
-    state.weekGrid,
-    state.plannedIds,
-    state.customItems,
+    activeWeekId,
+    activeWeekState.household,
+    activeWeekState.enabledSlots,
+    activeWeekState.weekGrid,
+    activeWeekState.plannedIds,
+    activeWeekState.customItems,
     groceryItems,
-    state.checkedGroceries,
+    activeWeekState.checkedGroceries,
   ]);
 
   const handleOpenCook = (recipeId: string) => {
-    setSelectedRecipeId(recipeId);
+    selectCookRecipe(recipeId);
     setActiveTab('cook');
     window.scrollTo({ top: 0, behavior: 'instant' });
   };
@@ -144,7 +158,7 @@ export function App() {
         <div className="text-center">
           <div className="mx-auto mb-3 h-9 w-9 animate-spin rounded-full border-3 border-[#E0DAD0] border-t-[#2F6F4E]" />
           <p className="text-sm font-semibold text-[#5C6862]">
-            A carregar a ementa desta semana…
+            A carregar as ementas semanais…
           </p>
         </div>
       </div>
@@ -169,8 +183,11 @@ export function App() {
   return (
     <div className="min-h-screen bg-[#FAF8F5] text-[#1C2420]">
       <HouseholdBar
-        household={state.household}
-        weekId={weekData.week_id}
+        household={activeWeekState.household}
+        activeWeek={activeWeekKey}
+        currentWeekId={currentWeekId}
+        nextWeekId={nextWeekId}
+        onSelectWeek={setActiveWeek}
         onSetAdults={setAdults}
         onToggleBracket={toggleBracket}
         onToggleAllergen={toggleAllergen}
@@ -201,17 +218,19 @@ export function App() {
       <main>
         {activeTab === 'plan' && (
           <PlanView
-            weekGrid={state.weekGrid}
-            enabledSlots={state.enabledSlots}
+            activeWeek={activeWeekKey}
+            activeWeekId={activeWeekId}
+            weekGrid={activeWeekState.weekGrid}
+            enabledSlots={activeWeekState.enabledSlots}
             recipeMap={recipeMap}
             weeklyBreakfasts={weeklyBreakfasts}
             weeklyLunches={weeklyLunches}
             weeklySnacks={weeklySnacks}
-            lockedIndices={state.lockedIndices}
+            lockedIndices={activeWeekState.lockedIndices}
             favoriteIds={state.favoriteIds}
             blockedIds={state.blockedIds}
-            activeBrackets={state.household.activeBrackets}
-            excludedAllergens={state.household.excludedAllergens}
+            activeBrackets={activeWeekState.household.activeBrackets}
+            excludedAllergens={activeWeekState.household.excludedAllergens}
             getUntriedFoodsInRecipe={getUntriedFoodsInRecipe}
             onOpenCook={handleOpenCook}
             onToggleLock={toggleLock}
@@ -231,10 +250,12 @@ export function App() {
 
         {activeTab === 'shop' && (
           <ShopView
+            activeWeek={activeWeekKey}
+            activeWeekId={activeWeekId}
             items={groceryItems}
-            checkedGroceries={state.checkedGroceries}
-            hidePantryStaples={state.hidePantryStaples}
-            customItems={state.customItems}
+            checkedGroceries={activeWeekState.checkedGroceries}
+            hidePantryStaples={activeWeekState.hidePantryStaples}
+            customItems={activeWeekState.customItems}
             onToggleItem={toggleGroceryItem}
             onClearChecked={clearCheckedGroceries}
             onSetHidePantry={setHidePantryStaples}
@@ -247,15 +268,17 @@ export function App() {
 
         {activeTab === 'cook' && activeCookRecipe && (
           <CookView
+            activeWeek={activeWeekKey}
+            activeWeekId={activeWeekId}
             recipe={activeCookRecipe}
             plannedRecipes={plannedRecipes}
-            household={state.household}
-            prepChecked={state.prepChecked[activeCookRecipe.id] ?? {}}
-            stepsChecked={state.stepsChecked[activeCookRecipe.id] ?? {}}
+            household={activeWeekState.household}
+            prepChecked={activeWeekState.prepChecked[activeCookRecipe.id] ?? {}}
+            stepsChecked={activeWeekState.stepsChecked[activeCookRecipe.id] ?? {}}
             untriedFoods={getUntriedFoodsInRecipe(activeCookRecipe)}
             isFavorite={state.favoriteIds.includes(activeCookRecipe.id)}
             onToggleFavorite={toggleFavorite}
-            onSelectRecipe={setSelectedRecipeId}
+            onSelectRecipe={selectCookRecipe}
             onTogglePrepIngredient={(cid) =>
               togglePrepIngredient(activeCookRecipe.id, cid)
             }
@@ -294,9 +317,9 @@ export function App() {
           slot={pickerTarget.slot}
           recipes={getPickerOptionsForSlot(pickerTarget.slot)}
           favoriteIds={state.favoriteIds}
-          excludedAllergens={state.household.excludedAllergens}
+          excludedAllergens={activeWeekState.household.excludedAllergens}
           currentRecipeId={
-            state.weekGrid[pickerTarget.dayIndex]?.[pickerTarget.slot]
+            activeWeekState.weekGrid[pickerTarget.dayIndex]?.[pickerTarget.slot]
           }
           onSelectRecipe={(recipeId) => {
             assignSlotMeal(pickerTarget.dayIndex, pickerTarget.slot, recipeId);
@@ -323,6 +346,8 @@ export function App() {
       {shareModalOpen && shareUrl && (
         <ShareModal
           shareUrl={shareUrl}
+          activeWeek={activeWeekKey}
+          activeWeekId={activeWeekId}
           onClose={() => setShareModalOpen(false)}
         />
       )}

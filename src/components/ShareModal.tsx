@@ -1,15 +1,27 @@
 import { useEffect, useState } from 'react';
 import QRCode from 'qrcode';
 import { Check, Copy, QrCode, X } from 'lucide-react';
+import { formatIsoWeekRangePt } from '../lib/formatters';
+import type { WeekSlotKey } from '../types/recipe';
 
 interface ShareModalProps {
   shareUrl: string;
+  activeWeek: WeekSlotKey;
+  activeWeekId: string;
   onClose: () => void;
 }
 
-export function ShareModal({ shareUrl, onClose }: ShareModalProps) {
+export function ShareModal({
+  shareUrl,
+  activeWeek,
+  activeWeekId,
+  onClose,
+}: ShareModalProps) {
   const [svgMarkup, setSvgMarkup] = useState<string>('');
   const [copied, setCopied] = useState(false);
+
+  const weekTitle = activeWeek === 'next' ? 'Próxima semana' : 'Esta semana';
+  const weekRange = formatIsoWeekRangePt(activeWeekId);
 
   useEffect(() => {
     let cancelled = false;
@@ -47,7 +59,7 @@ export function ShareModal({ shareUrl, onClose }: ShareModalProps) {
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Partilhar ementa e lista de compras com parceiro"
+      aria-label={`Partilhar ementa e lista de compras de ${weekTitle} com parceiro`}
       data-testid="share-modal"
       className="fixed inset-0 z-50 flex items-end justify-center bg-[#1C2420]/60 p-4 backdrop-blur-xs sm:items-center"
     >
@@ -61,8 +73,13 @@ export function ShareModal({ shareUrl, onClose }: ShareModalProps) {
               <h2 className="text-base font-bold text-[#1C2420]">
                 Partilhar com Parceiro
               </h2>
-              <p className="text-[11px] text-[#5C6862]">
-                Sincronização instantânea offline — sem conta
+              <p
+                data-testid="share-modal-week-label"
+                className={`text-[11px] font-bold ${
+                  activeWeek === 'next' ? 'text-[#B84C27]' : 'text-[#2F6F4E]'
+                }`}
+              >
+                {weekTitle} · {weekRange}
               </p>
             </div>
           </div>
@@ -90,7 +107,7 @@ export function ShareModal({ shareUrl, onClose }: ShareModalProps) {
             </div>
           )}
           <p className="mt-2.5 text-center text-[11px] text-[#5C6862]">
-            Leia com a câmara do telemóvel do seu parceiro para carregar exatamente esta ementa e lista de compras.
+            Sincroniza apenas <strong>{weekTitle.toLowerCase()} ({weekRange})</strong> sem alterar a outra semana do parceiro.
           </p>
         </div>
 

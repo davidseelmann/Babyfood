@@ -7,24 +7,15 @@ import type {
   HouseholdConfig,
   Recipe,
   TriedFoodEntry,
+  WeekPlanState,
+  WeekSlotKey,
 } from '../types/recipe';
 
-const STORAGE_KEY = 'littletable_planner_v1';
+export const STORAGE_KEY = 'littletable_planner_v1';
 
 export interface PersistedState {
-  weekId: string | null;
-  household: HouseholdConfig;
-  enabledSlots: EnabledSlots;
-  plannedIds: string[];
-  weekGrid: DayPlan[];
-  includedBreakfastIds: string[];
-  includedSnackIds: string[];
-  lockedIndices: number[];
-  checkedGroceries: Record<string, boolean>;
-  hidePantryStaples: boolean;
-  customItems: CustomGroceryItem[];
-  prepChecked: Record<string, Record<string, boolean>>;
-  stepsChecked: Record<string, Record<number, boolean>>;
+  activeWeek: WeekSlotKey;
+  weeks: Record<string, WeekPlanState>;
   triedFoods: Record<string, TriedFoodEntry>;
   customFirstFoods: CustomFirstFood[];
   favoriteIds: string[];
@@ -32,31 +23,137 @@ export interface PersistedState {
   customRecipes: Recipe[];
 }
 
+interface LegacyFlatState {
+  weekId?: string | null;
+  household?: Partial<HouseholdConfig>;
+  enabledSlots?: Partial<EnabledSlots>;
+  plannedIds?: string[];
+  weekGrid?: DayPlan[];
+  lockedIndices?: number[];
+  checkedGroceries?: Record<string, boolean>;
+  hidePantryStaples?: boolean;
+  customItems?: CustomGroceryItem[];
+  prepChecked?: Record<string, Record<string, boolean>>;
+  stepsChecked?: Record<string, Record<number, boolean>>;
+}
+
 export function resolveAssetUrl(relativePath: string): string {
   if (/^(https?:|data:|blob:)/i.test(relativePath)) {
     return relativePath;
   }
-  const base = import.meta.env.BASE_URL || './';
+  const meta = import.meta as { env?: { BASE_URL?: string } };
+  const base = meta.env?.BASE_URL || './';
   const cleanBase = base.endsWith('/') ? base : `${base}/`;
   const cleanPath = relativePath.replace(/^\/+/, '');
   return `${cleanBase}${cleanPath}`;
 }
 
-export function getDefaultPersistedState(): PersistedState {
+export function cloneHousehold(
+  household: HouseholdConfig = DEFAULT_HOUSEHOLD,
+): HouseholdConfig {
   return {
-    weekId: null,
-    household: DEFAULT_HOUSEHOLD,
+    adults: Math.max(1, Math.min(4, household.adults)),
+    activeBrackets: [...household.activeBrackets],
+    excludedAllergens: [...household.excludedAllergens],
+  };
+}
+
+export function sanitizeHousehold(
+  raw?: Partial<HouseholdConfig> | null,
+  fallback: HouseholdConfig = DEFAULT_HOUSEHOLD,
+): HouseholdConfig {
+  return {
+    adults:
+      typeof raw?.adults === 'number'
+        ? Math.max(1, Math.min(4, raw.adults))
+        : fallback.adults,
+    activeBrackets: Array.isArray(raw?.activeBrackets)
+      ? [...raw.activeBrackets]
+      : [...fallback.activeBrackets],
+    excludedAllergens: Array.isArray(raw?.excludedAllergens)
+      ? [...raw.excludedAllergens]
+      : [...fallback.excludedAllergens],
+  };
+}
+
+export function sanitizeEnabledSlots(
+  raw?: Partial<EnabledSlots> | null,
+  fallback: EnabledSlots = DEFAULT_ENABLED_SLOTS,
+): EnabledSlots {
+  const slots: EnabledSlots = {
+    breakfast: Boolean(raw?.breakfast ?? fallback.breakfast),
+    lunch: Boolean(raw?.lunch ?? fallback.lunch),
+    snack: Boolean(raw?.snack ?? fallback.snack),
+    dinner: Boolean(raw?.dinner ?? fallback.dinner),
+  };
+  if (!slots.breakfast && !slots.lunch && !slots.snack && !slots.dinner) {
+    return { ...fallback };
+  }
+  return slots;
+}
+
+export function getDefaultWeekPlanState(
+  weekId: string,
+  household: HouseholdConfig = DEFAULT_HOUSEHOLD,
+): WeekPlanState {
+  return {
+    weekId,
+    household: cloneHousehold(household),
     enabledSlots: { ...DEFAULT_ENABLED_SLOTS },
     plannedIds: [],
     weekGrid: [],
-    includedBreakfastIds: [],
-    includedSnackIds: [],
     lockedIndices: [],
     checkedGroceries: {},
-    hidePantryStaples: false,
+    hidePantryStaples: true,
     customItems: [],
     prepChecked: {},
     stepsChecked: {},
+    selectedCookRecipeId: null,
+  };
+}
+
+export function sanitizeWeekPlanState(
+  weekId: string,
+  raw?: Partial<WeekPlanState> | null,
+): WeekPlanState {
+  const defaults = getDefaultWeekPlanState(weekId);
+  return {
+    weekId: typeof raw?.weekId === 'string' && raw.weekId ? raw.weekId : weekId,
+    household: sanitizeHousehold(raw?.household, defaults.household),
+    enabledSlots: sanitizeEnabledSlots(raw?.enabledSlots, defaults.enabledSlots),
+    plannedIds: Array.isArray(raw?.plannedIds) ? raw.plannedIds : [],
+    weekGrid: Array.isArray(raw?.weekGrid) ? raw.weekGrid : [],
+    lockedIndices: Array.isArray(raw?.lockedIndices)
+      ? raw.lockedIndices.filter((i) => typeof i === 'number' && i >= 0 && i < 7)
+      : [],
+    checkedGroceries:
+      raw?.checkedGroceries && typeof raw.checkedGroceries === 'object'
+        ? raw.checkedGroceries
+        : {},
+    hidePantryStaples:
+      typeof raw?.hidePantryStaples === 'boolean'
+        ? raw.hidePantryStaples
+        : defaults.hidePantryStaples,
+    customItems: Array.isArray(raw?.customItems) ? raw.customItems : [],
+    prepChecked:
+      raw?.prepChecked && typeof raw.prepChecked === 'object'
+        ? raw.prepChecked
+        : {},
+    stepsChecked:
+      raw?.stepsChecked && typeof raw.stepsChecked === 'object'
+        ? raw.stepsChecked
+        : {},
+    selectedCookRecipeId:
+      typeof raw?.selectedCookRecipeId === 'string'
+        ? raw.selectedCookRecipeId
+        : null,
+  };
+}
+
+export function getDefaultPersistedState(): PersistedState {
+  return {
+    activeWeek: 'current',
+    weeks: {},
     triedFoods: {},
     customFirstFoods: [],
     favoriteIds: [],
@@ -65,55 +162,50 @@ export function getDefaultPersistedState(): PersistedState {
   };
 }
 
-export function loadPersistedState(): PersistedState {
+export function parsePersistedState(raw: string | null): PersistedState {
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) return getDefaultPersistedState();
-    const parsed = JSON.parse(raw) as Partial<PersistedState>;
-    const defaults = getDefaultPersistedState();
+    const parsed = JSON.parse(raw) as Partial<PersistedState> & LegacyFlatState;
+    const activeWeek: WeekSlotKey =
+      parsed.activeWeek === 'next' ? 'next' : 'current';
+
+    const weeks: Record<string, WeekPlanState> = {};
+
+    if (parsed.weeks && typeof parsed.weeks === 'object') {
+      for (const [key, entry] of Object.entries(parsed.weeks)) {
+        if (!key || !entry || typeof entry !== 'object') continue;
+        weeks[key] = sanitizeWeekPlanState(key, entry);
+      }
+    } else if (
+      typeof parsed.weekId === 'string' ||
+      parsed.household ||
+      Array.isArray(parsed.plannedIds) ||
+      Array.isArray(parsed.weekGrid)
+    ) {
+      // Seamless migration from single-week v1 localStorage format
+      const legacyKey =
+        typeof parsed.weekId === 'string' && parsed.weekId
+          ? parsed.weekId
+          : '__legacy__';
+      weeks[legacyKey] = sanitizeWeekPlanState(legacyKey, {
+        weekId: legacyKey,
+        household: sanitizeHousehold(parsed.household),
+        enabledSlots: sanitizeEnabledSlots(parsed.enabledSlots),
+        plannedIds: parsed.plannedIds,
+        weekGrid: parsed.weekGrid,
+        lockedIndices: parsed.lockedIndices,
+        checkedGroceries: parsed.checkedGroceries,
+        hidePantryStaples: parsed.hidePantryStaples,
+        customItems: parsed.customItems,
+        prepChecked: parsed.prepChecked,
+        stepsChecked: parsed.stepsChecked,
+        selectedCookRecipeId: null,
+      });
+    }
+
     return {
-      weekId: typeof parsed.weekId === 'string' ? parsed.weekId : null,
-      household: {
-        adults:
-          typeof parsed.household?.adults === 'number'
-            ? Math.max(1, Math.min(4, parsed.household.adults))
-            : defaults.household.adults,
-        activeBrackets: Array.isArray(parsed.household?.activeBrackets)
-          ? parsed.household.activeBrackets
-          : defaults.household.activeBrackets,
-        excludedAllergens: Array.isArray(parsed.household?.excludedAllergens)
-          ? parsed.household.excludedAllergens
-          : defaults.household.excludedAllergens,
-      },
-      enabledSlots: {
-        breakfast: Boolean(parsed.enabledSlots?.breakfast ?? defaults.enabledSlots.breakfast),
-        lunch: Boolean(parsed.enabledSlots?.lunch ?? defaults.enabledSlots.lunch),
-        snack: Boolean(parsed.enabledSlots?.snack ?? defaults.enabledSlots.snack),
-        dinner: Boolean(parsed.enabledSlots?.dinner ?? defaults.enabledSlots.dinner),
-      },
-      plannedIds: Array.isArray(parsed.plannedIds) ? parsed.plannedIds : [],
-      weekGrid: Array.isArray(parsed.weekGrid) ? parsed.weekGrid : [],
-      includedBreakfastIds: Array.isArray(parsed.includedBreakfastIds)
-        ? parsed.includedBreakfastIds
-        : [],
-      includedSnackIds: Array.isArray(parsed.includedSnackIds)
-        ? parsed.includedSnackIds
-        : [],
-      lockedIndices: Array.isArray(parsed.lockedIndices) ? parsed.lockedIndices : [],
-      checkedGroceries:
-        parsed.checkedGroceries && typeof parsed.checkedGroceries === 'object'
-          ? parsed.checkedGroceries
-          : {},
-      hidePantryStaples: Boolean(parsed.hidePantryStaples),
-      customItems: Array.isArray(parsed.customItems) ? parsed.customItems : [],
-      prepChecked:
-        parsed.prepChecked && typeof parsed.prepChecked === 'object'
-          ? parsed.prepChecked
-          : {},
-      stepsChecked:
-        parsed.stepsChecked && typeof parsed.stepsChecked === 'object'
-          ? parsed.stepsChecked
-          : {},
+      activeWeek,
+      weeks,
       triedFoods:
         parsed.triedFoods && typeof parsed.triedFoods === 'object'
           ? parsed.triedFoods
@@ -130,9 +222,29 @@ export function loadPersistedState(): PersistedState {
   }
 }
 
+interface BrowserStorageLike {
+  getItem(key: string): string | null;
+  setItem(key: string, value: string): void;
+}
+
+function getBrowserStorage(): BrowserStorageLike | null {
+  const g = globalThis as { localStorage?: BrowserStorageLike };
+  return g.localStorage ?? null;
+}
+
+export function loadPersistedState(): PersistedState {
+  try {
+    const storage = getBrowserStorage();
+    return parsePersistedState(storage ? storage.getItem(STORAGE_KEY) : null);
+  } catch {
+    return getDefaultPersistedState();
+  }
+}
+
 export function savePersistedState(state: PersistedState): void {
   try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    const storage = getBrowserStorage();
+    storage?.setItem(STORAGE_KEY, JSON.stringify(state));
   } catch {
     // Ignore quota / private mode storage errors
   }

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   ArrowLeft,
   Check,
@@ -18,7 +18,7 @@ import {
   getRecipeAppliances,
 } from '../lib/appliances';
 import { DAY_LABELS } from '../lib/constants';
-import { formatStepText } from '../lib/formatters';
+import { formatIsoWeekRangePt, formatStepText } from '../lib/formatters';
 import {
   formatQuantity,
   getRecipeScaleFactor,
@@ -33,6 +33,7 @@ import type {
   HouseholdConfig,
   Recipe,
   RecipeDifficulty,
+  WeekSlotKey,
 } from '../types/recipe';
 
 const DIFFICULTY_META: Record<
@@ -45,6 +46,8 @@ const DIFFICULTY_META: Record<
 };
 
 interface CookViewProps {
+  activeWeek: WeekSlotKey;
+  activeWeekId: string;
   recipe: Recipe;
   plannedRecipes: Recipe[];
   household: HouseholdConfig;
@@ -61,6 +64,8 @@ interface CookViewProps {
 }
 
 export function CookView({
+  activeWeek,
+  activeWeekId,
   recipe,
   plannedRecipes,
   household,
@@ -77,6 +82,11 @@ export function CookView({
 }: CookViewProps) {
   const wakeLock = useWakeLock();
   const [handsFreeOpen, setHandsFreeOpen] = useState(false);
+
+  useEffect(() => {
+    setHandsFreeOpen(false);
+  }, [activeWeekId]);
+
   const scaleFactor = getRecipeScaleFactor(household, recipe.base_servings);
   const showBabyNewFoods =
     untriedFoods.length > 0 &&
@@ -85,6 +95,7 @@ export function CookView({
   const difficultyMeta = recipe.difficulty
     ? DIFFICULTY_META[recipe.difficulty]
     : null;
+  const weekRangeLabel = formatIsoWeekRangePt(activeWeekId);
 
   return (
     <section className="mx-auto max-w-md pb-24">
@@ -99,6 +110,16 @@ export function CookView({
           <ArrowLeft className="h-3.5 w-3.5" />
           Ementa
         </button>
+        <span
+          data-testid="cook-week-context"
+          className={`shrink-0 rounded-full px-2.5 py-1 text-[10px] font-bold whitespace-nowrap ${
+            activeWeek === 'next'
+              ? 'bg-[#FDF0EB] text-[#B84C27]'
+              : 'bg-[#E8F2EC] text-[#2F6F4E]'
+          }`}
+        >
+          {activeWeek === 'next' ? 'Próx.' : 'Atual'} · {weekRangeLabel}
+        </span>
         {plannedRecipes.map((r, idx) => {
           const active = r.id === recipe.id;
           return (

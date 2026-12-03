@@ -7,11 +7,19 @@ import {
   BRACKET_META,
 } from '../lib/constants';
 import { formatIsoWeekRangePt } from '../lib/formatters';
-import type { Allergen, BracketKey, HouseholdConfig } from '../types/recipe';
+import type {
+  Allergen,
+  BracketKey,
+  HouseholdConfig,
+  WeekSlotKey,
+} from '../types/recipe';
 
 interface HouseholdBarProps {
   household: HouseholdConfig;
-  weekId?: string;
+  activeWeek: WeekSlotKey;
+  currentWeekId: string;
+  nextWeekId: string;
+  onSelectWeek: (week: WeekSlotKey) => void;
   onSetAdults: (count: number) => void;
   onToggleBracket: (bracket: BracketKey) => void;
   onToggleAllergen: (allergen: Allergen) => void;
@@ -19,7 +27,10 @@ interface HouseholdBarProps {
 
 export function HouseholdBar({
   household,
-  weekId,
+  activeWeek,
+  currentWeekId,
+  nextWeekId,
+  onSelectWeek,
   onSetAdults,
   onToggleBracket,
   onToggleAllergen,
@@ -53,7 +64,12 @@ export function HouseholdBar({
     household.activeBrackets.includes(k),
   );
   const excludedCount = household.excludedAllergens.length;
-  const weekLabel = formatIsoWeekRangePt(weekId);
+  const currentRangeLabel = formatIsoWeekRangePt(currentWeekId);
+  const nextRangeLabel = formatIsoWeekRangePt(nextWeekId);
+  const activeWeekTitle =
+    activeWeek === 'next' ? 'Próxima semana' : 'Esta semana';
+  const activeRangeLabel =
+    activeWeek === 'next' ? nextRangeLabel : currentRangeLabel;
 
   const summaryBracketText =
     orderedActiveBrackets.length === 0
@@ -86,51 +102,122 @@ export function HouseholdBar({
     <>
       <header
         data-testid="app-sticky-header"
-        className={`sticky top-0 z-30 h-14 bg-[#FAF8F5]/95 backdrop-blur-md transition-shadow duration-200 ${
+        className={`sticky top-0 z-30 bg-[#FAF8F5]/95 backdrop-blur-md transition-shadow duration-200 ${
           scrolled
             ? 'border-b border-[#E7E2D8]/80 shadow-[0_4px_16px_rgba(28,36,32,0.08)]'
             : ''
         }`}
       >
-        <div className="mx-auto flex h-14 max-w-md items-center justify-between gap-2 px-4">
-          {/* Left: Brand mark + Name + Humanized week range */}
-          <div className="flex min-w-0 items-center gap-2">
-            <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#2F6F4E] text-[11px] font-extrabold text-white">
-              MP
-            </span>
-            <h1 className="whitespace-nowrap text-[15px] font-extrabold tracking-tight text-[#1C2420]">
-              MesaPequena
-            </h1>
-            {weekLabel && (
-              <span
-                data-testid="header-week-range"
-                className="whitespace-nowrap rounded-full bg-[#F2EFE9] px-2 py-0.5 text-[11px] font-semibold text-[#5C6862]"
-              >
-                {weekLabel}
+        <div className="mx-auto max-w-md px-4 pt-2 pb-2">
+          {/* Top row: Brand mark + Name + Household & Allergens trigger */}
+          <div className="flex h-10 items-center justify-between gap-2">
+            <div className="flex min-w-0 items-center gap-2">
+              <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#2F6F4E] text-[11px] font-extrabold text-white">
+                MP
               </span>
-            )}
+              <h1 className="whitespace-nowrap text-[15px] font-extrabold tracking-tight text-[#1C2420]">
+                MesaPequena
+              </h1>
+            </div>
+
+            <button
+              type="button"
+              data-testid="household-sheet-trigger"
+              onClick={() => setSheetOpen(true)}
+              aria-expanded={sheetOpen}
+              aria-label={`Configurar agregado familiar e alergénios (${activeWeekTitle})`}
+              className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full bg-[#F2EFE9] px-3 text-xs font-semibold text-[#1C2420] transition-colors hover:bg-[#E7E2D8] active:scale-[0.98]"
+            >
+              {excludedCount > 0 && (
+                <span
+                  aria-label={`${excludedCount} alergénios excluídos`}
+                  className="h-2 w-2 shrink-0 rounded-full bg-[#D96B43]"
+                />
+              )}
+              <span className="tabular-nums whitespace-nowrap">
+                {household.adults}A · {summaryBracketText}
+              </span>
+              <ChevronDown className="h-3.5 w-3.5 text-[#5C6862]" />
+            </button>
           </div>
 
-          {/* Right: Single compact household & allergens trigger pill */}
-          <button
-            type="button"
-            data-testid="household-sheet-trigger"
-            onClick={() => setSheetOpen(true)}
-            aria-expanded={sheetOpen}
-            aria-label="Configurar agregado familiar e alergénios"
-            className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full bg-[#F2EFE9] px-3 text-xs font-semibold text-[#1C2420] transition-colors hover:bg-[#E7E2D8] active:scale-[0.98]"
+          {/* Persistent Two-Week Switcher (always available: Current Week & Next Week) */}
+          <div
+            role="tablist"
+            aria-label="Selecionar semana"
+            data-testid="week-switcher"
+            className="mt-1.5 grid grid-cols-2 gap-1 rounded-xl bg-[#F2EFE9] p-1"
           >
-            {excludedCount > 0 && (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeWeek === 'current'}
+              data-testid="week-switch-current"
+              onClick={() => onSelectWeek('current')}
+              className={`flex min-w-0 items-center justify-center gap-1.5 rounded-lg px-2 py-1.5 text-center transition-all ${
+                activeWeek === 'current'
+                  ? 'bg-white text-[#1C2420] shadow-[0_1px_4px_rgba(28,36,32,0.08)]'
+                  : 'text-[#5C6862] hover:text-[#1C2420]'
+              }`}
+            >
               <span
-                aria-label={`${excludedCount} alergénios excluídos`}
-                className="h-2 w-2 shrink-0 rounded-full bg-[#D96B43]"
+                className={`h-1.5 w-1.5 shrink-0 rounded-full ${
+                  activeWeek === 'current' ? 'bg-[#2F6F4E]' : 'bg-transparent'
+                }`}
               />
-            )}
-            <span className="tabular-nums whitespace-nowrap">
-              {household.adults}A · {summaryBracketText}
-            </span>
-            <ChevronDown className="h-3.5 w-3.5 text-[#5C6862]" />
-          </button>
+              <span className="min-w-0 truncate text-[11px] font-extrabold leading-tight">
+                Esta semana
+              </span>
+              {currentRangeLabel && (
+                <span
+                  data-testid={
+                    activeWeek === 'current' ? 'header-week-range' : undefined
+                  }
+                  className={`shrink-0 whitespace-nowrap text-[10px] font-semibold leading-tight ${
+                    activeWeek === 'current'
+                      ? 'text-[#2F6F4E]'
+                      : 'text-[#8A948E]'
+                  }`}
+                >
+                  {currentRangeLabel}
+                </span>
+              )}
+            </button>
+
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeWeek === 'next'}
+              data-testid="week-switch-next"
+              onClick={() => onSelectWeek('next')}
+              className={`flex min-w-0 items-center justify-center gap-1.5 rounded-lg px-2 py-1.5 text-center transition-all ${
+                activeWeek === 'next'
+                  ? 'bg-white text-[#1C2420] shadow-[0_1px_4px_rgba(28,36,32,0.08)]'
+                  : 'text-[#5C6862] hover:text-[#1C2420]'
+              }`}
+            >
+              <span
+                className={`h-1.5 w-1.5 shrink-0 rounded-full ${
+                  activeWeek === 'next' ? 'bg-[#D96B43]' : 'bg-transparent'
+                }`}
+              />
+              <span className="min-w-0 truncate text-[11px] font-extrabold leading-tight">
+                Próx. semana
+              </span>
+              {nextRangeLabel && (
+                <span
+                  data-testid={
+                    activeWeek === 'next' ? 'header-week-range' : undefined
+                  }
+                  className={`shrink-0 whitespace-nowrap text-[10px] font-semibold leading-tight ${
+                    activeWeek === 'next' ? 'text-[#B84C27]' : 'text-[#8A948E]'
+                  }`}
+                >
+                  {nextRangeLabel}
+                </span>
+              )}
+            </button>
+          </div>
         </div>
       </header>
 
@@ -166,11 +253,21 @@ export function HouseholdBar({
             {/* Sheet Header */}
             <div className="mb-5 flex items-start justify-between gap-3">
               <div>
+                <span
+                  data-testid="household-sheet-week-badge"
+                  className={`mb-1 inline-flex items-center rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider ${
+                    activeWeek === 'next'
+                      ? 'bg-[#FDF0EB] text-[#B84C27]'
+                      : 'bg-[#E8F2EC] text-[#2F6F4E]'
+                  }`}
+                >
+                  {activeWeekTitle} · {activeRangeLabel}
+                </span>
                 <h2 className="text-base font-extrabold tracking-tight text-[#1C2420]">
                   Agregado &amp; Alergénios
                 </h2>
                 <p className="mt-0.5 text-xs text-[#5C6862]">
-                  Ajusta doses, adaptações por idade e exclusões
+                  Ajusta doses, adaptações por idade e exclusões desta semana
                 </p>
               </div>
               <button
