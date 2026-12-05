@@ -164,7 +164,22 @@ describe('mealDiversity culinary rules', () => {
       (simFreq.pear?.count ?? 0) +
       (simFreq.mango?.count ?? 0) +
       (simFreq.blueberries?.count ?? 0) +
-      (simFreq.raspberries?.count ?? 0);
+      (simFreq.raspberries?.count ?? 0) +
+      (simFreq.peach?.count ?? 0) +
+      (simFreq.strawberry?.count ?? 0) +
+      (simFreq.plum?.count ?? 0) +
+      (simFreq.apricot?.count ?? 0) +
+      (simFreq.papaya?.count ?? 0) +
+      (simFreq.nectarine?.count ?? 0) +
+      (simFreq.fig?.count ?? 0) +
+      (simFreq.kiwi?.count ?? 0) +
+      (simFreq.melon?.count ?? 0) +
+      (simFreq.pineapple?.count ?? 0) +
+      (simFreq.blackberry?.count ?? 0) +
+      (simFreq.cherries?.count ?? 0) +
+      (simFreq.persimmon?.count ?? 0) +
+      (simFreq.grapes?.count ?? 0) +
+      (simFreq.watermelon?.count ?? 0);
     expect(fruitCount).toBeGreaterThanOrEqual(1);
   });
 

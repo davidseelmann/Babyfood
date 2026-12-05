@@ -173,7 +173,7 @@ export const FIRST_FOODS_CATALOG: FirstFoodItem[] = [
     ptName: 'Cogumelos',
     category: 'Vegetables',
     prep6m: 'Picados finamente e salteados até ficarem bem macios.',
-    canonicalIds: ['mushroom'],
+    canonicalIds: ['mushroom', 'mushrooms'],
   },
   {
     id: 'beetroot',
@@ -205,7 +205,7 @@ export const FIRST_FOODS_CATALOG: FirstFoodItem[] = [
     ptName: 'Couve-galega / Lombarda',
     category: 'Vegetables',
     prep6m: 'Cozida muito tenra e cortada em juliana fininha no caldo verde.',
-    canonicalIds: ['kale'],
+    canonicalIds: ['kale', 'kale_greens', 'turnip_greens'],
   },
   {
     id: 'leek',
@@ -221,7 +221,7 @@ export const FIRST_FOODS_CATALOG: FirstFoodItem[] = [
     ptName: 'Nabo / Chuchu',
     category: 'Vegetables',
     prep6m: 'Cozido na sopa de legumes e triturado em creme.',
-    canonicalIds: ['turnip'],
+    canonicalIds: ['turnip', 'chayote'],
   },
 
   // === FRUTA (23) ===
@@ -287,7 +287,7 @@ export const FIRST_FOODS_CATALOG: FirstFoodItem[] = [
     ptName: 'Framboesa',
     category: 'Fruits',
     prep6m: 'Ligeiramente esmagada ou inteira bem madura.',
-    canonicalIds: ['raspberry'],
+    canonicalIds: ['raspberry', 'raspberries'],
   },
   {
     id: 'blackberry',
@@ -418,7 +418,7 @@ export const FIRST_FOODS_CATALOG: FirstFoodItem[] = [
     category: 'Proteins & Iron',
     allergen: 'fish',
     prep6m: 'Lascas húmidas bem verificadas para garantir zero espinhas.',
-    canonicalIds: ['hake_fillet', 'cod_fillet'],
+    canonicalIds: ['hake_fillet', 'hake_white_fish', 'cod_fillet', 'sea_bream_fillet', 'sea_bass_fillet', 'sole_fillet', 'meagre_fillet', 'red_bream_fillet'],
   },
   {
     id: 'codfish',
@@ -427,7 +427,7 @@ export const FIRST_FOODS_CATALOG: FirstFoodItem[] = [
     category: 'Proteins & Iron',
     allergen: 'fish',
     prep6m: 'Muito bem demolhado, lascado fino e verificado quanto a espinhas.',
-    canonicalIds: ['desalted_cod', 'cod_fillet'],
+    canonicalIds: ['desalted_cod', 'cod_fillet', 'cod_fillet_desalted'],
   },
   {
     id: 'salmon',
@@ -436,7 +436,7 @@ export const FIRST_FOODS_CATALOG: FirstFoodItem[] = [
     category: 'Proteins & Iron',
     allergen: 'fish',
     prep6m: 'Em lascas finas sem espinhas; ideal em pequenas porções (9–12m+).',
-    canonicalIds: ['salmon_fillet'],
+    canonicalIds: ['salmon_fillet', 'trout_fillet'],
   },
   {
     id: 'tuna',
@@ -445,7 +445,7 @@ export const FIRST_FOODS_CATALOG: FirstFoodItem[] = [
     category: 'Proteins & Iron',
     allergen: 'fish',
     prep6m: 'Escorrido e envolvido em patéis macios ou omelete.',
-    canonicalIds: ['canned_tuna'],
+    canonicalIds: ['canned_tuna', 'canned_tuna_water', 'sardines'],
   },
   {
     id: 'shrimp',
@@ -454,7 +454,7 @@ export const FIRST_FOODS_CATALOG: FirstFoodItem[] = [
     category: 'Proteins & Iron',
     allergen: 'shellfish',
     prep6m: 'Picado finamente e misturado em pataniscas ou arroz.',
-    canonicalIds: ['shrimp'],
+    canonicalIds: ['shrimp', 'mussels', 'clams', 'octopus', 'cuttlefish'],
   },
   {
     id: 'chicken',
@@ -462,7 +462,7 @@ export const FIRST_FOODS_CATALOG: FirstFoodItem[] = [
     ptName: 'Frango (coxa/peito)',
     category: 'Proteins & Iron',
     prep6m: 'Desfiado em tiras húmidas ou em croquetes macios de forno.',
-    canonicalIds: ['chicken_thigh'],
+    canonicalIds: ['chicken_thigh', 'chicken_breast'],
   },
   {
     id: 'turkey',
@@ -470,7 +470,7 @@ export const FIRST_FOODS_CATALOG: FirstFoodItem[] = [
     ptName: 'Peru',
     category: 'Proteins & Iron',
     prep6m: 'Almôndegas macias cortadas ao meio ou tiras húmidas.',
-    canonicalIds: ['ground_turkey'],
+    canonicalIds: ['ground_turkey', 'turkey_breast'],
   },
   {
     id: 'beef',
@@ -478,7 +478,7 @@ export const FIRST_FOODS_CATALOG: FirstFoodItem[] = [
     ptName: 'Carne de vaca picada',
     category: 'Proteins & Iron',
     prep6m: 'Bem cozinhada em molho espesso ou empadão com batata-doce.',
-    canonicalIds: ['ground_beef'],
+    canonicalIds: ['ground_beef', 'lean_beef'],
   },
   {
     id: 'lamb',
@@ -486,7 +486,7 @@ export const FIRST_FOODS_CATALOG: FirstFoodItem[] = [
     ptName: 'Borrego',
     category: 'Proteins & Iron',
     prep6m: 'Estufado lentamente e desfiado em tiras tenras.',
-    canonicalIds: ['ground_lamb'],
+    canonicalIds: ['ground_lamb', 'lamb_stew'],
   },
   {
     id: 'pork',
@@ -494,7 +494,7 @@ export const FIRST_FOODS_CATALOG: FirstFoodItem[] = [
     ptName: 'Lombo de porco',
     category: 'Proteins & Iron',
     prep6m: 'Cozinhado lentamente e desfiado em tiras húmidas.',
-    canonicalIds: ['pork_tenderloin'],
+    canonicalIds: ['pork_tenderloin', 'ground_pork'],
   },
   {
     id: 'red_lentils',
@@ -502,7 +502,7 @@ export const FIRST_FOODS_CATALOG: FirstFoodItem[] = [
     ptName: 'Lentilhas vermelhas',
     category: 'Proteins & Iron',
     prep6m: 'Cozidas até ficarem cremosas e fáceis de comer à colher.',
-    canonicalIds: ['red_lentils'],
+    canonicalIds: ['red_lentils', 'lentil_pasta'],
   },
   {
     id: 'green_lentils',
@@ -510,7 +510,7 @@ export const FIRST_FOODS_CATALOG: FirstFoodItem[] = [
     ptName: 'Lentilhas verdes / castanhas',
     category: 'Proteins & Iron',
     prep6m: 'Cozidas muito macias e ligeiramente esmagadas.',
-    canonicalIds: ['green_lentils'],
+    canonicalIds: ['green_lentils', 'brown_lentils'],
   },
   {
     id: 'chickpeas',
@@ -518,7 +518,7 @@ export const FIRST_FOODS_CATALOG: FirstFoodItem[] = [
     ptName: 'Grão-de-bico',
     category: 'Proteins & Iron',
     prep6m: 'Sempre esmagado ou achatado com garfo (nunca grãos inteiros).',
-    canonicalIds: ['canned_chickpeas'],
+    canonicalIds: ['canned_chickpeas', 'chickpea_flour'],
   },
   {
     id: 'black_beans',
@@ -534,7 +534,7 @@ export const FIRST_FOODS_CATALOG: FirstFoodItem[] = [
     ptName: 'Feijão-branco / Frade',
     category: 'Proteins & Iron',
     prep6m: 'Achatado ou triturado no caldo verde/sopa para dar ferro e cremosidade.',
-    canonicalIds: ['white_beans'],
+    canonicalIds: ['white_beans', 'butter_beans', 'black_eyed_peas'],
   },
   {
     id: 'kidney_beans',
@@ -542,7 +542,7 @@ export const FIRST_FOODS_CATALOG: FirstFoodItem[] = [
     ptName: 'Feijão-encarnado',
     category: 'Proteins & Iron',
     prep6m: 'Esmagado em estufados ou hambúrgueres macios.',
-    canonicalIds: ['kidney_beans'],
+    canonicalIds: ['kidney_beans', 'red_kidney_beans'],
   },
   {
     id: 'hummus',
@@ -551,7 +551,7 @@ export const FIRST_FOODS_CATALOG: FirstFoodItem[] = [
     category: 'Proteins & Iron',
     allergen: 'sesame',
     prep6m: 'Barrado finamente em tiras de pão ou legumes cozidos.',
-    canonicalIds: ['hummus', 'tahini'],
+    canonicalIds: ['hummus', 'tahini', 'tahini_sesame'],
   },
   {
     id: 'hemp_seeds',
@@ -593,7 +593,7 @@ export const FIRST_FOODS_CATALOG: FirstFoodItem[] = [
     ptName: 'Arroz carolino / basmati',
     category: 'Grains',
     prep6m: 'Bem cozido e envolvido em molho ou caldo de peixe para agarrar melhor.',
-    canonicalIds: ['basmati_rice', 'carolino_rice'],
+    canonicalIds: ['basmati_rice', 'carolino_rice', 'rice_noodles'],
   },
   {
     id: 'brown_rice',
@@ -610,7 +610,7 @@ export const FIRST_FOODS_CATALOG: FirstFoodItem[] = [
     category: 'Grains',
     allergen: 'wheat',
     prep6m: 'Cozida bem macia; tubos penne são ótimos para a pega palmar.',
-    canonicalIds: ['pasta_penne'],
+    canonicalIds: ['pasta_penne', 'orzo_pasta', 'lentil_pasta', 'rice_noodles'],
   },
   {
     id: 'bread',
@@ -619,7 +619,7 @@ export const FIRST_FOODS_CATALOG: FirstFoodItem[] = [
     category: 'Grains',
     allergen: 'wheat',
     prep6m: 'Ligeiramente tostado em tiras compridas com azeite, abacate ou açorda.',
-    canonicalIds: ['sourdough_bread'],
+    canonicalIds: ['sourdough_bread', 'whole_wheat_bread', 'rye_bread', 'spelt_bread', 'pita_bread'],
   },
   {
     id: 'quinoa',
@@ -636,7 +636,7 @@ export const FIRST_FOODS_CATALOG: FirstFoodItem[] = [
     category: 'Grains',
     allergen: 'wheat',
     prep6m: 'Hidratado macio e ligado com iogurte ou azeite.',
-    canonicalIds: ['couscous'],
+    canonicalIds: ['couscous', 'bulgur'],
   },
   {
     id: 'polenta',
@@ -644,7 +644,7 @@ export const FIRST_FOODS_CATALOG: FirstFoodItem[] = [
     ptName: 'Farinha de milho / Milharina',
     category: 'Grains',
     prep6m: 'Em papa cremosa ou palitos assados macios.',
-    canonicalIds: ['polenta'],
+    canonicalIds: ['polenta', 'cornmeal_harina'],
   },
   {
     id: 'millet',

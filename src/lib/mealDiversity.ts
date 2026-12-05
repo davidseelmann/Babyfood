@@ -52,15 +52,21 @@ const BASE_STAPLE_IDS = new Set([
   'unsalted_butter',
   'water',
   'salt',
+  'cardamom',
 ]);
 
 const DISTINCTIVE_INGREDIENT_MAP: Record<string, { key: string; family?: string }> = {
   sweet_potato: { key: 'sweet_potato', family: 'tuber' },
   butternut_squash: { key: 'butternut_squash', family: 'squash' },
   beetroot: { key: 'beetroot', family: 'root' },
+  parsnip: { key: 'parsnip', family: 'root' },
+  turnip: { key: 'turnip', family: 'root' },
   eggplant: { key: 'eggplant', family: 'nightshade' },
   broccoli_florets: { key: 'broccoli_florets', family: 'crucifer' },
   cauliflower: { key: 'cauliflower', family: 'crucifer' },
+  asparagus: { key: 'asparagus' },
+  fennel: { key: 'fennel' },
+  sweet_corn: { key: 'sweet_corn' },
   green_peas: { key: 'peas', family: 'peas' },
   peas: { key: 'peas', family: 'peas' },
   kale: { key: 'kale', family: 'greens' },
@@ -72,15 +78,39 @@ const DISTINCTIVE_INGREDIENT_MAP: Record<string, { key: string; family?: string 
   medjool_dates: { key: 'dates' },
   dried_apricots: { key: 'dried_apricots' },
   coconut_milk: { key: 'coconut_milk' },
+  shredded_coconut: { key: 'shredded_coconut' },
+  carob_powder: { key: 'carob_powder' },
   peanut_butter: { key: 'peanut_butter', family: 'nut_butter' },
   almond_butter: { key: 'almond_butter', family: 'nut_butter' },
+  cashew_butter: { key: 'cashew_butter', family: 'nut_butter' },
   tahini: { key: 'tahini', family: 'sesame' },
   tahini_sesame: { key: 'tahini', family: 'sesame' },
   walnut_ground: { key: 'walnut_ground' },
+  walnut_meal: { key: 'walnut_ground' },
   chia_seeds: { key: 'chia_seeds' },
+  hemp_seeds: { key: 'hemp_seeds' },
+  pumpkin_seeds: { key: 'pumpkin_seeds' },
   cheddar_cheese: { key: 'cheddar_cheese' },
   cornbread_broa: { key: 'cornbread_broa' },
   couscous: { key: 'couscous' },
+  polenta: { key: 'polenta' },
+  cornmeal_harina: { key: 'polenta' },
+  millet: { key: 'millet' },
+  amaranth: { key: 'amaranth' },
+  semolina: { key: 'semolina' },
+  buckwheat: { key: 'buckwheat' },
+  quinoa: { key: 'quinoa' },
+  barley: { key: 'barley' },
+  bulgur: { key: 'bulgur' },
+  farro: { key: 'farro' },
+  tapioca_starch: { key: 'tapioca_starch' },
+  chickpea_flour: { key: 'chickpea_flour' },
+  coconut_flour: { key: 'coconut_flour' },
+  rice_cakes: { key: 'rice_cakes' },
+  cassava: { key: 'cassava', family: 'tuber' },
+  chayote: { key: 'chayote', family: 'squash' },
+  turnip_greens: { key: 'turnip_greens', family: 'greens' },
+  chestnuts: { key: 'chestnuts' },
   tortilla_wraps: { key: 'tortilla_wraps' },
   cucumber: { key: 'cucumber' },
   bell_pepper: { key: 'bell_pepper' },
@@ -92,6 +122,8 @@ const STRUCTURAL_EVERYDAY_KEYS = new Set([
   'rolled_oats',
   'oat_flour',
   'greek_yogurt',
+  'cottage_cheese',
+  'kefir',
   'milk',
   'bread',
   'pasta',
@@ -106,6 +138,21 @@ const FRUIT_KEYS = new Set([
   'raspberries',
   'pear',
   'quince_apple',
+  'peach',
+  'strawberry',
+  'plum',
+  'apricot',
+  'papaya',
+  'nectarine',
+  'fig',
+  'kiwi',
+  'melon',
+  'pineapple',
+  'blackberry',
+  'cherries',
+  'persimmon',
+  'grapes',
+  'watermelon',
 ]);
 
 const RICE_VARIETY_KEYS = new Set([
@@ -125,9 +172,15 @@ const FLEXIBLE_STAPLE_MAP: Record<string, string> = {
   white_potato: 'potato',
   potato: 'potato',
   pasta_penne: 'pasta',
+  orzo_pasta: 'pasta',
+  lentil_pasta: 'pasta',
+  rice_noodles: 'pasta',
   lasagna_sheets: 'pasta',
   sourdough_bread: 'bread',
   whole_wheat_bread: 'bread',
+  rye_bread: 'bread',
+  spelt_bread: 'bread',
+  pita_bread: 'bread',
   crushed_tomatoes: 'tomato',
   tomato_passata: 'tomato',
   cherry_tomatoes: 'tomato',
@@ -142,6 +195,10 @@ const FLEXIBLE_STAPLE_MAP: Record<string, string> = {
   oat_flour: 'oat_flour',
   greek_yogurt: 'greek_yogurt',
   plain_yogurt: 'greek_yogurt',
+  kefir: 'kefir',
+  cottage_cheese: 'cottage_cheese',
+  mozzarella: 'mozzarella',
+  ghee: 'ghee',
   milk: 'milk',
   ricotta_cheese: 'ricotta',
   ricotta_requeijao: 'ricotta',
@@ -154,6 +211,21 @@ const FLEXIBLE_STAPLE_MAP: Record<string, string> = {
   raspberries: 'raspberries',
   pear: 'pear',
   quince_apple: 'quince_apple',
+  peach: 'peach',
+  strawberry: 'strawberry',
+  plum: 'plum',
+  apricot: 'apricot',
+  papaya: 'papaya',
+  nectarine: 'nectarine',
+  fig: 'fig',
+  kiwi: 'kiwi',
+  melon: 'melon',
+  pineapple: 'pineapple',
+  blackberry: 'blackberry',
+  cherries: 'cherries',
+  persimmon: 'persimmon',
+  grapes: 'grapes',
+  watermelon: 'watermelon',
 };
 
 export function classifyIngredientForDiversity(
@@ -187,11 +259,44 @@ export function classifyIngredientForDiversity(
   if (id === 'salmon_fillet' || id === 'salmon') {
     return { key: 'salmon', tier: 'weekly_anchor_protein', family: 'fish' };
   }
+  if (id === 'sardines') {
+    return { key: 'sardines', tier: 'distinctive_protein', family: 'fish' };
+  }
+  if (id === 'sea_bream_fillet') {
+    return { key: 'sea_bream', tier: 'distinctive_protein', family: 'fish' };
+  }
+  if (id === 'sea_bass_fillet') {
+    return { key: 'sea_bass', tier: 'distinctive_protein', family: 'fish' };
+  }
+  if (id === 'sole_fillet') {
+    return { key: 'sole', tier: 'distinctive_protein', family: 'fish' };
+  }
+  if (id === 'trout_fillet') {
+    return { key: 'trout', tier: 'distinctive_protein', family: 'fish' };
+  }
+  if (id === 'meagre_fillet') {
+    return { key: 'meagre', tier: 'distinctive_protein', family: 'fish' };
+  }
+  if (id === 'red_bream_fillet') {
+    return { key: 'red_bream', tier: 'distinctive_protein', family: 'fish' };
+  }
   if (id === 'canned_tuna' || id === 'canned_tuna_water') {
     return { key: 'tuna', tier: 'distinctive_protein', family: 'fish' };
   }
   if (id === 'squid_calamari') {
     return { key: 'squid', tier: 'distinctive_protein', family: 'seafood' };
+  }
+  if (id === 'octopus') {
+    return { key: 'octopus', tier: 'distinctive_protein', family: 'seafood' };
+  }
+  if (id === 'cuttlefish') {
+    return { key: 'cuttlefish', tier: 'distinctive_protein', family: 'seafood' };
+  }
+  if (id === 'mussels') {
+    return { key: 'mussels', tier: 'distinctive_protein', family: 'seafood' };
+  }
+  if (id === 'clams') {
+    return { key: 'clams', tier: 'distinctive_protein', family: 'seafood' };
   }
   if (id === 'shrimp') {
     return { key: 'shrimp', tier: 'distinctive_protein', family: 'seafood' };
@@ -205,23 +310,37 @@ export function classifyIngredientForDiversity(
   if (id === 'duck_leg_shredded') {
     return { key: 'duck', tier: 'distinctive_protein', family: 'poultry' };
   }
+  if (id === 'rabbit_meat') {
+    return { key: 'rabbit', tier: 'distinctive_protein', family: 'poultry' };
+  }
+  if (id === 'pork_tenderloin' || id === 'ground_pork') {
+    return { key: 'pork', tier: 'distinctive_protein', family: 'red_meat' };
+  }
   if (id === 'ground_beef' || id === 'lean_beef') {
     return { key: 'beef', tier: 'distinctive_protein', family: 'red_meat' };
   }
-  if (id === 'ground_lamb') {
+  if (id === 'ground_lamb' || id === 'lamb_stew') {
     return { key: 'lamb', tier: 'distinctive_protein', family: 'red_meat' };
+  }
+  if (id === 'tofu') {
+    return { key: 'tofu', tier: 'distinctive_protein', family: 'soy' };
+  }
+  if (id === 'edamame') {
+    return { key: 'edamame', tier: 'distinctive_protein', family: 'soy' };
   }
   if (id === 'canned_chickpeas' || id === 'chickpeas') {
     return { key: 'chickpeas', tier: 'distinctive_protein', family: 'legume' };
   }
-  if (id === 'red_lentils' || id === 'brown_lentils') {
+  if (id === 'red_lentils' || id === 'brown_lentils' || id === 'green_lentils') {
     return { key: id, tier: 'distinctive_protein', family: 'lentil' };
   }
   if (
     id === 'white_beans' ||
     id === 'red_kidney_beans' ||
     id === 'fava_beans' ||
-    id === 'black_eyed_peas'
+    id === 'black_eyed_peas' ||
+    id === 'black_beans' ||
+    id === 'butter_beans'
   ) {
     return { key: id, tier: 'distinctive_protein', family: 'bean' };
   }
