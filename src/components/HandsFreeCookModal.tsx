@@ -67,7 +67,14 @@ export function HandsFreeCookModal({ recipe, onClose }: HandsFreeCookModalProps)
     return parseStepTimers(currentStep.text, currentStep.order);
   }, [currentStep]);
 
-  // Initialize timer state entries for the current step
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [onClose]);
+
   useEffect(() => {
     if (parsedTimers.length === 0) return;
     setTimers((prev) => {
@@ -88,7 +95,6 @@ export function HandsFreeCookModal({ recipe, onClose }: HandsFreeCookModalProps)
     });
   }, [parsedTimers]);
 
-  // 1-second tick for all running timers
   useEffect(() => {
     const interval = window.setInterval(() => {
       setTimers((prev) => {
@@ -178,7 +184,6 @@ export function HandsFreeCookModal({ recipe, onClose }: HandsFreeCookModalProps)
     setStepIdx((i) => Math.max(0, i - 1));
   }, []);
 
-  // Voice recognition lifecycle
   useEffect(() => {
     if (!voiceActive || !speechCtor) {
       if (recognitionRef.current) {
@@ -256,23 +261,23 @@ export function HandsFreeCookModal({ recipe, onClose }: HandsFreeCookModalProps)
       aria-modal="true"
       aria-label="Modo Mãos Livres na Cozinha"
       data-testid="hands-free-modal"
-      className="fixed inset-0 z-50 flex flex-col bg-[#141A17] text-white"
+      className="fixed inset-0 z-50 flex flex-col bg-[#121613] text-[#F5F2EB]"
     >
-      {/* Top Bar */}
-      <div className="flex items-center justify-between gap-2 border-b border-white/15 px-4 py-3">
+      {/* Top Bar — strictly 44x44px hit targets */}
+      <div className="flex items-center justify-between gap-2 border-b border-white/12 px-4 pt-[max(0.75rem,env(safe-area-inset-top))] pb-3">
         <div className="min-w-0">
-          <p className="text-[11px] font-bold uppercase tracking-wider text-[#90CFA9]">
+          <p className="tabular-nums text-[11px] font-bold uppercase tracking-[0.1em] text-[#9AC9AE]">
             Passo {stepIdx + 1} de {steps.length}
           </p>
-          <h2 className="truncate text-sm font-bold text-white">{recipe.title}</h2>
+          <h2 className="truncate text-sm font-semibold text-white">{recipe.title}</h2>
         </div>
 
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex shrink-0 items-center gap-1.5">
           <button
             type="button"
             onClick={speakCurrentStep}
             aria-label="Ler passo em voz alta"
-            className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20"
+            className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20"
           >
             <Volume2 className="h-4 w-4" />
           </button>
@@ -283,9 +288,9 @@ export function HandsFreeCookModal({ recipe, onClose }: HandsFreeCookModalProps)
             onClick={() => speechCtor && setVoiceActive((v) => !v)}
             disabled={!speechCtor}
             aria-pressed={voiceActive}
-            className={`inline-flex h-10 items-center gap-1.5 rounded-full px-3 text-xs font-bold transition-colors ${
+            className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-full px-3.5 text-xs font-bold transition-colors ${
               voiceActive
-                ? 'bg-[#D96B43] text-white'
+                ? 'bg-[#B84323] text-white'
                 : 'bg-white/10 text-white/90 disabled:opacity-45'
             }`}
           >
@@ -300,34 +305,34 @@ export function HandsFreeCookModal({ recipe, onClose }: HandsFreeCookModalProps)
             data-testid="close-hands-free-btn"
             onClick={onClose}
             aria-label="Sair do Modo Mãos Livres"
-            className="flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-white hover:bg-white/25"
+            className="flex h-11 w-11 items-center justify-center rounded-full bg-white/15 text-white hover:bg-white/25"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
       </div>
 
-      {/* Step Progress Bar */}
-      <div className="flex gap-1 px-4 pt-2">
+      {/* Hairline Progress Segments */}
+      <div className="flex gap-1 px-4 pt-2.5">
         {steps.map((s, idx) => (
           <div
             key={s.order}
-            className={`h-1.5 flex-1 rounded-full transition-colors ${
-              idx <= stepIdx ? 'bg-[#56B87F]' : 'bg-white/15'
+            className={`h-1 flex-1 rounded-full transition-colors ${
+              idx <= stepIdx ? 'bg-[#6CC190]' : 'bg-white/15'
             }`}
           />
         ))}
       </div>
 
-      {/* High-Contrast Step Body (Readable from 1m away) */}
+      {/* High-Contrast Step Body */}
       <div className="flex flex-1 flex-col justify-center overflow-y-auto px-5 py-6">
         {currentStep.is_seasoning_split_point && (
           <div
             data-testid="hands-free-split-banner"
-            className="mb-4 rounded-2xl border-2 border-[#FF8D63] bg-[#D96B43] px-4 py-3 text-white shadow-lg"
+            className="mb-5 border-l-4 border-[#FF9B7D] bg-[#B84323] px-4 py-3 text-white"
           >
-            <p className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider">
-              <ShieldAlert className="h-4 w-4" />
+            <p className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.08em]">
+              <ShieldAlert className="h-4 w-4 shrink-0" />
               Ponto de Separação — Reserve a dose do bebé antes de salgar!
             </p>
           </div>
@@ -335,7 +340,7 @@ export function HandsFreeCookModal({ recipe, onClose }: HandsFreeCookModalProps)
 
         <p
           data-testid="hands-free-step-text"
-          className="text-2xl font-bold leading-snug tracking-tight text-white sm:text-3xl"
+          className="font-display text-[26px] font-semibold leading-[1.3] text-[#F5F2EB] sm:text-[30px]"
         >
           {formatStepText(currentStep)}
         </p>
@@ -354,19 +359,19 @@ export function HandsFreeCookModal({ recipe, onClose }: HandsFreeCookModalProps)
                 <div
                   key={t.id}
                   data-testid={`step-timer-${t.id}`}
-                  className={`flex items-center gap-2 rounded-2xl border px-3.5 py-2.5 ${
+                  className={`flex min-h-[56px] items-center gap-2 rounded-xl border px-3 py-1.5 ${
                     state.finished
-                      ? 'animate-pulse border-[#FF8D63] bg-[#D96B43] text-white'
+                      ? 'border-[#FF9B7D] bg-[#B84323] text-white'
                       : state.running
-                        ? 'border-[#56B87F] bg-[#2F6F4E] text-white'
-                        : 'border-white/20 bg-white/10 text-white'
+                        ? 'border-[#6CC190] bg-[#26593E] text-white'
+                        : 'border-white/20 bg-white/8 text-white'
                   }`}
                 >
                   <button
                     type="button"
                     data-testid={`step-timer-toggle-${t.id}`}
                     onClick={() => toggleTimer(t.id, t.seconds)}
-                    className="flex items-center gap-2 text-left"
+                    className="flex min-h-[48px] items-center gap-2.5 pr-1 text-left"
                   >
                     {state.running ? (
                       <Pause className="h-5 w-5 shrink-0" />
@@ -380,7 +385,7 @@ export function HandsFreeCookModal({ recipe, onClose }: HandsFreeCookModalProps)
                       </span>
                       <span
                         data-testid={`step-timer-display-${t.id}`}
-                        className="tabular-nums text-lg font-extrabold"
+                        className="tabular-nums text-xl font-bold leading-none"
                       >
                         {formatCountdown(state.remainingSeconds)}
                       </span>
@@ -391,7 +396,7 @@ export function HandsFreeCookModal({ recipe, onClose }: HandsFreeCookModalProps)
                     type="button"
                     onClick={() => resetTimer(t.id, t.seconds)}
                     aria-label={`Reiniciar temporizador ${t.label}`}
-                    className="ml-1 flex h-8 w-8 items-center justify-center rounded-full bg-black/25 text-white hover:bg-black/40"
+                    className="flex h-11 w-11 items-center justify-center rounded-full bg-black/25 text-white hover:bg-black/40"
                   >
                     <RotateCcw className="h-4 w-4" />
                   </button>
@@ -408,14 +413,14 @@ export function HandsFreeCookModal({ recipe, onClose }: HandsFreeCookModalProps)
         )}
       </div>
 
-      {/* Oversized Bottom Controls (>= 56px height) */}
-      <div className="grid grid-cols-2 gap-3 border-t border-white/15 bg-[#1C2420] p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+      {/* Oversized Bottom Controls */}
+      <div className="grid grid-cols-2 gap-3 border-t border-white/12 bg-[#191E1A] p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
         <button
           type="button"
           data-testid="hands-free-prev-btn"
           onClick={goPrev}
           disabled={stepIdx === 0}
-          className="flex min-h-[56px] items-center justify-center gap-2 rounded-2xl border border-white/20 bg-white/10 px-4 text-base font-bold text-white transition-colors hover:bg-white/20 disabled:opacity-35"
+          className="flex min-h-[58px] items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/8 px-4 text-base font-bold text-white transition-colors hover:bg-white/15 disabled:opacity-35"
         >
           <ChevronLeft className="h-5 w-5" />
           Anterior
@@ -426,7 +431,7 @@ export function HandsFreeCookModal({ recipe, onClose }: HandsFreeCookModalProps)
             type="button"
             data-testid="hands-free-next-btn"
             onClick={goNext}
-            className="flex min-h-[56px] items-center justify-center gap-2 rounded-2xl bg-[#2F6F4E] px-4 text-base font-bold text-white transition-colors hover:bg-[#3A845D]"
+            className="flex min-h-[58px] items-center justify-center gap-2 rounded-xl bg-[#26593E] px-4 text-base font-bold text-white transition-colors hover:bg-[#31704E]"
           >
             Seguinte
             <ChevronRight className="h-5 w-5" />
@@ -436,7 +441,7 @@ export function HandsFreeCookModal({ recipe, onClose }: HandsFreeCookModalProps)
             type="button"
             data-testid="hands-free-done-btn"
             onClick={onClose}
-            className="flex min-h-[56px] items-center justify-center gap-2 rounded-2xl bg-[#D96B43] px-4 text-base font-bold text-white"
+            className="flex min-h-[58px] items-center justify-center gap-2 rounded-xl bg-[#B84323] px-4 text-base font-bold text-white"
           >
             Concluir
           </button>

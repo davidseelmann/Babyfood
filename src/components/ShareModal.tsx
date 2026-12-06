@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import QRCode from 'qrcode';
-import { Check, Copy, QrCode, X } from 'lucide-react';
+import { Check, Copy, X } from 'lucide-react';
 import { formatIsoWeekRangePt } from '../lib/formatters';
 import type { WeekSlotKey } from '../types/recipe';
 
@@ -24,13 +24,21 @@ export function ShareModal({
   const weekRange = formatIsoWeekRangePt(activeWeekId);
 
   useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [onClose]);
+
+  useEffect(() => {
     let cancelled = false;
     QRCode.toString(shareUrl, {
       type: 'svg',
       margin: 1,
       width: 210,
       color: {
-        dark: '#1C2420',
+        dark: '#191E1A',
         light: '#FFFFFF',
       },
     })
@@ -61,62 +69,63 @@ export function ShareModal({
       aria-modal="true"
       aria-label={`Partilhar ementa e lista de compras de ${weekTitle} com parceiro`}
       data-testid="share-modal"
-      className="fixed inset-0 z-50 flex items-end justify-center bg-[#1C2420]/60 p-4 backdrop-blur-xs sm:items-center"
+      onClick={onClose}
+      className="fixed inset-0 z-50 flex items-end justify-center bg-[#191E1A]/50 backdrop-blur-[2px] sm:items-center sm:p-4"
     >
-      <div className="w-full max-w-sm rounded-3xl bg-white p-5 shadow-xl">
-        <div className="mb-3 flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#E8F2EC] text-[#2F6F4E]">
-              <QrCode className="h-4 w-4" />
-            </span>
-            <div>
-              <h2 className="text-base font-bold text-[#1C2420]">
-                Partilhar com Parceiro
-              </h2>
-              <p
-                data-testid="share-modal-week-label"
-                className={`text-[11px] font-bold ${
-                  activeWeek === 'next' ? 'text-[#B84C27]' : 'text-[#2F6F4E]'
-                }`}
-              >
-                {weekTitle} · {weekRange}
-              </p>
-            </div>
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="w-full max-w-md rounded-t-[24px] bg-[#FCFBF8] px-4 pt-3 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-[0_-8px_32px_rgba(25,30,26,0.2)] sm:max-w-sm sm:rounded-3xl sm:pb-5"
+      >
+        <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-[#CEC5B4] sm:hidden" />
+
+        <div className="flex items-start justify-between gap-2 pb-4">
+          <div>
+            <p
+              data-testid="share-modal-week-label"
+              className={`text-[11px] font-bold uppercase tracking-[0.1em] ${
+                activeWeek === 'next' ? 'text-[#B84323]' : 'text-[#26593E]'
+              }`}
+            >
+              {weekTitle} · {weekRange}
+            </p>
+            <h2 className="font-display mt-0.5 text-[22px] font-semibold leading-tight text-[#191E1A]">
+              Partilhar com Parceiro
+            </h2>
           </div>
 
           <button
             type="button"
             onClick={onClose}
             aria-label="Fechar janela de partilha"
-            className="flex h-9 w-9 items-center justify-center rounded-full bg-[#F2EFE9] text-[#5C6862] hover:text-[#1C2420]"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[#555E56] hover:bg-[#EFEAE0] hover:text-[#191E1A]"
           >
-            <X className="h-4 w-4" />
+            <X className="h-5 w-5" />
           </button>
         </div>
 
-        <div className="my-4 flex flex-col items-center justify-center rounded-2xl bg-[#FAF8F5] p-4">
+        <div className="flex flex-col items-center border-y border-[#E3DDD1] py-5">
           {svgMarkup ? (
             <div
               data-testid="share-qr-svg"
-              className="overflow-hidden rounded-xl bg-white p-2 shadow-xs"
+              className="overflow-hidden rounded-2xl border border-[#E3DDD1] bg-white p-2.5"
               dangerouslySetInnerHTML={{ __html: svgMarkup }}
             />
           ) : (
-            <div className="flex h-[210px] w-[210px] items-center justify-center text-xs text-[#5C6862]">
+            <div className="flex h-[210px] w-[210px] items-center justify-center rounded-2xl border border-[#E3DDD1] bg-white text-xs text-[#555E56]">
               A gerar código QR…
             </div>
           )}
-          <p className="mt-2.5 text-center text-[11px] text-[#5C6862]">
-            Sincroniza apenas <strong>{weekTitle.toLowerCase()} ({weekRange})</strong> sem alterar a outra semana do parceiro.
+          <p className="mt-3 max-w-xs text-center text-xs leading-relaxed text-[#555E56]">
+            Sincroniza apenas <strong className="text-[#191E1A]">{weekTitle.toLowerCase()}</strong> ({weekRange}).
           </p>
         </div>
 
-        <div className="space-y-2">
+        <div className="space-y-2.5 pt-4">
           <button
             type="button"
             data-testid="copy-share-link-btn"
             onClick={handleCopy}
-            className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl bg-[#2F6F4E] px-4 text-sm font-bold text-white transition-colors hover:bg-[#25593E]"
+            className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[#26593E] px-4 text-sm font-bold text-white transition-colors hover:bg-[#1D4630]"
           >
             {copied ? (
               <>
@@ -131,7 +140,7 @@ export function ShareModal({
             )}
           </button>
 
-          <p className="truncate rounded-xl bg-[#F2EFE9] px-3 py-2 text-[10px] font-mono text-[#5C6862]">
+          <p className="truncate px-1 text-[10px] font-mono text-[#707870]">
             {shareUrl}
           </p>
         </div>

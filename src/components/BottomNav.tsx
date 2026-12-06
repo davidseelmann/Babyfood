@@ -20,16 +20,12 @@ function PlanIcon({ active }: { active: boolean }) {
           d="M7 2a1 1 0 0 1 1 1v1h8V3a1 1 0 1 1 2 0v1h1a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h1V3a1 1 0 0 1 1-1Z"
           fill="currentColor"
         />
-        <path
-          d="M4 9.5h16"
-          stroke="#FFFFFF"
-          strokeWidth="1.6"
-        />
-        <rect x="6.5" y="12.5" width="3" height="2.6" rx="0.8" fill="#FFFFFF" />
-        <rect x="10.5" y="12.5" width="3" height="2.6" rx="0.8" fill="#FFFFFF" />
-        <rect x="14.5" y="12.5" width="3" height="2.6" rx="0.8" fill="#FFFFFF" />
-        <rect x="6.5" y="16.4" width="3" height="2.6" rx="0.8" fill="#FFFFFF" />
-        <rect x="10.5" y="16.4" width="3" height="2.6" rx="0.8" fill="#FFFFFF" />
+        <path d="M4 9.5h16" stroke="#FCFBF8" strokeWidth="1.6" />
+        <rect x="6.5" y="12.5" width="3" height="2.6" rx="0.8" fill="#FCFBF8" />
+        <rect x="10.5" y="12.5" width="3" height="2.6" rx="0.8" fill="#FCFBF8" />
+        <rect x="14.5" y="12.5" width="3" height="2.6" rx="0.8" fill="#FCFBF8" />
+        <rect x="6.5" y="16.4" width="3" height="2.6" rx="0.8" fill="#FCFBF8" />
+        <rect x="10.5" y="16.4" width="3" height="2.6" rx="0.8" fill="#FCFBF8" />
       </svg>
     );
   }
@@ -39,7 +35,7 @@ function PlanIcon({ active }: { active: boolean }) {
       className="h-5 w-5"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.8"
+      strokeWidth="1.75"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
@@ -47,7 +43,10 @@ function PlanIcon({ active }: { active: boolean }) {
     >
       <rect x="3" y="4" width="18" height="17" rx="2.5" />
       <path d="M8 2.5v3M16 2.5v3M3 9.5h18" />
-      <path d="M8 14h.01M12 14h.01M16 14h.01M8 17.5h.01M12 17.5h.01" strokeWidth="2.2" />
+      <path
+        d="M8 14h.01M12 14h.01M16 14h.01M8 17.5h.01M12 17.5h.01"
+        strokeWidth="2.2"
+      />
     </svg>
   );
 }
@@ -68,7 +67,7 @@ function ShopIcon({ active }: { active: boolean }) {
         />
         <path
           d="M9 13.2v3.6M12 13.2v3.6M15 13.2v3.6"
-          stroke="#FFFFFF"
+          stroke="#FCFBF8"
           strokeWidth="1.7"
           strokeLinecap="round"
         />
@@ -81,7 +80,7 @@ function ShopIcon({ active }: { active: boolean }) {
       className="h-5 w-5"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.8"
+      strokeWidth="1.75"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
@@ -110,7 +109,7 @@ function CookIcon({ active }: { active: boolean }) {
         />
         <path
           d="M7.5 16.2h9"
-          stroke="#FFFFFF"
+          stroke="#FCFBF8"
           strokeWidth="1.7"
           strokeLinecap="round"
         />
@@ -123,7 +122,7 @@ function CookIcon({ active }: { active: boolean }) {
       className="h-5 w-5"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.8"
+      strokeWidth="1.75"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
@@ -168,7 +167,7 @@ function IntroIcon({ active }: { active: boolean }) {
       className="h-5 w-5"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.8"
+      strokeWidth="1.75"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
@@ -219,7 +218,7 @@ export function BottomNav({
   return (
     <nav
       aria-label="Navegação principal"
-      className="fixed inset-x-0 bottom-0 z-40 bg-white/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_20px_rgba(28,36,32,0.06)] backdrop-blur-md"
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-[#E3DDD1] bg-[#FCFBF8]/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md"
     >
       <div className="mx-auto grid max-w-md grid-cols-4">
         {tabs.map(({ key, label, renderIcon, badge }) => {
@@ -231,10 +230,10 @@ export function BottomNav({
               data-testid={`tab-${key}`}
               onClick={() => onSelectTab(key)}
               aria-current={active ? 'page' : undefined}
-              className={`relative flex min-h-[58px] flex-col items-center justify-center gap-1 text-[11px] transition-colors ${
+              className={`relative flex min-h-[56px] flex-col items-center justify-center gap-0.5 text-[11px] transition-colors ${
                 active
-                  ? 'font-bold text-[#2F6F4E]'
-                  : 'font-medium text-[#5C6862] hover:text-[#1C2420]'
+                  ? 'font-bold text-[#26593E]'
+                  : 'font-medium text-[#555E56] hover:text-[#191E1A]'
               }`}
             >
               <div className="relative">
@@ -242,7 +241,7 @@ export function BottomNav({
                 {badge !== undefined && (
                   <span
                     data-testid={`nav-badge-${key}`}
-                    className="tabular-nums absolute -top-1.5 -right-3 inline-flex min-w-[18px] items-center justify-center rounded-full bg-[#D96B43] px-1 text-[10px] font-bold text-white"
+                    className="tabular-nums absolute -top-1.5 -right-3 inline-flex min-w-[18px] items-center justify-center rounded-full bg-[#B84323] px-1 text-[10px] font-bold text-white"
                   >
                     {badge}
                   </span>
@@ -250,7 +249,7 @@ export function BottomNav({
               </div>
               <span>{label}</span>
               {active && (
-                <span className="absolute top-0 h-0.5 w-10 rounded-full bg-[#2F6F4E]" />
+                <span className="absolute top-0 h-[2px] w-10 rounded-full bg-[#26593E]" />
               )}
             </button>
           );

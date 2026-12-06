@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type PointerEvent } from 'react';
-import { ChevronDown, Minus, Plus, ShieldAlert, Users, X } from 'lucide-react';
+import { ChevronDown, Minus, Plus, X } from 'lucide-react';
 import {
   ALLERGEN_KEYS,
   ALLERGEN_LABELS,
@@ -19,6 +19,7 @@ interface HouseholdBarProps {
   activeWeek: WeekSlotKey;
   currentWeekId: string;
   nextWeekId: string;
+  showWeekSwitcher?: boolean;
   onSelectWeek: (week: WeekSlotKey) => void;
   onSetAdults: (count: number) => void;
   onToggleBracket: (bracket: BracketKey) => void;
@@ -30,6 +31,7 @@ export function HouseholdBar({
   activeWeek,
   currentWeekId,
   nextWeekId,
+  showWeekSwitcher = true,
   onSelectWeek,
   onSetAdults,
   onToggleBracket,
@@ -41,9 +43,7 @@ export function HouseholdBar({
   const dragStartYRef = useRef<number | null>(null);
 
   useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 8);
-    };
+    const onScroll = () => setScrolled(window.scrollY > 6);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -52,9 +52,7 @@ export function HouseholdBar({
   useEffect(() => {
     if (!sheetOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setSheetOpen(false);
-      }
+      if (e.key === 'Escape') setSheetOpen(false);
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
@@ -85,15 +83,11 @@ export function HouseholdBar({
   const handleSheetPointerMove = (e: PointerEvent<HTMLDivElement>) => {
     if (dragStartYRef.current === null) return;
     const dy = e.clientY - dragStartYRef.current;
-    if (dy > 0) {
-      setDragY(dy);
-    }
+    if (dy > 0) setDragY(dy);
   };
 
   const handleSheetPointerUp = () => {
-    if (dragY > 64) {
-      setSheetOpen(false);
-    }
+    if (dragY > 64) setSheetOpen(false);
     setDragY(0);
     dragStartYRef.current = null;
   };
@@ -102,23 +96,16 @@ export function HouseholdBar({
     <>
       <header
         data-testid="app-sticky-header"
-        className={`sticky top-0 z-30 bg-[#FAF8F5]/95 backdrop-blur-md transition-shadow duration-200 ${
-          scrolled
-            ? 'border-b border-[#E7E2D8]/80 shadow-[0_4px_16px_rgba(28,36,32,0.08)]'
-            : ''
+        className={`sticky top-0 z-30 border-b border-[#E3DDD1] bg-[#F7F4EE]/95 pt-[env(safe-area-inset-top)] backdrop-blur-md transition-shadow duration-200 ${
+          scrolled ? 'shadow-[0_2px_12px_rgba(25,30,26,0.06)]' : ''
         }`}
       >
-        <div className="mx-auto max-w-md px-4 pt-2 pb-2">
-          {/* Top row: Brand mark + Name + Household & Allergens trigger */}
-          <div className="flex h-10 items-center justify-between gap-2">
-            <div className="flex min-w-0 items-center gap-2">
-              <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#2F6F4E] text-[11px] font-extrabold text-white">
-                MP
-              </span>
-              <h1 className="whitespace-nowrap text-[15px] font-extrabold tracking-tight text-[#1C2420]">
-                MesaPequena
-              </h1>
-            </div>
+        <div className="mx-auto max-w-md px-4">
+          {/* Editorial Wordmark + Household Trigger */}
+          <div className="flex min-h-[52px] items-center justify-between gap-2">
+            <h1 className="font-display text-[21px] font-semibold tracking-tight text-[#191E1A]">
+              MesaPequena
+            </h1>
 
             <button
               type="button"
@@ -126,98 +113,98 @@ export function HouseholdBar({
               onClick={() => setSheetOpen(true)}
               aria-expanded={sheetOpen}
               aria-label={`Configurar agregado familiar e alergénios (${activeWeekTitle})`}
-              className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full bg-[#F2EFE9] px-3 text-xs font-semibold text-[#1C2420] transition-colors hover:bg-[#E7E2D8] active:scale-[0.98]"
+              className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-full border border-[#E3DDD1] bg-[#FCFBF8] px-3 text-xs font-semibold text-[#191E1A] transition-colors hover:bg-[#EFEAE0] active:scale-[0.98]"
             >
               {excludedCount > 0 && (
                 <span
                   aria-label={`${excludedCount} alergénios excluídos`}
-                  className="h-2 w-2 shrink-0 rounded-full bg-[#D96B43]"
+                  className="h-2 w-2 shrink-0 rounded-full bg-[#B84323]"
                 />
               )}
               <span className="tabular-nums whitespace-nowrap">
                 {household.adults}A · {summaryBracketText}
               </span>
-              <ChevronDown className="h-3.5 w-3.5 text-[#5C6862]" />
+              <ChevronDown className="h-3.5 w-3.5 text-[#555E56]" />
             </button>
           </div>
 
-          {/* Persistent Two-Week Switcher (always available: Current Week & Next Week) */}
-          <div
-            role="tablist"
-            aria-label="Selecionar semana"
-            data-testid="week-switcher"
-            className="mt-1.5 grid grid-cols-2 gap-1 rounded-xl bg-[#F2EFE9] p-1"
-          >
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeWeek === 'current'}
-              data-testid="week-switch-current"
-              onClick={() => onSelectWeek('current')}
-              className={`flex min-w-0 items-center justify-center gap-1.5 rounded-lg px-2 py-1.5 text-center transition-all ${
-                activeWeek === 'current'
-                  ? 'bg-white text-[#1C2420] shadow-[0_1px_4px_rgba(28,36,32,0.08)]'
-                  : 'text-[#5C6862] hover:text-[#1C2420]'
-              }`}
+          {/* Hairline Two-Week Switcher (shown on Plan & Shop tabs only) */}
+          {showWeekSwitcher && (
+            <div
+              role="tablist"
+              aria-label="Selecionar semana"
+              data-testid="week-switcher"
+              className="grid grid-cols-2 border-t border-[#E3DDD1]/75"
             >
-              <span
-                className={`h-1.5 w-1.5 shrink-0 rounded-full ${
-                  activeWeek === 'current' ? 'bg-[#2F6F4E]' : 'bg-transparent'
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeWeek === 'current'}
+                data-testid="week-switch-current"
+                onClick={() => onSelectWeek('current')}
+                className={`relative flex min-h-[46px] flex-col items-center justify-center px-2 py-1 text-center transition-colors ${
+                  activeWeek === 'current'
+                    ? 'text-[#191E1A]'
+                    : 'text-[#555E56] hover:text-[#191E1A]'
                 }`}
-              />
-              <span className="min-w-0 truncate text-[11px] font-extrabold leading-tight">
-                Esta semana
-              </span>
-              {currentRangeLabel && (
-                <span
-                  data-testid={
-                    activeWeek === 'current' ? 'header-week-range' : undefined
-                  }
-                  className={`shrink-0 whitespace-nowrap text-[10px] font-semibold leading-tight ${
-                    activeWeek === 'current'
-                      ? 'text-[#2F6F4E]'
-                      : 'text-[#8A948E]'
-                  }`}
-                >
-                  {currentRangeLabel}
+              >
+                <span className="text-[12px] font-bold leading-tight">
+                  Esta semana
                 </span>
-              )}
-            </button>
+                {currentRangeLabel && (
+                  <span
+                    data-testid={
+                      activeWeek === 'current' ? 'header-week-range' : undefined
+                    }
+                    className={`tabular-nums mt-0.5 text-[11px] font-medium leading-tight ${
+                      activeWeek === 'current'
+                        ? 'text-[#26593E]'
+                        : 'text-[#707870]'
+                    }`}
+                  >
+                    {currentRangeLabel}
+                  </span>
+                )}
+                {activeWeek === 'current' && (
+                  <span className="absolute inset-x-4 bottom-0 h-[2px] rounded-full bg-[#26593E]" />
+                )}
+              </button>
 
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeWeek === 'next'}
-              data-testid="week-switch-next"
-              onClick={() => onSelectWeek('next')}
-              className={`flex min-w-0 items-center justify-center gap-1.5 rounded-lg px-2 py-1.5 text-center transition-all ${
-                activeWeek === 'next'
-                  ? 'bg-white text-[#1C2420] shadow-[0_1px_4px_rgba(28,36,32,0.08)]'
-                  : 'text-[#5C6862] hover:text-[#1C2420]'
-              }`}
-            >
-              <span
-                className={`h-1.5 w-1.5 shrink-0 rounded-full ${
-                  activeWeek === 'next' ? 'bg-[#D96B43]' : 'bg-transparent'
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeWeek === 'next'}
+                data-testid="week-switch-next"
+                onClick={() => onSelectWeek('next')}
+                className={`relative flex min-h-[46px] flex-col items-center justify-center px-2 py-1 text-center transition-colors ${
+                  activeWeek === 'next'
+                    ? 'text-[#191E1A]'
+                    : 'text-[#555E56] hover:text-[#191E1A]'
                 }`}
-              />
-              <span className="min-w-0 truncate text-[11px] font-extrabold leading-tight">
-                Próx. semana
-              </span>
-              {nextRangeLabel && (
-                <span
-                  data-testid={
-                    activeWeek === 'next' ? 'header-week-range' : undefined
-                  }
-                  className={`shrink-0 whitespace-nowrap text-[10px] font-semibold leading-tight ${
-                    activeWeek === 'next' ? 'text-[#B84C27]' : 'text-[#8A948E]'
-                  }`}
-                >
-                  {nextRangeLabel}
+              >
+                <span className="text-[12px] font-bold leading-tight">
+                  Próx. semana
                 </span>
-              )}
-            </button>
-          </div>
+                {nextRangeLabel && (
+                  <span
+                    data-testid={
+                      activeWeek === 'next' ? 'header-week-range' : undefined
+                    }
+                    className={`tabular-nums mt-0.5 text-[11px] font-medium leading-tight ${
+                      activeWeek === 'next'
+                        ? 'text-[#B84323]'
+                        : 'text-[#707870]'
+                    }`}
+                  >
+                    {nextRangeLabel}
+                  </span>
+                )}
+                {activeWeek === 'next' && (
+                  <span className="absolute inset-x-4 bottom-0 h-[2px] rounded-full bg-[#B84323]" />
+                )}
+              </button>
+            </div>
+          )}
         </div>
       </header>
 
@@ -229,7 +216,7 @@ export function HouseholdBar({
           aria-label="Configuração do Agregado Familiar e Alergénios"
           data-testid="household-bottom-sheet"
           onClick={() => setSheetOpen(false)}
-          className="fixed inset-0 z-50 flex items-end justify-center bg-[#1C2420]/45 backdrop-blur-[2px] transition-opacity"
+          className="fixed inset-0 z-50 flex items-end justify-center bg-[#191E1A]/45 backdrop-blur-[2px]"
         >
           <div
             onClick={(e) => e.stopPropagation()}
@@ -237,7 +224,7 @@ export function HouseholdBar({
               transform: dragY > 0 ? `translateY(${dragY}px)` : undefined,
               transition: dragY === 0 ? 'transform 180ms ease-out' : undefined,
             }}
-            className="w-full max-w-md rounded-t-3xl bg-white px-5 pt-3 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-[0_-8px_32px_rgba(28,36,32,0.16)]"
+            className="max-h-[88dvh] w-full max-w-md overflow-y-auto rounded-t-[24px] bg-[#FCFBF8] px-4 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-[0_-8px_32px_rgba(25,30,26,0.18)]"
           >
             {/* Drag Handle */}
             <div
@@ -245,170 +232,160 @@ export function HouseholdBar({
               onPointerMove={handleSheetPointerMove}
               onPointerUp={handleSheetPointerUp}
               onPointerCancel={handleSheetPointerUp}
-              className="mx-auto mb-3 flex w-full cursor-grab justify-center py-1 touch-none"
+              className="mx-auto mb-2 flex w-full cursor-grab justify-center py-1 touch-none"
             >
-              <span className="h-1 w-10 rounded-full bg-[#D6CFC2]" />
+              <span className="h-1 w-10 rounded-full bg-[#CEC5B4]" />
             </div>
 
             {/* Sheet Header */}
-            <div className="mb-5 flex items-start justify-between gap-3">
+            <div className="flex items-start justify-between gap-2 pb-4">
               <div>
-                <span
+                <p
                   data-testid="household-sheet-week-badge"
-                  className={`mb-1 inline-flex items-center rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider ${
-                    activeWeek === 'next'
-                      ? 'bg-[#FDF0EB] text-[#B84C27]'
-                      : 'bg-[#E8F2EC] text-[#2F6F4E]'
+                  className={`text-[11px] font-bold uppercase tracking-[0.1em] ${
+                    activeWeek === 'next' ? 'text-[#B84323]' : 'text-[#26593E]'
                   }`}
                 >
                   {activeWeekTitle} · {activeRangeLabel}
-                </span>
-                <h2 className="text-base font-extrabold tracking-tight text-[#1C2420]">
-                  Agregado &amp; Alergénios
-                </h2>
-                <p className="mt-0.5 text-xs text-[#5C6862]">
-                  Ajusta doses, adaptações por idade e exclusões desta semana
                 </p>
+                <h2 className="font-display mt-0.5 text-[22px] font-semibold leading-tight text-[#191E1A]">
+                  Agregado e Alergénios
+                </h2>
               </div>
+
               <button
                 type="button"
                 data-testid="close-household-sheet-btn"
                 onClick={() => setSheetOpen(false)}
                 aria-label="Fechar painel do agregado"
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#F2EFE9] text-[#5C6862] hover:bg-[#E7E2D8] hover:text-[#1C2420]"
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[#555E56] transition-colors hover:bg-[#EFEAE0] hover:text-[#191E1A]"
               >
-                <X className="h-4 w-4" />
+                <X className="h-5 w-5" />
               </button>
             </div>
 
-            <div className="space-y-5">
-              {/* Adults Stepper */}
-              <div className="flex items-center justify-between rounded-2xl bg-[#FAF8F5] p-3.5">
-                <div className="flex items-center gap-2.5">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#E8F2EC] text-[#2F6F4E]">
-                    <Users className="h-4 w-4" />
-                  </span>
-                  <div>
-                    <p className="text-sm font-bold text-[#1C2420]">Adultos</p>
-                    <p className="text-[11px] text-[#5C6862]">
-                      Porções de adulto na ementa e compras
-                    </p>
-                  </div>
-                </div>
+            {/* Adults Row (flattened, hairline bounded) */}
+            <div className="flex items-center justify-between border-t border-[#E3DDD1] py-4">
+              <span className="text-[15px] font-semibold text-[#191E1A]">
+                Adultos
+              </span>
 
-                <div className="inline-flex items-center gap-1 rounded-full bg-white p-1 shadow-[0_1px_4px_rgba(0,0,0,0.06)]">
-                  <button
-                    type="button"
-                    onClick={() => onSetAdults(household.adults - 1)}
-                    disabled={household.adults <= 1}
-                    aria-label="Diminuir adultos"
-                    className="flex h-8 w-8 items-center justify-center rounded-full text-[#1C2420] transition-colors hover:bg-[#F2EFE9] disabled:opacity-30"
-                  >
-                    <Minus className="h-3.5 w-3.5" />
-                  </button>
-                  <span
-                    data-testid="adults-count"
-                    className="tabular-nums w-6 text-center text-sm font-extrabold text-[#1C2420]"
-                  >
-                    {household.adults}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => onSetAdults(household.adults + 1)}
-                    disabled={household.adults >= 4}
-                    aria-label="Aumentar adultos"
-                    className="flex h-8 w-8 items-center justify-center rounded-full text-[#1C2420] transition-colors hover:bg-[#F2EFE9] disabled:opacity-30"
-                  >
-                    <Plus className="h-3.5 w-3.5" />
-                  </button>
-                </div>
+              <div className="flex items-center gap-1">
+                <button
+                  type="button"
+                  onClick={() => onSetAdults(household.adults - 1)}
+                  disabled={household.adults <= 1}
+                  aria-label="Diminuir adultos"
+                  className="flex h-11 w-11 items-center justify-center rounded-full border border-[#E3DDD1] bg-[#F7F4EE] text-[#191E1A] transition-colors hover:bg-[#EFEAE0] disabled:opacity-30"
+                >
+                  <Minus className="h-4 w-4" />
+                </button>
+                <span
+                  data-testid="adults-count"
+                  className="tabular-nums w-9 text-center text-base font-bold text-[#191E1A]"
+                >
+                  {household.adults}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => onSetAdults(household.adults + 1)}
+                  disabled={household.adults >= 4}
+                  aria-label="Aumentar adultos"
+                  className="flex h-11 w-11 items-center justify-center rounded-full border border-[#E3DDD1] bg-[#F7F4EE] text-[#191E1A] transition-colors hover:bg-[#EFEAE0] disabled:opacity-30"
+                >
+                  <Plus className="h-4 w-4" />
+                </button>
+              </div>
+            </div>
+
+            {/* Child Age Brackets — Single 5-up row at 360px & 390px */}
+            <div className="border-t border-[#E3DDD1] py-4">
+              <p className="mb-2.5 text-[11px] font-bold uppercase tracking-[0.1em] text-[#555E56]">
+                Idades das Crianças
+              </p>
+              <div
+                className="grid grid-cols-5 gap-1.5"
+                role="group"
+                aria-label="Faixas etárias das crianças"
+              >
+                {BRACKET_KEYS.map((key) => {
+                  const active = household.activeBrackets.includes(key);
+                  return (
+                    <button
+                      key={key}
+                      type="button"
+                      data-testid={`bracket-pill-${key}`}
+                      aria-pressed={active}
+                      onClick={() => onToggleBracket(key)}
+                      className={`flex min-h-[44px] items-center justify-center rounded-xl px-1 text-xs font-bold transition-colors ${
+                        active
+                          ? 'bg-[#26593E] text-white'
+                          : 'border border-[#E3DDD1] bg-[#F7F4EE] text-[#555E56] hover:bg-[#EFEAE0]'
+                      }`}
+                    >
+                      {BRACKET_META[key].shortLabel}
+                    </button>
+                  );
+                })}
               </div>
 
-              {/* Child Age Brackets */}
-              <div>
-                <p className="mb-2 text-xs font-bold uppercase tracking-wider text-[#5C6862]">
-                  Faixas Etárias das Crianças
-                </p>
-                <div
-                  className="flex flex-wrap gap-2"
-                  role="group"
-                  aria-label="Faixas etárias das crianças"
-                >
-                  {BRACKET_KEYS.map((key) => {
-                    const active = household.activeBrackets.includes(key);
-                    return (
-                      <button
-                        key={key}
-                        type="button"
-                        data-testid={`bracket-pill-${key}`}
-                        aria-pressed={active}
-                        onClick={() => onToggleBracket(key)}
-                        className={`rounded-full px-3.5 py-2 text-xs font-bold transition-all ${
-                          active
-                            ? 'bg-[#2F6F4E] text-white shadow-[0_2px_8px_rgba(47,111,78,0.28)]'
-                            : 'bg-[#F2EFE9] text-[#5C6862] hover:bg-[#E7E2D8]'
-                        }`}
-                      >
-                        {BRACKET_META[key].shortLabel}
-                      </button>
-                    );
-                  })}
+              {orderedActiveBrackets.length > 0 && (
+                <div className="mt-3 space-y-1.5 border-l-2 border-[#26593E]/45 pl-3">
+                  {orderedActiveBrackets.map((key) => (
+                    <p
+                      key={key}
+                      className="text-xs leading-snug text-[#555E56]"
+                    >
+                      <strong className="font-semibold text-[#191E1A]">
+                        {BRACKET_META[key].label}:
+                      </strong>{' '}
+                      {BRACKET_META[key].summary}
+                    </p>
+                  ))}
                 </div>
-                {orderedActiveBrackets.length > 0 && (
-                  <div className="mt-2.5 space-y-1 rounded-xl bg-[#E8F2EC]/60 px-3 py-2">
-                    {orderedActiveBrackets.map((key) => (
-                      <p key={key} className="text-[11px] leading-snug text-[#355443]">
-                        <strong className="font-bold text-[#2F6F4E]">
-                          {BRACKET_META[key].label}:
-                        </strong>{' '}
-                        {BRACKET_META[key].summary}
-                      </p>
-                    ))}
-                  </div>
+              )}
+            </div>
+
+            {/* Allergen Exclusions */}
+            <div className="border-t border-[#E3DDD1] py-4">
+              <div className="mb-2.5 flex items-center justify-between">
+                <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#555E56]">
+                  Excluir Alergénios
+                </p>
+                {excludedCount > 0 && (
+                  <span className="tabular-nums text-xs font-bold text-[#B84323]">
+                    {excludedCount} {excludedCount === 1 ? 'ativo' : 'ativos'}
+                  </span>
                 )}
               </div>
-
-              {/* Allergen Exclusions */}
-              <div>
-                <div className="mb-2 flex items-center justify-between">
-                  <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#5C6862]">
-                    <ShieldAlert className="h-3.5 w-3.5 text-[#D96B43]" />
-                    Excluir Alergénios
-                  </p>
-                  {excludedCount > 0 && (
-                    <span className="rounded-full bg-[#FDF0EB] px-2 py-0.5 text-[11px] font-bold text-[#B84C27]">
-                      {excludedCount} {excludedCount === 1 ? 'ativo' : 'ativos'}
-                    </span>
-                  )}
-                </div>
-                <div className="flex flex-wrap gap-1.5">
-                  {ALLERGEN_KEYS.map((allergen) => {
-                    const excluded = household.excludedAllergens.includes(allergen);
-                    return (
-                      <button
-                        key={allergen}
-                        type="button"
-                        data-testid={`allergen-toggle-${allergen}`}
-                        aria-pressed={excluded}
-                        onClick={() => onToggleAllergen(allergen)}
-                        className={`rounded-full px-3 py-1.5 text-xs font-semibold transition-colors ${
-                          excluded
-                            ? 'bg-[#D96B43] text-white shadow-[0_2px_8px_rgba(217,107,67,0.25)]'
-                            : 'bg-[#F2EFE9] text-[#5C6862] hover:bg-[#E7E2D8]'
-                        }`}
-                      >
-                        {ALLERGEN_LABELS[allergen]}
-                      </button>
-                    );
-                  })}
-                </div>
+              <div className="flex flex-wrap gap-2">
+                {ALLERGEN_KEYS.map((allergen) => {
+                  const excluded =
+                    household.excludedAllergens.includes(allergen);
+                  return (
+                    <button
+                      key={allergen}
+                      type="button"
+                      data-testid={`allergen-toggle-${allergen}`}
+                      aria-pressed={excluded}
+                      onClick={() => onToggleAllergen(allergen)}
+                      className={`min-h-[44px] rounded-xl px-3.5 text-xs font-semibold transition-colors ${
+                        excluded
+                          ? 'bg-[#B84323] text-white'
+                          : 'border border-[#E3DDD1] bg-[#F7F4EE] text-[#191E1A] hover:bg-[#EFEAE0]'
+                      }`}
+                    >
+                      {ALLERGEN_LABELS[allergen]}
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
             <button
               type="button"
               onClick={() => setSheetOpen(false)}
-              className="mt-6 flex min-h-[46px] w-full items-center justify-center rounded-2xl bg-[#2F6F4E] text-sm font-bold text-white shadow-[0_2px_8px_rgba(47,111,78,0.22)] transition-colors hover:bg-[#25593E] active:scale-[0.99]"
+              className="mt-2 flex min-h-[48px] w-full items-center justify-center rounded-xl bg-[#26593E] text-sm font-bold text-white transition-colors hover:bg-[#1D4630] active:scale-[0.99]"
             >
               Concluir
             </button>

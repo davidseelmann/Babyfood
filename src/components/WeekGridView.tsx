@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import {
   Ban,
-  Cookie,
   Dices,
   Eraser,
   ListPlus,
@@ -9,10 +8,7 @@ import {
   MoreHorizontal,
   Plus,
   RefreshCw,
-  Sun,
-  Sunrise,
   Unlock,
-  UtensilsCrossed,
   X,
 } from 'lucide-react';
 import { DAY_LABELS } from '../lib/constants';
@@ -37,33 +33,11 @@ interface WeekGridViewProps {
 const SLOT_META: Array<{
   slot: MealSlotType;
   label: string;
-  icon: typeof Sunrise;
-  pillClass: string;
 }> = [
-  {
-    slot: 'breakfast',
-    label: 'Pequeno-almoço',
-    icon: Sunrise,
-    pillClass: 'bg-[#E8F2EC] text-[#2F6F4E]',
-  },
-  {
-    slot: 'lunch',
-    label: 'Almoço',
-    icon: Sun,
-    pillClass: 'bg-[#FEF5E6] text-[#9C5C00]',
-  },
-  {
-    slot: 'snack',
-    label: 'Lanche',
-    icon: Cookie,
-    pillClass: 'bg-[#FDF0EB] text-[#B84C27]',
-  },
-  {
-    slot: 'dinner',
-    label: 'Jantar',
-    icon: UtensilsCrossed,
-    pillClass: 'bg-[#F2EFE9] text-[#1C2420]',
-  },
+  { slot: 'breakfast', label: 'Pequeno-almoço' },
+  { slot: 'lunch', label: 'Almoço' },
+  { slot: 'snack', label: 'Lanche' },
+  { slot: 'dinner', label: 'Jantar' },
 ];
 
 const SWIPE_THRESHOLD_PX = 56;
@@ -83,8 +57,7 @@ interface SwipeableSlotRowProps {
   dayLabel: string;
   slot: MealSlotType;
   label: string;
-  icon: typeof Sunrise;
-  pillClass: string;
+  showSlotLabel: boolean;
   recipe: Recipe | undefined;
   isLocked: boolean;
   isBlocked: boolean;
@@ -101,8 +74,7 @@ function SwipeableSlotRow({
   dayLabel,
   slot,
   label,
-  icon: Icon,
-  pillClass,
+  showSlotLabel,
   recipe,
   isLocked,
   isBlocked,
@@ -150,20 +122,13 @@ function SwipeableSlotRow({
     return (
       <li
         data-testid={`empty-slot-${dayIdx}-${slot}`}
-        className="flex items-center gap-3 bg-[#FAF8F5]/65 px-4 py-3"
+        className="flex min-h-[64px] items-center justify-between gap-2 py-2.5"
       >
-        <span
-          title={label}
-          className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl opacity-75 ${pillClass}`}
-        >
-          <Icon className="h-4 w-4" />
-        </span>
-
         <div className="min-w-0 flex-1">
-          <span className="block text-[10px] font-bold uppercase tracking-wider text-[#8A948E]">
+          <span className="block text-[10px] font-bold uppercase tracking-[0.08em] text-[#707870]">
             {label}
           </span>
-          <span className="block text-xs text-[#8A948E]">
+          <span className="block text-sm text-[#707870]">
             Sem refeição planeada
           </span>
         </div>
@@ -175,7 +140,7 @@ function SwipeableSlotRow({
             onClick={onOpenPicker}
             disabled={isLocked}
             aria-label={`Escolher ${label} de ${dayLabel}`}
-            className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#F2EFE9] text-[#2F6F4E] transition-colors hover:bg-[#E8F2EC] disabled:opacity-35"
+            className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#E3DDD1] text-[#26593E] transition-colors hover:bg-[#EFEAE0] disabled:opacity-35"
           >
             <Plus className="h-4 w-4" />
           </button>
@@ -185,7 +150,7 @@ function SwipeableSlotRow({
             data-testid={`add-random-btn-${dayIdx}-${slot}`}
             onClick={onAddRandomSlot}
             disabled={isLocked}
-            className="inline-flex h-8 items-center gap-1 rounded-xl bg-[#2F6F4E] px-2.5 text-[11px] font-semibold text-white transition-colors hover:bg-[#25593E] disabled:opacity-35"
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[#26593E] px-3 text-xs font-semibold text-white transition-colors hover:bg-[#1D4630] disabled:opacity-35"
           >
             <Dices className="h-3.5 w-3.5" />
             Aleatório
@@ -194,6 +159,8 @@ function SwipeableSlotRow({
       </li>
     );
   }
+
+  const totalMinutes = recipe.prep_minutes + recipe.cook_minutes;
 
   return (
     <li
@@ -205,9 +172,8 @@ function SwipeableSlotRow({
       style={{ touchAction: 'pan-y' }}
       className="relative overflow-hidden select-none"
     >
-      {/* Subtle swipe-to-clear reveal background */}
       {Math.abs(dragX) > 10 && (
-        <div className="absolute inset-0 flex items-center justify-between bg-[#FDF0EB] px-4 text-[11px] font-bold text-[#B84C27]">
+        <div className="absolute inset-0 flex items-center justify-between bg-[#FAECE6] px-3 text-xs font-bold text-[#671E0B]">
           <span>Largue para limpar</span>
           <span>Largue para limpar</span>
         </div>
@@ -218,14 +184,14 @@ function SwipeableSlotRow({
           transform: dragX !== 0 ? `translateX(${dragX}px)` : undefined,
           transition: dragX === 0 ? 'transform 160ms ease-out' : undefined,
         }}
-        className="relative flex items-center gap-3 bg-white px-4 py-2.5"
+        className="relative flex items-center gap-2 bg-[#F7F4EE] py-2.5"
       >
         <button
           type="button"
           onClick={() => onOpenCook(recipe.id)}
-          className="flex min-w-0 flex-1 items-center gap-3 text-left"
+          className="flex min-h-[56px] min-w-0 flex-1 items-center gap-3 text-left"
         >
-          <div className="h-12 w-12 shrink-0 overflow-hidden rounded-xl bg-[#F2EFE9]">
+          <div className="h-14 w-14 shrink-0 overflow-hidden rounded-xl bg-[#EFEAE0] ring-1 ring-inset ring-[#E3DDD1]">
             <img
               src={resolveAssetUrl(recipe.image_url)}
               alt={recipe.title}
@@ -235,22 +201,27 @@ function SwipeableSlotRow({
           </div>
 
           <div className="min-w-0 flex-1">
-            <span className="block text-[10px] font-bold uppercase tracking-wider text-[#8A948E]">
-              {label}
-            </span>
+            {showSlotLabel && (
+              <span className="block text-[10px] font-bold uppercase tracking-[0.08em] text-[#707870]">
+                {label}
+              </span>
+            )}
             <span
               data-testid={`week-slot-title-${dayIdx}-${slot}`}
-              className={`mt-0.5 line-clamp-2 text-[13px] font-semibold leading-snug ${
-                isBlocked ? 'text-[#B84C27] line-through' : 'text-[#1C2420]'
+              className={`line-clamp-2 text-[15px] font-semibold leading-snug ${
+                isBlocked ? 'text-[#B84323] line-through' : 'text-[#191E1A]'
               }`}
             >
               {recipe.title}
             </span>
+            <span className="tabular-nums mt-0.5 block text-xs text-[#707870]">
+              {totalMinutes} min
+            </span>
           </div>
         </button>
 
-        {/* Clean 2-button action cluster: Quick-Swap + Overflow Menu */}
-        <div className="flex shrink-0 items-center gap-1.5">
+        {/* Clean bare icon actions inside 44x44px hit boxes */}
+        <div className="flex shrink-0 items-center">
           <button
             type="button"
             data-slot-action="true"
@@ -258,9 +229,9 @@ function SwipeableSlotRow({
             onClick={onReSimulateSlot}
             disabled={isLocked}
             aria-label={`Trocar ${label} de ${dayLabel}`}
-            className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#F2EFE9]/80 text-[#2F6F4E] transition-colors hover:bg-[#E8F2EC] disabled:opacity-35"
+            className="flex h-11 w-11 items-center justify-center rounded-xl text-[#26593E] transition-colors hover:bg-[#EFEAE0] active:bg-[#EFEAE0] disabled:opacity-30"
           >
-            <RefreshCw className="h-3.5 w-3.5" />
+            <RefreshCw className="h-4 w-4" />
           </button>
 
           <button
@@ -269,7 +240,7 @@ function SwipeableSlotRow({
             data-testid={`menu-btn-${dayIdx}-${slot}`}
             onClick={onOpenMenu}
             aria-label={`Opções para ${recipe.title}`}
-            className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#F2EFE9]/80 text-[#5C6862] transition-colors hover:bg-[#E7E2D8] hover:text-[#1C2420]"
+            className="flex h-11 w-11 items-center justify-center rounded-xl text-[#555E56] transition-colors hover:bg-[#EFEAE0] hover:text-[#191E1A] active:bg-[#EFEAE0]"
           >
             <MoreHorizontal className="h-4 w-4" />
           </button>
@@ -294,6 +265,7 @@ export function WeekGridView({
   onToggleBlocked,
 }: WeekGridViewProps) {
   const activeSlotMeta = SLOT_META.filter((s) => enabledSlots[s.slot]);
+  const showSlotLabel = activeSlotMeta.length > 1;
   const [menuTarget, setMenuTarget] = useState<ActiveMenuTarget | null>(null);
 
   useEffect(() => {
@@ -307,51 +279,44 @@ export function WeekGridView({
 
   return (
     <>
-      <div data-testid="week-grid-view" className="flex flex-col gap-3">
+      <div data-testid="week-grid-view" className="flex flex-col gap-6">
         {weekGrid.map((dayPlan, dayIdx) => {
           const dayLabel = DAY_LABELS[dayIdx] ?? `Dia ${dayIdx + 1}`;
           const isLocked = lockedIndices.includes(dayIdx);
 
           return (
-            <article
-              key={dayIdx}
-              data-testid={`week-day-card-${dayIdx}`}
-              className="overflow-hidden rounded-2xl bg-white shadow-[0_2px_10px_rgba(0,0,0,0.04)]"
-            >
-              {/* Compact Day Header — Lock Day locks all slots on this day */}
-              <div className="flex items-center justify-between bg-[#FAF8F5]/65 px-4 py-2.5">
-                <span className="text-xs font-extrabold uppercase tracking-wider text-[#1C2420]">
+            <section key={dayIdx} data-testid={`week-day-card-${dayIdx}`}>
+              {/* Open-canvas Day Ledger Header */}
+              <div className="flex items-center justify-between border-b border-[#E3DDD1] pb-1">
+                <h3 className="font-display text-[20px] font-semibold text-[#191E1A]">
                   {dayLabel}
-                </span>
+                </h3>
+
                 <button
                   type="button"
                   data-testid={`lock-day-btn-${dayIdx}`}
                   onClick={() => onToggleLock(dayIdx)}
                   aria-pressed={isLocked}
                   aria-label={isLocked ? `Desbloquear ${dayLabel}` : `Bloquear ${dayLabel}`}
-                  className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+                  className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-xl px-2.5 text-xs font-semibold transition-colors ${
                     isLocked
-                      ? 'bg-[#1C2420] text-white'
-                      : 'bg-[#F2EFE9] text-[#5C6862] hover:bg-[#E7E2D8]'
+                      ? 'bg-[#191E1A] text-white'
+                      : 'text-[#707870] hover:bg-[#EFEAE0] hover:text-[#191E1A]'
                   }`}
                 >
                   {isLocked ? (
                     <>
-                      <Lock className="h-3 w-3" />
-                      Bloqueado
+                      <Lock className="h-3.5 w-3.5" />
+                      <span>Bloqueado</span>
                     </>
                   ) : (
-                    <>
-                      <Unlock className="h-3 w-3" />
-                      Bloquear Dia
-                    </>
+                    <Unlock className="h-4 w-4" />
                   )}
                 </button>
               </div>
 
-              {/* Enabled Meal Slots */}
-              <ul className="divide-y divide-[#F2EFE9]/80">
-                {activeSlotMeta.map(({ slot, label, icon, pillClass }) => {
+              <ul className="divide-y divide-[#E3DDD1]/85">
+                {activeSlotMeta.map(({ slot, label }) => {
                   const recipeId = dayPlan[slot];
                   const recipe = recipeId ? recipeMap.get(recipeId) : undefined;
                   const isBlocked = recipe ? blockedIds.includes(recipe.id) : false;
@@ -363,8 +328,7 @@ export function WeekGridView({
                       dayLabel={dayLabel}
                       slot={slot}
                       label={label}
-                      icon={icon}
-                      pillClass={pillClass}
+                      showSlotLabel={showSlotLabel}
                       recipe={recipe}
                       isLocked={isLocked}
                       isBlocked={isBlocked}
@@ -389,12 +353,12 @@ export function WeekGridView({
                   );
                 })}
               </ul>
-            </article>
+            </section>
           );
         })}
       </div>
 
-      {/* Meal Slot Action Sheet */}
+      {/* Native Meal Slot Action Sheet */}
       {menuTarget && (
         <div
           role="dialog"
@@ -402,23 +366,25 @@ export function WeekGridView({
           aria-label={`Ações para ${menuTarget.recipe.title}`}
           data-testid="meal-action-sheet"
           onClick={() => setMenuTarget(null)}
-          className="fixed inset-0 z-50 flex items-end justify-center bg-[#1C2420]/45 backdrop-blur-[2px]"
+          className="fixed inset-0 z-50 flex items-end justify-center bg-[#191E1A]/45 backdrop-blur-[2px]"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-md rounded-t-3xl bg-white p-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-[0_-8px_32px_rgba(28,36,32,0.16)]"
+            className="w-full max-w-md rounded-t-[24px] bg-[#FCFBF8] px-4 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-[0_-8px_32px_rgba(25,30,26,0.18)]"
           >
-            <div className="mb-4 flex items-center gap-3">
+            <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-[#CEC5B4]" />
+
+            <div className="flex items-center gap-3 pb-4">
               <img
                 src={resolveAssetUrl(menuTarget.recipe.image_url)}
                 alt={menuTarget.recipe.title}
-                className="h-12 w-12 shrink-0 rounded-xl bg-[#F2EFE9] object-cover"
+                className="h-14 w-14 shrink-0 rounded-xl bg-[#EFEAE0] object-cover"
               />
               <div className="min-w-0 flex-1">
-                <p className="text-[11px] font-bold uppercase tracking-wider text-[#2F6F4E]">
+                <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#26593E]">
                   {menuTarget.dayLabel} · {menuTarget.slotLabel}
                 </p>
-                <h3 className="line-clamp-2 text-sm font-bold leading-snug text-[#1C2420]">
+                <h3 className="line-clamp-2 text-[15px] font-semibold leading-snug text-[#191E1A]">
                   {menuTarget.recipe.title}
                 </h3>
               </div>
@@ -426,13 +392,13 @@ export function WeekGridView({
                 type="button"
                 onClick={() => setMenuTarget(null)}
                 aria-label="Fechar ações"
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#F2EFE9] text-[#5C6862]"
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[#555E56] hover:bg-[#EFEAE0] hover:text-[#191E1A]"
               >
-                <X className="h-4 w-4" />
+                <X className="h-5 w-5" />
               </button>
             </div>
 
-            <div className="flex flex-col gap-2">
+            <div className="divide-y divide-[#E3DDD1] border-t border-[#E3DDD1]">
               <button
                 type="button"
                 data-testid={`choose-btn-${menuTarget.dayIdx}-${menuTarget.slot}`}
@@ -442,9 +408,9 @@ export function WeekGridView({
                   setMenuTarget(null);
                   onOpenPicker(dayIdx, slot);
                 }}
-                className="flex min-h-[48px] w-full items-center gap-3 rounded-2xl bg-[#FAF8F5] px-4 text-sm font-semibold text-[#1C2420] transition-colors hover:bg-[#F2EFE9] disabled:opacity-40"
+                className="flex min-h-[52px] w-full items-center gap-3 text-left text-[15px] font-semibold text-[#191E1A] transition-colors active:bg-[#EFEAE0] disabled:opacity-40"
               >
-                <ListPlus className="h-4 w-4 text-[#2F6F4E]" />
+                <ListPlus className="h-4 w-4 text-[#26593E]" />
                 <span>Escolher outra opção</span>
               </button>
 
@@ -456,9 +422,9 @@ export function WeekGridView({
                   setMenuTarget(null);
                   onToggleBlocked(recipe.id);
                 }}
-                className="flex min-h-[48px] w-full items-center gap-3 rounded-2xl bg-[#FAF8F5] px-4 text-sm font-semibold text-[#1C2420] transition-colors hover:bg-[#F2EFE9]"
+                className="flex min-h-[52px] w-full items-center gap-3 text-left text-[15px] font-semibold text-[#191E1A] transition-colors active:bg-[#EFEAE0]"
               >
-                <Ban className="h-4 w-4 text-[#B84C27]" />
+                <Ban className="h-4 w-4 text-[#B84323]" />
                 <span>
                   {menuTarget.isBlocked ? 'Desbloquear receita' : 'Bloquear receita'}
                 </span>
@@ -473,7 +439,7 @@ export function WeekGridView({
                   setMenuTarget(null);
                   onClearSlot(dayIdx, slot);
                 }}
-                className="flex min-h-[48px] w-full items-center gap-3 rounded-2xl bg-[#FDF0EB]/70 px-4 text-sm font-semibold text-[#B84C27] transition-colors hover:bg-[#FDF0EB] disabled:opacity-40"
+                className="flex min-h-[52px] w-full items-center gap-3 text-left text-[15px] font-semibold text-[#B84323] transition-colors active:bg-[#FAECE6] disabled:opacity-40"
               >
                 <Eraser className="h-4 w-4" />
                 <span>Limpar refeição</span>

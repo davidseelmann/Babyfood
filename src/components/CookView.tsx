@@ -2,15 +2,10 @@ import { useEffect, useState } from 'react';
 import {
   ArrowLeft,
   Check,
-  ChefHat,
-  Clock,
   Heart,
   PlayCircle,
   ShieldAlert,
-  Sprout,
   Sun,
-  Utensils,
-  Zap,
 } from 'lucide-react';
 import {
   APPLIANCE_META,
@@ -36,13 +31,10 @@ import type {
   WeekSlotKey,
 } from '../types/recipe';
 
-const DIFFICULTY_META: Record<
-  RecipeDifficulty,
-  { label: string; badgeClass: string }
-> = {
-  simples: { label: 'Simples', badgeClass: 'bg-white/20 text-white' },
-  media: { label: 'Média', badgeClass: 'bg-[#E8F2EC]/95 text-[#1F4E36]' },
-  elaborada: { label: 'Elaborada', badgeClass: 'bg-[#D96B43] text-white' },
+const DIFFICULTY_LABELS: Record<RecipeDifficulty, string> = {
+  simples: 'Simples',
+  media: 'Média',
+  elaborada: 'Elaborada',
 };
 
 interface CookViewProps {
@@ -92,34 +84,29 @@ export function CookView({
     untriedFoods.length > 0 &&
     (household.activeBrackets.includes('6_9m') ||
       household.activeBrackets.includes('9_12m'));
-  const difficultyMeta = recipe.difficulty
-    ? DIFFICULTY_META[recipe.difficulty]
-    : null;
   const weekRangeLabel = formatIsoWeekRangePt(activeWeekId);
+  const appliances = getRecipeAppliances(recipe);
 
   return (
-    <section className="mx-auto max-w-md pb-24">
-      {/* Compact meal switcher strip */}
-      <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto bg-white/80 px-4 py-2.5">
+    <section className="mx-auto max-w-md pb-36">
+      <span data-testid="cook-week-context" className="sr-only">
+        {activeWeek === 'next' ? 'Próx.' : 'Atual'} · {weekRangeLabel}
+      </span>
+
+      {/* Slim 44px Meal Switcher Strip */}
+      <div className="no-scrollbar flex items-center gap-1 overflow-x-auto border-b border-[#E3DDD1] bg-[#F7F4EE] px-4 py-1">
         <button
           type="button"
           onClick={onBackToPlan}
           aria-label="Voltar à Ementa"
-          className="inline-flex h-8 shrink-0 items-center gap-1 rounded-full bg-[#F2EFE9] px-3 text-xs font-semibold text-[#1C2420] transition-colors hover:bg-[#E7E2D8]"
+          className="inline-flex min-h-[44px] shrink-0 items-center gap-1 rounded-xl pr-2.5 text-xs font-semibold text-[#191E1A] transition-colors hover:bg-[#EFEAE0]"
         >
-          <ArrowLeft className="h-3.5 w-3.5" />
+          <ArrowLeft className="h-4 w-4" />
           Ementa
         </button>
-        <span
-          data-testid="cook-week-context"
-          className={`shrink-0 rounded-full px-2.5 py-1 text-[10px] font-bold whitespace-nowrap ${
-            activeWeek === 'next'
-              ? 'bg-[#FDF0EB] text-[#B84C27]'
-              : 'bg-[#E8F2EC] text-[#2F6F4E]'
-          }`}
-        >
-          {activeWeek === 'next' ? 'Próx.' : 'Atual'} · {weekRangeLabel}
-        </span>
+
+        <span className="h-4 w-px shrink-0 bg-[#E3DDD1]" aria-hidden="true" />
+
         {plannedRecipes.map((r, idx) => {
           const active = r.id === recipe.id;
           return (
@@ -127,10 +114,10 @@ export function CookView({
               key={`${idx}-${r.id}`}
               type="button"
               onClick={() => onSelectRecipe(r.id)}
-              className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold transition-colors ${
+              className={`min-h-[44px] min-w-[44px] shrink-0 rounded-xl px-2.5 text-xs font-semibold transition-colors ${
                 active
-                  ? 'bg-[#2F6F4E] text-white shadow-[0_2px_6px_rgba(47,111,78,0.22)]'
-                  : 'bg-[#F2EFE9]/70 text-[#5C6862] hover:bg-[#F2EFE9]'
+                  ? 'bg-[#26593E] text-white'
+                  : 'text-[#555E56] hover:bg-[#EFEAE0] hover:text-[#191E1A]'
               }`}
             >
               {DAY_LABELS[idx] ?? `D${idx + 1}`}
@@ -139,30 +126,56 @@ export function CookView({
         })}
       </div>
 
-      {/* Full-bleed meal photo header */}
-      <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F2EFE9]">
+      {/* Clean Dish Photo (zero overlaid text) */}
+      <div className="aspect-[16/10] w-full overflow-hidden border-b border-[#E3DDD1] bg-[#EFEAE0]">
         <img
           src={resolveAssetUrl(recipe.image_url)}
           alt={recipe.title}
           className="h-full w-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#1C2420]/82 via-transparent to-transparent" />
+      </div>
 
-        {/* Top Header Controls: Favorite + Screen Wake Lock */}
-        <div className="absolute inset-x-4 top-3 flex items-center justify-between gap-2">
+      {/* High-Contrast Title, Timing & Utility Row on Open Canvas */}
+      <div className="border-b border-[#E3DDD1] px-4 pt-3.5 pb-1.5">
+        <div className="mb-1 flex flex-wrap items-center gap-1.5 text-xs font-medium text-[#555E56]">
+          <span className="tabular-nums font-semibold text-[#191E1A]">
+            {recipe.prep_minutes + recipe.cook_minutes} min
+          </span>
+          <span>·</span>
+          <span className="tabular-nums">
+            Prep {recipe.prep_minutes}m / Coz. {recipe.cook_minutes}m
+          </span>
+          {recipe.difficulty && (
+            <>
+              <span>·</span>
+              <span
+                data-testid="cook-difficulty-badge"
+                className="font-semibold text-[#26593E]"
+              >
+                {DIFFICULTY_LABELS[recipe.difficulty]}
+              </span>
+            </>
+          )}
+        </div>
+
+        <h2 className="font-display text-[23px] font-semibold leading-tight text-[#191E1A]">
+          {recipe.title}
+        </h2>
+
+        <div className="mt-2 flex items-center justify-between gap-2">
           <button
             type="button"
             data-testid="cook-favorite-btn"
             onClick={() => onToggleFavorite(recipe.id)}
             aria-pressed={isFavorite}
             aria-label={isFavorite ? 'Remover dos favoritos' : 'Adicionar aos favoritos'}
-            className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-full px-3 text-xs font-semibold backdrop-blur-md transition-colors ${
+            className={`-ml-2 inline-flex min-h-[44px] items-center gap-1.5 rounded-xl px-3 text-xs font-semibold transition-colors ${
               isFavorite
-                ? 'bg-[#D96B43] text-white'
-                : 'bg-white/90 text-[#1C2420]'
+                ? 'bg-[#FAECE6] text-[#B84323]'
+                : 'text-[#191E1A] hover:bg-[#EFEAE0]'
             }`}
           >
-            <Heart className="h-3.5 w-3.5" fill={isFavorite ? 'currentColor' : 'none'} />
+            <Heart className="h-4 w-4" fill={isFavorite ? 'currentColor' : 'none'} />
             Favorito
           </button>
 
@@ -172,112 +185,30 @@ export function CookView({
             onClick={wakeLock.toggle}
             disabled={!wakeLock.isSupported}
             aria-pressed={wakeLock.isActive}
-            className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-full px-3 text-xs font-semibold backdrop-blur-md transition-colors ${
+            className={`-mr-2 inline-flex min-h-[44px] items-center gap-1.5 rounded-xl px-3 text-xs font-semibold transition-colors ${
               wakeLock.isActive
-                ? 'bg-[#2F6F4E] text-white'
-                : 'bg-white/90 text-[#1C2420]'
-            } disabled:opacity-75`}
+                ? 'bg-[#E6EFE9] text-[#26593E]'
+                : 'text-[#191E1A] hover:bg-[#EFEAE0]'
+            } disabled:opacity-60`}
           >
-            <Sun className="h-3.5 w-3.5" />
-            {wakeLock.isActive ? 'Ecrã Ligado' : 'Manter Ecrã Ligado'}
+            <Sun className="h-4 w-4" />
+            {wakeLock.isActive ? 'Ecrã ligado' : 'Manter ecrã ligado'}
           </button>
-        </div>
-
-        <div className="absolute inset-x-0 bottom-0 p-4 text-white">
-          <div className="mb-1.5 flex flex-wrap items-center gap-1.5 text-xs font-semibold text-white/90">
-            <span className="inline-flex items-center gap-1">
-              <Clock className="h-3.5 w-3.5" />
-              {recipe.prep_minutes + recipe.cook_minutes} min
-            </span>
-            <span>•</span>
-            <span>
-              Prep. {recipe.prep_minutes}m / Cozedura {recipe.cook_minutes}m
-            </span>
-            {difficultyMeta && (
-              <span
-                data-testid="cook-difficulty-badge"
-                className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold backdrop-blur-xs ${difficultyMeta.badgeClass}`}
-              >
-                <ChefHat className="h-2.5 w-2.5" />
-                {difficultyMeta.label}
-              </span>
-            )}
-          </div>
-          <h2 className="text-xl font-extrabold leading-tight">{recipe.title}</h2>
         </div>
       </div>
 
-      <div className="flex flex-col gap-3 px-4 pt-4">
-        {/* Hands-Free Cook Mode CTA */}
-        <button
-          type="button"
-          data-testid="hands-free-launch-btn"
-          onClick={() => setHandsFreeOpen(true)}
-          className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl bg-[#1C2420] px-4 text-sm font-bold text-white shadow-[0_2px_10px_rgba(28,36,32,0.12)] transition-colors hover:bg-[#2C3731] active:scale-[0.99]"
-        >
-          <PlayCircle className="h-4 w-4 text-[#90CFA9]" />
-          Modo Mãos Livres (Temporizadores &amp; Voz)
-        </button>
-
-        {/* Chef Tip & Storage Card */}
-        {recipe.chef_tip && (
-          <div
-            data-testid="cook-chef-tip"
-            className="rounded-2xl bg-[#FAF4EB] p-3.5 text-xs leading-relaxed text-[#5C462A]"
-          >
-            <p className="mb-1 flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#9C5C00]">
-              <ChefHat className="h-3.5 w-3.5" />
-              Dica de Chef &amp; Conservação
-            </p>
-            <p>{recipe.chef_tip}</p>
-          </div>
-        )}
-
-        {/* Ninja Foodi Power / Crispi Pro XL Prep Card */}
-        {getRecipeAppliances(recipe).length > 0 && (
-          <div
-            data-testid="cook-appliance-tips"
-            className="space-y-2 rounded-2xl bg-[#E8F2EC]/65 p-4"
-          >
-            <div className="flex flex-wrap items-center gap-1.5">
-              <span className="inline-flex items-center gap-1 text-xs font-extrabold text-[#2F6F4E]">
-                <Zap className="h-3.5 w-3.5" />
-                Preparação Ninja:
-              </span>
-              {getRecipeAppliances(recipe).map((appId) => (
-                <span
-                  key={appId}
-                  className="rounded-full bg-white px-2.5 py-0.5 text-[11px] font-bold text-[#1C2420]"
-                >
-                  {APPLIANCE_META[appId].label}
-                </span>
-              ))}
-            </div>
-            <div className="space-y-1.5">
-              {getRecipeAppliances(recipe).map((appId) => (
-                <p key={appId} className="text-xs leading-relaxed text-[#425048]">
-                  <span className="font-bold text-[#1C2420]">
-                    {APPLIANCE_META[appId].shortLabel}:{' '}
-                  </span>
-                  {getAppliancePrepTip(recipe, appId)}
-                </p>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* New First Foods Pill & One-Tap Mark Meal Tried */}
+      {/* Kitchen-First Content Flow: New Foods -> Baby Cuts -> Ingredients -> Steps -> Notes */}
+      <div className="flex flex-col gap-6 px-4 pt-4">
         {showBabyNewFoods && (
           <div
             data-testid="cook-new-foods-banner"
-            className="flex items-center justify-between gap-3 rounded-2xl bg-[#FEF5E6] p-4"
+            className="flex items-center justify-between gap-3 border-l-[3px] border-[#26593E] bg-[#E6EFE9]/60 py-2.5 pr-3 pl-3.5"
           >
             <div className="min-w-0">
-              <p className="flex items-center gap-1 text-xs font-bold text-[#9C5C00]">
-                <Sprout className="h-3.5 w-3.5 shrink-0" />
-                Novos alimentos nesta refeição:
+              <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#26593E]">
+                Novos alimentos para provar
               </p>
-              <p className="mt-0.5 line-clamp-2 text-xs text-[#6F4300]">
+              <p className="mt-0.5 line-clamp-2 text-xs font-medium text-[#191E1A]">
                 {untriedFoods.map((f) => f.name).join(', ')}
               </p>
             </div>
@@ -285,32 +216,30 @@ export function CookView({
               type="button"
               data-testid="mark-meal-foods-tried-btn"
               onClick={() => onMarkMealFoodsTried(recipe)}
-              className="shrink-0 rounded-xl bg-[#2F6F4E] px-3 py-2 text-xs font-bold text-white transition-colors hover:bg-[#25593E]"
+              className="min-h-[44px] shrink-0 rounded-xl bg-[#26593E] px-3.5 text-xs font-bold text-white transition-colors hover:bg-[#1D4630]"
             >
-              Marcar Provados
+              Marcar provados
             </button>
           </div>
         )}
 
-        {/* Dynamic Child Prep Card with SVG Cut-Shape Diagrams */}
         <ChildPrepCard
           activeBrackets={household.activeBrackets}
           adaptations={recipe.age_adaptations}
         />
 
-        {/* Scaled Ingredients */}
-        <div className="rounded-2xl bg-white py-4 shadow-[0_2px_10px_rgba(0,0,0,0.04)]">
-          <div className="mb-2 flex items-center justify-between px-4">
-            <h3 className="flex items-center gap-1.5 text-sm font-bold text-[#1C2420]">
-              <Utensils className="h-4 w-4 text-[#2F6F4E]" />
-              Ingredientes Ajustados
+        {/* Scaled Ingredients Ledger */}
+        <div>
+          <div className="flex items-baseline justify-between border-b border-[#E3DDD1] pb-1.5">
+            <h3 className="font-display text-[19px] font-semibold text-[#191E1A]">
+              Ingredientes
             </h3>
-            <span className="tabular-nums rounded-full bg-[#F2EFE9] px-2.5 py-0.5 text-[11px] font-semibold text-[#5C6862]">
+            <span className="tabular-nums text-xs font-medium text-[#707870]">
               {scaleFactor.toFixed(2)}× receita
             </span>
           </div>
 
-          <ul className="divide-y divide-[#F2EFE9]">
+          <ul className="divide-y divide-[#E3DDD1]/85">
             {recipe.ingredients.map((ing) => {
               const checked = Boolean(prepChecked[ing.canonical_id]);
               const scaledQty = roundMetricQuantity(
@@ -326,33 +255,31 @@ export function CookView({
                     type="button"
                     onClick={() => onTogglePrepIngredient(ing.canonical_id)}
                     aria-pressed={checked}
-                    className={`flex min-h-[48px] w-full items-center justify-between gap-3 px-4 py-2.5 text-left transition-all hover:bg-[#FAF8F5] ${
-                      checked ? 'opacity-55' : ''
+                    className={`flex min-h-[52px] w-full items-center justify-between gap-3 py-2.5 text-left transition-opacity active:bg-[#EFEAE0]/50 ${
+                      checked ? 'opacity-50' : ''
                     }`}
                   >
                     <div className="flex min-w-0 items-center gap-3">
                       <span
-                        className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-md transition-colors ${
+                        className={`flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-md border transition-colors ${
                           checked
-                            ? 'bg-[#2F6F4E] text-white'
-                            : 'bg-[#F2EFE9] ring-1 ring-[#D6CFC2]'
+                            ? 'border-[#26593E] bg-[#26593E] text-white'
+                            : 'border-[#CEC5B4] bg-[#FCFBF8]'
                         }`}
                       >
-                        {checked && <Check className="h-3 w-3" strokeWidth={3} />}
+                        {checked && <Check className="h-3.5 w-3.5" strokeWidth={3} />}
                       </span>
                       <span
-                        className={`text-sm font-medium leading-snug ${
-                          checked ? 'text-[#8A948E] line-through' : 'text-[#1C2420]'
+                        className={`text-[15px] font-medium leading-snug ${
+                          checked ? 'text-[#707870] line-through' : 'text-[#191E1A]'
                         }`}
                       >
                         {ing.name}
                       </span>
                     </div>
                     <span
-                      className={`tabular-nums shrink-0 rounded-full px-2.5 py-0.5 text-xs font-bold ${
-                        checked
-                          ? 'bg-[#F2EFE9] text-[#8A948E] line-through'
-                          : 'bg-[#E8F2EC] text-[#2F6F4E]'
+                      className={`tabular-nums shrink-0 text-[14px] font-bold ${
+                        checked ? 'text-[#707870] line-through' : 'text-[#26593E]'
                       }`}
                     >
                       {formatQuantity(scaledQty, ing.unit)}
@@ -364,89 +291,144 @@ export function CookView({
           </ul>
         </div>
 
-        {/* Cooking Steps with High-Contrast Seasoning Split Banner */}
-        <div className="flex flex-col gap-3 pt-1">
-          <div className="flex items-center justify-between">
-            <h3 className="text-sm font-bold text-[#1C2420]">Passo a Passo</h3>
-            <span className="tabular-nums rounded-full bg-[#F2EFE9] px-2.5 py-0.5 text-[11px] font-semibold text-[#5C6862]">
+        {/* Open-Canvas Preparation Steps */}
+        <div>
+          <div className="flex items-baseline justify-between border-b border-[#E3DDD1] pb-1.5">
+            <h3 className="font-display text-[19px] font-semibold text-[#191E1A]">
+              Preparação
+            </h3>
+            <span className="tabular-nums text-xs font-medium text-[#707870]">
               {recipe.steps.length} passos
             </span>
           </div>
 
-          {recipe.steps.map((step) => {
-            const done = Boolean(stepsChecked[step.order]);
-            const displayText = formatStepText(step);
+          <div className="divide-y divide-[#E3DDD1]/85">
+            {recipe.steps.map((step) => {
+              const done = Boolean(stepsChecked[step.order]);
+              const displayText = formatStepText(step);
 
-            if (step.is_seasoning_split_point) {
+              if (step.is_seasoning_split_point) {
+                return (
+                  <button
+                    key={step.order}
+                    type="button"
+                    data-testid="seasoning-split-banner"
+                    onClick={() => onToggleCookStep(step.order)}
+                    aria-pressed={done}
+                    className={`my-2 w-full border-l-[3px] border-[#B84323] bg-[#FAECE6] px-3.5 py-3.5 text-left transition-opacity ${
+                      done ? 'opacity-55' : ''
+                    }`}
+                  >
+                    <div className="mb-1.5 flex items-center gap-2">
+                      <span className="font-display tabular-nums text-base font-semibold text-[#B84323]">
+                        {String(step.order).padStart(2, '0')}
+                      </span>
+                      <span className="inline-flex items-center gap-1 text-[11px] font-extrabold uppercase tracking-[0.08em] text-[#B84323]">
+                        <ShieldAlert className="h-3.5 w-3.5" />
+                        Ponto de Separação do Sal
+                      </span>
+                    </div>
+                    <p
+                      className={`text-[15px] font-semibold leading-relaxed text-[#671E0B] ${
+                        done ? 'line-through' : ''
+                      }`}
+                    >
+                      {displayText}
+                    </p>
+                  </button>
+                );
+              }
+
               return (
                 <button
                   key={step.order}
                   type="button"
-                  data-testid="seasoning-split-banner"
+                  data-testid={`cook-step-${step.order}`}
                   onClick={() => onToggleCookStep(step.order)}
                   aria-pressed={done}
-                  className={`w-full rounded-2xl p-4 text-left transition-all ${
-                    done
-                      ? 'bg-[#FDF0EB]/65 opacity-60 shadow-[0_2px_10px_rgba(0,0,0,0.03)]'
-                      : 'bg-[#FDF0EB] shadow-[0_2px_12px_rgba(217,107,67,0.14)]'
+                  className={`flex min-h-[56px] w-full items-start gap-3 py-3.5 text-left transition-opacity active:bg-[#EFEAE0]/50 ${
+                    done ? 'opacity-50' : ''
                   }`}
                 >
-                  <div className="mb-2 flex items-center gap-2">
-                    <span
-                      className={`inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-extrabold text-white transition-colors ${
-                        done ? 'bg-[#2F6F4E]' : 'bg-[#D96B43]'
-                      }`}
-                    >
-                      {done ? <Check className="h-3.5 w-3.5" strokeWidth={3} /> : step.order}
-                    </span>
-                    <span className="inline-flex items-center gap-1 rounded-full bg-[#D96B43] px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wide text-white">
-                      <ShieldAlert className="h-3 w-3" />
-                      Ponto de Separação do Sal
-                    </span>
-                  </div>
+                  <span
+                    className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-sm font-semibold transition-colors ${
+                      done
+                        ? 'bg-[#26593E] text-white'
+                        : 'font-display tabular-nums text-[#26593E]'
+                    }`}
+                  >
+                    {done ? (
+                      <Check className="h-4 w-4" strokeWidth={3} />
+                    ) : (
+                      String(step.order).padStart(2, '0')
+                    )}
+                  </span>
                   <p
-                    className={`text-sm font-semibold leading-relaxed text-[#7A2A10] ${
-                      done ? 'line-through' : ''
+                    className={`text-[15px] leading-relaxed ${
+                      done ? 'text-[#707870] line-through' : 'text-[#191E1A]'
                     }`}
                   >
                     {displayText}
                   </p>
                 </button>
               );
-            }
+            })}
+          </div>
+        </div>
 
-            return (
-              <button
-                key={step.order}
-                type="button"
-                data-testid={`cook-step-${step.order}`}
-                onClick={() => onToggleCookStep(step.order)}
-                aria-pressed={done}
-                className={`w-full rounded-2xl bg-white p-4 text-left shadow-[0_2px_10px_rgba(0,0,0,0.04)] transition-all ${
-                  done ? 'opacity-55' : ''
-                }`}
+        {/* Quiet Editorial Notes below steps (Chef Tip & Appliances) */}
+        {(recipe.chef_tip || appliances.length > 0) && (
+          <div className="space-y-4 border-t border-[#E3DDD1] pt-4">
+            {recipe.chef_tip && (
+              <div
+                data-testid="cook-chef-tip"
+                className="border-l-2 border-[#CEC5B4] pl-3.5"
               >
-                <div className="flex items-start gap-3">
-                  <span
-                    className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold transition-colors ${
-                      done
-                        ? 'bg-[#2F6F4E] text-white'
-                        : 'bg-[#F2EFE9] text-[#1C2420]'
-                    }`}
-                  >
-                    {done ? <Check className="h-3.5 w-3.5" strokeWidth={3} /> : step.order}
-                  </span>
-                  <p
-                    className={`text-sm leading-relaxed ${
-                      done ? 'text-[#5C6862] line-through' : 'text-[#1C2420]'
-                    }`}
-                  >
-                    {displayText}
-                  </p>
+                <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#555E56]">
+                  Dica de Chef &amp; Conservação
+                </p>
+                <p className="mt-1 text-xs leading-relaxed text-[#555E56]">
+                  {recipe.chef_tip}
+                </p>
+              </div>
+            )}
+
+            {appliances.length > 0 && (
+              <div
+                data-testid="cook-appliance-tips"
+                className="border-l-2 border-[#26593E]/45 pl-3.5"
+              >
+                <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#26593E]">
+                  Preparação Ninja ({appliances.map((id) => APPLIANCE_META[id].shortLabel).join(' · ')})
+                </p>
+                <div className="mt-1 space-y-1.5">
+                  {appliances.map((appId) => (
+                    <p key={appId} className="text-xs leading-relaxed text-[#555E56]">
+                      <strong className="font-semibold text-[#191E1A]">
+                        {APPLIANCE_META[appId].shortLabel}:{' '}
+                      </strong>
+                      {getAppliancePrepTip(recipe, appId)}
+                    </p>
+                  ))}
                 </div>
-              </button>
-            );
-          })}
+              </div>
+            )}
+          </div>
+        )}
+      </div>
+
+      {/* Docked Thumb-Zone Hands-Free CTA */}
+      <div className="fixed inset-x-0 bottom-[calc(57px+env(safe-area-inset-bottom))] z-30 border-t border-[#E3DDD1] bg-[#F7F4EE]/95 backdrop-blur-md">
+        <div className="mx-auto max-w-md px-4 py-2">
+          <button
+            type="button"
+            data-testid="hands-free-launch-btn"
+            onClick={() => setHandsFreeOpen(true)}
+            className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[#191E1A] px-4 text-sm font-bold text-white transition-colors hover:bg-[#2B332D] active:scale-[0.99]"
+          >
+            <PlayCircle className="h-4 w-4 text-[#9AC9AE]" />
+            <span>Modo Mãos Livres</span>
+          </button>
         </div>
       </div>
 

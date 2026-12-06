@@ -1,4 +1,4 @@
-import { Ban, Clock, Lock, Plus, RefreshCw, ShieldAlert, Sprout, Unlock } from 'lucide-react';
+import { Ban, Lock, Plus, RefreshCw, ShieldAlert, Unlock } from 'lucide-react';
 import { ALLERGEN_LABELS, BRACKET_META, DAY_LABELS } from '../lib/constants';
 import { resolveAssetUrl } from '../lib/storage';
 import type { Allergen, BracketKey, FirstFoodItem, Recipe } from '../types/recipe';
@@ -41,81 +41,75 @@ export function MealCard({
     untriedFoods.length > 0 &&
     (activeBrackets.includes('6_9m') || activeBrackets.includes('9_12m'));
 
+  const bracketSummary = activeBrackets
+    .map((key) => BRACKET_META[key].shortLabel)
+    .join(', ');
+
   return (
     <article
       data-testid={`meal-card-${dayIndex}`}
-      className="overflow-hidden rounded-2xl bg-white shadow-[0_2px_10px_rgba(0,0,0,0.04)] transition-shadow hover:shadow-[0_4px_16px_rgba(0,0,0,0.07)]"
+      className="border-b border-[#E3DDD1] pb-5"
     >
-      {/* Tappable Photo + Header area */}
+      {/* Editorial Day + Time Header above photo (zero photo overlays) */}
+      <div className="mb-2 flex items-baseline justify-between">
+        <span className="font-display text-[20px] font-semibold text-[#191E1A]">
+          {dayLabel}
+        </span>
+        <span className="tabular-nums text-xs font-medium text-[#707870]">
+          {totalMinutes} min
+        </span>
+      </div>
+
+      {/* Tappable Photo + Editorial Title */}
       <button
         type="button"
         onClick={onOpenCook}
         className="group block w-full text-left focus:outline-none"
       >
-        <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F2EFE9]">
+        <div className="aspect-[16/10] w-full overflow-hidden rounded-2xl bg-[#EFEAE0] ring-1 ring-inset ring-[#E3DDD1]">
           <img
             src={resolveAssetUrl(recipe.image_url)}
             alt={recipe.title}
             loading={dayIndex < 2 ? 'eager' : 'lazy'}
-            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.015]"
           />
-          <div className="pointer-events-none absolute inset-x-0 top-0 flex items-center justify-between p-3">
-            <span className="rounded-full bg-[#1C2420]/80 px-2.5 py-1 text-xs font-bold tracking-wide text-white backdrop-blur-xs">
-              {dayLabel}
-            </span>
-            <span className="inline-flex items-center gap-1 rounded-full bg-white/90 px-2.5 py-1 text-xs font-semibold text-[#1C2420] backdrop-blur-xs">
-              <Clock className="h-3.5 w-3.5 text-[#2F6F4E]" />
-              {totalMinutes}m
-            </span>
-          </div>
         </div>
 
-        <div className="p-4 pb-3">
-          <h2 className="text-[16px] font-bold leading-snug text-[#1C2420]">
-            {recipe.title}
-          </h2>
+        <h2 className="font-display mt-3 text-[19px] font-semibold leading-snug text-[#191E1A]">
+          {recipe.title}
+        </h2>
 
-          {/* Active child bracket badges + allergen warning + new first foods */}
-          <div className="mt-2 flex flex-wrap items-center gap-1.5">
-            {activeBrackets.map((key) => (
-              <span
-                key={key}
-                className="rounded-full bg-[#E8F2EC] px-2.5 py-0.5 text-[11px] font-semibold text-[#2F6F4E]"
-              >
-                {BRACKET_META[key].shortLabel} adaptado
-              </span>
-            ))}
+        {(bracketSummary || showBabyNewFoods) && (
+          <p className="mt-1 text-xs leading-relaxed text-[#555E56]">
+            {bracketSummary && <span>Adaptado: {bracketSummary}</span>}
+            {bracketSummary && showBabyNewFoods ? ' · ' : ''}
             {showBabyNewFoods && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-[#FEF5E6] px-2.5 py-0.5 text-[11px] font-semibold text-[#9C5C00]">
-                <Sprout className="h-3 w-3" />
-                Novo:{' '}
-                {untriedFoods
-                  .slice(0, 2)
-                  .map((f) => f.name)
-                  .join(', ')}
+              <span className="font-semibold text-[#26593E]">
+                Novo: {untriedFoods.slice(0, 2).map((f) => f.name).join(', ')}
                 {untriedFoods.length > 2 ? ` +${untriedFoods.length - 2}` : ''}
               </span>
             )}
-            {matchingAllergens.length > 0 && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-[#FDF0EB] px-2.5 py-0.5 text-[11px] font-semibold text-[#B84C27]">
-                <ShieldAlert className="h-3 w-3" />
-                Contém {matchingAllergens.map((a) => ALLERGEN_LABELS[a]).join(', ')}
-              </span>
-            )}
-          </div>
-        </div>
+          </p>
+        )}
+
+        {matchingAllergens.length > 0 && (
+          <p className="mt-1.5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#B84323]">
+            <ShieldAlert className="h-3.5 w-3.5 shrink-0" />
+            Contém {matchingAllergens.map((a) => ALLERGEN_LABELS[a]).join(', ')}
+          </p>
+        )}
       </button>
 
-      {/* Action Footer */}
-      <div className="flex items-center justify-between gap-2 bg-[#FAF8F5]/55 px-4 py-2.5">
-        <div className="flex items-center gap-1.5">
+      {/* Clean 44px Action Strip */}
+      <div className="mt-3 flex items-center justify-between gap-2">
+        <div className="flex items-center">
           {onOpenPicker && (
             <button
               type="button"
               onClick={onOpenPicker}
               disabled={isLocked}
               aria-label={`Escolher jantar de ${dayLabel}`}
-              className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F2EFE9] text-[#2F6F4E] transition-colors hover:bg-[#E8F2EC] disabled:opacity-35"
+              className="-ml-2 flex h-11 w-11 items-center justify-center rounded-xl text-[#26593E] transition-colors hover:bg-[#EFEAE0] disabled:opacity-35"
             >
               <Plus className="h-4 w-4" />
             </button>
@@ -126,10 +120,10 @@ export function MealCard({
               onClick={onToggleBlocked}
               aria-pressed={isBlocked}
               aria-label={`Bloquear ${recipe.title}`}
-              className={`flex h-9 w-9 items-center justify-center rounded-xl transition-colors ${
+              className={`flex h-11 w-11 items-center justify-center rounded-xl transition-colors ${
                 isBlocked
-                  ? 'bg-[#B84C27] text-white'
-                  : 'bg-[#F2EFE9] text-[#5C6862] hover:bg-[#E7E2D8]'
+                  ? 'bg-[#B84323] text-white'
+                  : 'text-[#555E56] hover:bg-[#EFEAE0]'
               }`}
             >
               <Ban className="h-4 w-4" />
@@ -144,10 +138,10 @@ export function MealCard({
             onClick={onToggleLock}
             aria-pressed={isLocked}
             aria-label={isLocked ? `Desbloquear ${dayLabel}` : `Bloquear ${dayLabel}`}
-            className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-xl px-3 text-xs font-semibold transition-colors ${
+            className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-xl px-3.5 text-xs font-semibold transition-colors ${
               isLocked
-                ? 'bg-[#1C2420] text-white'
-                : 'bg-[#F2EFE9] text-[#5C6862] hover:bg-[#E7E2D8]'
+                ? 'bg-[#191E1A] text-white'
+                : 'border border-[#E3DDD1] text-[#555E56] hover:bg-[#EFEAE0]'
             }`}
           >
             {isLocked ? (
@@ -158,7 +152,7 @@ export function MealCard({
             ) : (
               <>
                 <Unlock className="h-3.5 w-3.5" />
-                Bloquear Dia
+                Bloquear
               </>
             )}
           </button>
@@ -169,7 +163,7 @@ export function MealCard({
             onClick={onSwap}
             disabled={isLocked}
             aria-label={`Trocar refeição de ${dayLabel}`}
-            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl bg-[#E8F2EC] px-3 text-xs font-semibold text-[#2F6F4E] transition-colors hover:bg-[#DCEADF] disabled:opacity-40"
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[#E6EFE9] px-3.5 text-xs font-semibold text-[#26593E] transition-colors hover:bg-[#D5E6DC] disabled:opacity-40"
           >
             <RefreshCw className="h-3.5 w-3.5" />
             Trocar

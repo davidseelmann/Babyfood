@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { CheckCircle2, X } from 'lucide-react';
+import { CheckCircle2, RotateCw, X } from 'lucide-react';
 import { BottomNav, type TabKey } from './components/BottomNav';
 import { CookView } from './components/CookView';
 import { FirstFoodsView } from './components/FirstFoodsView';
@@ -164,39 +164,52 @@ export function App() {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#FAF8F5] px-4">
-        <div className="text-center">
-          <div className="mx-auto mb-3 h-9 w-9 animate-spin rounded-full border-3 border-[#E0DAD0] border-t-[#2F6F4E]" />
-          <p className="text-sm font-semibold text-[#5C6862]">
-            A carregar as ementas semanais…
-          </p>
+      <div className="flex min-h-screen flex-col items-center justify-center bg-[#F7F4EE] px-6 text-center">
+        <p className="font-display text-2xl font-semibold text-[#191E1A]">
+          MesaPequena
+        </p>
+        <div className="mt-4 h-0.5 w-28 overflow-hidden rounded-full bg-[#E3DDD1]">
+          <div className="h-full w-1/2 animate-pulse rounded-full bg-[#26593E]" />
         </div>
+        <p className="mt-3 text-xs font-medium text-[#555E56]">
+          A preparar a ementa da semana…
+        </p>
       </div>
     );
   }
 
   if (error || !weekData) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#FAF8F5] px-4">
-        <div className="max-w-sm rounded-2xl bg-white p-5 text-center shadow-[0_2px_10px_rgba(0,0,0,0.04)]">
-          <h1 className="text-base font-bold text-[#1C2420]">
-            Não foi possível carregar a ementa
-          </h1>
-          <p className="mt-1 text-xs text-[#5C6862]">
-            {error ?? 'Ficheiro week-current.json em falta'}
-          </p>
-        </div>
+      <div className="flex min-h-screen flex-col items-center justify-center bg-[#F7F4EE] px-6 text-center">
+        <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#B84323]">
+          Ligação indisponível
+        </p>
+        <h1 className="font-display mt-2 max-w-xs text-2xl font-semibold leading-tight text-[#191E1A]">
+          Não foi possível carregar a ementa
+        </h1>
+        <p className="mt-2 max-w-xs text-sm text-[#555E56]">
+          {error ?? 'Ficheiro week-current.json em falta'}
+        </p>
+        <button
+          type="button"
+          onClick={() => window.location.reload()}
+          className="mt-6 inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-[#26593E] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#1D4630] active:scale-[0.98]"
+        >
+          <RotateCw className="h-4 w-4" />
+          Tentar novamente
+        </button>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#FAF8F5] text-[#1C2420]">
+    <div className="min-h-screen bg-[#F7F4EE] text-[#191E1A]">
       <HouseholdBar
         household={activeWeekState.household}
         activeWeek={activeWeekKey}
         currentWeekId={currentWeekId}
         nextWeekId={nextWeekId}
+        showWeekSwitcher={activeTab === 'plan' || activeTab === 'shop'}
         onSelectWeek={setActiveWeek}
         onSetAdults={setAdults}
         onToggleBracket={toggleBracket}
@@ -206,20 +219,20 @@ export function App() {
       {syncNotice && (
         <div
           data-testid="sync-notice-banner"
-          className="mx-auto mt-2 max-w-md px-4"
+          className="border-b border-[#C5DBC9] bg-[#E6EFE9]"
         >
-          <div className="flex items-center justify-between gap-2 rounded-2xl bg-[#E8F2EC] px-3.5 py-2.5 text-xs font-semibold text-[#2F6F4E]">
-            <span className="flex items-center gap-1.5">
-              <CheckCircle2 className="h-4 w-4 shrink-0" />
+          <div className="mx-auto flex max-w-md items-center justify-between gap-2 px-4 py-1.5 text-xs font-semibold text-[#1D4630]">
+            <span className="flex items-center gap-2 py-1">
+              <CheckCircle2 className="h-4 w-4 shrink-0 text-[#26593E]" />
               {syncNotice}
             </span>
             <button
               type="button"
               onClick={dismissSyncNotice}
               aria-label="Fechar aviso de sincronização"
-              className="rounded-lg p-1 hover:bg-white/60"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-[#1D4630] hover:bg-white/60"
             >
-              <X className="h-3.5 w-3.5" />
+              <X className="h-4 w-4" />
             </button>
           </div>
         </div>

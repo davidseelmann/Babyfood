@@ -16,8 +16,8 @@ export default defineConfig({
         short_name: 'MesaPequena',
         description:
           'Planeador semanal de refeições em família com adaptações por idade para bebés e lista de compras offline.',
-        theme_color: '#2F6F4E',
-        background_color: '#FAF8F5',
+        theme_color: '#F7F4EE',
+        background_color: '#F7F4EE',
         display: 'standalone',
         orientation: 'portrait',
         start_url: './',
