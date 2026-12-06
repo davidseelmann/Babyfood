@@ -12,9 +12,9 @@ export function CutShapeDiagram({ shape }: CutShapeDiagramProps) {
     <div
       data-testid={`cut-shape-svg-${shape}`}
       title={`${meta.label}: ${meta.shortHint}`}
-      className="flex w-[56px] shrink-0 flex-col items-center gap-1"
+      className="flex w-[60px] shrink-0 flex-col items-center gap-1"
     >
-      <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#EFEAE0]">
+      <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-subtle">
         <svg
           width="48"
           height="48"
@@ -26,59 +26,59 @@ export function CutShapeDiagram({ shape }: CutShapeDiagramProps) {
         >
           {shape === 'finger-strip' && (
             <>
-              <rect x="8" y="13" width="32" height="9" rx="4.5" fill="#B84323" fillOpacity="0.2" stroke="#B84323" strokeWidth="2" />
-              <rect x="8" y="26" width="32" height="9" rx="4.5" fill="#26593E" fillOpacity="0.2" stroke="#26593E" strokeWidth="2" />
-              <path d="M14 17.5H24" stroke="#B84323" strokeWidth="1.5" strokeLinecap="round" />
-              <path d="M14 30.5H28" stroke="#26593E" strokeWidth="1.5" strokeLinecap="round" />
+              <rect x="8" y="13" width="32" height="9" rx="4.5" fill="#B43414" fillOpacity="0.18" stroke="#B43414" strokeWidth="2" />
+              <rect x="8" y="26" width="32" height="9" rx="4.5" fill="#1849A9" fillOpacity="0.18" stroke="#1849A9" strokeWidth="2" />
+              <path d="M14 17.5H24" stroke="#B43414" strokeWidth="1.5" strokeLinecap="round" />
+              <path d="M14 30.5H28" stroke="#1849A9" strokeWidth="1.5" strokeLinecap="round" />
             </>
           )}
 
           {shape === 'pincer-dice' && (
             <>
-              <rect x="11" y="11" width="11" height="11" rx="3" fill="#26593E" fillOpacity="0.2" stroke="#26593E" strokeWidth="2" />
-              <rect x="26" y="11" width="11" height="11" rx="3" fill="#B84323" fillOpacity="0.2" stroke="#B84323" strokeWidth="2" />
-              <rect x="11" y="26" width="11" height="11" rx="3" fill="#B84323" fillOpacity="0.2" stroke="#B84323" strokeWidth="2" />
-              <rect x="26" y="26" width="11" height="11" rx="3" fill="#26593E" fillOpacity="0.2" stroke="#26593E" strokeWidth="2" />
+              <rect x="11" y="11" width="11" height="11" rx="3" fill="#1849A9" fillOpacity="0.18" stroke="#1849A9" strokeWidth="2" />
+              <rect x="26" y="11" width="11" height="11" rx="3" fill="#B43414" fillOpacity="0.18" stroke="#B43414" strokeWidth="2" />
+              <rect x="11" y="26" width="11" height="11" rx="3" fill="#B43414" fillOpacity="0.18" stroke="#B43414" strokeWidth="2" />
+              <rect x="26" y="26" width="11" height="11" rx="3" fill="#1849A9" fillOpacity="0.18" stroke="#1849A9" strokeWidth="2" />
             </>
           )}
 
           {shape === 'quartered-lengthwise' && (
             <>
-              <path d="M22 22V10C15.37 10 10 15.37 10 22H22Z" fill="#B84323" fillOpacity="0.22" stroke="#B84323" strokeWidth="2" strokeLinejoin="round" />
-              <path d="M26 22V10C32.63 10 38 15.37 38 22H26Z" fill="#B84323" fillOpacity="0.22" stroke="#B84323" strokeWidth="2" strokeLinejoin="round" />
-              <path d="M22 26V38C15.37 38 10 32.63 10 26H22Z" fill="#26593E" fillOpacity="0.2" stroke="#26593E" strokeWidth="2" strokeLinejoin="round" />
-              <path d="M26 26V38C32.63 38 38 32.63 38 26H26Z" fill="#26593E" fillOpacity="0.2" stroke="#26593E" strokeWidth="2" strokeLinejoin="round" />
+              <path d="M22 22V10C15.37 10 10 15.37 10 22H22Z" fill="#B43414" fillOpacity="0.2" stroke="#B43414" strokeWidth="2" strokeLinejoin="round" />
+              <path d="M26 22V10C32.63 10 38 15.37 38 22H26Z" fill="#B43414" fillOpacity="0.2" stroke="#B43414" strokeWidth="2" strokeLinejoin="round" />
+              <path d="M22 26V38C15.37 38 10 32.63 10 26H22Z" fill="#1849A9" fillOpacity="0.18" stroke="#1849A9" strokeWidth="2" strokeLinejoin="round" />
+              <path d="M26 26V38C32.63 38 38 32.63 38 26H26Z" fill="#1849A9" fillOpacity="0.18" stroke="#1849A9" strokeWidth="2" strokeLinejoin="round" />
             </>
           )}
 
           {shape === 'smashed-flat' && (
             <>
-              <path d="M24 7V15M24 15L20 11.5M24 15L28 11.5" stroke="#26593E" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-              <ellipse cx="16" cy="29" rx="7.5" ry="4" fill="#B84323" fillOpacity="0.22" stroke="#B84323" strokeWidth="2" />
-              <ellipse cx="32" cy="29" rx="7.5" ry="4" fill="#26593E" fillOpacity="0.2" stroke="#26593E" strokeWidth="2" />
-              <path d="M10 37H38" stroke="#707870" strokeWidth="1.5" strokeLinecap="round" strokeDasharray="2 3" />
+              <path d="M24 7V15M24 15L20 11.5M24 15L28 11.5" stroke="#1849A9" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+              <ellipse cx="16" cy="29" rx="7.5" ry="4" fill="#B43414" fillOpacity="0.2" stroke="#B43414" strokeWidth="2" />
+              <ellipse cx="32" cy="29" rx="7.5" ry="4" fill="#1849A9" fillOpacity="0.18" stroke="#1849A9" strokeWidth="2" />
+              <path d="M10 37H38" stroke="#50637D" strokeWidth="1.5" strokeLinecap="round" strokeDasharray="2 3" />
             </>
           )}
 
           {shape === 'flaked-fine' && (
             <>
-              <path d="M10 18C14 14 20 14 23 18C19 21 13 21 10 18Z" fill="#B84323" fillOpacity="0.22" stroke="#B84323" strokeWidth="1.8" strokeLinejoin="round" />
-              <path d="M25 16C29 12 35 12 38 16C34 19 28 19 25 16Z" fill="#26593E" fillOpacity="0.22" stroke="#26593E" strokeWidth="1.8" strokeLinejoin="round" />
-              <path d="M12 30C16 26 22 26 25 30C21 33 15 33 12 30Z" fill="#26593E" fillOpacity="0.22" stroke="#26593E" strokeWidth="1.8" strokeLinejoin="round" />
-              <path d="M26 32C30 28 36 28 39 32C35 35 29 35 26 32Z" fill="#B84323" fillOpacity="0.22" stroke="#B84323" strokeWidth="1.8" strokeLinejoin="round" />
+              <path d="M10 18C14 14 20 14 23 18C19 21 13 21 10 18Z" fill="#B43414" fillOpacity="0.2" stroke="#B43414" strokeWidth="1.8" strokeLinejoin="round" />
+              <path d="M25 16C29 12 35 12 38 16C34 19 28 19 25 16Z" fill="#1849A9" fillOpacity="0.2" stroke="#1849A9" strokeWidth="1.8" strokeLinejoin="round" />
+              <path d="M12 30C16 26 22 26 25 30C21 33 15 33 12 30Z" fill="#1849A9" fillOpacity="0.2" stroke="#1849A9" strokeWidth="1.8" strokeLinejoin="round" />
+              <path d="M26 32C30 28 36 28 39 32C35 35 29 35 26 32Z" fill="#B43414" fillOpacity="0.2" stroke="#B43414" strokeWidth="1.8" strokeLinejoin="round" />
             </>
           )}
 
           {shape === 'fork-mash' && (
             <>
-              <path d="M10 30C10 23.5 16 19 24 19C32 19 38 23.5 38 30C38 33.5 32 35 24 35C16 35 10 33.5 10 30Z" fill="#B84323" fillOpacity="0.2" stroke="#B84323" strokeWidth="2" />
-              <path d="M24 9V22M20 9V16M28 9V16" stroke="#26593E" strokeWidth="2" strokeLinecap="round" />
-              <path d="M16 28C19 26.5 22 28.5 25 27C28 25.5 31 27.5 33 27" stroke="#B84323" strokeWidth="1.6" strokeLinecap="round" />
+              <path d="M10 30C10 23.5 16 19 24 19C32 19 38 23.5 38 30C38 33.5 32 35 24 35C16 35 10 33.5 10 30Z" fill="#B43414" fillOpacity="0.18" stroke="#B43414" strokeWidth="2" />
+              <path d="M24 9V22M20 9V16M28 9V16" stroke="#1849A9" strokeWidth="2" strokeLinecap="round" />
+              <path d="M16 28C19 26.5 22 28.5 25 27C28 25.5 31 27.5 33 27" stroke="#B43414" strokeWidth="1.6" strokeLinecap="round" />
             </>
           )}
         </svg>
       </div>
-      <span className="text-center text-[10px] font-semibold leading-tight text-[#555E56]">
+      <span className="text-center text-[11px] font-semibold leading-tight text-ink-secondary">
         {meta.label}
       </span>
     </div>

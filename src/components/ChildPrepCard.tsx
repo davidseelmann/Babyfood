@@ -12,19 +12,19 @@ export function ChildPrepCard({ activeBrackets, adaptations }: ChildPrepCardProp
   const orderedActive = BRACKET_KEYS.filter((k) => activeBrackets.includes(k));
 
   return (
-    <div data-testid="dynamic-child-prep-card" className="pt-1">
-      <div className="border-b border-[#E3DDD1] pb-1.5">
-        <h3 className="font-display text-[19px] font-semibold text-[#191E1A]">
+    <div data-testid="dynamic-child-prep-card" id="cook-section-prep" className="scroll-mt-16 pt-1">
+      <div className="border-b border-hairline pb-1.5">
+        <h3 className="font-display text-[19px] font-bold text-ink">
           Preparação e Corte por Idade
         </h3>
       </div>
 
       {orderedActive.length === 0 ? (
-        <p className="py-3 text-xs leading-relaxed text-[#555E56]">
+        <p className="py-3 text-[14px] leading-relaxed text-ink-secondary">
           Nenhuma idade selecionada. Toque no agregado familiar no topo para escolher as faixas etárias (ex. 6–9m ou 2–4a).
         </p>
       ) : (
-        <div className="divide-y divide-[#E3DDD1]">
+        <div className="divide-y divide-hairline">
           {orderedActive.map((key) => {
             const ad = adaptations[key];
             const cutShape = inferCutShape(ad, key);
@@ -39,19 +39,19 @@ export function ChildPrepCard({ activeBrackets, adaptations }: ChildPrepCardProp
 
                 <div className="min-w-0 flex-1">
                   <div className="flex items-baseline justify-between gap-2">
-                    <span className="text-xs font-bold uppercase tracking-[0.06em] text-[#26593E]">
+                    <span className="text-[12px] font-bold uppercase tracking-[0.06em] text-accent">
                       {BRACKET_META[key].label}
                     </span>
-                    <span className="tabular-nums text-[11px] font-medium text-[#707870]">
+                    <span className="tabular-nums text-[12px] font-semibold text-ink-muted">
                       {BRACKET_META[key].weight}× dose
                     </span>
                   </div>
 
-                  <p className="mt-1 text-[13px] font-medium leading-relaxed text-[#191E1A]">
+                  <p className="mt-1 text-[15px] font-medium leading-snug text-ink">
                     {ad.cut_and_texture}
                   </p>
-                  <p className="mt-1 text-xs leading-relaxed text-[#555E56]">
-                    <strong className="font-semibold text-[#26593E]">Nota:</strong>{' '}
+                  <p className="mt-1 text-[13px] leading-relaxed text-ink-secondary">
+                    <strong className="font-semibold text-accent">Nota:</strong>{' '}
                     {ad.serving_note}
                   </p>
                 </div>

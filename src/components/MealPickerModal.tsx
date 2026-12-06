@@ -64,11 +64,17 @@ export function MealPickerModal({
   const favSet = useMemo(() => new Set(favoriteIds), [favoriteIds]);
 
   useEffect(() => {
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
   }, [onClose]);
 
   const filteredRecipes = useMemo(() => {
@@ -125,16 +131,16 @@ export function MealPickerModal({
       aria-modal="true"
       aria-label={`Escolher ${slot} para ${dayLabel}`}
       data-testid="meal-picker-modal"
-      className="fixed inset-0 z-50 flex flex-col bg-[#F7F4EE]"
+      className="fixed inset-0 z-50 flex h-[100dvh] flex-col bg-canvas"
     >
       {/* Header */}
-      <div className="border-b border-[#E3DDD1] bg-[#FCFBF8] px-4 pt-[max(0.5rem,env(safe-area-inset-top))] pb-2">
+      <div className="border-b border-hairline bg-elevated px-4 pt-[max(0.5rem,env(safe-area-inset-top))] pb-2">
         <div className="mx-auto flex max-w-md items-center justify-between gap-2">
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#26593E]">
+            <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-accent">
               {dayLabel}
             </p>
-            <h2 className="font-display text-[20px] font-semibold leading-tight text-[#191E1A]">
+            <h2 className="font-display text-[20px] font-bold leading-tight text-ink">
               Escolher {SLOT_LABELS[slot]}
             </h2>
           </div>
@@ -144,19 +150,19 @@ export function MealPickerModal({
             data-testid="close-meal-picker-btn"
             onClick={onClose}
             aria-label="Fechar seletor de refeição"
-            className="flex h-11 w-11 items-center justify-center rounded-full text-[#555E56] hover:bg-[#EFEAE0] hover:text-[#191E1A]"
+            className="flex h-11 w-11 items-center justify-center rounded-full text-ink-secondary hover:bg-subtle hover:text-ink"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
       </div>
 
-      {/* Search & Filter Strip */}
-      <div className="border-b border-[#E3DDD1] bg-[#FCFBF8] px-4 py-2.5">
+      {/* Search (>=16px) & Filter Strip */}
+      <div className="border-b border-hairline bg-elevated px-4 py-2.5">
         <div className="mx-auto max-w-md space-y-2">
           <div className="flex items-center gap-2">
             <div className="relative flex-1">
-              <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#707870]" />
+              <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-ink-muted" />
               <input
                 type="search"
                 data-testid="picker-search-input"
@@ -164,7 +170,7 @@ export function MealPickerModal({
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Pesquisar receita…"
                 aria-label="Pesquisar receitas"
-                className="min-h-[44px] w-full rounded-xl border border-[#E3DDD1] bg-[#F7F4EE] pr-3 pl-10 text-sm text-[#191E1A] placeholder:text-[#707870] focus:border-[#26593E] focus:outline-none"
+                className="min-h-[48px] w-full rounded-xl border border-border-strong bg-canvas pr-3 pl-10 text-base text-ink placeholder:text-ink-muted focus:border-accent focus:outline-none"
               />
             </div>
 
@@ -172,18 +178,18 @@ export function MealPickerModal({
               type="button"
               data-testid="toggle-custom-recipe-form-btn"
               onClick={() => setShowCustomForm((v) => !v)}
-              className={`inline-flex min-h-[44px] shrink-0 items-center gap-1 rounded-xl px-3.5 text-xs font-bold transition-colors ${
+              className={`inline-flex min-h-[48px] shrink-0 items-center gap-1 rounded-xl px-3.5 text-[13px] font-bold transition-colors ${
                 showCustomForm
-                  ? 'bg-[#191E1A] text-white'
-                  : 'border border-[#C5DBC9] bg-[#E6EFE9] text-[#26593E]'
+                  ? 'bg-ink text-white'
+                  : 'bg-accent-soft text-accent hover:bg-hairline'
               }`}
             >
-              <Plus className="h-3.5 w-3.5" />
+              <Plus className="h-4 w-4" />
               Própria
             </button>
           </div>
 
-          <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto pb-0.5">
+          <div className="no-scrollbar -mx-4 flex items-center gap-1.5 overflow-x-auto px-4 pb-0.5">
             {(
               [
                 { key: 'all', label: `Todas (${recipes.length})` },
@@ -202,10 +208,10 @@ export function MealPickerModal({
                   type="button"
                   data-testid={`picker-filter-${chip.key}`}
                   onClick={() => setFilter(chip.key)}
-                  className={`min-h-[44px] shrink-0 rounded-xl px-3 text-xs font-semibold transition-colors ${
+                  className={`min-h-[44px] shrink-0 rounded-xl px-3 text-[13px] font-semibold transition-colors ${
                     active
-                      ? 'bg-[#26593E] text-white'
-                      : 'text-[#555E56] hover:bg-[#EFEAE0]'
+                      ? 'bg-accent text-white'
+                      : 'bg-subtle text-ink-secondary hover:bg-hairline'
                   }`}
                 >
                   {chip.label}
@@ -217,15 +223,15 @@ export function MealPickerModal({
       </div>
 
       {/* Scrollable Open-Canvas List */}
-      <div className="flex-1 overflow-y-auto px-4 py-3 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
+      <div className="flex-1 overflow-y-auto overscroll-contain px-4 py-3 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
         <div className="mx-auto max-w-md">
           {showCustomForm && (
             <form
               onSubmit={handleCreateCustom}
               data-testid="custom-recipe-form"
-              className="mb-4 space-y-2.5 border-b border-[#E3DDD1] pb-4"
+              className="mb-4 space-y-3 border-b border-hairline pb-4"
             >
-              <h3 className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#26593E]">
+              <h3 className="text-[11px] font-bold uppercase tracking-[0.08em] text-accent">
                 Nova Receita da Família
               </h3>
               <input
@@ -235,11 +241,11 @@ export function MealPickerModal({
                 value={customTitle}
                 onChange={(e) => setCustomTitle(e.target.value)}
                 placeholder="Nome do prato (ex. Sopa de Feijão Verde)"
-                className="min-h-[44px] w-full rounded-xl border border-[#E3DDD1] bg-[#FCFBF8] px-3.5 text-sm text-[#191E1A] placeholder:text-[#707870] focus:border-[#26593E] focus:outline-none"
+                className="min-h-[48px] w-full rounded-xl border border-border-strong bg-elevated px-3.5 text-base text-ink placeholder:text-ink-muted focus:border-accent focus:outline-none"
               />
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-2 gap-2.5">
                 <label className="block">
-                  <span className="mb-1 block text-[10px] font-bold uppercase tracking-[0.08em] text-[#555E56]">
+                  <span className="mb-1 block text-[11px] font-bold uppercase tracking-[0.07em] text-ink-secondary">
                     Prep (min)
                   </span>
                   <input
@@ -249,11 +255,11 @@ export function MealPickerModal({
                     value={customPrepMins}
                     onChange={(e) => setCustomPrepMins(e.target.value)}
                     aria-label="Minutos de preparação"
-                    className="min-h-[44px] w-full rounded-xl border border-[#E3DDD1] bg-[#FCFBF8] px-3.5 text-sm text-[#191E1A]"
+                    className="min-h-[48px] w-full rounded-xl border border-border-strong bg-elevated px-3.5 text-base text-ink focus:border-accent focus:outline-none"
                   />
                 </label>
                 <label className="block">
-                  <span className="mb-1 block text-[10px] font-bold uppercase tracking-[0.08em] text-[#555E56]">
+                  <span className="mb-1 block text-[11px] font-bold uppercase tracking-[0.07em] text-ink-secondary">
                     Cozedura (min)
                   </span>
                   <input
@@ -263,7 +269,7 @@ export function MealPickerModal({
                     value={customCookMins}
                     onChange={(e) => setCustomCookMins(e.target.value)}
                     aria-label="Minutos de cozedura"
-                    className="min-h-[44px] w-full rounded-xl border border-[#E3DDD1] bg-[#FCFBF8] px-3.5 text-sm text-[#191E1A]"
+                    className="min-h-[48px] w-full rounded-xl border border-border-strong bg-elevated px-3.5 text-base text-ink focus:border-accent focus:outline-none"
                   />
                 </label>
               </div>
@@ -272,19 +278,19 @@ export function MealPickerModal({
                 value={customIngredients}
                 onChange={(e) => setCustomIngredients(e.target.value)}
                 placeholder="Ingredientes (ex. Feijão-verde, Batata, Azeite)"
-                className="min-h-[44px] w-full rounded-xl border border-[#E3DDD1] bg-[#FCFBF8] px-3.5 text-sm text-[#191E1A] placeholder:text-[#707870]"
+                className="min-h-[48px] w-full rounded-xl border border-border-strong bg-elevated px-3.5 text-base text-ink placeholder:text-ink-muted focus:border-accent focus:outline-none"
               />
               <input
                 type="text"
                 value={customNote}
                 onChange={(e) => setCustomNote(e.target.value)}
                 placeholder="Nota de corte para bebé/criança (opcional)"
-                className="min-h-[44px] w-full rounded-xl border border-[#E3DDD1] bg-[#FCFBF8] px-3.5 text-sm text-[#191E1A] placeholder:text-[#707870]"
+                className="min-h-[48px] w-full rounded-xl border border-border-strong bg-elevated px-3.5 text-base text-ink placeholder:text-ink-muted focus:border-accent focus:outline-none"
               />
               <button
                 type="submit"
                 data-testid="submit-custom-recipe-btn"
-                className="flex min-h-[48px] w-full items-center justify-center rounded-xl bg-[#26593E] text-sm font-bold text-white hover:bg-[#1D4630]"
+                className="flex min-h-[48px] w-full items-center justify-center rounded-xl bg-accent text-[15px] font-bold text-white transition-colors hover:bg-accent-hover"
               >
                 Guardar e Usar Neste Dia
               </button>
@@ -292,13 +298,27 @@ export function MealPickerModal({
           )}
 
           {filteredRecipes.length === 0 ? (
-            <div className="py-12 text-center text-xs text-[#555E56]">
-              {recipes.length === 0
-                ? 'Todas as receitas deste tipo de refeição estão bloqueadas. Desbloqueie uma receita em Preferências.'
-                : 'Nenhuma receita corresponde à pesquisa ou filtro selecionado.'}
+            <div className="py-12 text-center">
+              <p className="text-[15px] text-ink-secondary">
+                {recipes.length === 0
+                  ? 'Todas as receitas deste tipo de refeição estão bloqueadas. Desbloqueie uma receita em Preferências.'
+                  : 'Nenhuma receita corresponde à pesquisa ou filtro selecionado.'}
+              </p>
+              {recipes.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setQuery('');
+                    setFilter('all');
+                  }}
+                  className="mt-3 inline-flex min-h-[44px] items-center rounded-xl bg-subtle px-4 text-[13px] font-bold text-accent hover:bg-hairline"
+                >
+                  Limpar filtros
+                </button>
+              )}
             </div>
           ) : (
-            <div className="divide-y divide-[#E3DDD1]">
+            <div className="divide-y divide-hairline">
               {filteredRecipes.map((recipe) => {
                 const isFav = favSet.has(recipe.id);
                 const isCurrent = recipe.id === currentRecipeId;
@@ -315,11 +335,11 @@ export function MealPickerModal({
                     onClick={() => onSelectRecipe(recipe.id)}
                     className={`flex min-h-[80px] w-full items-center gap-3 py-3 text-left transition-colors ${
                       isCurrent
-                        ? 'bg-[#E6EFE9]/60 px-2 -mx-2 rounded-xl'
-                        : 'active:bg-[#EFEAE0]/60'
+                        ? '-mx-2 rounded-xl bg-accent-soft px-2'
+                        : 'active:bg-subtle/60'
                     }`}
                   >
-                    <div className="h-16 w-20 shrink-0 overflow-hidden rounded-xl bg-[#EFEAE0] ring-1 ring-inset ring-[#E3DDD1]">
+                    <div className="h-16 w-20 shrink-0 overflow-hidden rounded-xl bg-subtle">
                       <img
                         src={resolveAssetUrl(recipe.image_url)}
                         alt={recipe.title}
@@ -329,32 +349,30 @@ export function MealPickerModal({
                     </div>
 
                     <div className="min-w-0 flex-1">
-                      <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] font-semibold">
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] font-bold">
                         {isFav && (
                           <span
                             data-testid={`picker-fav-badge-${recipe.id}`}
-                            className="inline-flex items-center gap-1 text-[#B84323]"
+                            className="inline-flex items-center gap-1 text-signal-danger"
                           >
                             <Heart className="h-3 w-3" fill="currentColor" />
                             Favorita
                           </span>
                         )}
-                        {isCurrent && (
-                          <span className="font-bold text-[#26593E]">Atual</span>
-                        )}
+                        {isCurrent && <span className="text-accent">Atual</span>}
                         {recipe.difficulty === 'elaborada' && (
-                          <span className="text-[#8D5000]">Elaborada</span>
+                          <span className="text-signal-warn">Elaborada</span>
                         )}
                         {recipe.id.startsWith('custom-') && (
-                          <span className="text-[#26593E]">Própria</span>
+                          <span className="text-accent">Própria</span>
                         )}
                       </div>
 
-                      <h3 className="mt-0.5 line-clamp-2 text-[15px] font-semibold leading-snug text-[#191E1A]">
+                      <h3 className="mt-0.5 line-clamp-2 text-[15px] font-semibold leading-snug text-ink">
                         {recipe.title}
                       </h3>
 
-                      <p className="tabular-nums mt-0.5 truncate text-xs text-[#707870]">
+                      <p className="tabular-nums mt-0.5 truncate text-[13px] text-ink-muted">
                         {totalMins} min · {recipe.steps.length} passos
                         {appliances ? ` · ${appliances}` : ''}
                       </p>

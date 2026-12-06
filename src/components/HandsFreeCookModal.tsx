@@ -1,7 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
+  ChevronUp,
+  ListChecks,
   Mic,
   MicOff,
   Pause,
@@ -14,14 +17,20 @@ import {
 } from 'lucide-react';
 import { formatStepText } from '../lib/formatters';
 import {
+  formatQuantity,
+  getRecipeScaleFactor,
+  roundMetricQuantity,
+} from '../lib/groceryAggregator';
+import {
   formatCountdown,
   parseStepTimers,
   playTimerChime,
 } from '../lib/stepTimers';
-import type { Recipe } from '../types/recipe';
+import type { HouseholdConfig, Recipe } from '../types/recipe';
 
 interface HandsFreeCookModalProps {
   recipe: Recipe;
+  household?: HouseholdConfig;
   onClose: () => void;
 }
 
@@ -43,15 +52,23 @@ interface SpeechRecognitionInstance {
   stop: () => void;
 }
 
-export function HandsFreeCookModal({ recipe, onClose }: HandsFreeCookModalProps) {
+export function HandsFreeCookModal({
+  recipe,
+  household,
+  onClose,
+}: HandsFreeCookModalProps) {
   const [stepIdx, setStepIdx] = useState(0);
   const [timers, setTimers] = useState<Record<string, TimerState>>({});
   const [voiceActive, setVoiceActive] = useState(false);
   const [lastVoiceCmd, setLastVoiceCmd] = useState<string | null>(null);
+  const [ingredientsOpen, setIngredientsOpen] = useState(false);
   const recognitionRef = useRef<SpeechRecognitionInstance | null>(null);
 
   const steps = recipe.steps;
   const currentStep = steps[stepIdx] ?? steps[0];
+  const scaleFactor = household
+    ? getRecipeScaleFactor(household, recipe.base_servings)
+    : 1;
 
   const speechCtor = useMemo(() => {
     if (typeof window === 'undefined') return null;
@@ -68,11 +85,17 @@ export function HandsFreeCookModal({ recipe, onClose }: HandsFreeCookModalProps)
   }, [currentStep]);
 
   useEffect(() => {
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
   }, [onClose]);
 
   useEffect(() => {
@@ -261,15 +284,17 @@ export function HandsFreeCookModal({ recipe, onClose }: HandsFreeCookModalProps)
       aria-modal="true"
       aria-label="Modo Mãos Livres na Cozinha"
       data-testid="hands-free-modal"
-      className="fixed inset-0 z-50 flex flex-col bg-[#121613] text-[#F5F2EB]"
+      className="fixed inset-0 z-50 flex h-[100dvh] flex-col bg-kitchen-bg text-kitchen-ink"
     >
-      {/* Top Bar — strictly 44x44px hit targets */}
+      {/* Top Bar — strictly >= 44x44px hit targets */}
       <div className="flex items-center justify-between gap-2 border-b border-white/12 px-4 pt-[max(0.75rem,env(safe-area-inset-top))] pb-3">
         <div className="min-w-0">
-          <p className="tabular-nums text-[11px] font-bold uppercase tracking-[0.1em] text-[#9AC9AE]">
+          <p className="tabular-nums text-[12px] font-bold uppercase tracking-[0.08em] text-kitchen-accent-light">
             Passo {stepIdx + 1} de {steps.length}
           </p>
-          <h2 className="truncate text-sm font-semibold text-white">{recipe.title}</h2>
+          <h2 className="truncate text-[14px] font-semibold text-white">
+            {recipe.title}
+          </h2>
         </div>
 
         <div className="flex shrink-0 items-center gap-1.5">
@@ -288,9 +313,9 @@ export function HandsFreeCookModal({ recipe, onClose }: HandsFreeCookModalProps)
             onClick={() => speechCtor && setVoiceActive((v) => !v)}
             disabled={!speechCtor}
             aria-pressed={voiceActive}
-            className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-full px-3.5 text-xs font-bold transition-colors ${
+            className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-full px-3.5 text-[12px] font-bold transition-colors ${
               voiceActive
-                ? 'bg-[#B84323] text-white'
+                ? 'bg-signal-danger text-white'
                 : 'bg-white/10 text-white/90 disabled:opacity-45'
             }`}
           >
@@ -312,26 +337,75 @@ export function HandsFreeCookModal({ recipe, onClose }: HandsFreeCookModalProps)
         </div>
       </div>
 
-      {/* Hairline Progress Segments */}
-      <div className="flex gap-1 px-4 pt-2.5">
-        {steps.map((s, idx) => (
-          <div
-            key={s.order}
-            className={`h-1 flex-1 rounded-full transition-colors ${
-              idx <= stepIdx ? 'bg-[#6CC190]' : 'bg-white/15'
-            }`}
-          />
-        ))}
+      {/* Progress Segments + Collapsible Scaled Ingredients Peek */}
+      <div className="px-4 pt-2.5">
+        <div className="flex gap-1">
+          {steps.map((s, idx) => (
+            <div
+              key={s.order}
+              className={`h-1 flex-1 rounded-full transition-colors ${
+                idx <= stepIdx ? 'bg-kitchen-accent-light' : 'bg-white/15'
+              }`}
+            />
+          ))}
+        </div>
+
+        <button
+          type="button"
+          data-testid="hands-free-ingredients-toggle"
+          onClick={() => setIngredientsOpen((v) => !v)}
+          aria-expanded={ingredientsOpen}
+          className="mt-2 flex min-h-[44px] w-full items-center justify-between rounded-xl bg-kitchen-surface px-3.5 text-[13px] font-semibold text-white/90 transition-colors hover:bg-white/15"
+        >
+          <span className="inline-flex items-center gap-2">
+            <ListChecks className="h-4 w-4 text-kitchen-accent-light" />
+            Ingredientes ({recipe.ingredients.length})
+          </span>
+          {ingredientsOpen ? (
+            <ChevronUp className="h-4 w-4" />
+          ) : (
+            <ChevronDown className="h-4 w-4" />
+          )}
+        </button>
+
+        {ingredientsOpen && (
+          <ul
+            data-testid="hands-free-ingredients-list"
+            className="mt-2 mb-1 max-h-40 divide-y divide-white/10 overflow-y-auto rounded-xl border border-white/12 bg-kitchen-surface px-3.5 py-1"
+          >
+            {recipe.ingredients.map((ing) => {
+              const scaledQty = roundMetricQuantity(
+                ing.quantity * scaleFactor,
+                ing.unit,
+              );
+              return (
+                <li
+                  key={ing.canonical_id}
+                  className="flex items-center justify-between gap-3 py-2 text-[14px]"
+                >
+                  <span className="text-white/90">{ing.name}</span>
+                  <span className="tabular-nums shrink-0 font-bold text-kitchen-accent-light">
+                    {formatQuantity(scaledQty, ing.unit)}
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        )}
       </div>
 
-      {/* High-Contrast Step Body */}
-      <div className="flex flex-1 flex-col justify-center overflow-y-auto px-5 py-6">
+      {/* High-Contrast Kitchen Step Body (crisp DM Sans) */}
+      <div
+        className={`flex flex-1 flex-col overflow-y-auto px-5 py-6 ${
+          ingredientsOpen ? 'justify-start pt-4' : 'justify-center'
+        }`}
+      >
         {currentStep.is_seasoning_split_point && (
           <div
             data-testid="hands-free-split-banner"
-            className="mb-5 border-l-4 border-[#FF9B7D] bg-[#B84323] px-4 py-3 text-white"
+            className="mb-5 border-l-4 border-white/70 bg-signal-danger px-4 py-3 text-white"
           >
-            <p className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.08em]">
+            <p className="flex items-center gap-2 text-[12px] font-extrabold uppercase tracking-[0.07em]">
               <ShieldAlert className="h-4 w-4 shrink-0" />
               Ponto de Separação — Reserve a dose do bebé antes de salgar!
             </p>
@@ -340,7 +414,7 @@ export function HandsFreeCookModal({ recipe, onClose }: HandsFreeCookModalProps)
 
         <p
           data-testid="hands-free-step-text"
-          className="font-display text-[26px] font-semibold leading-[1.3] text-[#F5F2EB] sm:text-[30px]"
+          className="text-[24px] font-semibold leading-[1.35] text-kitchen-ink sm:text-[27px]"
         >
           {formatStepText(currentStep)}
         </p>
@@ -361,10 +435,10 @@ export function HandsFreeCookModal({ recipe, onClose }: HandsFreeCookModalProps)
                   data-testid={`step-timer-${t.id}`}
                   className={`flex min-h-[56px] items-center gap-2 rounded-xl border px-3 py-1.5 ${
                     state.finished
-                      ? 'border-[#FF9B7D] bg-[#B84323] text-white'
+                      ? 'border-white/50 bg-signal-danger text-white'
                       : state.running
-                        ? 'border-[#6CC190] bg-[#26593E] text-white'
-                        : 'border-white/20 bg-white/8 text-white'
+                        ? 'border-kitchen-accent-light bg-kitchen-accent text-white'
+                        : 'border-white/20 bg-kitchen-surface text-white'
                   }`}
                 >
                   <button
@@ -379,7 +453,7 @@ export function HandsFreeCookModal({ recipe, onClose }: HandsFreeCookModalProps)
                       <Play className="h-5 w-5 shrink-0" />
                     )}
                     <div>
-                      <span className="block text-[10px] font-bold uppercase tracking-wider text-white/80">
+                      <span className="block text-[11px] font-bold uppercase tracking-wider text-white/80">
                         <Timer className="mr-1 inline h-3 w-3" />
                         {t.label}
                       </span>
@@ -407,14 +481,14 @@ export function HandsFreeCookModal({ recipe, onClose }: HandsFreeCookModalProps)
         )}
 
         {lastVoiceCmd && (
-          <p className="mt-4 text-xs text-white/60">
+          <p className="mt-4 text-[13px] text-white/70">
             Ouvido: &ldquo;{lastVoiceCmd}&rdquo;
           </p>
         )}
       </div>
 
-      {/* Oversized Bottom Controls */}
-      <div className="grid grid-cols-2 gap-3 border-t border-white/12 bg-[#191E1A] p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+      {/* Oversized Bottom Controls (>= 56px height) */}
+      <div className="grid grid-cols-2 gap-3 border-t border-white/12 bg-kitchen-surface p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
         <button
           type="button"
           data-testid="hands-free-prev-btn"
@@ -431,7 +505,7 @@ export function HandsFreeCookModal({ recipe, onClose }: HandsFreeCookModalProps)
             type="button"
             data-testid="hands-free-next-btn"
             onClick={goNext}
-            className="flex min-h-[58px] items-center justify-center gap-2 rounded-xl bg-[#26593E] px-4 text-base font-bold text-white transition-colors hover:bg-[#31704E]"
+            className="flex min-h-[58px] items-center justify-center gap-2 rounded-xl bg-kitchen-accent px-4 text-base font-bold text-white transition-colors hover:bg-accent"
           >
             Seguinte
             <ChevronRight className="h-5 w-5" />
@@ -441,7 +515,7 @@ export function HandsFreeCookModal({ recipe, onClose }: HandsFreeCookModalProps)
             type="button"
             data-testid="hands-free-done-btn"
             onClick={onClose}
-            className="flex min-h-[58px] items-center justify-center gap-2 rounded-xl bg-[#B84323] px-4 text-base font-bold text-white"
+            className="flex min-h-[58px] items-center justify-center gap-2 rounded-xl bg-signal-danger px-4 text-base font-bold text-white"
           >
             Concluir
           </button>

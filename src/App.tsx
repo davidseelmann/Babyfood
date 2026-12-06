@@ -164,14 +164,12 @@ export function App() {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-[#F7F4EE] px-6 text-center">
-        <p className="font-display text-2xl font-semibold text-[#191E1A]">
-          MesaPequena
-        </p>
-        <div className="mt-4 h-0.5 w-28 overflow-hidden rounded-full bg-[#E3DDD1]">
-          <div className="h-full w-1/2 animate-pulse rounded-full bg-[#26593E]" />
+      <div className="flex min-h-[100dvh] flex-col items-center justify-center bg-canvas px-6 text-center">
+        <p className="font-display text-2xl font-bold text-ink">MesaPequena</p>
+        <div className="mt-4 h-1 w-28 overflow-hidden rounded-full bg-hairline">
+          <div className="h-full w-1/2 animate-pulse rounded-full bg-accent" />
         </div>
-        <p className="mt-3 text-xs font-medium text-[#555E56]">
+        <p className="mt-3 text-[13px] font-medium text-ink-secondary">
           A preparar a ementa da semana…
         </p>
       </div>
@@ -180,20 +178,20 @@ export function App() {
 
   if (error || !weekData) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-[#F7F4EE] px-6 text-center">
-        <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#B84323]">
+      <div className="flex min-h-[100dvh] flex-col items-center justify-center bg-canvas px-6 text-center">
+        <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-signal-danger">
           Ligação indisponível
         </p>
-        <h1 className="font-display mt-2 max-w-xs text-2xl font-semibold leading-tight text-[#191E1A]">
+        <h1 className="font-display mt-2 max-w-xs text-2xl font-bold leading-tight text-ink">
           Não foi possível carregar a ementa
         </h1>
-        <p className="mt-2 max-w-xs text-sm text-[#555E56]">
+        <p className="mt-2 max-w-xs text-[15px] text-ink-secondary">
           {error ?? 'Ficheiro week-current.json em falta'}
         </p>
         <button
           type="button"
           onClick={() => window.location.reload()}
-          className="mt-6 inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-[#26593E] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#1D4630] active:scale-[0.98]"
+          className="mt-6 inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-accent px-6 text-[15px] font-bold text-white transition-colors hover:bg-accent-hover active:scale-[0.98]"
         >
           <RotateCw className="h-4 w-4" />
           Tentar novamente
@@ -203,7 +201,7 @@ export function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F7F4EE] text-[#191E1A]">
+    <div className="min-h-[100dvh] bg-canvas text-ink">
       <HouseholdBar
         household={activeWeekState.household}
         activeWeek={activeWeekKey}
@@ -219,18 +217,18 @@ export function App() {
       {syncNotice && (
         <div
           data-testid="sync-notice-banner"
-          className="border-b border-[#C5DBC9] bg-[#E6EFE9]"
+          className="border-b border-signal-ok/25 bg-signal-ok-soft"
         >
-          <div className="mx-auto flex max-w-md items-center justify-between gap-2 px-4 py-1.5 text-xs font-semibold text-[#1D4630]">
+          <div className="mx-auto flex max-w-md items-center justify-between gap-2 px-4 py-1.5 text-[13px] font-semibold text-signal-ok">
             <span className="flex items-center gap-2 py-1">
-              <CheckCircle2 className="h-4 w-4 shrink-0 text-[#26593E]" />
+              <CheckCircle2 className="h-4 w-4 shrink-0" />
               {syncNotice}
             </span>
             <button
               type="button"
               onClick={dismissSyncNotice}
               aria-label="Fechar aviso de sincronização"
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-[#1D4630] hover:bg-white/60"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-signal-ok hover:bg-white/60"
             >
               <X className="h-4 w-4" />
             </button>
@@ -316,6 +314,7 @@ export function App() {
         {activeTab === 'intro' && (
           <FirstFoodsView
             plannedRecipes={activeSlotRecipes}
+            weekGrid={activeWeekState.weekGrid}
             triedFoods={state.triedFoods}
             customFirstFoods={state.customFirstFoods}
             onToggleFood={toggleFirstFood}

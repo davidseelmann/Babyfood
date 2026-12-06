@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import {
+  ArrowRight,
   Check,
   ChevronDown,
-  Cookie,
   Dices,
   LayoutGrid,
   List,
@@ -10,9 +10,6 @@ import {
   Share2,
   Shuffle,
   SlidersHorizontal,
-  Sun,
-  Sunrise,
-  UtensilsCrossed,
 } from 'lucide-react';
 import { BRACKET_META, DAY_LABELS } from '../lib/constants';
 import { formatIsoWeekRangePt } from '../lib/formatters';
@@ -60,15 +57,14 @@ interface PlanViewProps {
   onOpenPreferences: () => void;
 }
 
-const SLOT_PILLS: Array<{
+const SLOT_OPTIONS: Array<{
   slot: MealSlotType;
   label: string;
-  icon: typeof Sunrise;
 }> = [
-  { slot: 'breakfast', label: 'Peq.-almoços', icon: Sunrise },
-  { slot: 'lunch', label: 'Almoços', icon: Sun },
-  { slot: 'snack', label: 'Lanches', icon: Cookie },
-  { slot: 'dinner', label: 'Jantares', icon: UtensilsCrossed },
+  { slot: 'breakfast', label: 'Peq.-almoços' },
+  { slot: 'lunch', label: 'Almoços' },
+  { slot: 'snack', label: 'Lanches' },
+  { slot: 'dinner', label: 'Jantares' },
 ];
 
 interface CompactSideSectionProps {
@@ -94,16 +90,14 @@ function CompactSideSection({
 
   return (
     <div className="mt-7" data-testid={testId}>
-      <div className="flex items-baseline justify-between border-b border-[#E3DDD1] pb-2">
-        <h3 className="font-display text-[19px] font-semibold text-[#191E1A]">
-          {title}
-        </h3>
-        <span className="tabular-nums text-xs font-medium text-[#707870]">
+      <div className="flex items-baseline justify-between border-b border-hairline pb-2">
+        <h3 className="font-display text-[19px] font-bold text-ink">{title}</h3>
+        <span className="tabular-nums text-[13px] font-semibold text-ink-muted">
           {items.length}
         </span>
       </div>
 
-      <div className="divide-y divide-[#E3DDD1]/85">
+      <div className="divide-y divide-hairline">
         {items.map((item) => {
           const totalMinutes = item.prep_minutes + item.cook_minutes;
           const untried = getUntriedFoodsInRecipe(item);
@@ -121,9 +115,9 @@ function CompactSideSection({
               key={item.id}
               type="button"
               onClick={() => onOpenCook(item.id)}
-              className="flex min-h-[72px] w-full items-center gap-3 py-3 text-left transition-colors active:bg-[#EFEAE0]/60"
+              className="flex min-h-[72px] w-full items-center gap-3 py-3 text-left transition-colors active:bg-subtle/60"
             >
-              <div className="h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-[#EFEAE0] ring-1 ring-inset ring-[#E3DDD1]">
+              <div className="h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-subtle">
                 <img
                   src={resolveAssetUrl(item.image_url)}
                   alt={item.title}
@@ -132,18 +126,19 @@ function CompactSideSection({
                 />
               </div>
               <div className="min-w-0 flex-1">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#707870]">
-                  {badgeLabel} · <span className="tabular-nums">{totalMinutes} min</span>
+                <p className="text-[11px] font-bold uppercase tracking-[0.07em] text-ink-muted">
+                  {badgeLabel} ·{' '}
+                  <span className="tabular-nums">{totalMinutes} min</span>
                 </p>
-                <h4 className="mt-0.5 line-clamp-2 text-[15px] font-semibold leading-snug text-[#191E1A]">
+                <h4 className="mt-0.5 line-clamp-2 text-[15px] font-semibold leading-snug text-ink">
                   {item.title}
                 </h4>
                 {(bracketLine || showBabyNewFoods) && (
-                  <p className="mt-0.5 truncate text-xs text-[#555E56]">
+                  <p className="mt-0.5 truncate text-[13px] text-ink-secondary">
                     {bracketLine}
                     {bracketLine && showBabyNewFoods ? ' · ' : ''}
                     {showBabyNewFoods && (
-                      <span className="font-medium text-[#26593E]">
+                      <span className="font-semibold text-accent">
                         Novo: {untried[0].name}
                       </span>
                     )}
@@ -195,6 +190,24 @@ export function PlanView({
   const weekRangeLabel = formatIsoWeekRangePt(activeWeekId);
   const weekTitleLabel =
     activeWeek === 'next' ? 'Próxima semana' : 'Esta semana';
+  const todayIndex =
+    activeWeek === 'current' ? (new Date().getDay() + 6) % 7 : -1;
+
+  const todayRecipe =
+    todayIndex >= 0
+      ? (() => {
+          const day = weekGrid[todayIndex];
+          if (!day) return undefined;
+          const slotPriority: MealSlotType[] = ['dinner', 'lunch', 'breakfast', 'snack'];
+          for (const slot of slotPriority) {
+            if (enabledSlots[slot] && day[slot]) {
+              const found = recipeMap.get(day[slot]);
+              if (found) return found;
+            }
+          }
+          return day.dinner ? recipeMap.get(day.dinner) : undefined;
+        })()
+      : undefined;
 
   useEffect(() => {
     setSlotsMenuOpen(false);
@@ -210,23 +223,23 @@ export function PlanView({
   }, [slotsMenuOpen]);
 
   return (
-    <section className="mx-auto max-w-md px-4 pt-2 pb-36">
+    <section className="mx-auto max-w-md px-4 pt-2 pb-[calc(6.5rem+env(safe-area-inset-bottom))]">
       <span data-testid="plan-week-context" className="sr-only">
         {weekTitleLabel} · {weekRangeLabel}
       </span>
 
-      {/* Single 44px Utility Strip */}
-      <div className="flex items-center justify-between gap-1 border-b border-[#E3DDD1] pb-2">
-        <div className="flex min-w-0 items-center gap-1.5">
+      {/* Single 44px Utility Strip — engineered for zero overlap at 360px */}
+      <div className="flex items-center justify-between gap-1.5 border-b border-hairline pb-2">
+        <div className="flex min-w-0 flex-1 items-center gap-1">
           <button
             type="button"
             data-testid="meal-slots-toggle-bar"
             onClick={() => setSlotsMenuOpen((v) => !v)}
             aria-expanded={slotsMenuOpen}
-            className={`inline-flex min-h-[44px] shrink-0 items-center gap-1 rounded-xl px-2.5 text-xs font-semibold transition-colors ${
+            className={`inline-flex min-h-[44px] shrink-0 items-center gap-1 rounded-xl px-2 text-[13px] font-semibold transition-colors ${
               slotsMenuOpen || activeSlotsCount > 1
-                ? 'bg-[#E6EFE9] text-[#26593E]'
-                : 'text-[#191E1A] hover:bg-[#EFEAE0]'
+                ? 'bg-accent-soft text-accent'
+                : 'text-ink hover:bg-subtle'
             }`}
           >
             <span className="tabular-nums whitespace-nowrap">
@@ -243,12 +256,12 @@ export function PlanView({
             type="button"
             data-testid="open-preferences-btn"
             onClick={onOpenPreferences}
-            className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-xl px-2.5 text-xs font-semibold text-[#555E56] transition-colors hover:bg-[#EFEAE0] hover:text-[#191E1A]"
+            className="inline-flex min-h-[44px] min-w-0 items-center gap-1 rounded-xl px-2 text-[13px] font-semibold text-ink-secondary transition-colors hover:bg-subtle hover:text-ink"
           >
-            <SlidersHorizontal className="h-3.5 w-3.5" />
-            <span>Preferências</span>
+            <SlidersHorizontal className="h-3.5 w-3.5 shrink-0" />
+            <span className="truncate">Preferências</span>
             {prefsCount > 0 && (
-              <span className="tabular-nums text-[11px] font-bold text-[#26593E]">
+              <span className="tabular-nums shrink-0 text-[12px] font-bold text-accent">
                 ({prefsCount})
               </span>
             )}
@@ -258,7 +271,7 @@ export function PlanView({
         <div
           role="group"
           aria-label="Modo de visualização"
-          className="flex shrink-0 items-center gap-0.5"
+          className="flex shrink-0 items-center overflow-hidden rounded-xl bg-subtle"
         >
           <button
             type="button"
@@ -268,8 +281,8 @@ export function PlanView({
             aria-pressed={viewMode === 'week'}
             className={`flex h-11 w-11 items-center justify-center rounded-xl transition-colors ${
               viewMode === 'week'
-                ? 'bg-[#EFEAE0] text-[#191E1A]'
-                : 'text-[#707870] hover:text-[#191E1A]'
+                ? 'bg-elevated text-ink shadow-xs'
+                : 'text-ink-muted hover:text-ink'
             }`}
           >
             <List className="h-4 w-4" />
@@ -282,8 +295,8 @@ export function PlanView({
             aria-pressed={viewMode === 'cards'}
             className={`flex h-11 w-11 items-center justify-center rounded-xl transition-colors ${
               viewMode === 'cards'
-                ? 'bg-[#EFEAE0] text-[#191E1A]'
-                : 'text-[#707870] hover:text-[#191E1A]'
+                ? 'bg-elevated text-ink shadow-xs'
+                : 'text-ink-muted hover:text-ink'
             }`}
           >
             <LayoutGrid className="h-4 w-4" />
@@ -291,24 +304,24 @@ export function PlanView({
         </div>
       </div>
 
-      {/* Inline Collapsible Meal Slots Selector (zero backdrop traps) */}
+      {/* Inline Collapsible Meal Slots Selector */}
       {slotsMenuOpen && (
         <div
           role="region"
           aria-label="Selecionar refeições visíveis"
           data-testid="meal-slots-popover"
-          className="border-b border-[#E3DDD1] bg-[#EFEAE0]/55 px-1 py-3"
+          className="border-b border-hairline bg-subtle/60 px-1 py-3"
         >
           <div className="mb-2 flex items-center justify-between px-1">
-            <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#555E56]">
+            <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-ink-secondary">
               Refeições na ementa
             </span>
-            <span className="text-[11px] font-medium text-[#707870]">
+            <span className="text-[12px] font-medium text-ink-muted">
               Mínimo 1 ativa
             </span>
           </div>
           <div className="grid grid-cols-2 gap-2">
-            {SLOT_PILLS.map(({ slot, label, icon: Icon }) => {
+            {SLOT_OPTIONS.map(({ slot, label }) => {
               const active = enabledSlots[slot];
               return (
                 <button
@@ -317,22 +330,39 @@ export function PlanView({
                   data-testid={`slot-toggle-${slot}`}
                   aria-pressed={active}
                   onClick={() => onToggleSlotEnabled(slot)}
-                  className={`flex min-h-[44px] items-center justify-between rounded-xl px-3 text-xs font-semibold transition-colors ${
+                  className={`flex min-h-[44px] items-center justify-between rounded-xl px-3.5 text-[13px] font-semibold transition-colors ${
                     active
-                      ? 'bg-[#26593E] text-white'
-                      : 'border border-[#E3DDD1] bg-[#FCFBF8] text-[#555E56] hover:bg-[#EFEAE0]'
+                      ? 'bg-accent text-white'
+                      : 'bg-elevated text-ink-secondary hover:bg-hairline/60'
                   }`}
                 >
-                  <span className="flex items-center gap-1.5">
-                    <Icon className="h-3.5 w-3.5" />
-                    {label}
-                  </span>
-                  {active && <Check className="h-3.5 w-3.5" strokeWidth={2.6} />}
+                  <span>{label}</span>
+                  {active && <Check className="h-4 w-4" strokeWidth={2.5} />}
                 </button>
               );
             })}
           </div>
         </div>
+      )}
+
+      {/* 1-Tap Today Focus Shortcut when Current Week is Active */}
+      {todayRecipe && todayIndex >= 0 && (
+        <button
+          type="button"
+          data-testid="plan-today-shortcut"
+          onClick={() => onOpenCook(todayRecipe.id)}
+          className="flex min-h-[48px] w-full items-center justify-between gap-2 border-b border-hairline py-2 text-left transition-colors hover:bg-subtle/60"
+        >
+          <span className="flex min-w-0 items-center gap-2">
+            <span className="shrink-0 rounded-full bg-accent-soft px-2 py-0.5 text-[11px] font-bold text-accent">
+              Hoje · {DAY_LABELS[todayIndex]}
+            </span>
+            <span className="truncate text-[14px] font-semibold text-ink">
+              {todayRecipe.title}
+            </span>
+          </span>
+          <ArrowRight className="h-4 w-4 shrink-0 text-accent" />
+        </button>
       )}
 
       <div className="pt-4">
@@ -343,6 +373,7 @@ export function PlanView({
             recipeMap={recipeMap}
             lockedIndices={lockedIndices}
             blockedIds={blockedIds}
+            todayIndex={todayIndex}
             onOpenCook={onOpenCook}
             onReSimulateSlot={onReSimulateSlot}
             onClearSlot={onClearSlot}
@@ -357,17 +388,25 @@ export function PlanView({
               <div className="flex flex-col gap-6">
                 {weekGrid.map((day, idx) => {
                   const recipe = day.dinner ? recipeMap.get(day.dinner) : undefined;
+                  const isToday = idx === todayIndex;
                   if (!recipe) {
                     return (
                       <div
                         key={`empty-card-${idx}`}
-                        className="flex items-center justify-between border-b border-[#E3DDD1] pb-5"
+                        className="flex items-center justify-between border-b border-hairline pb-5"
                       >
                         <div>
-                          <span className="font-display text-lg font-semibold text-[#191E1A]">
-                            {DAY_LABELS[idx]}
-                          </span>
-                          <p className="text-xs text-[#707870]">
+                          <div className="flex items-center gap-2">
+                            <span className="font-display text-[19px] font-bold text-ink">
+                              {DAY_LABELS[idx]}
+                            </span>
+                            {isToday && (
+                              <span className="rounded-full bg-accent-soft px-2 py-0.5 text-[11px] font-bold text-accent">
+                                Hoje
+                              </span>
+                            )}
+                          </div>
+                          <p className="mt-0.5 text-[13px] text-ink-muted">
                             Sem jantar planeado
                           </p>
                         </div>
@@ -375,7 +414,7 @@ export function PlanView({
                           <button
                             type="button"
                             onClick={() => onOpenPicker(idx, 'dinner')}
-                            className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#E3DDD1] text-[#26593E] hover:bg-[#EFEAE0]"
+                            className="flex h-11 w-11 items-center justify-center rounded-xl bg-subtle text-accent transition-colors hover:bg-hairline"
                             aria-label={`Escolher jantar de ${DAY_LABELS[idx]}`}
                           >
                             <Plus className="h-4 w-4" />
@@ -383,9 +422,9 @@ export function PlanView({
                           <button
                             type="button"
                             onClick={() => onAddRandomSlot(idx, 'dinner')}
-                            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[#26593E] px-3.5 text-xs font-semibold text-white"
+                            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-accent px-3.5 text-[13px] font-bold text-white transition-colors hover:bg-accent-hover"
                           >
-                            <Dices className="h-3.5 w-3.5" />
+                            <Dices className="h-4 w-4" />
                             Aleatório
                           </button>
                         </div>
@@ -398,6 +437,7 @@ export function PlanView({
                       key={`${idx}-${recipe.id}`}
                       recipe={recipe}
                       dayIndex={idx}
+                      isToday={isToday}
                       isLocked={lockedIndices.includes(idx)}
                       isBlocked={blockedIds.includes(recipe.id)}
                       activeBrackets={activeBrackets}
@@ -453,30 +493,30 @@ export function PlanView({
         )}
       </div>
 
-      {/* Docked Thumb-Zone Action Bar */}
-      <div className="fixed inset-x-0 bottom-[calc(57px+env(safe-area-inset-bottom))] z-30 border-t border-[#E3DDD1] bg-[#F7F4EE]/95 backdrop-blur-md">
-        <div className="mx-auto flex max-w-md items-center gap-2 px-4 py-2">
-          <button
-            type="button"
-            data-testid="plan-share-btn"
-            onClick={onOpenShare}
-            aria-label="Partilhar ementa"
-            className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1.5 rounded-xl border border-[#E3DDD1] bg-[#F7F4EE] px-3.5 text-xs font-semibold text-[#191E1A] transition-colors hover:bg-[#EFEAE0] active:scale-[0.98]"
-          >
-            <Share2 className="h-4 w-4 text-[#26593E]" />
-            <span>Partilhar</span>
-          </button>
+      {/* Scroll-end Week Actions (non-fixed so meal rows are never occluded) */}
+      <div className="mt-7 flex items-center gap-2 border-t border-hairline pt-4">
+        <button
+          type="button"
+          data-testid="plan-share-btn"
+          onClick={onOpenShare}
+          aria-label="Partilhar ementa"
+          className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-1.5 rounded-xl bg-subtle px-4 text-[13px] font-bold text-ink transition-colors hover:bg-hairline active:scale-[0.98]"
+        >
+          <Share2 className="h-4 w-4 text-accent" />
+          <span>Partilhar</span>
+        </button>
 
-          <button
-            type="button"
-            data-testid="shuffle-unlocked-btn"
-            onClick={viewMode === 'week' ? onReSimulateWeek : onShuffleUnlocked}
-            className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl bg-[#26593E] px-4 text-xs font-bold text-white transition-colors hover:bg-[#1D4630] active:scale-[0.99]"
-          >
-            <Shuffle className="h-4 w-4" />
-            <span>{viewMode === 'week' ? 'Re-simular semana' : 'Baralhar jantares'}</span>
-          </button>
-        </div>
+        <button
+          type="button"
+          data-testid="shuffle-unlocked-btn"
+          onClick={viewMode === 'week' ? onReSimulateWeek : onShuffleUnlocked}
+          className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-xl bg-accent px-4 text-[14px] font-bold text-white transition-colors hover:bg-accent-hover active:scale-[0.99]"
+        >
+          <Shuffle className="h-4 w-4" />
+          <span>
+            {viewMode === 'week' ? 'Re-simular semana' : 'Baralhar jantares'}
+          </span>
+        </button>
       </div>
     </section>
   );

@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import {
   Check,
-  ChevronUp,
   Copy,
   Eye,
   EyeOff,
@@ -19,6 +18,7 @@ import {
 } from '../lib/continenteHandoff';
 import { formatIsoWeekRangePt } from '../lib/formatters';
 import { formatQuantity, groupGroceriesByAisle } from '../lib/groceryAggregator';
+import { BottomSheet } from './BottomSheet';
 import type {
   Aisle,
   CustomGroceryItem,
@@ -59,7 +59,7 @@ export function ShopView({
 }: ShopViewProps) {
   const [customName, setCustomName] = useState('');
   const [customAisle, setCustomAisle] = useState<Aisle>('Produce');
-  const [addFormOpen, setAddFormOpen] = useState(false);
+  const [addSheetOpen, setAddSheetOpen] = useState(false);
   const [batchSheetOpen, setBatchSheetOpen] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
@@ -78,17 +78,9 @@ export function ShopView({
     setCustomName('');
     setCopiedKey(null);
     setToastMessage(null);
+    setAddSheetOpen(false);
     setBatchSheetOpen(false);
   }, [activeWeekId]);
-
-  useEffect(() => {
-    if (!batchSheetOpen) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setBatchSheetOpen(false);
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [batchSheetOpen]);
 
   useEffect(() => {
     return () => {
@@ -158,12 +150,15 @@ export function ShopView({
     customItems.filter((c) => c.checked).length;
 
   const totalCount = visibleItems.length + customItems.length;
+  const remainingCount = Math.max(0, totalCount - checkedCount);
+  const donePct = totalCount > 0 ? Math.round((checkedCount / totalCount) * 100) : 0;
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     if (!customName.trim()) return;
     onAddCustomItem(customName, customAisle);
     setCustomName('');
+    setAddSheetOpen(false);
   };
 
   const markCopiedKey = (key: string) => {
@@ -234,50 +229,58 @@ export function ShopView({
     : 0;
 
   return (
-    <section className="mx-auto max-w-md px-4 pt-3 pb-36">
+    <section className="mx-auto max-w-md px-4 pt-3 pb-[calc(9rem+env(safe-area-inset-bottom))]">
       <span data-testid="shop-week-context" className="sr-only">
         {weekTitleLabel} · {weekRangeLabel}
       </span>
 
-      {/* Open Editorial Header */}
-      <div className="flex items-end justify-between gap-3 pb-3">
-        <div className="min-w-0">
-          <h2 className="font-display text-[26px] font-semibold leading-none text-[#191E1A]">
-            Compras
-          </h2>
-          <p className="tabular-nums mt-1.5 text-xs font-medium text-[#555E56]">
-            Faltam {totalCount - checkedCount} de {totalCount} artigos
-          </p>
+      {/* Compact Progress & Share Bar (no redundant "Compras" title) */}
+      <div className="flex items-center justify-between gap-3 pb-3">
+        <div className="min-w-0 flex-1">
+          <div className="flex items-baseline justify-between gap-2">
+            <p className="tabular-nums text-[15px] font-bold text-ink">
+              Faltam {remainingCount} de {totalCount} artigos
+            </p>
+            <span className="tabular-nums text-[12px] font-semibold text-ink-muted">
+              {donePct}%
+            </span>
+          </div>
+          <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-hairline">
+            <div
+              className="h-full rounded-full bg-accent transition-all duration-200"
+              style={{ width: `${donePct}%` }}
+            />
+          </div>
         </div>
 
         <button
           type="button"
           data-testid="shop-share-btn"
           onClick={onOpenShare}
-          className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-xl border border-[#E3DDD1] bg-[#FCFBF8] px-3.5 text-xs font-semibold text-[#191E1A] transition-colors hover:bg-[#EFEAE0]"
+          className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-xl bg-subtle px-3.5 text-[13px] font-semibold text-ink transition-colors hover:bg-hairline"
         >
-          <Share2 className="h-4 w-4 text-[#26593E]" />
+          <Share2 className="h-4 w-4 text-accent" />
           <span>Partilhar</span>
         </button>
       </div>
 
       {/* Single 44px Utility Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-1.5 border-y border-[#E3DDD1] py-1.5">
-        <div className="flex items-center gap-1.5">
+      <div className="flex flex-wrap items-center justify-between gap-1.5 border-y border-hairline py-1.5">
+        <div className="flex items-center gap-1">
           <button
             type="button"
             data-testid="toggle-pantry-btn"
             onClick={() => onSetHidePantry(!hidePantryStaples)}
-            className={`inline-flex min-h-[44px] items-center gap-1.5 whitespace-nowrap rounded-xl px-2.5 text-xs font-semibold transition-colors ${
+            className={`inline-flex min-h-[44px] items-center gap-1.5 whitespace-nowrap rounded-xl px-2.5 text-[13px] font-semibold transition-colors ${
               hidePantryStaples
-                ? 'bg-[#E6EFE9] text-[#26593E]'
-                : 'text-[#555E56] hover:bg-[#EFEAE0]'
+                ? 'bg-accent-soft text-accent'
+                : 'text-ink-secondary hover:bg-subtle'
             }`}
           >
             {hidePantryStaples ? (
-              <EyeOff className="h-3.5 w-3.5" />
+              <EyeOff className="h-4 w-4" />
             ) : (
-              <Eye className="h-3.5 w-3.5" />
+              <Eye className="h-4 w-4" />
             )}
             <span>
               {hidePantryStaples ? `Despensa (${pantryCount})` : 'Ocultar despensa'}
@@ -288,7 +291,7 @@ export function ShopView({
             <button
               type="button"
               onClick={onClearChecked}
-              className="min-h-[44px] whitespace-nowrap rounded-xl px-2.5 text-xs font-semibold text-[#555E56] transition-colors hover:bg-[#EFEAE0] hover:text-[#191E1A]"
+              className="min-h-[44px] whitespace-nowrap rounded-xl px-2.5 text-[13px] font-semibold text-ink-secondary transition-colors hover:bg-subtle hover:text-ink"
             >
               Desmarcar ({checkedCount})
             </button>
@@ -298,88 +301,20 @@ export function ShopView({
         <button
           type="button"
           data-testid="toggle-custom-item-btn"
-          onClick={() => setAddFormOpen((v) => !v)}
-          aria-expanded={addFormOpen}
-          className={`inline-flex min-h-[44px] shrink-0 items-center gap-1 rounded-xl px-3 text-xs font-semibold transition-colors ${
-            addFormOpen
-              ? 'bg-[#191E1A] text-white'
-              : 'text-[#26593E] hover:bg-[#EFEAE0]'
-          }`}
+          onClick={() => setAddSheetOpen(true)}
+          aria-expanded={addSheetOpen}
+          className="inline-flex min-h-[44px] shrink-0 items-center gap-1 rounded-xl px-3 text-[13px] font-bold text-accent transition-colors hover:bg-accent-soft"
         >
-          {addFormOpen ? (
-            <>
-              <ChevronUp className="h-3.5 w-3.5" />
-              Fechar
-            </>
-          ) : (
-            <>
-              <Plus className="h-3.5 w-3.5" />
-              Extra
-            </>
-          )}
+          <Plus className="h-4 w-4" />
+          Extra
         </button>
       </div>
-
-      {/* Collapsible Ergonomic Custom Item Form (zero 360px cramping) */}
-      {addFormOpen && (
-        <form
-          onSubmit={handleSubmit}
-          data-testid="shop-custom-item-form"
-          className="space-y-2.5 border-b border-[#E3DDD1] py-3"
-        >
-          <div className="flex items-center gap-2">
-            <input
-              type="text"
-              value={customName}
-              onChange={(e) => setCustomName(e.target.value)}
-              placeholder="Adicionar artigo extra…"
-              aria-label="Nome do artigo personalizado"
-              className="min-h-[44px] min-w-0 flex-1 rounded-xl border border-[#E3DDD1] bg-[#FCFBF8] px-3.5 text-sm text-[#191E1A] placeholder:text-[#707870] focus:border-[#26593E] focus:outline-none"
-            />
-            <button
-              type="submit"
-              aria-label="Adicionar artigo"
-              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#26593E] text-white hover:bg-[#1D4630]"
-            >
-              <Plus className="h-5 w-5" />
-            </button>
-          </div>
-
-          <div
-            role="radiogroup"
-            aria-label="Corredor do artigo"
-            className="no-scrollbar flex items-center gap-1.5 overflow-x-auto pb-0.5"
-          >
-            {AISLE_ORDER.map((aisle) => {
-              const selected = customAisle === aisle;
-              return (
-                <button
-                  key={aisle}
-                  type="button"
-                  role="radio"
-                  aria-checked={selected}
-                  onClick={() => setCustomAisle(aisle)}
-                  className={`min-h-[44px] shrink-0 rounded-xl px-3 text-xs font-semibold transition-colors ${
-                    selected
-                      ? 'bg-[#26593E] text-white'
-                      : 'border border-[#E3DDD1] bg-[#FCFBF8] text-[#555E56]'
-                  }`}
-                >
-                  {AISLE_LABELS[aisle]}
-                </button>
-              );
-            })}
-          </div>
-        </form>
-      )}
 
       {/* Aisle Ledger Groups directly on Open Canvas */}
       {aisleGroups.length === 0 ? (
         <div className="py-12 text-center">
-          <p className="font-display text-lg font-medium text-[#191E1A]">
-            Lista vazia
-          </p>
-          <p className="mt-1 text-xs text-[#555E56]">
+          <p className="font-display text-lg font-bold text-ink">Lista vazia</p>
+          <p className="mt-1 text-[14px] text-ink-secondary">
             {hidePantryStaples && pantryCount > 0
               ? 'Os ingredientes restantes são artigos de despensa.'
               : 'Planeie refeições na Ementa ou adicione um artigo extra.'}
@@ -389,16 +324,16 @@ export function ShopView({
         <div className="flex flex-col gap-6 pt-4">
           {aisleGroups.map(({ aisle, recipeItems, aisleCustom }) => (
             <div key={aisle}>
-              <div className="flex items-baseline justify-between border-b border-[#E3DDD1] pb-1.5">
-                <h3 className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#555E56]">
+              <div className="flex items-baseline justify-between border-b border-hairline pb-1.5">
+                <h3 className="text-[11px] font-bold uppercase tracking-[0.09em] text-ink-secondary">
                   {AISLE_LABELS[aisle]}
                 </h3>
-                <span className="tabular-nums text-xs font-medium text-[#707870]">
+                <span className="tabular-nums text-[12px] font-semibold text-ink-muted">
                   {recipeItems.length + aisleCustom.length}
                 </span>
               </div>
 
-              <ul className="divide-y divide-[#E3DDD1]/85">
+              <ul className="divide-y divide-hairline">
                 {recipeItems.map((item) => {
                   const checked = Boolean(checkedGroceries[item.key]);
                   return (
@@ -410,15 +345,15 @@ export function ShopView({
                         type="button"
                         onClick={() => onToggleItem(item.key)}
                         aria-pressed={checked}
-                        className={`flex min-h-[52px] w-full items-center gap-3 py-2.5 text-left transition-opacity active:bg-[#EFEAE0]/50 ${
+                        className={`flex min-h-[52px] w-full items-center gap-3 py-2.5 text-left transition-opacity active:bg-subtle/60 ${
                           checked ? 'opacity-50' : ''
                         }`}
                       >
                         <span
                           className={`flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-md border transition-colors ${
                             checked
-                              ? 'border-[#26593E] bg-[#26593E] text-white'
-                              : 'border-[#CEC5B4] bg-[#FCFBF8]'
+                              ? 'border-accent bg-accent text-white'
+                              : 'border-border-strong bg-elevated'
                           }`}
                         >
                           {checked && <Check className="h-3.5 w-3.5" strokeWidth={3} />}
@@ -427,14 +362,12 @@ export function ShopView({
                         <div className="min-w-0 flex-1">
                           <span
                             className={`block truncate text-[15px] font-medium ${
-                              checked
-                                ? 'text-[#707870] line-through'
-                                : 'text-[#191E1A]'
+                              checked ? 'text-ink-muted line-through' : 'text-ink'
                             }`}
                           >
                             {item.name}
                           </span>
-                          <span className="block truncate text-[11px] text-[#707870]">
+                          <span className="block truncate text-[12px] text-ink-muted">
                             {item.meals.length}{' '}
                             {item.meals.length === 1 ? 'refeição' : 'refeições'}
                             {item.is_pantry_staple ? ' · Despensa' : ''}
@@ -444,9 +377,7 @@ export function ShopView({
                         <span
                           data-testid={`grocery-qty-${item.canonical_id}`}
                           className={`tabular-nums shrink-0 text-[14px] font-bold ${
-                            checked
-                              ? 'text-[#707870] line-through'
-                              : 'text-[#26593E]'
+                            checked ? 'text-ink-muted line-through' : 'text-accent'
                           }`}
                         >
                           {formatQuantity(item.quantity, item.unit)}
@@ -467,13 +398,13 @@ export function ShopView({
                       type="button"
                       onClick={() => onToggleCustomItem(item.id)}
                       aria-pressed={item.checked}
-                      className="flex min-h-[52px] min-w-0 flex-1 items-center gap-3 py-2.5 text-left active:bg-[#EFEAE0]/50"
+                      className="flex min-h-[52px] min-w-0 flex-1 items-center gap-3 py-2.5 text-left active:bg-subtle/60"
                     >
                       <span
                         className={`flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-md border transition-colors ${
                           item.checked
-                            ? 'border-[#26593E] bg-[#26593E] text-white'
-                            : 'border-[#CEC5B4] bg-[#FCFBF8]'
+                            ? 'border-accent bg-accent text-white'
+                            : 'border-border-strong bg-elevated'
                         }`}
                       >
                         {item.checked && (
@@ -483,14 +414,12 @@ export function ShopView({
                       <div className="min-w-0 flex-1">
                         <span
                           className={`block truncate text-[15px] font-medium ${
-                            item.checked
-                              ? 'text-[#707870] line-through'
-                              : 'text-[#191E1A]'
+                            item.checked ? 'text-ink-muted line-through' : 'text-ink'
                           }`}
                         >
                           {item.name}
                         </span>
-                        <span className="block text-[11px] font-medium text-[#B84323]">
+                        <span className="block text-[12px] font-semibold text-signal-danger">
                           Extra
                         </span>
                       </div>
@@ -499,7 +428,7 @@ export function ShopView({
                       type="button"
                       onClick={() => onRemoveCustomItem(item.id)}
                       aria-label={`Remover ${item.name}`}
-                      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-[#707870] transition-colors hover:bg-[#FAECE6] hover:text-[#B84323]"
+                      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-ink-muted transition-colors hover:bg-signal-danger-soft hover:text-signal-danger"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>
@@ -511,15 +440,15 @@ export function ShopView({
         </div>
       )}
 
-      {/* Docked Continente Thumb Bar */}
-      <div className="fixed inset-x-0 bottom-[calc(57px+env(safe-area-inset-bottom))] z-30 border-t border-[#E3DDD1] bg-[#F7F4EE]/95 backdrop-blur-md">
+      {/* Docked Continente Thumb Bar (solid elevated canvas, zero blur) */}
+      <div className="fixed inset-x-0 bottom-[calc(57px+env(safe-area-inset-bottom))] z-30 border-t border-hairline bg-canvas">
         <div className="mx-auto flex max-w-md items-center gap-2 px-4 py-2">
           {continenteHandoff.isBatched ? (
             <button
               type="button"
               data-testid="continente-batches-trigger"
               onClick={() => setBatchSheetOpen(true)}
-              className="inline-flex min-h-[44px] w-full items-center justify-between gap-2 rounded-xl bg-[#B84323] px-4 text-xs font-bold text-white transition-colors hover:bg-[#9D371B] active:scale-[0.99]"
+              className="inline-flex min-h-[44px] w-full items-center justify-between gap-2 rounded-xl bg-signal-danger px-4 text-[13px] font-bold text-white transition-colors hover:bg-signal-danger-hover active:scale-[0.99]"
             >
               <span className="inline-flex items-center gap-2">
                 <ShoppingCart className="h-4 w-4 shrink-0" />
@@ -527,7 +456,7 @@ export function ShopView({
                   Enviar p/ Continente · {continenteHandoff.batches.length} lotes
                 </span>
               </span>
-              <span className="tabular-nums rounded-full bg-white/20 px-2 py-0.5 text-[11px] font-bold">
+              <span className="tabular-nums rounded-full bg-white/20 px-2 py-0.5 text-[12px] font-bold">
                 {sentBatchesCount > 0
                   ? `${sentBatchesCount}/${continenteHandoff.batches.length}`
                   : continenteHandoff.itemCount}
@@ -540,12 +469,12 @@ export function ShopView({
                 data-testid="send-continente-btn"
                 disabled={continenteHandoff.itemCount === 0}
                 onClick={handleSendToContinente}
-                className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl bg-[#B84323] px-4 text-xs font-bold text-white transition-colors hover:bg-[#9D371B] disabled:cursor-not-allowed disabled:opacity-40"
+                className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl bg-signal-danger px-4 text-[13px] font-bold text-white transition-colors hover:bg-signal-danger-hover disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <ShoppingCart className="h-4 w-4 shrink-0" />
                 <span>Enviar p/ Continente</span>
                 {continenteHandoff.itemCount > 0 && (
-                  <span className="tabular-nums rounded-full bg-white/20 px-2 py-0.5 text-[11px] font-bold">
+                  <span className="tabular-nums rounded-full bg-white/20 px-2 py-0.5 text-[12px] font-bold">
                     {continenteHandoff.itemCount}
                   </span>
                 )}
@@ -558,10 +487,10 @@ export function ShopView({
                 onClick={handleCopyContinentePrompt}
                 aria-label="Copiar prompt para o Continente"
                 title="Copiar prompt"
-                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#E3DDD1] bg-[#F7F4EE] text-[#191E1A] transition-colors hover:bg-[#EFEAE0] disabled:cursor-not-allowed disabled:opacity-40"
+                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-subtle text-ink transition-colors hover:bg-hairline disabled:cursor-not-allowed disabled:opacity-40"
               >
                 {copiedKey === 'single' ? (
-                  <Check className="h-4 w-4 text-[#26593E]" strokeWidth={2.5} />
+                  <Check className="h-4 w-4 text-signal-ok" strokeWidth={2.5} />
                 ) : (
                   <Copy className="h-4 w-4" />
                 )}
@@ -571,88 +500,151 @@ export function ShopView({
         </div>
       </div>
 
-      {/* Native Continente Batches Bottom Sheet */}
-      {batchSheetOpen && continenteHandoff.isBatched && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label="Enviar para o Continente por lotes"
-          data-testid="continente-batch-bar"
-          onClick={() => setBatchSheetOpen(false)}
-          className="fixed inset-0 z-50 flex items-end justify-center bg-[#191E1A]/45 backdrop-blur-[2px]"
+      {/* Add Custom Grocery Item Bottom Sheet */}
+      {addSheetOpen && (
+        <BottomSheet
+          ariaLabel="Adicionar artigo extra"
+          eyebrow="Lista de compras"
+          title="Adicionar artigo extra"
+          closeAriaLabel="Fechar formulário de artigo extra"
+          onClose={() => setAddSheetOpen(false)}
         >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="max-h-[82dvh] w-full max-w-md overflow-y-auto rounded-t-[24px] bg-[#FCFBF8] px-4 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-[0_-8px_32px_rgba(25,30,26,0.18)]"
+          <form
+            onSubmit={handleSubmit}
+            data-testid="shop-custom-item-form"
+            className="space-y-4 border-t border-hairline pt-4"
           >
-            <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-[#CEC5B4]" />
-
-            <div className="flex items-start justify-between gap-2 pb-4">
-              <div>
-                <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#B84323]">
-                  Continente Online · {continenteHandoff.itemCount} artigos
-                </p>
-                <h3 className="font-display mt-0.5 text-[22px] font-semibold text-[#191E1A]">
-                  Enviar em {continenteHandoff.batches.length} lotes
-                </h3>
-                {sentBatchesCount > 0 && (
-                  <p
-                    data-testid="continente-batches-sent-count"
-                    className="tabular-nums mt-1 text-xs font-bold text-[#26593E]"
-                  >
-                    {sentBatchesCount}/{continenteHandoff.batches.length}{' '}
-                    {sentBatchesCount === 1 ? 'lote enviado' : 'lotes enviados'}
-                  </p>
-                )}
-              </div>
-
-              <button
-                type="button"
-                onClick={() => setBatchSheetOpen(false)}
-                aria-label="Fechar lotes do Continente"
-                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[#555E56] hover:bg-[#EFEAE0] hover:text-[#191E1A]"
+            <div>
+              <label
+                htmlFor="shop-custom-name"
+                className="mb-1.5 block text-[11px] font-bold uppercase tracking-[0.08em] text-ink-secondary"
               >
-                <X className="h-5 w-5" />
-              </button>
+                Artigo
+              </label>
+              <input
+                id="shop-custom-name"
+                type="text"
+                autoFocus
+                value={customName}
+                onChange={(e) => setCustomName(e.target.value)}
+                placeholder="Ex. Fraldas T4, Água mineral…"
+                aria-label="Nome do artigo personalizado"
+                className="min-h-[48px] w-full rounded-xl border border-border-strong bg-canvas px-3.5 text-base text-ink placeholder:text-ink-muted focus:border-accent focus:outline-none"
+              />
             </div>
 
-            <div className="flex flex-col gap-2 border-t border-[#E3DDD1] pt-3">
-              {continenteHandoff.batches.map((batch) => {
-                const isSent = Boolean(sentBatchPrompts[batch.prompt]);
-                const copyBtnKey = `batch-${batch.batchIndex}`;
-                const isCopied = copiedKey === copyBtnKey;
+            <div>
+              <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.08em] text-ink-secondary">
+                Corredor
+              </p>
+              <div
+                role="radiogroup"
+                aria-label="Corredor do artigo"
+                className="grid grid-cols-2 gap-2"
+              >
+                {AISLE_ORDER.map((aisle) => {
+                  const selected = customAisle === aisle;
+                  return (
+                    <button
+                      key={aisle}
+                      type="button"
+                      role="radio"
+                      aria-checked={selected}
+                      onClick={() => setCustomAisle(aisle)}
+                      className={`min-h-[44px] rounded-xl px-3 text-[13px] font-semibold transition-colors ${
+                        selected
+                          ? 'bg-accent text-white'
+                          : 'bg-subtle text-ink-secondary hover:bg-hairline'
+                      }`}
+                    >
+                      {AISLE_LABELS[aisle]}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
 
-                return (
-                  <div
-                    key={`${batch.batchIndex}-${batch.batchTotal}`}
-                    className="flex items-center gap-2"
-                  >
+            <button
+              type="submit"
+              disabled={!customName.trim()}
+              className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-accent text-[15px] font-bold text-white transition-colors hover:bg-accent-hover disabled:opacity-40"
+            >
+              <Plus className="h-4 w-4" />
+              Adicionar à lista
+            </button>
+          </form>
+        </BottomSheet>
+      )}
+
+      {/* Flattened Continente Batches Ledger Bottom Sheet */}
+      {batchSheetOpen && continenteHandoff.isBatched && (
+        <BottomSheet
+          ariaLabel="Enviar para o Continente por lotes"
+          testId="continente-batch-bar"
+          eyebrow={`Continente Online · ${continenteHandoff.itemCount} artigos`}
+          eyebrowClassName="text-signal-danger"
+          title={`Enviar em ${continenteHandoff.batches.length} lotes`}
+          closeAriaLabel="Fechar lotes do Continente"
+          maxHeightClass="max-h-[82dvh]"
+          onClose={() => setBatchSheetOpen(false)}
+        >
+          {sentBatchesCount > 0 && (
+            <p
+              data-testid="continente-batches-sent-count"
+              className="tabular-nums mb-2 text-[13px] font-bold text-signal-ok"
+            >
+              {sentBatchesCount}/{continenteHandoff.batches.length}{' '}
+              {sentBatchesCount === 1 ? 'lote enviado' : 'lotes enviados'}
+            </p>
+          )}
+
+          <div className="divide-y divide-hairline border-t border-hairline">
+            {continenteHandoff.batches.map((batch) => {
+              const isSent = Boolean(sentBatchPrompts[batch.prompt]);
+              const copyBtnKey = `batch-${batch.batchIndex}`;
+              const isCopied = copiedKey === copyBtnKey;
+
+              return (
+                <div
+                  key={`${batch.batchIndex}-${batch.batchTotal}`}
+                  className="flex min-h-[60px] items-center justify-between gap-2 py-2.5"
+                >
+                  <div className="min-w-0 flex-1">
+                    <p
+                      className={`tabular-nums text-[11px] font-bold uppercase tracking-[0.07em] ${
+                        isSent ? 'text-signal-ok' : 'text-signal-danger'
+                      }`}
+                    >
+                      Lote {batch.batchIndex}/{batch.batchTotal} · {batch.itemCount}{' '}
+                      artigos
+                    </p>
+                    <p className="truncate text-[14px] font-semibold text-ink">
+                      {batch.label}
+                    </p>
+                  </div>
+
+                  <div className="flex shrink-0 items-center gap-1.5">
                     <button
                       type="button"
                       data-testid={`send-continente-batch-${batch.batchIndex}`}
                       data-sent={isSent ? 'true' : 'false'}
                       onClick={() => handleSendBatchToContinente(batch)}
-                      className={`inline-flex min-h-[48px] min-w-0 flex-1 items-center justify-between gap-2 rounded-xl px-3.5 text-xs font-bold transition-colors ${
+                      className={`inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl px-3.5 text-[13px] font-bold transition-colors ${
                         isSent
-                          ? 'border border-[#26593E]/30 bg-[#E6EFE9] text-[#26593E]'
-                          : 'bg-[#B84323] text-white hover:bg-[#9D371B]'
+                          ? 'bg-signal-ok-soft text-signal-ok'
+                          : 'bg-signal-danger text-white hover:bg-signal-danger-hover'
                       }`}
                     >
-                      <span className="inline-flex min-w-0 items-center gap-2">
-                        {isSent ? (
-                          <Check className="h-4 w-4 shrink-0" strokeWidth={2.5} />
-                        ) : (
-                          <ShoppingCart className="h-4 w-4 shrink-0" />
-                        )}
-                        <span className="truncate">
-                          Lote {batch.batchIndex}/{batch.batchTotal} · {batch.label} (
-                          {batch.itemCount})
-                        </span>
-                      </span>
-                      {isSent && (
-                        <span className="shrink-0 text-[11px] font-bold">
+                      {isSent ? (
+                        <>
+                          <Check className="h-4 w-4" strokeWidth={2.5} />
                           Enviado
-                        </span>
+                        </>
+                      ) : (
+                        <>
+                          <ShoppingCart className="h-4 w-4" />
+                          Enviar
+                        </>
                       )}
                     </button>
 
@@ -661,20 +653,20 @@ export function ShopView({
                       data-testid={`copy-continente-batch-${batch.batchIndex}`}
                       onClick={() => handleCopyBatchPrompt(batch)}
                       aria-label={`Copiar lote ${batch.batchIndex} de ${batch.batchTotal} para o Continente`}
-                      className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#E3DDD1] bg-[#F7F4EE] text-[#191E1A] hover:bg-[#EFEAE0]"
+                      className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-subtle text-ink hover:bg-hairline"
                     >
                       {isCopied ? (
-                        <Check className="h-4 w-4 text-[#26593E]" strokeWidth={2.5} />
+                        <Check className="h-4 w-4 text-signal-ok" strokeWidth={2.5} />
                       ) : (
                         <Copy className="h-4 w-4" />
                       )}
                     </button>
                   </div>
-                );
-              })}
-            </div>
+                </div>
+              );
+            })}
           </div>
-        </div>
+        </BottomSheet>
       )}
 
       {toastMessage && (
@@ -684,7 +676,7 @@ export function ShopView({
           data-testid="continente-toast"
           className="fixed bottom-[calc(126px+env(safe-area-inset-bottom))] left-1/2 z-40 w-[calc(100%-2rem)] max-w-md -translate-x-1/2"
         >
-          <div className="flex items-center justify-between gap-2 rounded-xl bg-[#191E1A] px-4 py-2 text-xs font-semibold text-white shadow-[0_8px_24px_rgba(25,30,26,0.28)]">
+          <div className="flex items-center justify-between gap-2 rounded-xl bg-ink px-4 py-2 text-[13px] font-semibold text-white shadow-[0_8px_24px_rgba(14,26,43,0.28)]">
             <span className="py-1">{toastMessage}</span>
             <button
               type="button"

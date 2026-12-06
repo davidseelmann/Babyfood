@@ -1,7 +1,6 @@
 import { useMemo, useState, type FormEvent } from 'react';
 import {
   AlertTriangle,
-  BookOpen,
   CalendarCheck,
   Check,
   ChevronDown,
@@ -9,7 +8,6 @@ import {
   Copy,
   Plus,
   ShieldAlert,
-  Sprout,
   Trash2,
 } from 'lucide-react';
 import { ALLERGEN_LABELS, DAY_LABELS, FIRST_FOOD_CATEGORY_LABELS } from '../lib/constants';
@@ -21,10 +19,14 @@ import {
   getTriedAllergenExposures,
 } from '../lib/firstFoods';
 import { getDetailedFirstFoodGuide } from '../lib/firstFoodsGuides';
+import { BottomSheet } from './BottomSheet';
 import { FeedingGuidesPanel } from './FeedingGuidesPanel';
 import type {
+  Allergen,
   CustomFirstFood,
+  DayPlan,
   FirstFoodCategory,
+  MealSlotType,
   Recipe,
   TriedFoodEntry,
   TriedFoodReaction,
@@ -35,6 +37,7 @@ type IntroSection = 'foods' | 'guides';
 
 export interface FirstFoodsViewProps {
   plannedRecipes: Recipe[];
+  weekGrid?: DayPlan[];
   triedFoods: Record<string, TriedFoodEntry>;
   customFirstFoods: CustomFirstFood[];
   onToggleFood: (foodId: string) => void;
@@ -45,18 +48,38 @@ export interface FirstFoodsViewProps {
   onOpenCook: (recipeId: string) => void;
 }
 
+const ALLERGEN_SHORT_LABELS: Record<Allergen, string> = {
+  dairy: 'Leite',
+  egg: 'Ovo',
+  peanut: 'Amendoim',
+  tree_nut: 'Fr. Secos',
+  fish: 'Peixe',
+  shellfish: 'Marisco',
+  soy: 'Soja',
+  wheat: 'Trigo',
+  sesame: 'Sésamo',
+};
+
+const SLOT_SHORT_LABELS: Record<MealSlotType, string> = {
+  breakfast: 'Peq.-alm.',
+  lunch: 'Almoço',
+  snack: 'Lanche',
+  dinner: 'Jantar',
+};
+
 const REACTION_OPTIONS: Array<{
   key: TriedFoodReaction;
   label: string;
   activeClass: string;
 }> = [
-  { key: 'loved', label: 'Adorou', activeClass: 'bg-[#26593E] text-white' },
-  { key: 'neutral', label: 'Aceitou', activeClass: 'bg-[#555E56] text-white' },
-  { key: 'watch', label: 'Vigiar', activeClass: 'bg-[#B84323] text-white' },
+  { key: 'loved', label: 'Adorou', activeClass: 'bg-signal-ok text-white' },
+  { key: 'neutral', label: 'Aceitou', activeClass: 'bg-ink-secondary text-white' },
+  { key: 'watch', label: 'Vigiar', activeClass: 'bg-signal-danger text-white' },
 ];
 
 export function FirstFoodsView({
   plannedRecipes,
+  weekGrid,
   triedFoods,
   customFirstFoods,
   onToggleFood,
@@ -69,7 +92,7 @@ export function FirstFoodsView({
   const [section, setSection] = useState<IntroSection>('foods');
   const [filter, setFilter] = useState<FilterMode>('all');
   const [expandedFoodIds, setExpandedFoodIds] = useState<Record<string, boolean>>({});
-  const [addFormOpen, setAddFormOpen] = useState(false);
+  const [addSheetOpen, setAddSheetOpen] = useState(false);
   const [customName, setCustomName] = useState('');
   const [customCategory, setCustomCategory] =
     useState<FirstFoodCategory>('Fruits');
@@ -81,41 +104,62 @@ export function FirstFoodsView({
 
   const foodPlanMatches = useMemo(() => {
     const map = new Map<string, Array<{ label: string; recipeId: string }>>();
-    const uniqueRecipes: Array<{ recipe: Recipe; dayIdx: number }> = [];
-    const seenRecipeIds = new Set<string>();
+    const recipeById = new Map(plannedRecipes.map((r) => [r.id, r]));
 
-    plannedRecipes.forEach((recipe, idx) => {
-      if (seenRecipeIds.has(recipe.id)) return;
-      seenRecipeIds.add(recipe.id);
-      uniqueRecipes.push({ recipe, dayIdx: idx });
-    });
+    // Build accurate day/slot entries when weekGrid is available
+    const entries: Array<{ recipe: Recipe; label: string }> = [];
+    const seenKeys = new Set<string>();
+
+    if (weekGrid && weekGrid.length === 7) {
+      const slotOrder: MealSlotType[] = ['dinner', 'lunch', 'breakfast', 'snack'];
+      weekGrid.forEach((day, dayIdx) => {
+        const dayShort = DAY_LABELS[dayIdx] ?? `D${dayIdx + 1}`;
+        for (const slot of slotOrder) {
+          const rid = day[slot];
+          if (!rid) continue;
+          const recipe = recipeById.get(rid);
+          if (!recipe) continue;
+          const key = `${rid}::${dayIdx}`;
+          if (seenKeys.has(key)) continue;
+          seenKeys.add(key);
+          const label =
+            slot === 'dinner'
+              ? dayShort
+              : `${dayShort} · ${SLOT_SHORT_LABELS[slot]}`;
+          entries.push({ recipe, label });
+        }
+      });
+    } else {
+      plannedRecipes.forEach((recipe, idx) => {
+        if (seenKeys.has(recipe.id)) return;
+        seenKeys.add(recipe.id);
+        const label =
+          idx < 7
+            ? DAY_LABELS[idx]
+            : SLOT_SHORT_LABELS[recipe.meal_slot ?? 'dinner'];
+        entries.push({ recipe, label });
+      });
+    }
 
     for (const food of FIRST_FOODS_CATALOG) {
       const matches: Array<{ label: string; recipeId: string }> = [];
-      for (const { recipe, dayIdx } of uniqueRecipes) {
+      const seenRecipeForFood = new Set<string>();
+      for (const { recipe, label } of entries) {
+        if (seenRecipeForFood.has(recipe.id)) continue;
         const hasMatch = recipe.ingredients.some((ing) =>
           food.canonicalIds.includes(ing.canonical_id),
         );
         if (hasMatch) {
-          const label =
-            dayIdx < 7
-              ? DAY_LABELS[dayIdx]
-              : recipe.meal_slot === 'breakfast'
-                ? 'Peq.-almoço'
-                : recipe.meal_slot === 'lunch'
-                  ? 'Almoço'
-                  : recipe.meal_slot === 'snack'
-                    ? 'Lanche'
-                    : 'Refeição';
+          seenRecipeForFood.add(recipe.id);
           matches.push({ label, recipeId: recipe.id });
         }
       }
       if (matches.length > 0) {
-        map.set(food.id, matches.slice(0, 4));
+        map.set(food.id, matches.slice(0, 3));
       }
     }
     return map;
-  }, [plannedRecipes]);
+  }, [plannedRecipes, weekGrid]);
 
   const allergenExposures = useMemo(
     () => getTriedAllergenExposures(triedFoods),
@@ -187,6 +231,7 @@ export function FirstFoodsView({
     if (!customName.trim()) return;
     onAddCustomFood(customName, customCategory);
     setCustomName('');
+    setAddSheetOpen(false);
   };
 
   const categoriesWithItems = useMemo(() => {
@@ -215,24 +260,21 @@ export function FirstFoodsView({
   }, [filter, triedFoods, customFirstFoods, foodPlanMatches]);
 
   return (
-    <section className="mx-auto max-w-md px-4 pt-1 pb-24">
-      {/* Borderless Hairline Sub-Tabs */}
-      <div className="grid grid-cols-2 border-b border-[#E3DDD1]">
+    <section className="mx-auto max-w-md px-4 pt-1 pb-[calc(6.5rem+env(safe-area-inset-bottom))]">
+      {/* Borderless Hairline Sub-Tabs (no redundant icons) */}
+      <div className="grid grid-cols-2 border-b border-hairline">
         <button
           type="button"
           data-testid="intro-subtab-foods"
           onClick={() => setSection('foods')}
           aria-pressed={section === 'foods'}
-          className={`relative inline-flex min-h-[46px] items-center justify-center gap-1.5 text-xs font-bold transition-colors ${
-            section === 'foods'
-              ? 'text-[#191E1A]'
-              : 'text-[#555E56] hover:text-[#191E1A]'
+          className={`relative inline-flex min-h-[46px] items-center justify-center text-[13px] font-bold transition-colors ${
+            section === 'foods' ? 'text-ink' : 'text-ink-muted hover:text-ink'
           }`}
         >
-          <Sprout className="h-4 w-4 text-[#26593E]" />
           100 Alimentos
           {section === 'foods' && (
-            <span className="absolute inset-x-4 bottom-0 h-[2px] rounded-full bg-[#26593E]" />
+            <span className="absolute inset-x-4 bottom-0 h-[2px] rounded-full bg-accent" />
           )}
         </button>
 
@@ -241,16 +283,13 @@ export function FirstFoodsView({
           data-testid="intro-subtab-guides"
           onClick={() => setSection('guides')}
           aria-pressed={section === 'guides'}
-          className={`relative inline-flex min-h-[46px] items-center justify-center gap-1.5 text-xs font-bold transition-colors ${
-            section === 'guides'
-              ? 'text-[#191E1A]'
-              : 'text-[#555E56] hover:text-[#191E1A]'
+          className={`relative inline-flex min-h-[46px] items-center justify-center text-[13px] font-bold transition-colors ${
+            section === 'guides' ? 'text-ink' : 'text-ink-muted hover:text-ink'
           }`}
         >
-          <BookOpen className="h-4 w-4 text-[#26593E]" />
           Guias ({FEEDING_GUIDES.length})
           {section === 'guides' && (
-            <span className="absolute inset-x-4 bottom-0 h-[2px] rounded-full bg-[#26593E]" />
+            <span className="absolute inset-x-4 bottom-0 h-[2px] rounded-full bg-accent" />
           )}
         </button>
       </div>
@@ -261,21 +300,21 @@ export function FirstFoodsView({
         </div>
       ) : (
         <>
-          {/* Open Editorial Progress Header (zero nested boxes) */}
-          <div className="border-b border-[#E3DDD1] py-4">
+          {/* Open Editorial Progress Header */}
+          <div className="border-b border-hairline py-4">
             <div className="flex items-end justify-between gap-2">
               <div>
                 <div className="flex items-baseline gap-2">
-                  <span className="font-display tabular-nums text-[34px] font-semibold leading-none text-[#191E1A]">
+                  <span className="font-display tabular-nums text-[34px] font-bold leading-none text-ink">
                     {progressPct}%
                   </span>
-                  <span className="text-xs font-medium text-[#707870]">
+                  <span className="text-[13px] font-medium text-ink-muted">
                     concluído
                   </span>
                 </div>
                 <p
                   data-testid="first-foods-progress"
-                  className="tabular-nums mt-1.5 text-xs font-semibold text-[#26593E]"
+                  className="tabular-nums mt-1.5 text-[13px] font-semibold text-accent"
                 >
                   Alimentos: {triedCount}/{totalCount} · Alergénios:{' '}
                   {triedAllergensCount}/9
@@ -289,11 +328,11 @@ export function FirstFoodsView({
                 type="button"
                 data-testid="export-first-foods-btn"
                 onClick={handleExportSummary}
-                className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-xl border border-[#E3DDD1] bg-[#FCFBF8] px-3 text-xs font-semibold text-[#26593E] transition-colors hover:bg-[#EFEAE0]"
+                className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-xl bg-subtle px-3.5 text-[13px] font-semibold text-accent transition-colors hover:bg-hairline"
               >
                 {exportedReport ? (
                   <>
-                    <Check className="h-4 w-4" />
+                    <Check className="h-4 w-4 text-signal-ok" />
                     Copiado
                   </>
                 ) : (
@@ -305,20 +344,20 @@ export function FirstFoodsView({
               </button>
             </div>
 
-            <div className="mt-3 h-1 w-full overflow-hidden rounded-full bg-[#E3DDD1]">
+            <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-hairline">
               <div
-                className="h-full rounded-full bg-[#26593E] transition-all duration-300"
+                className="h-full rounded-full bg-accent transition-all duration-300"
                 style={{ width: `${progressPct}%` }}
               />
             </div>
 
-            {/* Compact 9-Allergen Typographic Grid */}
+            {/* 9-Allergen Typographic Grid with unambiguous labels */}
             <div className="mt-4">
               <div className="mb-2 flex items-center justify-between">
-                <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#555E56]">
+                <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-ink-secondary">
                   9 Principais Alergénios
                 </span>
-                <span className="text-[11px] font-medium text-[#707870]">
+                <span className="text-[12px] font-medium text-ink-muted">
                   3 exposições
                 </span>
               </div>
@@ -328,19 +367,19 @@ export function FirstFoodsView({
                   const count = allergenExposures[allergen];
                   const stateColor =
                     count >= 3
-                      ? 'text-[#26593E]'
+                      ? 'text-signal-ok'
                       : count > 0
-                        ? 'text-[#B84323]'
-                        : 'text-[#555E56]';
+                        ? 'text-signal-danger'
+                        : 'text-ink-secondary';
 
                   return (
                     <div
                       key={allergen}
                       data-testid={`allergen-exposure-${allergen}`}
-                      className="flex items-center justify-between gap-1 text-xs"
+                      className="flex items-center justify-between gap-1 text-[13px]"
                     >
                       <span className={`truncate font-medium ${stateColor}`}>
-                        {ALLERGEN_LABELS[allergen].split(' ')[0]}
+                        {ALLERGEN_SHORT_LABELS[allergen]}
                       </span>
                       <span className={`tabular-nums shrink-0 font-bold ${stateColor}`}>
                         {count}/3
@@ -353,13 +392,13 @@ export function FirstFoodsView({
               {followUpAllergens.length > 0 && (
                 <p
                   data-testid="allergen-followup-reminder"
-                  className="mt-3 border-l-[3px] border-[#B84323] bg-[#FAECE6]/70 px-3 py-1.5 text-xs font-semibold text-[#671E0B]"
+                  className="mt-3 border-l-[3px] border-signal-danger bg-signal-danger-soft px-3 py-2 text-[13px] font-semibold text-signal-danger-ink"
                 >
                   Repetir (2.ª/3.ª dose):{' '}
                   {followUpAllergens
                     .map(
                       (a) =>
-                        `${ALLERGEN_LABELS[a].split(' ')[0]} (${allergenExposures[a]}/3)`,
+                        `${ALLERGEN_SHORT_LABELS[a]} (${allergenExposures[a]}/3)`,
                     )
                     .join(' · ')}
                 </p>
@@ -367,20 +406,16 @@ export function FirstFoodsView({
             </div>
           </div>
 
-          {/* Filter Strip + Collapsible +Alimento Trigger */}
-          <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto border-b border-[#E3DDD1] py-2">
+          {/* Filter Strip + Bottom-Sheet +Alimento Trigger */}
+          <div className="flex flex-wrap items-center gap-1.5 border-b border-hairline py-2.5">
             <button
               type="button"
               data-testid="toggle-custom-food-btn"
-              onClick={() => setAddFormOpen((v) => !v)}
-              aria-expanded={addFormOpen}
-              className={`inline-flex min-h-[44px] shrink-0 items-center gap-1 rounded-xl px-3 text-xs font-bold transition-colors ${
-                addFormOpen
-                  ? 'bg-[#191E1A] text-white'
-                  : 'border border-[#E3DDD1] bg-[#FCFBF8] text-[#26593E]'
-              }`}
+              onClick={() => setAddSheetOpen(true)}
+              aria-expanded={addSheetOpen}
+              className="inline-flex min-h-[44px] shrink-0 items-center gap-1 rounded-xl bg-accent-soft px-3 text-[13px] font-bold text-accent transition-colors hover:bg-hairline"
             >
-              <Plus className="h-3.5 w-3.5" />
+              <Plus className="h-4 w-4" />
               Alimento
             </button>
 
@@ -400,10 +435,10 @@ export function FirstFoodsView({
                   type="button"
                   data-testid={`first-foods-filter-${tab.key}`}
                   onClick={() => setFilter(tab.key)}
-                  className={`min-h-[44px] shrink-0 rounded-xl px-3 text-xs font-semibold transition-colors ${
+                  className={`min-h-[44px] shrink-0 rounded-xl px-3 text-[13px] font-semibold transition-colors ${
                     active
-                      ? 'bg-[#26593E] text-white'
-                      : 'text-[#555E56] hover:bg-[#EFEAE0]'
+                      ? 'bg-accent text-white'
+                      : 'text-ink-secondary hover:bg-subtle'
                   }`}
                 >
                   {tab.label}
@@ -412,77 +447,25 @@ export function FirstFoodsView({
             })}
           </div>
 
-          {/* Collapsible Add Custom Food Form */}
-          {addFormOpen && (
-            <form
-              onSubmit={handleSubmit}
-              className="space-y-2.5 border-b border-[#E3DDD1] py-3"
-            >
-              <div className="flex items-center gap-2">
-                <input
-                  type="text"
-                  value={customName}
-                  onChange={(e) => setCustomName(e.target.value)}
-                  placeholder="Adicionar alimento personalizado…"
-                  aria-label="Nome do alimento personalizado"
-                  className="min-h-[44px] min-w-0 flex-1 rounded-xl border border-[#E3DDD1] bg-[#FCFBF8] px-3.5 text-sm text-[#191E1A] placeholder:text-[#707870] focus:border-[#26593E] focus:outline-none"
-                />
-                <button
-                  type="submit"
-                  aria-label="Adicionar alimento personalizado"
-                  className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#26593E] text-white hover:bg-[#1D4630]"
-                >
-                  <Plus className="h-5 w-5" />
-                </button>
-              </div>
-
-              <div
-                role="radiogroup"
-                aria-label="Categoria do alimento personalizado"
-                className="no-scrollbar flex items-center gap-1.5 overflow-x-auto pb-0.5"
-              >
-                {FIRST_FOOD_CATEGORIES.map((cat) => {
-                  const selected = customCategory === cat;
-                  return (
-                    <button
-                      key={cat}
-                      type="button"
-                      role="radio"
-                      aria-checked={selected}
-                      onClick={() => setCustomCategory(cat)}
-                      className={`min-h-[44px] shrink-0 rounded-xl px-3 text-xs font-semibold transition-colors ${
-                        selected
-                          ? 'bg-[#26593E] text-white'
-                          : 'border border-[#E3DDD1] bg-[#FCFBF8] text-[#555E56]'
-                      }`}
-                    >
-                      {FIRST_FOOD_CATEGORY_LABELS[cat]}
-                    </button>
-                  );
-                })}
-              </div>
-            </form>
-          )}
-
           {/* Category Lists directly on Open Canvas */}
           {categoriesWithItems.length === 0 ? (
-            <div className="py-12 text-center text-xs text-[#555E56]">
+            <div className="py-12 text-center text-[14px] text-ink-secondary">
               Ainda não existem alimentos para este filtro.
             </div>
           ) : (
             <div className="flex flex-col gap-6 pt-4">
               {categoriesWithItems.map(({ category, catalogItems, customItems }) => (
                 <div key={category}>
-                  <div className="flex items-baseline justify-between border-b border-[#E3DDD1] pb-1.5">
-                    <h3 className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#555E56]">
+                  <div className="flex items-baseline justify-between border-b border-hairline pb-1.5">
+                    <h3 className="text-[11px] font-bold uppercase tracking-[0.09em] text-ink-secondary">
                       {FIRST_FOOD_CATEGORY_LABELS[category]}
                     </h3>
-                    <span className="tabular-nums text-xs font-medium text-[#707870]">
+                    <span className="tabular-nums text-[12px] font-semibold text-ink-muted">
                       {catalogItems.length + customItems.length}
                     </span>
                   </div>
 
-                  <ul className="divide-y divide-[#E3DDD1]/85">
+                  <ul className="divide-y divide-hairline">
                     {catalogItems.map((food) => {
                       const entry = triedFoods[food.id];
                       const isTried = Boolean(entry);
@@ -510,8 +493,8 @@ export function FirstFoodsView({
                               <span
                                 className={`flex h-[22px] w-[22px] items-center justify-center rounded-md border transition-colors ${
                                   isTried
-                                    ? 'border-[#26593E] bg-[#26593E] text-white'
-                                    : 'border-[#CEC5B4] bg-[#FCFBF8]'
+                                    ? 'border-signal-ok bg-signal-ok text-white'
+                                    : 'border-border-strong bg-elevated'
                                 }`}
                               >
                                 {isTried && (
@@ -524,37 +507,37 @@ export function FirstFoodsView({
                               <div className="flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5">
                                 <span
                                   className={`text-[15px] font-semibold leading-snug ${
-                                    isTried ? 'text-[#26593E]' : 'text-[#191E1A]'
+                                    isTried ? 'text-signal-ok' : 'text-ink'
                                   }`}
                                 >
                                   {food.name}
                                 </span>
                                 {food.ptName && food.ptName !== food.name && (
-                                  <span className="text-xs text-[#707870]">
+                                  <span className="text-[13px] text-ink-muted">
                                     ({food.ptName})
                                   </span>
                                 )}
                               </div>
 
                               {(food.allergen || foodGuide.chokingRisk === 'high') && (
-                                <p className="mt-0.5 flex flex-wrap items-center gap-2 text-[11px] font-semibold">
+                                <p className="mt-0.5 flex flex-wrap items-center gap-2 text-[12px] font-semibold">
                                   {food.allergen && (
-                                    <span className="inline-flex items-center gap-1 text-[#B84323]">
-                                      <ShieldAlert className="h-3 w-3 shrink-0" />
+                                    <span className="inline-flex items-center gap-1 text-signal-danger">
+                                      <ShieldAlert className="h-3.5 w-3.5 shrink-0" />
                                       {ALLERGEN_LABELS[food.allergen]}
                                     </span>
                                   )}
                                   {foodGuide.chokingRisk === 'high' && (
-                                    <span className="inline-flex items-center gap-1 text-[#8D5000]">
-                                      <AlertTriangle className="h-3 w-3 shrink-0" />
+                                    <span className="inline-flex items-center gap-1 text-signal-warn">
+                                      <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
                                       Corte seguro
                                     </span>
                                   )}
                                 </p>
                               )}
 
-                              <p className="mt-1 text-xs leading-relaxed text-[#555E56]">
-                                <strong className="font-semibold text-[#191E1A]">
+                              <p className="mt-1 text-[13px] leading-relaxed text-ink-secondary">
+                                <strong className="font-semibold text-ink">
                                   6–9m:{' '}
                                 </strong>
                                 {food.prep6m}
@@ -568,7 +551,7 @@ export function FirstFoodsView({
                               onClick={() => toggleFoodGuide(food.id)}
                               aria-expanded={isGuideOpen}
                               aria-label={`Detalhes de ${food.name}`}
-                              className="-mr-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-[#555E56] transition-colors hover:bg-[#EFEAE0] hover:text-[#191E1A]"
+                              className="-mr-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-ink-secondary transition-colors hover:bg-subtle hover:text-ink"
                             >
                               {isGuideOpen ? (
                                 <ChevronUp className="h-4 w-4" />
@@ -581,31 +564,35 @@ export function FirstFoodsView({
                           {isGuideOpen && (
                             <div
                               data-testid={`first-food-guide-detail-${food.id}`}
-                              className="mt-1.5 ml-9 space-y-2 border-l-2 border-[#E3DDD1] pl-3.5 text-xs"
+                              className="mt-2 ml-9 space-y-2 border-l-2 border-hairline pl-3.5 text-[13px]"
                             >
-                              <p className="leading-relaxed text-[#191E1A]">
-                                <strong className="font-bold text-[#26593E]">9–12m: </strong>
+                              <p className="leading-relaxed text-ink">
+                                <strong className="font-bold text-accent">
+                                  9–12m:{' '}
+                                </strong>
                                 {foodGuide.prep9m}
                               </p>
-                              <p className="leading-relaxed text-[#191E1A]">
-                                <strong className="font-bold text-[#26593E]">12m+: </strong>
+                              <p className="leading-relaxed text-ink">
+                                <strong className="font-bold text-accent">
+                                  12m+:{' '}
+                                </strong>
                                 {foodGuide.prep12m}
                               </p>
-                              <p className="leading-relaxed text-[#555E56]">
-                                <strong className="font-bold text-[#191E1A]">
+                              <p className="leading-relaxed text-ink-secondary">
+                                <strong className="font-bold text-ink">
                                   Nutrição:{' '}
                                 </strong>
                                 {foodGuide.nutritionTip}
                               </p>
                               {foodGuide.chokingNote && (
-                                <p className="border-l-2 border-[#B84323] bg-[#FAECE6]/70 py-1 pr-2 pl-2.5 text-[11px] font-medium leading-relaxed text-[#671E0B]">
+                                <p className="border-l-2 border-signal-danger bg-signal-danger-soft py-1.5 pr-2 pl-2.5 text-[13px] font-medium leading-relaxed text-signal-danger-ink">
                                   <strong>Segurança: </strong>
                                   {foodGuide.chokingNote}
                                 </p>
                               )}
                               {foodGuide.pairings.length > 0 && (
-                                <p className="text-[11px] text-[#555E56]">
-                                  <strong className="font-semibold text-[#191E1A]">
+                                <p className="text-[13px] text-ink-secondary">
+                                  <strong className="font-semibold text-ink">
                                     Combina com:{' '}
                                   </strong>
                                   {foodGuide.pairings.join(', ')}
@@ -616,8 +603,8 @@ export function FirstFoodsView({
 
                           {planDays && planDays.length > 0 && (
                             <div className="mt-2 ml-9 flex flex-wrap items-center gap-1.5">
-                              <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#555E56]">
-                                <CalendarCheck className="h-3.5 w-3.5 text-[#26593E]" />
+                              <span className="inline-flex items-center gap-1 text-[12px] font-semibold text-ink-secondary">
+                                <CalendarCheck className="h-3.5 w-3.5 text-accent" />
                                 Na ementa:
                               </span>
                               {planDays.map((m, idx) => (
@@ -625,7 +612,7 @@ export function FirstFoodsView({
                                   key={`${m.recipeId}-${idx}`}
                                   type="button"
                                   onClick={() => onOpenCook(m.recipeId)}
-                                  className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[#D5E2D8] px-3 text-xs font-semibold text-[#26593E] transition-colors hover:bg-[#E6EFE9]"
+                                  className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl bg-subtle px-3 text-[12px] font-semibold text-accent transition-colors hover:bg-accent-soft"
                                 >
                                   {m.label} →
                                 </button>
@@ -634,34 +621,42 @@ export function FirstFoodsView({
                           )}
 
                           {isTried && (
-                            <div className="mt-2 ml-9 flex flex-wrap items-center gap-1.5">
-                              {REACTION_OPTIONS.map((opt) => (
-                                <button
-                                  key={opt.key}
-                                  type="button"
-                                  onClick={() => onSetReaction(food.id, opt.key)}
-                                  className={`min-h-[44px] rounded-xl px-3 text-xs font-semibold transition-colors ${
-                                    entry?.reaction === opt.key
-                                      ? opt.activeClass
-                                      : 'border border-[#E3DDD1] bg-[#FCFBF8] text-[#555E56]'
-                                  }`}
-                                >
-                                  {opt.label}
-                                </button>
-                              ))}
+                            <div className="mt-2 ml-9 flex flex-wrap items-center gap-2">
+                              {/* Unified Segmented Reaction Control */}
+                              <div
+                                role="group"
+                                aria-label={`Reação a ${food.name}`}
+                                className="inline-flex items-center rounded-xl bg-subtle p-0.5"
+                              >
+                                {REACTION_OPTIONS.map((opt) => (
+                                  <button
+                                    key={opt.key}
+                                    type="button"
+                                    onClick={() => onSetReaction(food.id, opt.key)}
+                                    aria-pressed={entry?.reaction === opt.key}
+                                    className={`min-h-[44px] rounded-[10px] px-2.5 text-[12px] font-semibold transition-colors ${
+                                      entry?.reaction === opt.key
+                                        ? opt.activeClass
+                                        : 'text-ink-secondary hover:text-ink'
+                                    }`}
+                                  >
+                                    {opt.label}
+                                  </button>
+                                ))}
+                              </div>
 
                               {food.allergen && (
                                 <button
                                   type="button"
                                   data-testid={`exposure-btn-${food.id}`}
                                   onClick={() => onIncrementExposure(food.id)}
-                                  className="tabular-nums min-h-[44px] rounded-xl border border-[#C5DBC9] bg-[#E6EFE9] px-3 text-xs font-bold text-[#26593E]"
+                                  className="tabular-nums min-h-[44px] rounded-xl bg-accent-soft px-3 text-[12px] font-bold text-accent hover:bg-hairline"
                                 >
                                   Dia {exposures}/3 +
                                 </button>
                               )}
 
-                              <span className="ml-auto text-[11px] text-[#707870]">
+                              <span className="ml-auto text-[12px] text-ink-muted">
                                 {entry?.triedAt}
                               </span>
                             </div>
@@ -688,8 +683,8 @@ export function FirstFoodsView({
                             <span
                               className={`flex h-[22px] w-[22px] items-center justify-center rounded-md border ${
                                 isTried
-                                  ? 'border-[#26593E] bg-[#26593E] text-white'
-                                  : 'border-[#CEC5B4] bg-[#FCFBF8]'
+                                  ? 'border-signal-ok bg-signal-ok text-white'
+                                  : 'border-border-strong bg-elevated'
                               }`}
                             >
                               {isTried && (
@@ -697,14 +692,14 @@ export function FirstFoodsView({
                               )}
                             </span>
                           </button>
-                          <span className="flex-1 text-[15px] font-medium text-[#191E1A]">
+                          <span className="flex-1 text-[15px] font-medium text-ink">
                             {item.name}
                           </span>
                           <button
                             type="button"
                             onClick={() => onRemoveCustomFood(item.id)}
                             aria-label={`Remover ${item.name}`}
-                            className="flex h-11 w-11 items-center justify-center rounded-xl text-[#707870] hover:bg-[#FAECE6] hover:text-[#B84323]"
+                            className="flex h-11 w-11 items-center justify-center rounded-xl text-ink-muted hover:bg-signal-danger-soft hover:text-signal-danger"
                           >
                             <Trash2 className="h-4 w-4" />
                           </button>
@@ -717,6 +712,81 @@ export function FirstFoodsView({
             </div>
           )}
         </>
+      )}
+
+      {/* Add Custom Food Bottom Sheet */}
+      {addSheetOpen && (
+        <BottomSheet
+          ariaLabel="Adicionar alimento personalizado"
+          eyebrow="100 Alimentos"
+          title="Adicionar alimento"
+          closeAriaLabel="Fechar formulário de alimento"
+          onClose={() => setAddSheetOpen(false)}
+        >
+          <form
+            onSubmit={handleSubmit}
+            className="space-y-4 border-t border-hairline pt-4"
+          >
+            <div>
+              <label
+                htmlFor="custom-food-name"
+                className="mb-1.5 block text-[11px] font-bold uppercase tracking-[0.08em] text-ink-secondary"
+              >
+                Alimento
+              </label>
+              <input
+                id="custom-food-name"
+                type="text"
+                autoFocus
+                value={customName}
+                onChange={(e) => setCustomName(e.target.value)}
+                placeholder="Ex. Papaia da Madeira, Tremoço…"
+                aria-label="Nome do alimento personalizado"
+                className="min-h-[48px] w-full rounded-xl border border-border-strong bg-canvas px-3.5 text-base text-ink placeholder:text-ink-muted focus:border-accent focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.08em] text-ink-secondary">
+                Categoria
+              </p>
+              <div
+                role="radiogroup"
+                aria-label="Categoria do alimento personalizado"
+                className="grid grid-cols-2 gap-2"
+              >
+                {FIRST_FOOD_CATEGORIES.map((cat) => {
+                  const selected = customCategory === cat;
+                  return (
+                    <button
+                      key={cat}
+                      type="button"
+                      role="radio"
+                      aria-checked={selected}
+                      onClick={() => setCustomCategory(cat)}
+                      className={`min-h-[44px] rounded-xl px-3 text-[13px] font-semibold transition-colors ${
+                        selected
+                          ? 'bg-accent text-white'
+                          : 'bg-subtle text-ink-secondary hover:bg-hairline'
+                      }`}
+                    >
+                      {FIRST_FOOD_CATEGORY_LABELS[cat]}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              disabled={!customName.trim()}
+              className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-accent text-[15px] font-bold text-white transition-colors hover:bg-accent-hover disabled:opacity-40"
+            >
+              <Plus className="h-4 w-4" />
+              Guardar alimento
+            </button>
+          </form>
+        </BottomSheet>
       )}
     </section>
   );
