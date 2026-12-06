@@ -3,8 +3,10 @@ import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
   aggregateGroceries,
+  getRecipeBatchMultiplier,
   getTotalHouseholdWeight,
   groupGroceriesByAisle,
+  isSoupRecipe,
 } from '../src/lib/groceryAggregator';
 import type { HouseholdConfig, WeekData } from '../src/types/recipe';
 
@@ -74,5 +76,38 @@ describe('groceryAggregator', () => {
     const ids = items.map((i) => i.canonical_id);
     expect(new Set(ids).size).toBe(ids.length);
     expect(items.some((i) => i.canonical_id === 'ground_beef')).toBe(true);
+  });
+
+  it('scales soups to 4 family doses and snacks to 3 family doses while keeping dinners at 1x', () => {
+    const hh: HouseholdConfig = {
+      adults: 2,
+      activeBrackets: ['6_9m', '2_4y'],
+      excludedAllergens: [],
+    };
+    const soup = weekData.recipes.find(
+      (r) => r.id === 'creme-abobora-curgete-requeijao',
+    )!;
+    const snack = weekData.recipes.find(
+      (r) => r.id === 'banana-oat-baby-muffins',
+    )!;
+    const dinner = initialPlanned[0];
+
+    expect(isSoupRecipe(soup)).toBe(true);
+    expect(isSoupRecipe(snack)).toBe(false);
+    expect(isSoupRecipe(dinner)).toBe(false);
+
+    expect(getRecipeBatchMultiplier(soup)).toBe(4);
+    expect(getRecipeBatchMultiplier(snack)).toBe(3);
+    expect(getRecipeBatchMultiplier(dinner)).toBe(1);
+
+    // Soup (400g squash, base 4, hh weight 2.8, batch 4 -> 400 * 0.7 * 4 = 1120g)
+    const soupGroceries = aggregateGroceries([soup], hh);
+    const squash = soupGroceries.find((i) => i.canonical_id === 'butternut_squash')!;
+    expect(squash.quantity).toBe(1120);
+
+    // Snack (180g oats, base 4, hh weight 2.8, batch 3 -> 180 * 0.7 * 3 = 378 -> 380g)
+    const snackGroceries = aggregateGroceries([snack], hh);
+    const oats = snackGroceries.find((i) => i.canonical_id === 'rolled_oats')!;
+    expect(oats.quantity).toBe(380);
   });
 });

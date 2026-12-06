@@ -25,6 +25,48 @@ export function getRecipeScaleFactor(
   return getTotalHouseholdWeight(household) / safeBase;
 }
 
+const SOUP_RECIPE_PATTERN =
+  /\b(sopa|creme|caldo|canja|minestrone|velouté|gaspacho|gazpacho)\b/i;
+
+export const SOUP_DEFAULT_BATCH_DOSES = 4;
+export const SNACK_DEFAULT_BATCH_DOSES = 3;
+
+/**
+ * Detects family soup recipes (excluding sweet/dip snacks and breakfasts)
+ * so they default to a multi-dose family pot (4×) instead of a single meal.
+ */
+export function isSoupRecipe(
+  recipe: Pick<Recipe, 'id' | 'title' | 'meal_slot'>,
+): boolean {
+  if (recipe.meal_slot === 'snack' || recipe.meal_slot === 'breakfast') {
+    return false;
+  }
+  return SOUP_RECIPE_PATTERN.test(`${recipe.id} ${recipe.title}`);
+}
+
+/**
+ * Returns the default family-dose multiplier for a recipe:
+ * - Soups: 4 family doses (a full pot for 4 meals)
+ * - Snacks: 3 family doses (a batch for 3–4 days)
+ * - Regular meals (breakfast, lunch, dinner): 1 family dose
+ */
+export function getRecipeBatchMultiplier(
+  recipe: Pick<Recipe, 'id' | 'title' | 'meal_slot'>,
+): number {
+  if (recipe.meal_slot === 'snack') return SNACK_DEFAULT_BATCH_DOSES;
+  if (isSoupRecipe(recipe)) return SOUP_DEFAULT_BATCH_DOSES;
+  return 1;
+}
+
+export function getRecipeEffectiveScaleFactor(
+  household: HouseholdConfig,
+  recipe: Pick<Recipe, 'id' | 'title' | 'meal_slot' | 'base_servings'>,
+  overrideBatchMultiplier?: number,
+): number {
+  const batch = overrideBatchMultiplier ?? getRecipeBatchMultiplier(recipe);
+  return getRecipeScaleFactor(household, recipe.base_servings) * batch;
+}
+
 /**
  * Normalizes volume units (tbsp, tsp, ml) to ml so matching canonical_id
  * volume ingredients across different recipes merge cleanly into one row.
@@ -66,7 +108,7 @@ export function aggregateGroceries(
   const merged = new Map<string, GroceryItem>();
 
   for (const recipe of plannedRecipes) {
-    const scale = getRecipeScaleFactor(household, recipe.base_servings);
+    const scale = getRecipeEffectiveScaleFactor(household, recipe);
 
     for (const ing of recipe.ingredients) {
       const normalized = normalizeIngredientUnit(ing.quantity * scale, ing.unit);

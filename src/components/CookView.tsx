@@ -15,10 +15,11 @@ import {
 import { DAY_LABELS } from '../lib/constants';
 import { formatIsoWeekRangePt, formatStepText } from '../lib/formatters';
 import {
-  formatQuantity,
-  getRecipeScaleFactor,
+  getRecipeBatchMultiplier,
+  getRecipeEffectiveScaleFactor,
   roundMetricQuantity,
 } from '../lib/groceryAggregator';
+import { formatKitchenQuantity } from '../lib/kitchenMeasures';
 import { resolveAssetUrl } from '../lib/storage';
 import { useWakeLock } from '../hooks/useWakeLock';
 import { ChildPrepCard } from './ChildPrepCard';
@@ -74,12 +75,22 @@ export function CookView({
 }: CookViewProps) {
   const wakeLock = useWakeLock();
   const [handsFreeOpen, setHandsFreeOpen] = useState(false);
+  const defaultBatchDoses = getRecipeBatchMultiplier(recipe);
+  const [batchDoses, setBatchDoses] = useState<number>(defaultBatchDoses);
 
   useEffect(() => {
     setHandsFreeOpen(false);
   }, [activeWeekId]);
 
-  const scaleFactor = getRecipeScaleFactor(household, recipe.base_servings);
+  useEffect(() => {
+    setBatchDoses(defaultBatchDoses);
+  }, [recipe.id, defaultBatchDoses]);
+
+  const scaleFactor = getRecipeEffectiveScaleFactor(
+    household,
+    recipe,
+    batchDoses,
+  );
   const showBabyNewFoods =
     untriedFoods.length > 0 &&
     (household.activeBrackets.includes('6_9m') ||
@@ -161,6 +172,17 @@ export function CookView({
                     className="font-bold text-accent"
                   >
                     {DIFFICULTY_LABELS[recipe.difficulty]}
+                  </span>
+                </>
+              )}
+              {batchDoses > 1 && (
+                <>
+                  <span>·</span>
+                  <span
+                    data-testid="cook-batch-badge"
+                    className="tabular-nums font-bold text-accent"
+                  >
+                    {batchDoses} doses família
                   </span>
                 </>
               )}
@@ -265,20 +287,66 @@ export function CookView({
 
         {/* Scaled Ingredients Ledger */}
         <div id="cook-section-ingredients" className="scroll-mt-16">
-          <div className="flex items-baseline justify-between border-b border-hairline pb-1.5">
+          <div className="flex items-baseline justify-between gap-2 border-b border-hairline pb-1.5">
             <h3 className="font-display text-[19px] font-bold text-ink">
               Ingredientes
             </h3>
-            <span className="tabular-nums text-[13px] font-medium text-ink-muted">
-              {scaleFactor.toFixed(2)}× receita
+            <span
+              data-testid="cook-scale-summary"
+              className="tabular-nums text-[13px] font-medium text-ink-muted"
+            >
+              {batchDoses > 1
+                ? `${batchDoses} doses família (${scaleFactor.toFixed(1)}×)`
+                : `${scaleFactor.toFixed(2)}× receita`}
             </span>
           </div>
+
+          {defaultBatchDoses > 1 && (
+            <div
+              data-testid="cook-batch-selector"
+              className="mt-2.5 flex items-center justify-between gap-3 border-b border-hairline pb-2.5"
+            >
+              <span className="text-[13px] font-semibold text-ink-secondary">
+                Doses família
+              </span>
+              <div
+                role="group"
+                aria-label="Escolher número de doses familiares"
+                className="grid grid-cols-4 rounded-xl bg-subtle p-0.5"
+              >
+                {[1, 2, 3, 4].map((doses) => {
+                  const active = batchDoses === doses;
+                  return (
+                    <button
+                      key={doses}
+                      type="button"
+                      data-testid={`cook-batch-${doses}x`}
+                      onClick={() => setBatchDoses(doses)}
+                      aria-pressed={active}
+                      className={`tabular-nums min-h-[44px] min-w-[44px] rounded-[10px] px-2 text-[13px] font-bold transition-colors ${
+                        active
+                          ? 'bg-elevated text-accent shadow-xs'
+                          : 'text-ink-secondary hover:text-ink'
+                      }`}
+                    >
+                      {doses}×
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
 
           <ul className="divide-y divide-hairline">
             {recipe.ingredients.map((ing) => {
               const checked = Boolean(prepChecked[ing.canonical_id]);
               const scaledQty = roundMetricQuantity(
                 ing.quantity * scaleFactor,
+                ing.unit,
+              );
+              const measure = formatKitchenQuantity(
+                ing.canonical_id,
+                scaledQty,
                 ing.unit,
               );
               return (
@@ -312,13 +380,20 @@ export function CookView({
                         {ing.name}
                       </span>
                     </div>
-                    <span
-                      className={`tabular-nums shrink-0 text-[14px] font-bold ${
-                        checked ? 'text-ink-muted line-through' : 'text-accent'
-                      }`}
-                    >
-                      {formatQuantity(scaledQty, ing.unit)}
-                    </span>
+                    <div className="shrink-0 text-right">
+                      <span
+                        className={`tabular-nums block text-[14px] font-bold ${
+                          checked ? 'text-ink-muted line-through' : 'text-accent'
+                        }`}
+                      >
+                        {measure.primary}
+                      </span>
+                      {measure.metricHint && (
+                        <span className="tabular-nums block text-[11px] font-medium text-ink-muted">
+                          {measure.metricHint}
+                        </span>
+                      )}
+                    </div>
                   </button>
                 </li>
               );
@@ -475,6 +550,7 @@ export function CookView({
         <HandsFreeCookModal
           recipe={recipe}
           household={household}
+          batchMultiplier={batchDoses}
           onClose={() => setHandsFreeOpen(false)}
         />
       )}

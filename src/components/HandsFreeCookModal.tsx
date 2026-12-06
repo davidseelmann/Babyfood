@@ -17,10 +17,11 @@ import {
 } from 'lucide-react';
 import { formatStepText } from '../lib/formatters';
 import {
-  formatQuantity,
-  getRecipeScaleFactor,
+  getRecipeBatchMultiplier,
+  getRecipeEffectiveScaleFactor,
   roundMetricQuantity,
 } from '../lib/groceryAggregator';
+import { formatKitchenQuantity } from '../lib/kitchenMeasures';
 import {
   formatCountdown,
   parseStepTimers,
@@ -31,6 +32,7 @@ import type { HouseholdConfig, Recipe } from '../types/recipe';
 interface HandsFreeCookModalProps {
   recipe: Recipe;
   household?: HouseholdConfig;
+  batchMultiplier?: number;
   onClose: () => void;
 }
 
@@ -55,6 +57,7 @@ interface SpeechRecognitionInstance {
 export function HandsFreeCookModal({
   recipe,
   household,
+  batchMultiplier,
   onClose,
 }: HandsFreeCookModalProps) {
   const [stepIdx, setStepIdx] = useState(0);
@@ -66,9 +69,10 @@ export function HandsFreeCookModal({
 
   const steps = recipe.steps;
   const currentStep = steps[stepIdx] ?? steps[0];
+  const activeBatch = batchMultiplier ?? getRecipeBatchMultiplier(recipe);
   const scaleFactor = household
-    ? getRecipeScaleFactor(household, recipe.base_servings)
-    : 1;
+    ? getRecipeEffectiveScaleFactor(household, recipe, activeBatch)
+    : activeBatch;
 
   const speechCtor = useMemo(() => {
     if (typeof window === 'undefined') return null;
@@ -360,6 +364,11 @@ export function HandsFreeCookModal({
           <span className="inline-flex items-center gap-2">
             <ListChecks className="h-4 w-4 text-kitchen-accent-light" />
             Ingredientes ({recipe.ingredients.length})
+            {activeBatch > 1 && (
+              <span className="tabular-nums text-[12px] font-bold text-kitchen-accent-light">
+                · {activeBatch} doses
+              </span>
+            )}
           </span>
           {ingredientsOpen ? (
             <ChevronUp className="h-4 w-4" />
@@ -371,11 +380,16 @@ export function HandsFreeCookModal({
         {ingredientsOpen && (
           <ul
             data-testid="hands-free-ingredients-list"
-            className="mt-2 mb-1 max-h-40 divide-y divide-white/10 overflow-y-auto rounded-xl border border-white/12 bg-kitchen-surface px-3.5 py-1"
+            className="mt-2 mb-1 max-h-44 divide-y divide-white/10 overflow-y-auto rounded-xl border border-white/12 bg-kitchen-surface px-3.5 py-1"
           >
             {recipe.ingredients.map((ing) => {
               const scaledQty = roundMetricQuantity(
                 ing.quantity * scaleFactor,
+                ing.unit,
+              );
+              const measure = formatKitchenQuantity(
+                ing.canonical_id,
+                scaledQty,
                 ing.unit,
               );
               return (
@@ -384,9 +398,16 @@ export function HandsFreeCookModal({
                   className="flex items-center justify-between gap-3 py-2 text-[14px]"
                 >
                   <span className="text-white/90">{ing.name}</span>
-                  <span className="tabular-nums shrink-0 font-bold text-kitchen-accent-light">
-                    {formatQuantity(scaledQty, ing.unit)}
-                  </span>
+                  <div className="shrink-0 text-right">
+                    <span className="tabular-nums block font-bold text-kitchen-accent-light">
+                      {measure.primary}
+                    </span>
+                    {measure.metricHint && (
+                      <span className="tabular-nums block text-[11px] font-medium text-white/60">
+                        {measure.metricHint}
+                      </span>
+                    )}
+                  </div>
                 </li>
               );
             })}
