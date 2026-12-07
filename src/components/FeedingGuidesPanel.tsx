@@ -1,7 +1,6 @@
 import { useMemo, useState } from 'react';
 import {
   AlertTriangle,
-  CheckCircle2,
   ChevronDown,
   ChevronUp,
   Info,
@@ -28,7 +27,7 @@ function CalloutBox({
 }) {
   if (callout.tone === 'warning') {
     return (
-      <div className="mt-2.5 border-l-[3px] border-signal-danger bg-signal-danger-soft py-2.5 pr-3 pl-3.5 text-signal-danger-ink">
+      <div className="mt-2.5 rounded-r-xl border-l-[3px] border-signal-danger bg-signal-danger-soft py-2.5 pr-3 pl-3.5 text-signal-danger-ink">
         <p className="flex items-center gap-1.5 text-[13px] font-extrabold">
           <AlertTriangle className="h-4 w-4 shrink-0 text-signal-danger" />
           {callout.title}
@@ -39,7 +38,7 @@ function CalloutBox({
   }
   if (callout.tone === 'tip') {
     return (
-      <div className="mt-2.5 border-l-[3px] border-accent bg-accent-soft py-2.5 pr-3 pl-3.5 text-ink">
+      <div className="mt-2.5 rounded-r-xl border-l-[3px] border-accent bg-accent-soft py-2.5 pr-3 pl-3.5 text-ink">
         <p className="flex items-center gap-1.5 text-[13px] font-extrabold text-accent">
           <Lightbulb className="h-4 w-4 shrink-0" />
           {callout.title}
@@ -49,7 +48,7 @@ function CalloutBox({
     );
   }
   return (
-    <div className="mt-2.5 border-l-[3px] border-border-strong bg-subtle py-2.5 pr-3 pl-3.5 text-ink">
+    <div className="mt-2.5 rounded-r-xl border-l-[3px] border-border-strong bg-subtle py-2.5 pr-3 pl-3.5 text-ink">
       <p className="flex items-center gap-1.5 text-[13px] font-extrabold">
         <Info className="h-4 w-4 shrink-0 text-ink-secondary" />
         {callout.title}
@@ -86,7 +85,7 @@ export function FeedingGuidesPanel() {
 
   return (
     <div data-testid="feeding-guides-panel" className="space-y-3">
-      {/* Search Input (>=16px) + 44px Category Filter Strip */}
+      {/* Search Input (>=16px) + Single-Row Scrollable Category Filter Strip */}
       <div className="space-y-2">
         <div className="relative">
           <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-ink-muted" />
@@ -101,7 +100,7 @@ export function FeedingGuidesPanel() {
           />
         </div>
 
-        <div className="flex flex-wrap items-center gap-1.5 pb-0.5">
+        <div className="no-scrollbar -mx-4 flex items-center gap-1.5 overflow-x-auto px-4 pb-0.5">
           <button
             type="button"
             data-testid="guide-filter-all"
@@ -135,7 +134,7 @@ export function FeedingGuidesPanel() {
         </div>
       </div>
 
-      {/* Editorial Hairline Accordion List (all collapsed initially for quick scanning) */}
+      {/* Editorial Hairline Accordion List */}
       {filteredGuides.length === 0 ? (
         <div className="border-t border-hairline py-10 text-center">
           <p className="text-[15px] font-medium text-ink-secondary">
@@ -203,18 +202,20 @@ export function FeedingGuidesPanel() {
                       {guide.summary}
                     </p>
 
-                    {/* Key Takeaways */}
+                    {/* Key Takeaways with clean editorial tabular numbers */}
                     <div className="border-y border-hairline py-3.5">
-                      <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.08em] text-accent">
+                      <p className="mb-2.5 text-[11px] font-bold uppercase tracking-[0.08em] text-accent">
                         Pontos-Chave
                       </p>
-                      <ul className="space-y-2">
+                      <ul className="space-y-2.5">
                         {guide.keyTakeaways.map((point, idx) => (
                           <li
                             key={idx}
-                            className="flex items-start gap-2 text-[15px] leading-relaxed text-ink"
+                            className="flex items-start gap-2.5 text-[15px] leading-relaxed text-ink"
                           >
-                            <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-accent" />
+                            <span className="font-display tabular-nums mt-0.5 shrink-0 text-[13px] font-bold text-accent">
+                              {String(idx + 1).padStart(2, '0')}
+                            </span>
                             <span>{point}</span>
                           </li>
                         ))}

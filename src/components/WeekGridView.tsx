@@ -120,7 +120,7 @@ function SwipeableSlotRow({
     return (
       <li
         data-testid={`empty-slot-${dayIdx}-${slot}`}
-        className="flex min-h-[64px] items-center justify-between gap-2 py-2.5"
+        className="flex min-h-[60px] items-center justify-between gap-2 py-2"
       >
         <div className="min-w-0 flex-1">
           <span className="block text-[11px] font-bold uppercase tracking-[0.07em] text-ink-muted">
@@ -131,14 +131,14 @@ function SwipeableSlotRow({
           </span>
         </div>
 
-        <div className="flex shrink-0 items-center gap-1.5">
+        <div className="flex shrink-0 items-center gap-1">
           <button
             type="button"
             data-testid={`choose-btn-${dayIdx}-${slot}`}
             onClick={onOpenPicker}
             disabled={isLocked}
             aria-label={`Escolher ${label} de ${dayLabel}`}
-            className="flex h-11 w-11 items-center justify-center rounded-xl bg-subtle text-accent transition-colors hover:bg-hairline disabled:opacity-35"
+            className="flex h-11 w-11 items-center justify-center rounded-xl text-accent transition-colors hover:bg-subtle disabled:opacity-35"
           >
             <Plus className="h-4 w-4" />
           </button>
@@ -182,14 +182,14 @@ function SwipeableSlotRow({
           transform: dragX !== 0 ? `translateX(${dragX}px)` : undefined,
           transition: dragX === 0 ? 'transform 160ms ease-out' : undefined,
         }}
-        className="relative flex items-center gap-2 bg-canvas py-2.5"
+        className="relative flex items-center gap-1 bg-canvas py-2"
       >
         <button
           type="button"
           onClick={() => onOpenCook(recipe.id)}
-          className="flex min-h-[56px] min-w-0 flex-1 items-center gap-3 text-left"
+          className="flex min-h-[56px] min-w-0 flex-1 items-center gap-2.5 text-left"
         >
-          <div className="h-14 w-14 shrink-0 overflow-hidden rounded-xl bg-subtle">
+          <div className="h-[52px] w-[52px] shrink-0 overflow-hidden rounded-xl border border-hairline/70 bg-subtle">
             <img
               src={resolveAssetUrl(recipe.image_url)}
               alt={recipe.title}
@@ -200,26 +200,28 @@ function SwipeableSlotRow({
 
           <div className="min-w-0 flex-1">
             {showSlotLabel && (
-              <span className="block text-[11px] font-bold uppercase tracking-[0.07em] text-ink-muted">
-                {label}
+              <span className="block text-[11px] font-bold uppercase tracking-[0.06em] text-ink-muted">
+                {label} · <span className="tabular-nums">{totalMinutes} min</span>
               </span>
             )}
             <span
               data-testid={`week-slot-title-${dayIdx}-${slot}`}
-              className={`line-clamp-2 text-[15px] font-semibold leading-snug ${
+              className={`line-clamp-2 text-[14.5px] font-semibold leading-[1.3] ${
                 isBlocked ? 'text-signal-danger line-through' : 'text-ink'
               }`}
             >
               {recipe.title}
             </span>
-            <span className="tabular-nums mt-0.5 block text-[13px] font-medium text-ink-muted">
-              {totalMinutes} min
-            </span>
+            {!showSlotLabel && (
+              <span className="tabular-nums mt-0.5 block text-[12.5px] font-medium text-ink-muted">
+                {totalMinutes} min
+              </span>
+            )}
           </div>
         </button>
 
-        {/* Clean 44x44px hit targets */}
-        <div className="flex shrink-0 items-center">
+        {/* Borderless 44x44px hit targets bled right so titles breathe at 360px */}
+        <div className="-mr-2 flex shrink-0 items-center">
           <button
             type="button"
             data-slot-action="true"
@@ -269,7 +271,7 @@ export function WeekGridView({
 
   return (
     <>
-      <div data-testid="week-grid-view" className="flex flex-col gap-6">
+      <div data-testid="week-grid-view" className="flex flex-col gap-4">
         {weekGrid.map((dayPlan, dayIdx) => {
           const dayLabel = DAY_LABELS[dayIdx] ?? `Dia ${dayIdx + 1}`;
           const isLocked = lockedIndices.includes(dayIdx);
@@ -277,9 +279,13 @@ export function WeekGridView({
 
           return (
             <section key={dayIdx} data-testid={`week-day-card-${dayIdx}`}>
-              <div className="flex items-center justify-between border-b border-hairline pb-1">
+              <div
+                className={`flex items-center justify-between border-b border-hairline pb-0.5 ${
+                  isToday ? 'border-l-2 border-l-accent pl-2.5' : ''
+                }`}
+              >
                 <div className="flex items-center gap-2">
-                  <h3 className="font-display text-[20px] font-bold text-ink">
+                  <h3 className="font-display text-[19px] font-bold text-ink">
                     {dayLabel}
                   </h3>
                   {isToday && (
@@ -295,7 +301,7 @@ export function WeekGridView({
                   onClick={() => onToggleLock(dayIdx)}
                   aria-pressed={isLocked}
                   aria-label={isLocked ? `Desbloquear ${dayLabel}` : `Bloquear ${dayLabel}`}
-                  className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-xl px-2.5 text-[13px] font-semibold transition-colors ${
+                  className={`-mr-1.5 inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-xl px-2.5 text-[13px] font-semibold transition-colors ${
                     isLocked
                       ? 'bg-ink text-white'
                       : 'text-ink-muted hover:bg-subtle hover:text-ink'
@@ -367,7 +373,7 @@ export function WeekGridView({
               <img
                 src={resolveAssetUrl(menuTarget.recipe.image_url)}
                 alt={menuTarget.recipe.title}
-                className="h-14 w-14 shrink-0 rounded-xl bg-subtle object-cover"
+                className="h-14 w-14 shrink-0 rounded-xl border border-hairline/70 bg-subtle object-cover"
               />
               <div className="min-w-0 flex-1">
                 <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-accent">

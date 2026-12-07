@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
   Check,
@@ -16,6 +16,7 @@ import { formatIsoWeekRangePt } from '../lib/formatters';
 import { resolveAssetUrl } from '../lib/storage';
 import { MealCard } from './MealCard';
 import { WeekGridView } from './WeekGridView';
+import { WeekSwitcher } from './WeekSwitcher';
 import type {
   Allergen,
   BracketKey,
@@ -30,6 +31,8 @@ import type {
 interface PlanViewProps {
   activeWeek: WeekSlotKey;
   activeWeekId: string;
+  currentWeekId: string;
+  nextWeekId: string;
   weekGrid: DayPlan[];
   enabledSlots: EnabledSlots;
   recipeMap: Map<string, Recipe>;
@@ -42,6 +45,7 @@ interface PlanViewProps {
   activeBrackets: BracketKey[];
   excludedAllergens: Allergen[];
   getUntriedFoodsInRecipe: (recipe: Recipe) => FirstFoodItem[];
+  onSelectWeek: (week: WeekSlotKey) => void;
   onOpenCook: (recipeId: string) => void;
   onToggleLock: (dayIndex: number) => void;
   onSwapMeal: (dayIndex: number) => void;
@@ -117,7 +121,7 @@ function CompactSideSection({
               onClick={() => onOpenCook(item.id)}
               className="flex min-h-[72px] w-full items-center gap-3 py-3 text-left transition-colors active:bg-subtle/60"
             >
-              <div className="h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-subtle">
+              <div className="h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-hairline/70 bg-subtle">
                 <img
                   src={resolveAssetUrl(item.image_url)}
                   alt={item.title}
@@ -156,6 +160,8 @@ function CompactSideSection({
 export function PlanView({
   activeWeek,
   activeWeekId,
+  currentWeekId,
+  nextWeekId,
   weekGrid,
   enabledSlots,
   recipeMap,
@@ -168,6 +174,7 @@ export function PlanView({
   activeBrackets,
   excludedAllergens,
   getUntriedFoodsInRecipe,
+  onSelectWeek,
   onOpenCook,
   onToggleLock,
   onSwapMeal,
@@ -184,6 +191,8 @@ export function PlanView({
 }: PlanViewProps) {
   const [viewMode, setViewMode] = useState<'week' | 'cards'>('week');
   const [slotsMenuOpen, setSlotsMenuOpen] = useState(false);
+  const [feedbackToast, setFeedbackToast] = useState<string | null>(null);
+  const toastTimerRef = useRef<number | null>(null);
 
   const activeSlotsCount = Object.values(enabledSlots).filter(Boolean).length;
   const prefsCount = favoriteIds.length + blockedIds.length;
@@ -209,9 +218,28 @@ export function PlanView({
         })()
       : undefined;
 
+  const showToast = (msg: string) => {
+    setFeedbackToast(msg);
+    if (toastTimerRef.current !== null) {
+      window.clearTimeout(toastTimerRef.current);
+    }
+    toastTimerRef.current = window.setTimeout(() => {
+      setFeedbackToast(null);
+      toastTimerRef.current = null;
+    }, 2200);
+  };
+
   useEffect(() => {
     setSlotsMenuOpen(false);
   }, [activeWeekId]);
+
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current !== null) {
+        window.clearTimeout(toastTimerRef.current);
+      }
+    };
+  }, []);
 
   useEffect(() => {
     if (!slotsMenuOpen) return;
@@ -223,84 +251,107 @@ export function PlanView({
   }, [slotsMenuOpen]);
 
   return (
-    <section className="mx-auto max-w-md px-4 pt-2 pb-[calc(6.5rem+env(safe-area-inset-bottom))]">
+    <section className="mx-auto max-w-md px-4 pt-0.5 pb-[calc(5.5rem+env(safe-area-inset-bottom))]">
       <span data-testid="plan-week-context" className="sr-only">
         {weekTitleLabel} · {weekRangeLabel}
       </span>
 
-      {/* Single 44px Utility Strip — engineered for zero overlap at 360px */}
-      <div className="flex items-center justify-between gap-1.5 border-b border-hairline pb-2">
-        <div className="flex min-w-0 flex-1 items-center gap-1">
-          <button
-            type="button"
-            data-testid="meal-slots-toggle-bar"
-            onClick={() => setSlotsMenuOpen((v) => !v)}
-            aria-expanded={slotsMenuOpen}
-            className={`inline-flex min-h-[44px] shrink-0 items-center gap-1 rounded-xl px-2 text-[13px] font-semibold transition-colors ${
-              slotsMenuOpen || activeSlotsCount > 1
-                ? 'bg-accent-soft text-accent'
-                : 'text-ink hover:bg-subtle'
-            }`}
-          >
-            <span className="tabular-nums whitespace-nowrap">
-              Refeições {activeSlotsCount}/4
-            </span>
-            <ChevronDown
-              className={`h-3.5 w-3.5 transition-transform duration-150 ${
-                slotsMenuOpen ? 'rotate-180' : ''
-              }`}
-            />
-          </button>
+      <WeekSwitcher
+        activeWeek={activeWeek}
+        currentWeekId={currentWeekId}
+        nextWeekId={nextWeekId}
+        onSelectWeek={onSelectWeek}
+      />
 
+      {/* Single 44px Utility Strip — engineered for zero truncation at 360px */}
+      <div className="flex items-center justify-between gap-2 border-b border-hairline py-1.5">
+        <button
+          type="button"
+          data-testid="meal-slots-toggle-bar"
+          onClick={() => setSlotsMenuOpen((v) => !v)}
+          aria-expanded={slotsMenuOpen}
+          className={`inline-flex min-h-[44px] shrink-0 items-center gap-1 rounded-xl px-2.5 text-[13px] font-semibold transition-colors ${
+            slotsMenuOpen || activeSlotsCount > 1
+              ? 'bg-accent-soft text-accent'
+              : 'text-ink hover:bg-subtle'
+          }`}
+        >
+          <span className="tabular-nums whitespace-nowrap">
+            Refeições {activeSlotsCount}/4
+          </span>
+          <ChevronDown
+            className={`h-3.5 w-3.5 transition-transform duration-150 ${
+              slotsMenuOpen ? 'rotate-180' : ''
+            }`}
+          />
+        </button>
+
+        <div className="flex shrink-0 items-center gap-1">
           <button
             type="button"
             data-testid="open-preferences-btn"
             onClick={onOpenPreferences}
-            className="inline-flex min-h-[44px] min-w-0 items-center gap-1 rounded-xl px-2 text-[13px] font-semibold text-ink-secondary transition-colors hover:bg-subtle hover:text-ink"
+            aria-label={
+              prefsCount > 0
+                ? `Preferências (${prefsCount} definidas)`
+                : 'Preferências: Favoritas e Bloqueadas'
+            }
+            title="Favoritas e Bloqueadas"
+            className="relative flex h-11 w-11 items-center justify-center rounded-xl text-ink-secondary transition-colors hover:bg-subtle hover:text-ink"
           >
-            <SlidersHorizontal className="h-3.5 w-3.5 shrink-0" />
-            <span className="truncate">Preferências</span>
+            <SlidersHorizontal className="h-[18px] w-[18px]" />
             {prefsCount > 0 && (
-              <span className="tabular-nums shrink-0 text-[12px] font-bold text-accent">
-                ({prefsCount})
+              <span className="tabular-nums absolute top-1 right-0.5 inline-flex h-4 min-w-[16px] items-center justify-center rounded-full bg-accent px-1 text-[10px] font-bold leading-none text-white ring-2 ring-canvas">
+                {prefsCount}
               </span>
             )}
           </button>
-        </div>
 
-        <div
-          role="group"
-          aria-label="Modo de visualização"
-          className="flex shrink-0 items-center overflow-hidden rounded-xl bg-subtle"
-        >
           <button
             type="button"
-            data-testid="view-mode-week"
-            onClick={() => setViewMode('week')}
-            aria-label="Vista Semanal"
-            aria-pressed={viewMode === 'week'}
-            className={`flex h-11 w-11 items-center justify-center rounded-xl transition-colors ${
-              viewMode === 'week'
-                ? 'bg-elevated text-ink shadow-xs'
-                : 'text-ink-muted hover:text-ink'
-            }`}
+            data-testid="plan-share-btn"
+            onClick={onOpenShare}
+            aria-label="Partilhar ementa"
+            title="Partilhar ementa"
+            className="flex h-11 w-11 items-center justify-center rounded-xl text-ink-secondary transition-colors hover:bg-subtle hover:text-ink"
           >
-            <List className="h-4 w-4" />
+            <Share2 className="h-[18px] w-[18px]" />
           </button>
-          <button
-            type="button"
-            data-testid="view-mode-cards"
-            onClick={() => setViewMode('cards')}
-            aria-label="Vista em Cartões"
-            aria-pressed={viewMode === 'cards'}
-            className={`flex h-11 w-11 items-center justify-center rounded-xl transition-colors ${
-              viewMode === 'cards'
-                ? 'bg-elevated text-ink shadow-xs'
-                : 'text-ink-muted hover:text-ink'
-            }`}
+
+          <div
+            role="group"
+            aria-label="Modo de visualização"
+            className="flex shrink-0 items-center rounded-xl bg-subtle p-0.5"
           >
-            <LayoutGrid className="h-4 w-4" />
-          </button>
+            <button
+              type="button"
+              data-testid="view-mode-week"
+              onClick={() => setViewMode('week')}
+              aria-label="Vista Semanal"
+              aria-pressed={viewMode === 'week'}
+              className={`flex h-[42px] w-[42px] min-h-[44px] min-w-[44px] items-center justify-center rounded-[10px] transition-colors ${
+                viewMode === 'week'
+                  ? 'bg-elevated text-ink shadow-xs'
+                  : 'text-ink-muted hover:text-ink'
+              }`}
+            >
+              <List className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              data-testid="view-mode-cards"
+              onClick={() => setViewMode('cards')}
+              aria-label="Vista em Cartões"
+              aria-pressed={viewMode === 'cards'}
+              className={`flex h-[42px] w-[42px] min-h-[44px] min-w-[44px] items-center justify-center rounded-[10px] transition-colors ${
+                viewMode === 'cards'
+                  ? 'bg-elevated text-ink shadow-xs'
+                  : 'text-ink-muted hover:text-ink'
+              }`}
+            >
+              <LayoutGrid className="h-4 w-4" />
+            </button>
+          </div>
         </div>
       </div>
 
@@ -345,8 +396,8 @@ export function PlanView({
         </div>
       )}
 
-      {/* 1-Tap Today Focus Shortcut when Current Week is Active */}
-      {todayRecipe && todayIndex >= 0 && (
+      {/* 1-Tap Today Focus Shortcut shown only when Today is below the fold (Tue–Sun) */}
+      {todayRecipe && todayIndex > 0 && (
         <button
           type="button"
           data-testid="plan-today-shortcut"
@@ -354,7 +405,7 @@ export function PlanView({
           className="flex min-h-[48px] w-full items-center justify-between gap-2 border-b border-hairline py-2 text-left transition-colors hover:bg-subtle/60"
         >
           <span className="flex min-w-0 items-center gap-2">
-            <span className="shrink-0 rounded-full bg-accent-soft px-2 py-0.5 text-[11px] font-bold text-accent">
+            <span className="shrink-0 rounded-full bg-accent-soft px-2.5 py-0.5 text-[11px] font-bold text-accent">
               Hoje · {DAY_LABELS[todayIndex]}
             </span>
             <span className="truncate text-[14px] font-semibold text-ink">
@@ -365,7 +416,7 @@ export function PlanView({
         </button>
       )}
 
-      <div className="pt-4">
+      <div className="pt-3.5">
         {viewMode === 'week' ? (
           <WeekGridView
             weekGrid={weekGrid}
@@ -375,12 +426,18 @@ export function PlanView({
             blockedIds={blockedIds}
             todayIndex={todayIndex}
             onOpenCook={onOpenCook}
-            onReSimulateSlot={onReSimulateSlot}
+            onReSimulateSlot={(dayIdx, slot) => {
+              onReSimulateSlot(dayIdx, slot);
+              showToast(`Refeição de ${DAY_LABELS[dayIdx]} atualizada`);
+            }}
             onClearSlot={onClearSlot}
-            onAddRandomSlot={onAddRandomSlot}
+            onAddRandomSlot={(dayIdx, slot) => {
+              onAddRandomSlot(dayIdx, slot);
+              showToast(`Refeição adicionada a ${DAY_LABELS[dayIdx]}`);
+            }}
             onOpenPicker={onOpenPicker}
             onToggleLock={onToggleLock}
-            onToggleBlocked={onToggleBlocked}
+            onToggleBlocked={toggleBlockedHandler(onToggleBlocked, showToast)}
           />
         ) : (
           <>
@@ -410,18 +467,21 @@ export function PlanView({
                             Sem jantar planeado
                           </p>
                         </div>
-                        <div className="flex items-center gap-1.5">
+                        <div className="flex items-center gap-1">
                           <button
                             type="button"
                             onClick={() => onOpenPicker(idx, 'dinner')}
-                            className="flex h-11 w-11 items-center justify-center rounded-xl bg-subtle text-accent transition-colors hover:bg-hairline"
+                            className="flex h-11 w-11 items-center justify-center rounded-xl text-accent transition-colors hover:bg-subtle"
                             aria-label={`Escolher jantar de ${DAY_LABELS[idx]}`}
                           >
                             <Plus className="h-4 w-4" />
                           </button>
                           <button
                             type="button"
-                            onClick={() => onAddRandomSlot(idx, 'dinner')}
+                            onClick={() => {
+                              onAddRandomSlot(idx, 'dinner');
+                              showToast(`Jantar de ${DAY_LABELS[idx]} preenchido`);
+                            }}
                             className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-accent px-3.5 text-[13px] font-bold text-white transition-colors hover:bg-accent-hover"
                           >
                             <Dices className="h-4 w-4" />
@@ -445,7 +505,10 @@ export function PlanView({
                       untriedFoods={getUntriedFoodsInRecipe(recipe)}
                       onOpenCook={() => onOpenCook(recipe.id)}
                       onToggleLock={() => onToggleLock(idx)}
-                      onSwap={() => onSwapMeal(idx)}
+                      onSwap={() => {
+                        onSwapMeal(idx);
+                        showToast(`Jantar de ${DAY_LABELS[idx]} trocado`);
+                      }}
                       onOpenPicker={() => onOpenPicker(idx, 'dinner')}
                       onToggleBlocked={() => onToggleBlocked(recipe.id)}
                     />
@@ -493,24 +556,21 @@ export function PlanView({
         )}
       </div>
 
-      {/* Scroll-end Week Actions (non-fixed so meal rows are never occluded) */}
-      <div className="mt-7 flex items-center gap-2 border-t border-hairline pt-4">
-        <button
-          type="button"
-          data-testid="plan-share-btn"
-          onClick={onOpenShare}
-          aria-label="Partilhar ementa"
-          className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-1.5 rounded-xl bg-subtle px-4 text-[13px] font-bold text-ink transition-colors hover:bg-hairline active:scale-[0.98]"
-        >
-          <Share2 className="h-4 w-4 text-accent" />
-          <span>Partilhar</span>
-        </button>
-
+      {/* Scroll-end Primary Week Action */}
+      <div className="mt-6 border-t border-hairline pt-4">
         <button
           type="button"
           data-testid="shuffle-unlocked-btn"
-          onClick={viewMode === 'week' ? onReSimulateWeek : onShuffleUnlocked}
-          className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-xl bg-accent px-4 text-[14px] font-bold text-white transition-colors hover:bg-accent-hover active:scale-[0.99]"
+          onClick={() => {
+            if (viewMode === 'week') {
+              onReSimulateWeek();
+              showToast('Semana re-simulada');
+            } else {
+              onShuffleUnlocked();
+              showToast('Jantares baralhados');
+            }
+          }}
+          className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-accent px-4 text-[14px] font-bold text-white transition-colors hover:bg-accent-hover active:scale-[0.99]"
         >
           <Shuffle className="h-4 w-4" />
           <span>
@@ -518,6 +578,29 @@ export function PlanView({
           </span>
         </button>
       </div>
+
+      {feedbackToast && (
+        <div
+          role="status"
+          aria-live="polite"
+          data-testid="plan-feedback-toast"
+          className="pointer-events-none fixed inset-x-0 bottom-[calc(74px+env(safe-area-inset-bottom))] z-40 flex justify-center px-4"
+        >
+          <div className="rounded-full bg-ink px-4 py-2 text-[13px] font-semibold text-white shadow-md">
+            {feedbackToast}
+          </div>
+        </div>
+      )}
     </section>
   );
+}
+
+function toggleBlockedHandler(
+  onToggleBlocked: (recipeId: string) => void,
+  showToast: (msg: string) => void,
+) {
+  return (recipeId: string) => {
+    onToggleBlocked(recipeId);
+    showToast('Preferência atualizada');
+  };
 }

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import {
   ArrowLeft,
   Check,
+  ChevronDown,
   Heart,
   PlayCircle,
   ShieldAlert,
@@ -12,7 +13,7 @@ import {
   getAppliancePrepTip,
   getRecipeAppliances,
 } from '../lib/appliances';
-import { DAY_LABELS } from '../lib/constants';
+import { BRACKET_KEYS, BRACKET_META, DAY_LABELS } from '../lib/constants';
 import { formatIsoWeekRangePt, formatStepText } from '../lib/formatters';
 import {
   getRecipeBatchMultiplier,
@@ -53,6 +54,7 @@ interface CookViewProps {
   onTogglePrepIngredient: (canonicalId: string) => void;
   onToggleCookStep: (stepOrder: number) => void;
   onMarkMealFoodsTried: (recipe: Recipe) => void;
+  onOpenHousehold?: () => void;
   onBackToPlan: () => void;
 }
 
@@ -71,6 +73,7 @@ export function CookView({
   onTogglePrepIngredient,
   onToggleCookStep,
   onMarkMealFoodsTried,
+  onOpenHousehold,
   onBackToPlan,
 }: CookViewProps) {
   const wakeLock = useWakeLock();
@@ -98,6 +101,16 @@ export function CookView({
   const weekRangeLabel = formatIsoWeekRangePt(activeWeekId);
   const appliances = getRecipeAppliances(recipe);
 
+  const orderedBrackets = BRACKET_KEYS.filter((k) =>
+    household.activeBrackets.includes(k),
+  );
+  const householdSummary =
+    orderedBrackets.length === 0
+      ? `${household.adults}A · Adultos`
+      : `${household.adults}A · ${orderedBrackets
+          .map((k) => BRACKET_META[k].shortLabel)
+          .join(', ')}`;
+
   const jumpTo = (id: string) => {
     const el = document.getElementById(id);
     if (el) {
@@ -106,48 +119,104 @@ export function CookView({
   };
 
   return (
-    <section className="mx-auto max-w-md pb-[calc(9rem+env(safe-area-inset-bottom))]">
+    <section className="mx-auto max-w-md pb-[calc(5.5rem+env(safe-area-inset-bottom))]">
       <span data-testid="cook-week-context" className="sr-only">
         {activeWeek === 'next' ? 'Próx.' : 'Atual'} · {weekRangeLabel}
       </span>
 
-      {/* Slim 44px Meal Switcher Strip */}
-      <div className="no-scrollbar flex items-center gap-0.5 overflow-x-auto border-b border-hairline bg-canvas px-4 py-1">
-        <button
-          type="button"
-          onClick={onBackToPlan}
-          aria-label="Voltar à Ementa"
-          className="inline-flex min-h-[44px] shrink-0 items-center gap-1 rounded-xl pr-2 text-[13px] font-semibold text-ink transition-colors hover:bg-subtle"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          Ementa
-        </button>
+      {/* Dedicated 52px Sticky Kitchen Top Bar (replaces global brand header + bottom bar) */}
+      <header className="sticky top-0 z-30 border-b border-hairline bg-canvas pt-[env(safe-area-inset-top)]">
+        <div className="flex min-h-[52px] items-center justify-between gap-2 px-4">
+          <button
+            type="button"
+            onClick={onBackToPlan}
+            aria-label="Voltar à Ementa"
+            className="-ml-2 inline-flex min-h-[44px] shrink-0 items-center gap-1 rounded-xl px-2 text-[14px] font-semibold text-ink transition-colors hover:bg-subtle"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            <span>Ementa</span>
+          </button>
 
-        <span className="mx-0.5 h-4 w-px shrink-0 bg-hairline" aria-hidden="true" />
-
-        {plannedRecipes.map((r, idx) => {
-          const active = r.id === recipe.id;
-          return (
+          <div className="flex shrink-0 items-center gap-1">
             <button
-              key={`${idx}-${r.id}`}
               type="button"
-              onClick={() => onSelectRecipe(r.id)}
-              className={`min-h-[44px] min-w-[44px] shrink-0 rounded-xl px-1.5 text-[13px] font-semibold transition-colors ${
-                active
-                  ? 'bg-accent text-white'
+              data-testid="cook-favorite-btn"
+              onClick={() => onToggleFavorite(recipe.id)}
+              aria-pressed={isFavorite}
+              aria-label={
+                isFavorite ? 'Remover dos favoritos' : 'Adicionar aos favoritos'
+              }
+              title={isFavorite ? 'Remover favorito' : 'Marcar favorito'}
+              className={`flex h-11 w-11 items-center justify-center rounded-xl transition-colors ${
+                isFavorite
+                  ? 'bg-signal-danger-soft text-signal-danger'
                   : 'text-ink-secondary hover:bg-subtle hover:text-ink'
               }`}
             >
-              {DAY_LABELS[idx] ?? `D${idx + 1}`}
+              <Heart className="h-[18px] w-[18px]" fill={isFavorite ? 'currentColor' : 'none'} />
             </button>
-          );
-        })}
-      </div>
 
-      {/* Compact Horizontal Dish Hero (keeps ChildPrepCard visible above the fold on 360x800) */}
-      <div className="border-b border-hairline px-4 pt-3 pb-2.5">
+            <button
+              type="button"
+              data-testid="wake-lock-btn"
+              onClick={wakeLock.toggle}
+              disabled={!wakeLock.isSupported}
+              aria-pressed={wakeLock.isActive}
+              aria-label={
+                wakeLock.isActive
+                  ? 'Desativar ecrã sempre ligado'
+                  : 'Manter ecrã ligado'
+              }
+              title={wakeLock.isActive ? 'Ecrã ligado' : 'Manter ecrã ligado'}
+              className={`flex h-11 w-11 items-center justify-center rounded-xl transition-colors ${
+                wakeLock.isActive
+                  ? 'bg-accent-soft text-accent'
+                  : 'text-ink-secondary hover:bg-subtle hover:text-ink'
+              } disabled:opacity-50`}
+            >
+              <Sun className="h-[18px] w-[18px]" />
+            </button>
+
+            <button
+              type="button"
+              data-testid="hands-free-launch-btn"
+              onClick={() => setHandsFreeOpen(true)}
+              className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-xl bg-ink px-3 text-[13px] font-bold text-white transition-colors hover:bg-ink-secondary active:scale-[0.98]"
+            >
+              <PlayCircle className="h-4 w-4 text-kitchen-accent-light" />
+              <span className="whitespace-nowrap">Mãos livres</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* Slim Day Switcher Strip */}
+      {plannedRecipes.length > 0 && (
+        <div className="no-scrollbar flex items-center gap-1 overflow-x-auto border-b border-hairline bg-canvas px-4 py-1">
+          {plannedRecipes.map((r, idx) => {
+            const active = r.id === recipe.id;
+            return (
+              <button
+                key={`${idx}-${r.id}`}
+                type="button"
+                onClick={() => onSelectRecipe(r.id)}
+                className={`min-h-[44px] min-w-[44px] shrink-0 rounded-xl px-2 text-[13px] font-semibold transition-colors ${
+                  active
+                    ? 'bg-accent text-white'
+                    : 'text-ink-secondary hover:bg-subtle hover:text-ink'
+                }`}
+              >
+                {DAY_LABELS[idx] ?? `D${idx + 1}`}
+              </button>
+            );
+          })}
+        </div>
+      )}
+
+      {/* Compact Editorial Dish Hero (keeps ChildPrepCard clearly visible above the fold) */}
+      <div className="border-b border-hairline px-4 pt-3.5 pb-1">
         <div className="flex items-start gap-3">
-          <div className="h-[76px] w-[76px] shrink-0 overflow-hidden rounded-2xl bg-subtle">
+          <div className="h-[72px] w-[72px] shrink-0 overflow-hidden rounded-2xl border border-hairline/70 bg-subtle">
             <img
               src={resolveAssetUrl(recipe.image_url)}
               alt={recipe.title}
@@ -194,39 +263,17 @@ export function CookView({
           </div>
         </div>
 
-        <div className="mt-2 flex items-center justify-between gap-2">
+        {onOpenHousehold && (
           <button
             type="button"
-            data-testid="cook-favorite-btn"
-            onClick={() => onToggleFavorite(recipe.id)}
-            aria-pressed={isFavorite}
-            aria-label={isFavorite ? 'Remover dos favoritos' : 'Adicionar aos favoritos'}
-            className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-xl px-3 text-[13px] font-semibold transition-colors ${
-              isFavorite
-                ? 'bg-signal-danger-soft text-signal-danger'
-                : 'bg-subtle text-ink hover:bg-hairline'
-            }`}
+            data-testid="cook-household-trigger"
+            onClick={onOpenHousehold}
+            className="-ml-2 mt-0.5 inline-flex min-h-[44px] items-center gap-1 rounded-xl px-2 text-[13px] font-semibold text-accent transition-colors hover:bg-subtle"
           >
-            <Heart className="h-4 w-4" fill={isFavorite ? 'currentColor' : 'none'} />
-            Favorito
+            <span className="tabular-nums">Para {householdSummary}</span>
+            <ChevronDown className="h-3.5 w-3.5" />
           </button>
-
-          <button
-            type="button"
-            data-testid="wake-lock-btn"
-            onClick={wakeLock.toggle}
-            disabled={!wakeLock.isSupported}
-            aria-pressed={wakeLock.isActive}
-            className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-xl px-3 text-[13px] font-semibold transition-colors ${
-              wakeLock.isActive
-                ? 'bg-accent-soft text-accent'
-                : 'bg-subtle text-ink hover:bg-hairline'
-            } disabled:opacity-60`}
-          >
-            <Sun className="h-4 w-4" />
-            {wakeLock.isActive ? 'Ecrã ligado' : 'Manter ecrã ligado'}
-          </button>
-        </div>
+        )}
       </div>
 
       {/* 3-Button Quick Section Jump Strip */}
@@ -264,7 +311,7 @@ export function CookView({
         {showBabyNewFoods && (
           <div
             data-testid="cook-new-foods-banner"
-            className="flex items-center justify-between gap-3 border-l-[3px] border-accent bg-accent-soft/75 py-2.5 pr-3 pl-3.5"
+            className="flex items-center justify-between gap-3 rounded-r-xl border-l-[3px] border-accent bg-accent-soft/75 py-2.5 pr-3 pl-3.5"
           >
             <div className="min-w-0">
               <p className="text-[11px] font-bold uppercase tracking-[0.07em] text-accent">
@@ -425,7 +472,7 @@ export function CookView({
                     data-testid="seasoning-split-banner"
                     onClick={() => onToggleCookStep(step.order)}
                     aria-pressed={done}
-                    className={`my-2 w-full border-l-[3px] border-signal-danger bg-signal-danger-soft px-3.5 py-3.5 text-left transition-opacity ${
+                    className={`my-2 w-full rounded-r-xl border-l-[3px] border-signal-danger bg-signal-danger-soft px-3.5 py-3.5 text-left transition-opacity ${
                       done ? 'opacity-55' : ''
                     }`}
                   >
@@ -529,21 +576,6 @@ export function CookView({
             )}
           </div>
         )}
-      </div>
-
-      {/* Docked Thumb-Zone Hands-Free CTA (solid canvas, zero blur) */}
-      <div className="fixed inset-x-0 bottom-[calc(57px+env(safe-area-inset-bottom))] z-30 border-t border-hairline bg-canvas">
-        <div className="mx-auto max-w-md px-4 py-2">
-          <button
-            type="button"
-            data-testid="hands-free-launch-btn"
-            onClick={() => setHandsFreeOpen(true)}
-            className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-ink px-4 text-[14px] font-bold text-white transition-colors hover:bg-ink-secondary active:scale-[0.99]"
-          >
-            <PlayCircle className="h-4 w-4 text-kitchen-accent-light" />
-            <span>Modo Mãos Livres</span>
-          </button>
-        </div>
       </div>
 
       {handsFreeOpen && (

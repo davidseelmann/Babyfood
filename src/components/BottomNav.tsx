@@ -220,7 +220,7 @@ export function BottomNav({
       aria-label="Navegação principal"
       className="fixed inset-x-0 bottom-0 z-40 border-t border-hairline bg-elevated pb-[env(safe-area-inset-bottom)]"
     >
-      <div className="mx-auto grid max-w-md grid-cols-4">
+      <div className="mx-auto grid max-w-md grid-cols-4 px-1">
         {tabs.map(({ key, label, renderIcon, badge }) => {
           const active = activeTab === key;
           return (
@@ -230,27 +230,28 @@ export function BottomNav({
               data-testid={`tab-${key}`}
               onClick={() => onSelectTab(key)}
               aria-current={active ? 'page' : undefined}
-              className={`relative flex min-h-[56px] flex-col items-center justify-center gap-0.5 text-[11px] transition-colors ${
+              className={`flex min-h-[60px] flex-col items-center justify-center gap-0.5 py-1.5 text-[11px] transition-colors ${
                 active
                   ? 'font-bold text-accent'
                   : 'font-medium text-ink-muted hover:text-ink'
               }`}
             >
-              <div className="relative">
+              <div
+                className={`relative flex h-8 w-14 items-center justify-center rounded-full transition-colors ${
+                  active ? 'bg-accent-soft' : ''
+                }`}
+              >
                 {renderIcon(active)}
                 {badge !== undefined && (
                   <span
                     data-testid={`nav-badge-${key}`}
-                    className="tabular-nums absolute -top-1.5 -right-3 inline-flex min-w-[18px] items-center justify-center rounded-full bg-signal-danger px-1 text-[11px] font-bold text-white"
+                    className="tabular-nums absolute -top-0.5 right-0.5 inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-signal-danger px-1 text-[10px] font-bold leading-none text-white ring-2 ring-elevated"
                   >
                     {badge}
                   </span>
                 )}
               </div>
               <span>{label}</span>
-              {active && (
-                <span className="absolute top-0 h-[2px] w-10 rounded-full bg-accent" />
-              )}
             </button>
           );
         })}

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ChevronDown, Minus, Plus } from 'lucide-react';
+import { ChevronDown, Minus, Plus, ShieldAlert } from 'lucide-react';
 import {
   ALLERGEN_KEYS,
   ALLERGEN_LABELS,
@@ -20,27 +20,12 @@ interface HouseholdBarProps {
   activeWeek: WeekSlotKey;
   currentWeekId: string;
   nextWeekId: string;
-  showWeekSwitcher?: boolean;
-  onSelectWeek: (week: WeekSlotKey) => void;
+  hideHeader?: boolean;
+  sheetOpen?: boolean;
+  onSheetOpenChange?: (open: boolean) => void;
   onSetAdults: (count: number) => void;
   onToggleBracket: (bracket: BracketKey) => void;
   onToggleAllergen: (allergen: Allergen) => void;
-}
-
-function AzulejoTileMark() {
-  return (
-    <svg
-      viewBox="0 0 20 20"
-      className="h-5 w-5 shrink-0"
-      fill="none"
-      aria-hidden="true"
-    >
-      <rect x="1.5" y="1.5" width="7.5" height="7.5" rx="1.8" className="fill-accent" />
-      <rect x="11" y="1.5" width="7.5" height="7.5" rx="1.8" className="fill-accent/25" />
-      <rect x="1.5" y="11" width="7.5" height="7.5" rx="1.8" className="fill-accent/25" />
-      <rect x="11" y="11" width="7.5" height="7.5" rx="1.8" className="fill-accent" />
-    </svg>
-  );
 }
 
 export function HouseholdBar({
@@ -48,14 +33,24 @@ export function HouseholdBar({
   activeWeek,
   currentWeekId,
   nextWeekId,
-  showWeekSwitcher = true,
-  onSelectWeek,
+  hideHeader = false,
+  sheetOpen: controlledOpen,
+  onSheetOpenChange,
   onSetAdults,
   onToggleBracket,
   onToggleAllergen,
 }: HouseholdBarProps) {
-  const [sheetOpen, setSheetOpen] = useState(false);
+  const [internalOpen, setInternalOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+
+  const sheetOpen = controlledOpen ?? internalOpen;
+  const setSheetOpen = (open: boolean) => {
+    if (onSheetOpenChange) {
+      onSheetOpenChange(open);
+    } else {
+      setInternalOpen(open);
+    }
+  };
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 6);
@@ -84,21 +79,17 @@ export function HouseholdBar({
 
   return (
     <>
-      <header
-        data-testid="app-sticky-header"
-        className={`sticky top-0 z-30 border-b border-hairline bg-canvas pt-[env(safe-area-inset-top)] transition-shadow duration-150 ${
-          scrolled ? 'shadow-[0_2px_10px_rgba(14,26,43,0.06)]' : ''
-        }`}
-      >
-        <div className="mx-auto max-w-md px-4">
-          {/* Brand Wordmark + Tonal Household Trigger */}
-          <div className="flex min-h-[52px] items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
-              <AzulejoTileMark />
-              <h1 className="font-display text-[20px] font-bold tracking-tight text-ink">
-                MesaPequena
-              </h1>
-            </div>
+      {!hideHeader && (
+        <header
+          data-testid="app-sticky-header"
+          className={`sticky top-0 z-30 border-b border-hairline bg-canvas pt-[env(safe-area-inset-top)] transition-shadow duration-150 ${
+            scrolled ? 'shadow-[0_2px_10px_rgba(25,25,23,0.06)]' : ''
+          }`}
+        >
+          <div className="mx-auto flex min-h-[52px] max-w-md items-center justify-between gap-2 px-4">
+            <h1 className="font-display text-[21px] font-bold tracking-tight text-ink">
+              MesaPequena
+            </h1>
 
             <button
               type="button"
@@ -109,9 +100,9 @@ export function HouseholdBar({
               className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-full bg-subtle px-3.5 text-[13px] font-semibold text-ink transition-colors hover:bg-hairline active:scale-[0.98]"
             >
               {excludedCount > 0 && (
-                <span
+                <ShieldAlert
                   aria-label={`${excludedCount} alergénios excluídos`}
-                  className="h-2 w-2 shrink-0 rounded-full bg-signal-danger"
+                  className="h-3.5 w-3.5 shrink-0 text-signal-danger"
                 />
               )}
               <span className="tabular-nums whitespace-nowrap">
@@ -120,84 +111,8 @@ export function HouseholdBar({
               <ChevronDown className="h-3.5 w-3.5 text-ink-secondary" />
             </button>
           </div>
-
-          {/* Hairline Two-Week Switcher (shown on Plan & Shop tabs only) */}
-          {showWeekSwitcher && (
-            <div
-              role="tablist"
-              aria-label="Selecionar semana"
-              data-testid="week-switcher"
-              className="grid grid-cols-2 border-t border-hairline"
-            >
-              <button
-                type="button"
-                role="tab"
-                aria-selected={activeWeek === 'current'}
-                data-testid="week-switch-current"
-                onClick={() => onSelectWeek('current')}
-                className={`relative flex min-h-[46px] flex-col items-center justify-center px-2 py-1 text-center transition-colors ${
-                  activeWeek === 'current'
-                    ? 'text-ink'
-                    : 'text-ink-muted hover:text-ink'
-                }`}
-              >
-                <span className="text-[13px] font-bold leading-tight">
-                  Esta semana
-                </span>
-                {currentRangeLabel && (
-                  <span
-                    data-testid={
-                      activeWeek === 'current' ? 'header-week-range' : undefined
-                    }
-                    className={`tabular-nums mt-0.5 text-[12px] font-medium leading-tight ${
-                      activeWeek === 'current' ? 'text-accent' : 'text-ink-muted'
-                    }`}
-                  >
-                    {currentRangeLabel}
-                  </span>
-                )}
-                {activeWeek === 'current' && (
-                  <span className="absolute inset-x-4 bottom-0 h-[2px] rounded-full bg-accent" />
-                )}
-              </button>
-
-              <button
-                type="button"
-                role="tab"
-                aria-selected={activeWeek === 'next'}
-                data-testid="week-switch-next"
-                onClick={() => onSelectWeek('next')}
-                className={`relative flex min-h-[46px] flex-col items-center justify-center px-2 py-1 text-center transition-colors ${
-                  activeWeek === 'next'
-                    ? 'text-ink'
-                    : 'text-ink-muted hover:text-ink'
-                }`}
-              >
-                <span className="text-[13px] font-bold leading-tight">
-                  Próx. semana
-                </span>
-                {nextRangeLabel && (
-                  <span
-                    data-testid={
-                      activeWeek === 'next' ? 'header-week-range' : undefined
-                    }
-                    className={`tabular-nums mt-0.5 text-[12px] font-medium leading-tight ${
-                      activeWeek === 'next'
-                        ? 'text-signal-danger'
-                        : 'text-ink-muted'
-                    }`}
-                  >
-                    {nextRangeLabel}
-                  </span>
-                )}
-                {activeWeek === 'next' && (
-                  <span className="absolute inset-x-4 bottom-0 h-[2px] rounded-full bg-signal-danger" />
-                )}
-              </button>
-            </div>
-          )}
-        </div>
-      </header>
+        </header>
+      )}
 
       {/* Household & Allergens Bottom Sheet */}
       {sheetOpen && (
@@ -215,7 +130,7 @@ export function HouseholdBar({
           onClose={() => setSheetOpen(false)}
         >
           {/* Adults Stepper Row */}
-          <div className="flex items-center justify-between border-t border-hairline py-4">
+          <div className="flex items-center justify-between border-t border-hairline py-3.5">
             <span className="text-[15px] font-semibold text-ink">Adultos</span>
 
             <div className="flex items-center gap-1">
@@ -246,13 +161,13 @@ export function HouseholdBar({
             </div>
           </div>
 
-          {/* Child Age Brackets — Responsive wrap at 360px & 390px */}
-          <div className="border-t border-hairline py-4">
+          {/* Child Age Brackets — Single-row friendly at 360px */}
+          <div className="border-t border-hairline py-3.5">
             <p className="mb-2.5 text-[11px] font-bold uppercase tracking-[0.08em] text-ink-secondary">
               Idades das Crianças
             </p>
             <div
-              className="flex flex-wrap gap-2"
+              className="flex flex-wrap gap-1.5"
               role="group"
               aria-label="Faixas etárias das crianças"
             >
@@ -265,7 +180,7 @@ export function HouseholdBar({
                     data-testid={`bracket-pill-${key}`}
                     aria-pressed={active}
                     onClick={() => onToggleBracket(key)}
-                    className={`flex min-h-[44px] items-center justify-center rounded-xl px-3.5 text-[13px] font-bold transition-colors ${
+                    className={`flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl px-2.5 text-[13px] font-bold transition-colors ${
                       active
                         ? 'bg-accent text-white'
                         : 'bg-subtle text-ink-secondary hover:bg-hairline'
@@ -292,7 +207,7 @@ export function HouseholdBar({
           </div>
 
           {/* Allergen Exclusions */}
-          <div className="border-t border-hairline py-4">
+          <div className="border-t border-hairline py-3.5">
             <div className="mb-2.5 flex items-center justify-between">
               <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-ink-secondary">
                 Excluir Alergénios
@@ -303,7 +218,7 @@ export function HouseholdBar({
                 </span>
               )}
             </div>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-1.5">
               {ALLERGEN_KEYS.map((allergen) => {
                 const excluded = household.excludedAllergens.includes(allergen);
                 return (
@@ -313,7 +228,7 @@ export function HouseholdBar({
                     data-testid={`allergen-toggle-${allergen}`}
                     aria-pressed={excluded}
                     onClick={() => onToggleAllergen(allergen)}
-                    className={`min-h-[44px] rounded-xl px-3.5 text-[13px] font-semibold transition-colors ${
+                    className={`min-h-[44px] rounded-xl px-3 text-[13px] font-semibold transition-colors ${
                       excluded
                         ? 'bg-signal-danger text-white'
                         : 'bg-subtle text-ink hover:bg-hairline'

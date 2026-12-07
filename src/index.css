@@ -2,37 +2,38 @@
 
 @theme {
   --font-display: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
-  --color-canvas: #F6F8FB;
+  --color-canvas: #FBFBF9;
   --color-elevated: #FFFFFF;
-  --color-subtle: #EAEFF6;
-  --color-hairline: #D6DFEB;
-  --color-border-strong: #AEBFD6;
+  --color-subtle: #F1F0EC;
+  --color-hairline: #E5E3DC;
+  --color-border-strong: #C8C5BC;
 
-  --color-ink: #0E1A2B;
-  --color-ink-secondary: #374A63;
-  --color-ink-muted: #50637D;
+  --color-ink: #191917;
+  --color-ink-secondary: #4C4B47;
+  --color-ink-muted: #63625C;
 
-  --color-accent: #1849A9;
-  --color-accent-hover: #123884;
-  --color-accent-soft: #E6EEFD;
+  --color-accent: #1B5E43;
+  --color-accent-hover: #144933;
+  --color-accent-soft: #E6F2EC;
 
-  --color-signal-danger: #B43414;
-  --color-signal-danger-hover: #962A0F;
-  --color-signal-danger-ink: #7A2008;
-  --color-signal-danger-soft: #FDEEE9;
+  --color-signal-danger: #B93818;
+  --color-signal-danger-hover: #982D12;
+  --color-signal-danger-ink: #7D210B;
+  --color-signal-danger-soft: #FCEEE9;
 
-  --color-signal-ok: #14633A;
-  --color-signal-ok-soft: #E6F5EC;
+  --color-signal-ok: #166534;
+  --color-signal-ok-soft: #E8F5EC;
 
-  --color-signal-warn: #8A4B00;
+  --color-signal-warn: #8E4B00;
+  --color-signal-warn-soft: #FEF5E6;
 
-  --color-kitchen-bg: #0B1526;
-  --color-kitchen-surface: #15243D;
-  --color-kitchen-ink: #F4F7FC;
-  --color-kitchen-accent: #1D56C6;
-  --color-kitchen-accent-light: #7CB3FF;
+  --color-kitchen-bg: #141413;
+  --color-kitchen-surface: #1F1F1D;
+  --color-kitchen-ink: #F7F6F2;
+  --color-kitchen-accent: #227654;
+  --color-kitchen-accent-light: #6EE7B7;
 }
 
 @layer base {

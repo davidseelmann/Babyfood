@@ -54,7 +54,11 @@ export function MealCard({
     >
       {/* Day + Time Header above photo */}
       <div className="mb-2 flex items-center justify-between">
-        <div className="flex items-center gap-2">
+        <div
+          className={`flex items-center gap-2 ${
+            isToday ? 'border-l-2 border-accent pl-2.5' : ''
+          }`}
+        >
           <span className="font-display text-[20px] font-bold text-ink">
             {dayLabel}
           </span>
@@ -75,7 +79,7 @@ export function MealCard({
         onClick={onOpenCook}
         className="group block w-full text-left focus:outline-none"
       >
-        <div className="aspect-[16/10] w-full overflow-hidden rounded-2xl bg-subtle">
+        <div className="aspect-[16/10] w-full overflow-hidden rounded-2xl border border-hairline/70 bg-subtle">
           <img
             src={resolveAssetUrl(recipe.image_url)}
             alt={recipe.title}
@@ -89,16 +93,15 @@ export function MealCard({
         </h2>
 
         {(bracketSummary || showBabyNewFoods) && (
-          <p className="mt-1 text-[13px] leading-relaxed text-ink-secondary">
+          <div className="mt-1 flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-[13px] leading-relaxed text-ink-secondary">
             {bracketSummary && <span>Adaptado: {bracketSummary}</span>}
-            {bracketSummary && showBabyNewFoods ? ' · ' : ''}
             {showBabyNewFoods && (
               <span className="font-semibold text-accent">
                 Novo: {untriedFoods.slice(0, 2).map((f) => f.name).join(', ')}
                 {untriedFoods.length > 2 ? ` +${untriedFoods.length - 2}` : ''}
               </span>
             )}
-          </p>
+          </div>
         )}
 
         {matchingAllergens.length > 0 && (
@@ -109,16 +112,16 @@ export function MealCard({
         )}
       </button>
 
-      {/* Clean 44px Action Strip */}
-      <div className="mt-3 flex items-center justify-between gap-2">
-        <div className="flex items-center gap-1.5">
+      {/* Flattened 44px Action Strip */}
+      <div className="mt-2.5 flex items-center justify-between gap-2">
+        <div className="-ml-2 flex items-center gap-0.5">
           {onOpenPicker && (
             <button
               type="button"
               onClick={onOpenPicker}
               disabled={isLocked}
               aria-label={`Escolher jantar de ${dayLabel}`}
-              className="flex h-11 w-11 items-center justify-center rounded-xl bg-subtle text-accent transition-colors hover:bg-hairline disabled:opacity-35"
+              className="flex h-11 w-11 items-center justify-center rounded-xl text-accent transition-colors hover:bg-subtle disabled:opacity-35"
             >
               <Plus className="h-4 w-4" />
             </button>
@@ -132,7 +135,7 @@ export function MealCard({
               className={`flex h-11 w-11 items-center justify-center rounded-xl transition-colors ${
                 isBlocked
                   ? 'bg-signal-danger text-white'
-                  : 'bg-subtle text-ink-secondary hover:bg-hairline'
+                  : 'text-ink-secondary hover:bg-subtle'
               }`}
             >
               <Ban className="h-4 w-4" />
@@ -150,7 +153,7 @@ export function MealCard({
             className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-xl px-3.5 text-[13px] font-semibold transition-colors ${
               isLocked
                 ? 'bg-ink text-white'
-                : 'bg-subtle text-ink-secondary hover:bg-hairline'
+                : 'text-ink-secondary hover:bg-subtle hover:text-ink'
             }`}
           >
             {isLocked ? (

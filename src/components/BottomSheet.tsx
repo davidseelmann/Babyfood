@@ -71,7 +71,7 @@ export function BottomSheet({
       aria-label={ariaLabel}
       data-testid={testId}
       onClick={onClose}
-      className="fixed inset-0 z-50 flex items-end justify-center bg-ink/50"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-ink/45"
     >
       <div
         onClick={(e) => e.stopPropagation()}
@@ -79,50 +79,52 @@ export function BottomSheet({
           transform: dragY > 0 ? `translateY(${dragY}px)` : undefined,
           transition: dragY === 0 ? 'transform 160ms ease-out' : undefined,
         }}
-        className={`${maxHeightClass} w-full max-w-md overflow-y-auto overscroll-contain rounded-t-[20px] border-t border-hairline bg-elevated px-4 pt-2.5 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-[0_-10px_30px_rgba(14,26,43,0.16)]`}
+        className={`${maxHeightClass} w-full max-w-md overflow-y-auto overscroll-contain rounded-t-[24px] border-t border-hairline bg-elevated px-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-[0_-12px_36px_rgba(25,25,23,0.16)]`}
       >
-        {/* Drag Handle */}
-        <div
-          onPointerDown={handlePointerDown}
-          onPointerMove={handlePointerMove}
-          onPointerUp={handlePointerUp}
-          onPointerCancel={handlePointerUp}
-          className="mx-auto mb-2 flex w-full cursor-grab justify-center py-1 touch-none"
-        >
-          <span className="h-1 w-10 rounded-full bg-border-strong" />
-        </div>
-
-        {/* Sheet Header */}
-        <div className="flex items-start justify-between gap-2 pb-3">
-          {headerSlot ? (
-            <div className="min-w-0 flex-1">{headerSlot}</div>
-          ) : (
-            <div className="min-w-0 flex-1">
-              {eyebrow && (
-                <p
-                  data-testid={eyebrowTestId}
-                  className={`text-[11px] font-bold uppercase tracking-[0.08em] ${eyebrowClassName}`}
-                >
-                  {eyebrow}
-                </p>
-              )}
-              {title && (
-                <h2 className="font-display mt-0.5 text-[22px] font-bold leading-tight text-ink">
-                  {title}
-                </h2>
-              )}
-            </div>
-          )}
-
-          <button
-            type="button"
-            data-testid={closeTestId}
-            onClick={onClose}
-            aria-label={closeAriaLabel}
-            className="-mr-1.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-ink-secondary transition-colors hover:bg-subtle hover:text-ink"
+        <div className="sticky top-0 z-10 -mx-4 bg-elevated px-4 pt-2">
+          {/* Drag Handle */}
+          <div
+            onPointerDown={handlePointerDown}
+            onPointerMove={handlePointerMove}
+            onPointerUp={handlePointerUp}
+            onPointerCancel={handlePointerUp}
+            className="mx-auto mb-1.5 flex w-full cursor-grab justify-center py-1.5 touch-none"
           >
-            <X className="h-5 w-5" />
-          </button>
+            <span className="h-1 w-10 rounded-full bg-border-strong" />
+          </div>
+
+          {/* Sheet Header */}
+          <div className="flex items-start justify-between gap-2 pb-3">
+            {headerSlot ? (
+              <div className="min-w-0 flex-1">{headerSlot}</div>
+            ) : (
+              <div className="min-w-0 flex-1">
+                {eyebrow && (
+                  <p
+                    data-testid={eyebrowTestId}
+                    className={`text-[11px] font-bold uppercase tracking-[0.08em] ${eyebrowClassName}`}
+                  >
+                    {eyebrow}
+                  </p>
+                )}
+                {title && (
+                  <h2 className="font-display mt-0.5 text-[22px] font-bold leading-tight text-ink">
+                    {title}
+                  </h2>
+                )}
+              </div>
+            )}
+
+            <button
+              type="button"
+              data-testid={closeTestId}
+              onClick={onClose}
+              aria-label={closeAriaLabel}
+              className="-mr-1.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-ink-secondary transition-colors hover:bg-subtle hover:text-ink"
+            >
+              <X className="h-5 w-5" />
+            </button>
+          </div>
         </div>
 
         {children}

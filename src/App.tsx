@@ -70,6 +70,7 @@ export function App() {
   } = useMealPlanner();
 
   const [activeTab, setActiveTab] = useState<TabKey>('plan');
+  const [householdSheetOpen, setHouseholdSheetOpen] = useState(false);
   const [shareModalOpen, setShareModalOpen] = useState(false);
   const [preferencesModalOpen, setPreferencesModalOpen] = useState(false);
   const [pickerTarget, setPickerTarget] = useState<{
@@ -177,6 +178,12 @@ export function App() {
   }
 
   if (error || !weekData) {
+    const rawError = error ?? 'Ficheiro de ementa em falta';
+    const friendlyError =
+      /failed to fetch|networkerror|load failed|http \d+/i.test(rawError)
+        ? 'Verifique a ligação à internet e tente novamente.'
+        : rawError;
+
     return (
       <div className="flex min-h-[100dvh] flex-col items-center justify-center bg-canvas px-6 text-center">
         <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-signal-danger">
@@ -186,7 +193,7 @@ export function App() {
           Não foi possível carregar a ementa
         </h1>
         <p className="mt-2 max-w-xs text-[15px] text-ink-secondary">
-          {error ?? 'Ficheiro week-current.json em falta'}
+          {friendlyError}
         </p>
         <button
           type="button"
@@ -207,8 +214,9 @@ export function App() {
         activeWeek={activeWeekKey}
         currentWeekId={currentWeekId}
         nextWeekId={nextWeekId}
-        showWeekSwitcher={activeTab === 'plan' || activeTab === 'shop'}
-        onSelectWeek={setActiveWeek}
+        hideHeader={activeTab === 'cook'}
+        sheetOpen={householdSheetOpen}
+        onSheetOpenChange={setHouseholdSheetOpen}
         onSetAdults={setAdults}
         onToggleBracket={toggleBracket}
         onToggleAllergen={toggleAllergen}
@@ -241,6 +249,8 @@ export function App() {
           <PlanView
             activeWeek={activeWeekKey}
             activeWeekId={activeWeekId}
+            currentWeekId={currentWeekId}
+            nextWeekId={nextWeekId}
             weekGrid={activeWeekState.weekGrid}
             enabledSlots={activeWeekState.enabledSlots}
             recipeMap={recipeMap}
@@ -253,6 +263,7 @@ export function App() {
             activeBrackets={activeWeekState.household.activeBrackets}
             excludedAllergens={activeWeekState.household.excludedAllergens}
             getUntriedFoodsInRecipe={getUntriedFoodsInRecipe}
+            onSelectWeek={setActiveWeek}
             onOpenCook={handleOpenCook}
             onToggleLock={toggleLock}
             onSwapMeal={swapMeal}
@@ -273,10 +284,13 @@ export function App() {
           <ShopView
             activeWeek={activeWeekKey}
             activeWeekId={activeWeekId}
+            currentWeekId={currentWeekId}
+            nextWeekId={nextWeekId}
             items={groceryItems}
             checkedGroceries={activeWeekState.checkedGroceries}
             hidePantryStaples={activeWeekState.hidePantryStaples}
             customItems={activeWeekState.customItems}
+            onSelectWeek={setActiveWeek}
             onToggleItem={toggleGroceryItem}
             onClearChecked={clearCheckedGroceries}
             onSetHidePantry={setHidePantryStaples}
@@ -307,6 +321,7 @@ export function App() {
               toggleCookStep(activeCookRecipe.id, stepOrder)
             }
             onMarkMealFoodsTried={markRecipeFoodsTried}
+            onOpenHousehold={() => setHouseholdSheetOpen(true)}
             onBackToPlan={() => handleSelectTab('plan')}
           />
         )}

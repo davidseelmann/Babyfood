@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  Baby,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
@@ -15,6 +16,7 @@ import {
   Volume2,
   X,
 } from 'lucide-react';
+import { BRACKET_KEYS, BRACKET_META } from '../lib/constants';
 import { formatStepText } from '../lib/formatters';
 import {
   getRecipeBatchMultiplier,
@@ -64,7 +66,7 @@ export function HandsFreeCookModal({
   const [timers, setTimers] = useState<Record<string, TimerState>>({});
   const [voiceActive, setVoiceActive] = useState(false);
   const [lastVoiceCmd, setLastVoiceCmd] = useState<string | null>(null);
-  const [ingredientsOpen, setIngredientsOpen] = useState(false);
+  const [openDrawer, setOpenDrawer] = useState<'none' | 'ingredients' | 'cuts'>('none');
   const recognitionRef = useRef<SpeechRecognitionInstance | null>(null);
 
   const steps = recipe.steps;
@@ -73,6 +75,12 @@ export function HandsFreeCookModal({
   const scaleFactor = household
     ? getRecipeEffectiveScaleFactor(household, recipe, activeBatch)
     : activeBatch;
+
+  const activeBrackets = useMemo(() => {
+    const raw = household?.activeBrackets ?? ['6_9m', '2_4y'];
+    const ordered = BRACKET_KEYS.filter((k) => raw.includes(k));
+    return ordered.length > 0 ? ordered : (['6_9m'] as const);
+  }, [household]);
 
   const speechCtor = useMemo(() => {
     if (typeof window === 'undefined') return null;
@@ -282,6 +290,9 @@ export function HandsFreeCookModal({
 
   if (!currentStep) return null;
 
+  const ingredientsOpen = openDrawer === 'ingredients';
+  const cutsOpen = openDrawer === 'cuts';
+
   return (
     <div
       role="dialog"
@@ -341,7 +352,7 @@ export function HandsFreeCookModal({
         </div>
       </div>
 
-      {/* Progress Segments + Collapsible Scaled Ingredients Peek */}
+      {/* Progress Segments + Dual Peek Toggles (Ingredients + Baby Cuts) */}
       <div className="px-4 pt-2.5">
         <div className="flex gap-1">
           {steps.map((s, idx) => (
@@ -354,34 +365,70 @@ export function HandsFreeCookModal({
           ))}
         </div>
 
-        <button
-          type="button"
-          data-testid="hands-free-ingredients-toggle"
-          onClick={() => setIngredientsOpen((v) => !v)}
-          aria-expanded={ingredientsOpen}
-          className="mt-2 flex min-h-[44px] w-full items-center justify-between rounded-xl bg-kitchen-surface px-3.5 text-[13px] font-semibold text-white/90 transition-colors hover:bg-white/15"
-        >
-          <span className="inline-flex items-center gap-2">
-            <ListChecks className="h-4 w-4 text-kitchen-accent-light" />
-            Ingredientes ({recipe.ingredients.length})
-            {activeBatch > 1 && (
-              <span className="tabular-nums text-[12px] font-bold text-kitchen-accent-light">
-                · {activeBatch} doses
+        <div className="mt-2.5 grid grid-cols-2 gap-2">
+          <button
+            type="button"
+            data-testid="hands-free-ingredients-toggle"
+            onClick={() =>
+              setOpenDrawer((prev) =>
+                prev === 'ingredients' ? 'none' : 'ingredients',
+              )
+            }
+            aria-expanded={ingredientsOpen}
+            className={`flex min-h-[44px] items-center justify-between rounded-xl px-3 text-[13px] font-semibold transition-colors ${
+              ingredientsOpen
+                ? 'bg-kitchen-accent text-white'
+                : 'bg-kitchen-surface text-white/90 hover:bg-white/15'
+            }`}
+          >
+            <span className="inline-flex min-w-0 items-center gap-1.5 truncate">
+              <ListChecks className="h-4 w-4 shrink-0 text-kitchen-accent-light" />
+              <span className="truncate">
+                Ingredientes ({recipe.ingredients.length})
               </span>
+            </span>
+            {ingredientsOpen ? (
+              <ChevronUp className="h-4 w-4 shrink-0" />
+            ) : (
+              <ChevronDown className="h-4 w-4 shrink-0" />
             )}
-          </span>
-          {ingredientsOpen ? (
-            <ChevronUp className="h-4 w-4" />
-          ) : (
-            <ChevronDown className="h-4 w-4" />
-          )}
-        </button>
+          </button>
+
+          <button
+            type="button"
+            data-testid="hands-free-cuts-toggle"
+            onClick={() =>
+              setOpenDrawer((prev) => (prev === 'cuts' ? 'none' : 'cuts'))
+            }
+            aria-expanded={cutsOpen}
+            className={`flex min-h-[44px] items-center justify-between rounded-xl px-3 text-[13px] font-semibold transition-colors ${
+              cutsOpen
+                ? 'bg-kitchen-accent text-white'
+                : 'bg-kitchen-surface text-white/90 hover:bg-white/15'
+            }`}
+          >
+            <span className="inline-flex min-w-0 items-center gap-1.5 truncate">
+              <Baby className="h-4 w-4 shrink-0 text-kitchen-accent-light" />
+              <span className="truncate">Corte Bebé</span>
+            </span>
+            {cutsOpen ? (
+              <ChevronUp className="h-4 w-4 shrink-0" />
+            ) : (
+              <ChevronDown className="h-4 w-4 shrink-0" />
+            )}
+          </button>
+        </div>
 
         {ingredientsOpen && (
           <ul
             data-testid="hands-free-ingredients-list"
-            className="mt-2 mb-1 max-h-44 divide-y divide-white/10 overflow-y-auto rounded-xl border border-white/12 bg-kitchen-surface px-3.5 py-1"
+            className="mt-2 mb-1 max-h-[52dvh] divide-y divide-white/10 overflow-y-auto overscroll-contain rounded-xl border border-white/12 bg-kitchen-surface px-3.5 py-1.5"
           >
+            {activeBatch > 1 && (
+              <li className="py-1.5 text-[11px] font-bold uppercase tracking-[0.07em] text-kitchen-accent-light">
+                {activeBatch} doses família
+              </li>
+            )}
             {recipe.ingredients.map((ing) => {
               const scaledQty = roundMetricQuantity(
                 ing.quantity * scaleFactor,
@@ -395,7 +442,7 @@ export function HandsFreeCookModal({
               return (
                 <li
                   key={ing.canonical_id}
-                  className="flex items-center justify-between gap-3 py-2 text-[14px]"
+                  className="flex items-center justify-between gap-3 py-1.5 text-[14px]"
                 >
                   <span className="text-white/90">{ing.name}</span>
                   <div className="shrink-0 text-right">
@@ -413,18 +460,42 @@ export function HandsFreeCookModal({
             })}
           </ul>
         )}
+
+        {cutsOpen && (
+          <div
+            data-testid="hands-free-cuts-list"
+            className="mt-2 mb-1 max-h-[52dvh] divide-y divide-white/10 overflow-y-auto overscroll-contain rounded-xl border border-white/12 bg-kitchen-surface px-3.5 py-2"
+          >
+            {activeBrackets.map((key) => {
+              const ad = recipe.age_adaptations[key];
+              return (
+                <div key={key} className="py-2">
+                  <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-kitchen-accent-light">
+                    {BRACKET_META[key].label}
+                  </p>
+                  <p className="mt-0.5 text-[14px] font-medium leading-snug text-white">
+                    {ad.cut_and_texture}
+                  </p>
+                  <p className="mt-0.5 text-[12px] text-white/75">
+                    {ad.serving_note}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        )}
       </div>
 
-      {/* High-Contrast Kitchen Step Body (crisp DM Sans) */}
+      {/* High-Contrast Kitchen Step Body */}
       <div
         className={`flex flex-1 flex-col overflow-y-auto px-5 py-6 ${
-          ingredientsOpen ? 'justify-start pt-4' : 'justify-center'
+          openDrawer !== 'none' ? 'justify-start pt-4' : 'justify-center'
         }`}
       >
         {currentStep.is_seasoning_split_point && (
           <div
             data-testid="hands-free-split-banner"
-            className="mb-5 border-l-4 border-white/70 bg-signal-danger px-4 py-3 text-white"
+            className="mb-5 rounded-r-xl border-l-4 border-white/70 bg-signal-danger px-4 py-3 text-white"
           >
             <p className="flex items-center gap-2 text-[12px] font-extrabold uppercase tracking-[0.07em]">
               <ShieldAlert className="h-4 w-4 shrink-0" />
@@ -508,7 +579,7 @@ export function HandsFreeCookModal({
         )}
       </div>
 
-      {/* Oversized Bottom Controls (>= 56px height) */}
+      {/* Oversized Bottom Controls (>= 58px height) */}
       <div className="grid grid-cols-2 gap-3 border-t border-white/12 bg-kitchen-surface p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
         <button
           type="button"

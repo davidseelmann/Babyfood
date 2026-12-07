@@ -31,7 +31,7 @@ export function ShareModal({
       margin: 1,
       width: 210,
       color: {
-        dark: '#0E1A2B',
+        dark: '#191917',
         light: '#FFFFFF',
       },
     })
@@ -73,7 +73,7 @@ export function ShareModal({
         {svgMarkup ? (
           <div
             data-testid="share-qr-svg"
-            className="overflow-hidden rounded-2xl bg-white p-1"
+            className="overflow-hidden rounded-2xl border border-hairline bg-white p-2"
             dangerouslySetInnerHTML={{ __html: svgMarkup }}
           />
         ) : (
@@ -82,11 +82,11 @@ export function ShareModal({
           </div>
         )}
         <p className="mt-3 max-w-xs text-center text-[13px] leading-relaxed text-ink-secondary">
-          Sincroniza apenas <strong className="text-ink">{weekTitle.toLowerCase()}</strong> ({weekRange}).
+          Sincroniza apenas <strong className="text-ink">{weekTitle.toLowerCase()}</strong> ({weekRange}) ao abrir no outro telemóvel.
         </p>
       </div>
 
-      <div className="space-y-2.5 pt-4">
+      <div className="pt-4">
         <button
           type="button"
           data-testid="copy-share-link-btn"
@@ -105,10 +105,6 @@ export function ShareModal({
             </>
           )}
         </button>
-
-        <p className="truncate px-1 font-mono text-[12px] text-ink-muted">
-          {shareUrl}
-        </p>
       </div>
     </BottomSheet>
   );

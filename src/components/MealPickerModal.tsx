@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { Ban, Heart, Plus, Search, X } from 'lucide-react';
-import { APPLIANCE_META, getRecipeAppliances } from '../lib/appliances';
+import { getRecipeAppliances } from '../lib/appliances';
 import { DAY_LABELS } from '../lib/constants';
 import { resolveAssetUrl } from '../lib/storage';
 import type { Allergen, ApplianceId, MealSlotType, Recipe } from '../types/recipe';
@@ -39,6 +39,11 @@ const SLOT_LABELS: Record<MealSlotType, string> = {
   snack: 'Lanche',
   lunch: 'Almoço',
   dinner: 'Jantar',
+};
+
+const COMPACT_APPLIANCE_TAG: Record<ApplianceId, string> = {
+  'ninja-foodi-power': 'Foodi',
+  'ninja-crispi-pro-xl': 'Crispi',
 };
 
 export function MealPickerModal({
@@ -154,7 +159,7 @@ export function MealPickerModal({
             data-testid="close-meal-picker-btn"
             onClick={onClose}
             aria-label="Fechar seletor de refeição"
-            className="flex h-11 w-11 items-center justify-center rounded-full text-ink-secondary hover:bg-subtle hover:text-ink"
+            className="-mr-1.5 flex h-11 w-11 items-center justify-center rounded-full text-ink-secondary hover:bg-subtle hover:text-ink"
           >
             <X className="h-5 w-5" />
           </button>
@@ -327,14 +332,14 @@ export function MealPickerModal({
                 const isFav = favSet.has(recipe.id);
                 const isCurrent = recipe.id === currentRecipeId;
                 const totalMins = recipe.prep_minutes + recipe.cook_minutes;
-                const appliances = getRecipeAppliances(recipe)
-                  .map((a) => APPLIANCE_META[a].shortLabel)
-                  .join(', ');
+                const applianceTags = getRecipeAppliances(recipe).map(
+                  (a) => COMPACT_APPLIANCE_TAG[a],
+                );
 
                 return (
                   <div
                     key={recipe.id}
-                    className={`flex min-h-[80px] items-center gap-2 py-2.5 transition-colors ${
+                    className={`flex min-h-[76px] items-center gap-1 py-2 transition-colors ${
                       isCurrent ? '-mx-2 rounded-xl bg-accent-soft px-2' : ''
                     }`}
                   >
@@ -342,9 +347,9 @@ export function MealPickerModal({
                       type="button"
                       data-testid={`picker-option-${recipe.id}`}
                       onClick={() => onSelectRecipe(recipe.id)}
-                      className="flex min-h-[64px] min-w-0 flex-1 items-center gap-3 rounded-xl text-left transition-colors active:bg-subtle/60"
+                      className="flex min-h-[60px] min-w-0 flex-1 items-center gap-2.5 rounded-xl text-left transition-colors active:bg-subtle/60"
                     >
-                      <div className="h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-subtle">
+                      <div className="h-[52px] w-[52px] shrink-0 overflow-hidden rounded-xl border border-hairline/70 bg-subtle">
                         <img
                           src={resolveAssetUrl(recipe.image_url)}
                           alt={recipe.title}
@@ -354,37 +359,48 @@ export function MealPickerModal({
                       </div>
 
                       <div className="min-w-0 flex-1">
-                        <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] font-bold">
-                          {isFav && (
-                            <span
-                              data-testid={`picker-fav-badge-${recipe.id}`}
-                              className="inline-flex items-center gap-1 text-signal-danger"
-                            >
-                              <Heart className="h-3 w-3" fill="currentColor" />
-                              Favorita
-                            </span>
-                          )}
-                          {isCurrent && <span className="text-accent">Atual</span>}
-                          {recipe.difficulty === 'elaborada' && (
-                            <span className="text-signal-warn">Elaborada</span>
-                          )}
-                          {recipe.id.startsWith('custom-') && (
-                            <span className="text-accent">Própria</span>
-                          )}
-                        </div>
+                        {(isFav ||
+                          isCurrent ||
+                          recipe.difficulty === 'elaborada' ||
+                          recipe.id.startsWith('custom-') ||
+                          applianceTags.length > 0) && (
+                          <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] font-bold">
+                            {isFav && (
+                              <span
+                                data-testid={`picker-fav-badge-${recipe.id}`}
+                                className="inline-flex items-center gap-1 text-signal-danger"
+                              >
+                                <Heart className="h-3 w-3" fill="currentColor" />
+                                Favorita
+                              </span>
+                            )}
+                            {isCurrent && <span className="text-accent">Atual</span>}
+                            {recipe.difficulty === 'elaborada' && (
+                              <span className="text-signal-warn">Elaborada</span>
+                            )}
+                            {recipe.id.startsWith('custom-') && (
+                              <span className="text-accent">Própria</span>
+                            )}
+                            {applianceTags.length > 0 && (
+                              <span className="text-ink-muted">
+                                {applianceTags.join(' · ')}
+                              </span>
+                            )}
+                          </div>
+                        )}
 
-                        <h3 className="mt-0.5 line-clamp-2 text-[15px] font-semibold leading-snug text-ink">
+                        <h3 className="mt-0.5 line-clamp-2 text-[14.5px] font-semibold leading-[1.3] text-ink">
                           {recipe.title}
                         </h3>
 
-                        <p className="tabular-nums mt-0.5 truncate text-[13px] text-ink-muted">
+                        <p className="tabular-nums mt-0.5 text-[12.5px] font-medium text-ink-muted">
                           {totalMins} min · {recipe.steps.length} passos
-                          {appliances ? ` · ${appliances}` : ''}
                         </p>
                       </div>
                     </button>
 
-                    <div className="flex shrink-0 items-center gap-1">
+                    {/* Borderless 44x44px actions bled right */}
+                    <div className="-mr-2 flex shrink-0 items-center">
                       <button
                         type="button"
                         data-testid={`picker-fav-btn-${recipe.id}`}
@@ -401,7 +417,7 @@ export function MealPickerModal({
                         className={`flex h-11 w-11 items-center justify-center rounded-xl transition-colors ${
                           isFav
                             ? 'bg-signal-danger-soft text-signal-danger hover:bg-signal-danger/15'
-                            : 'bg-subtle text-ink-secondary hover:bg-hairline hover:text-signal-danger'
+                            : 'text-ink-secondary hover:bg-subtle hover:text-signal-danger'
                         }`}
                       >
                         <Heart
@@ -416,7 +432,7 @@ export function MealPickerModal({
                         onClick={() => onToggleBlocked(recipe.id)}
                         aria-label={`Bloquear ${recipe.title}`}
                         title="Bloquear receita"
-                        className="flex h-11 w-11 items-center justify-center rounded-xl bg-subtle text-ink-secondary transition-colors hover:bg-signal-danger-soft hover:text-signal-danger"
+                        className="flex h-11 w-11 items-center justify-center rounded-xl text-ink-secondary transition-colors hover:bg-signal-danger-soft hover:text-signal-danger"
                       >
                         <Ban className="h-4 w-4" />
                       </button>

@@ -98,7 +98,7 @@ export function PreferencesModal({
             data-testid="close-preferences-modal"
             onClick={onClose}
             aria-label="Fechar preferências"
-            className="flex h-11 w-11 items-center justify-center rounded-full text-ink-secondary hover:bg-subtle hover:text-ink"
+            className="-mr-1.5 flex h-11 w-11 items-center justify-center rounded-full text-ink-secondary hover:bg-subtle hover:text-ink"
           >
             <X className="h-5 w-5" />
           </button>
@@ -187,13 +187,13 @@ export function PreferencesModal({
                     <img
                       src={resolveAssetUrl(recipe.image_url)}
                       alt={recipe.title}
-                      className="h-14 w-14 shrink-0 rounded-xl bg-subtle object-cover"
+                      className="h-[52px] w-[52px] shrink-0 rounded-xl border border-hairline/70 bg-subtle object-cover"
                     />
                     <div className="min-w-0 flex-1">
                       <span className="block text-[11px] font-bold uppercase tracking-[0.07em] text-accent">
                         {SLOT_BADGES[recipe.meal_slot ?? 'dinner'] ?? 'Refeição'}
                       </span>
-                      <h3 className="mt-0.5 line-clamp-2 text-[15px] font-semibold leading-snug text-ink">
+                      <h3 className="mt-0.5 line-clamp-2 text-[14.5px] font-semibold leading-snug text-ink">
                         {recipe.title}
                       </h3>
                     </div>
@@ -215,7 +215,7 @@ export function PreferencesModal({
                       data-testid={`unfav-btn-${recipe.id}`}
                       onClick={() => onToggleFavorite(recipe.id)}
                       aria-label={`Remover ${recipe.title} das favoritas`}
-                      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-signal-danger-soft text-signal-danger"
+                      className="-mr-1.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-signal-danger hover:bg-signal-danger-soft"
                     >
                       <Heart className="h-4 w-4" fill="currentColor" />
                     </button>

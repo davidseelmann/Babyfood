@@ -91,6 +91,7 @@ export function FirstFoodsView({
 }: FirstFoodsViewProps) {
   const [section, setSection] = useState<IntroSection>('foods');
   const [filter, setFilter] = useState<FilterMode>('all');
+  const [allergensOpen, setAllergensOpen] = useState(false);
   const [expandedFoodIds, setExpandedFoodIds] = useState<Record<string, boolean>>({});
   const [addSheetOpen, setAddSheetOpen] = useState(false);
   const [customName, setCustomName] = useState('');
@@ -106,7 +107,6 @@ export function FirstFoodsView({
     const map = new Map<string, Array<{ label: string; recipeId: string }>>();
     const recipeById = new Map(plannedRecipes.map((r) => [r.id, r]));
 
-    // Build accurate day/slot entries when weekGrid is available
     const entries: Array<{ recipe: Recipe; label: string }> = [];
     const seenKeys = new Set<string>();
 
@@ -260,8 +260,8 @@ export function FirstFoodsView({
   }, [filter, triedFoods, customFirstFoods, foodPlanMatches]);
 
   return (
-    <section className="mx-auto max-w-md px-4 pt-1 pb-[calc(6.5rem+env(safe-area-inset-bottom))]">
-      {/* Borderless Hairline Sub-Tabs (no redundant icons) */}
+    <section className="mx-auto max-w-md px-4 pt-0.5 pb-[calc(5.5rem+env(safe-area-inset-bottom))]">
+      {/* Borderless Hairline Sub-Tabs */}
       <div className="grid grid-cols-2 border-b border-hairline">
         <button
           type="button"
@@ -295,130 +295,161 @@ export function FirstFoodsView({
       </div>
 
       {section === 'guides' ? (
-        <div className="pt-4">
+        <div className="pt-3.5">
           <FeedingGuidesPanel />
         </div>
       ) : (
         <>
-          {/* Open Editorial Progress Header */}
-          <div className="border-b border-hairline py-4">
-            <div className="flex items-end justify-between gap-2">
-              <div>
+          {/* Compact Editorial Progress Header */}
+          <div className="border-b border-hairline py-3">
+            <div className="flex items-center justify-between gap-2">
+              <div className="min-w-0">
                 <div className="flex items-baseline gap-2">
-                  <span className="font-display tabular-nums text-[34px] font-bold leading-none text-ink">
+                  <span className="font-display tabular-nums text-[30px] font-bold leading-none text-ink">
                     {progressPct}%
                   </span>
-                  <span className="text-[13px] font-medium text-ink-muted">
-                    concluído
+                  <span className="tabular-nums text-[14px] font-semibold text-ink">
+                    {triedCount}/{totalCount} provados
                   </span>
                 </div>
                 <p
                   data-testid="first-foods-progress"
-                  className="tabular-nums mt-1.5 text-[13px] font-semibold text-accent"
+                  className="tabular-nums mt-1 text-[12.5px] font-medium text-accent"
                 >
-                  Alimentos: {triedCount}/{totalCount} · Alergénios:{' '}
-                  {triedAllergensCount}/9
                   {untriedInPlanCount > 0
-                    ? ` · ${untriedInPlanCount} na ementa`
-                    : ''}
+                    ? `${untriedInPlanCount} por provar na ementa desta semana`
+                    : `${triedAllergensCount}/9 alergénios introduzidos`}
                 </p>
               </div>
 
-              <button
-                type="button"
-                data-testid="export-first-foods-btn"
-                onClick={handleExportSummary}
-                className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-xl bg-subtle px-3.5 text-[13px] font-semibold text-accent transition-colors hover:bg-hairline"
-              >
-                {exportedReport ? (
-                  <>
-                    <Check className="h-4 w-4 text-signal-ok" />
-                    Copiado
-                  </>
-                ) : (
-                  <>
+              <div className="flex shrink-0 items-center gap-1">
+                <button
+                  type="button"
+                  data-testid="export-first-foods-btn"
+                  onClick={handleExportSummary}
+                  aria-label={exportedReport ? 'Resumo copiado' : 'Exportar registo'}
+                  title={exportedReport ? 'Copiado' : 'Exportar registo'}
+                  className="flex h-11 w-11 items-center justify-center rounded-xl text-ink-secondary transition-colors hover:bg-subtle hover:text-ink"
+                >
+                  {exportedReport ? (
+                    <Check className="h-4 w-4 text-signal-ok" strokeWidth={2.5} />
+                  ) : (
                     <Copy className="h-4 w-4" />
-                    Exportar
-                  </>
-                )}
-              </button>
+                  )}
+                </button>
+
+                <button
+                  type="button"
+                  data-testid="toggle-custom-food-btn"
+                  onClick={() => setAddSheetOpen(true)}
+                  aria-expanded={addSheetOpen}
+                  className="inline-flex min-h-[44px] items-center gap-1 rounded-xl bg-accent-soft px-3 text-[13px] font-bold text-accent transition-colors hover:bg-hairline"
+                >
+                  <Plus className="h-4 w-4" />
+                  Novo
+                </button>
+              </div>
             </div>
 
-            <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-hairline">
+            <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-hairline">
               <div
                 className="h-full rounded-full bg-accent transition-all duration-300"
                 style={{ width: `${progressPct}%` }}
               />
             </div>
 
-            {/* 9-Allergen Typographic Grid with unambiguous labels */}
-            <div className="mt-4">
-              <div className="mb-2 flex items-center justify-between">
-                <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-ink-secondary">
-                  9 Principais Alergénios
+            {/* Collapsible 9-Allergen Disclosure Strip */}
+            <div className="mt-2">
+              <button
+                type="button"
+                data-testid="allergen-tracker-toggle"
+                onClick={() => setAllergensOpen((v) => !v)}
+                aria-expanded={allergensOpen}
+                className="-mx-2 flex min-h-[44px] w-[calc(100%+1rem)] items-center justify-between gap-2 rounded-xl px-2 text-left transition-colors hover:bg-subtle/60"
+              >
+                <span className="min-w-0 truncate text-[13px] font-semibold text-ink-secondary">
+                  <strong className="tabular-nums text-ink">
+                    9 Alergénios: {triedAllergensCount}/9
+                  </strong>
+                  {followUpAllergens.length > 0 && (
+                    <span className="text-signal-danger">
+                      {' '}
+                      · Repetir:{' '}
+                      {followUpAllergens
+                        .map(
+                          (a) =>
+                            `${ALLERGEN_SHORT_LABELS[a]} ${allergenExposures[a]}/3`,
+                        )
+                        .join(', ')}
+                    </span>
+                  )}
                 </span>
-                <span className="text-[12px] font-medium text-ink-muted">
-                  3 exposições
-                </span>
-              </div>
+                {allergensOpen ? (
+                  <ChevronUp className="h-4 w-4 shrink-0 text-ink-secondary" />
+                ) : (
+                  <ChevronDown className="h-4 w-4 shrink-0 text-ink-secondary" />
+                )}
+              </button>
 
-              <div className="grid grid-cols-3 gap-x-3 gap-y-2">
-                {TOP_9_ALLERGENS.map((allergen) => {
-                  const count = allergenExposures[allergen];
-                  const stateColor =
-                    count >= 3
-                      ? 'text-signal-ok'
-                      : count > 0
-                        ? 'text-signal-danger'
-                        : 'text-ink-secondary';
+              {allergensOpen && (
+                <div className="mt-2 border-t border-hairline pt-2.5">
+                  <div className="mb-2 flex items-center justify-between">
+                    <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-ink-secondary">
+                      Exposição aos 9 Alergénios
+                    </span>
+                    <span className="text-[12px] font-medium text-ink-muted">
+                      Meta: 3 doses
+                    </span>
+                  </div>
 
-                  return (
-                    <div
-                      key={allergen}
-                      data-testid={`allergen-exposure-${allergen}`}
-                      className="flex items-center justify-between gap-1 text-[13px]"
+                  <div className="grid grid-cols-3 gap-x-3 gap-y-2">
+                    {TOP_9_ALLERGENS.map((allergen) => {
+                      const count = allergenExposures[allergen];
+                      const stateColor =
+                        count >= 3
+                          ? 'text-signal-ok'
+                          : count > 0
+                            ? 'text-signal-danger'
+                            : 'text-ink-secondary';
+
+                      return (
+                        <div
+                          key={allergen}
+                          data-testid={`allergen-exposure-${allergen}`}
+                          className="flex items-center justify-between gap-1 text-[13px]"
+                        >
+                          <span className={`truncate font-medium ${stateColor}`}>
+                            {ALLERGEN_SHORT_LABELS[allergen]}
+                          </span>
+                          <span className={`tabular-nums shrink-0 font-bold ${stateColor}`}>
+                            {count}/3
+                          </span>
+                        </div>
+                      );
+                    })}
+                  </div>
+
+                  {followUpAllergens.length > 0 && (
+                    <p
+                      data-testid="allergen-followup-reminder"
+                      className="mt-3 rounded-r-xl border-l-[3px] border-signal-danger bg-signal-danger-soft px-3 py-2 text-[13px] font-semibold text-signal-danger-ink"
                     >
-                      <span className={`truncate font-medium ${stateColor}`}>
-                        {ALLERGEN_SHORT_LABELS[allergen]}
-                      </span>
-                      <span className={`tabular-nums shrink-0 font-bold ${stateColor}`}>
-                        {count}/3
-                      </span>
-                    </div>
-                  );
-                })}
-              </div>
-
-              {followUpAllergens.length > 0 && (
-                <p
-                  data-testid="allergen-followup-reminder"
-                  className="mt-3 border-l-[3px] border-signal-danger bg-signal-danger-soft px-3 py-2 text-[13px] font-semibold text-signal-danger-ink"
-                >
-                  Repetir (2.ª/3.ª dose):{' '}
-                  {followUpAllergens
-                    .map(
-                      (a) =>
-                        `${ALLERGEN_SHORT_LABELS[a]} (${allergenExposures[a]}/3)`,
-                    )
-                    .join(' · ')}
-                </p>
+                      Repetir (2.ª/3.ª dose):{' '}
+                      {followUpAllergens
+                        .map(
+                          (a) =>
+                            `${ALLERGEN_SHORT_LABELS[a]} (${allergenExposures[a]}/3)`,
+                        )
+                        .join(' · ')}
+                    </p>
+                  )}
+                </div>
               )}
             </div>
           </div>
 
-          {/* Filter Strip + Bottom-Sheet +Alimento Trigger */}
-          <div className="flex flex-wrap items-center gap-1.5 border-b border-hairline py-2.5">
-            <button
-              type="button"
-              data-testid="toggle-custom-food-btn"
-              onClick={() => setAddSheetOpen(true)}
-              aria-expanded={addSheetOpen}
-              className="inline-flex min-h-[44px] shrink-0 items-center gap-1 rounded-xl bg-accent-soft px-3 text-[13px] font-bold text-accent transition-colors hover:bg-hairline"
-            >
-              <Plus className="h-4 w-4" />
-              Alimento
-            </button>
-
+          {/* Single-Row Horizontally Scrollable Filter Strip */}
+          <div className="no-scrollbar -mx-4 flex items-center gap-1.5 overflow-x-auto border-b border-hairline px-4 py-2">
             {(
               [
                 { key: 'all', label: `Todos (${totalCount})` },
@@ -435,10 +466,10 @@ export function FirstFoodsView({
                   type="button"
                   data-testid={`first-foods-filter-${tab.key}`}
                   onClick={() => setFilter(tab.key)}
-                  className={`min-h-[44px] shrink-0 rounded-xl px-3 text-[13px] font-semibold transition-colors ${
+                  className={`min-h-[44px] shrink-0 rounded-xl px-3.5 text-[13px] font-semibold transition-colors ${
                     active
                       ? 'bg-accent text-white'
-                      : 'text-ink-secondary hover:bg-subtle'
+                      : 'bg-subtle text-ink-secondary hover:bg-hairline'
                   }`}
                 >
                   {tab.label}
@@ -453,7 +484,7 @@ export function FirstFoodsView({
               Ainda não existem alimentos para este filtro.
             </div>
           ) : (
-            <div className="flex flex-col gap-6 pt-4">
+            <div className="flex flex-col gap-5 pt-4">
               {categoriesWithItems.map(({ category, catalogItems, customItems }) => (
                 <div key={category}>
                   <div className="flex items-baseline justify-between border-b border-hairline pb-1.5">
@@ -503,61 +534,63 @@ export function FirstFoodsView({
                               </span>
                             </button>
 
-                            <div className="min-w-0 flex-1 pt-2">
-                              <div className="flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5">
-                                <span
-                                  className={`text-[15px] font-semibold leading-snug ${
-                                    isTried ? 'text-signal-ok' : 'text-ink'
-                                  }`}
-                                >
-                                  {food.name}
-                                </span>
-                                {food.ptName && food.ptName !== food.name && (
-                                  <span className="text-[13px] text-ink-muted">
-                                    ({food.ptName})
-                                  </span>
-                                )}
-                              </div>
-
-                              {(food.allergen || foodGuide.chokingRisk === 'high') && (
-                                <p className="mt-0.5 flex flex-wrap items-center gap-2 text-[12px] font-semibold">
-                                  {food.allergen && (
-                                    <span className="inline-flex items-center gap-1 text-signal-danger">
-                                      <ShieldAlert className="h-3.5 w-3.5 shrink-0" />
-                                      {ALLERGEN_LABELS[food.allergen]}
-                                    </span>
-                                  )}
-                                  {foodGuide.chokingRisk === 'high' && (
-                                    <span className="inline-flex items-center gap-1 text-signal-warn">
-                                      <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
-                                      Corte seguro
-                                    </span>
-                                  )}
-                                </p>
-                              )}
-
-                              <p className="mt-1 text-[13px] leading-relaxed text-ink-secondary">
-                                <strong className="font-semibold text-ink">
-                                  6–9m:{' '}
-                                </strong>
-                                {food.prep6m}
-                              </p>
-                            </div>
-
-                            {/* 44x44px Guide Disclosure Chevron */}
+                            {/* Entire food content + chevron taps open the detailed cut guide */}
                             <button
                               type="button"
                               data-testid={`first-food-guide-btn-${food.id}`}
                               onClick={() => toggleFoodGuide(food.id)}
                               aria-expanded={isGuideOpen}
                               aria-label={`Detalhes de ${food.name}`}
-                              className="-mr-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-ink-secondary transition-colors hover:bg-subtle hover:text-ink"
+                              className="-mr-1 flex min-h-[44px] min-w-0 flex-1 items-start justify-between gap-2 pt-2 text-left"
                             >
-                              {isGuideOpen ? (
-                                <ChevronUp className="h-4 w-4" />
-                              ) : (
-                                <ChevronDown className="h-4 w-4" />
-                              )}
+                              <div className="min-w-0 flex-1">
+                                <div className="flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5">
+                                  <span
+                                    className={`text-[15px] font-semibold leading-snug ${
+                                      isTried ? 'text-signal-ok' : 'text-ink'
+                                    }`}
+                                  >
+                                    {food.name}
+                                  </span>
+                                  {food.ptName && food.ptName !== food.name && (
+                                    <span className="text-[13px] text-ink-muted">
+                                      ({food.ptName})
+                                    </span>
+                                  )}
+                                </div>
+
+                                {(food.allergen || foodGuide.chokingRisk === 'high') && (
+                                  <p className="mt-0.5 flex flex-wrap items-center gap-2 text-[12px] font-semibold">
+                                    {food.allergen && (
+                                      <span className="inline-flex items-center gap-1 text-signal-danger">
+                                        <ShieldAlert className="h-3.5 w-3.5 shrink-0" />
+                                        {ALLERGEN_LABELS[food.allergen]}
+                                      </span>
+                                    )}
+                                    {foodGuide.chokingRisk === 'high' && (
+                                      <span className="inline-flex items-center gap-1 text-signal-warn">
+                                        <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
+                                        Corte seguro
+                                      </span>
+                                    )}
+                                  </p>
+                                )}
+
+                                <p className="mt-1 text-[13px] leading-relaxed text-ink-secondary">
+                                  <strong className="font-semibold text-ink">
+                                    6–9m:{' '}
+                                  </strong>
+                                  {food.prep6m}
+                                </p>
+                              </div>
+
+                              <span className="flex h-7 w-7 shrink-0 items-center justify-center text-ink-secondary">
+                                {isGuideOpen ? (
+                                  <ChevronUp className="h-4 w-4" />
+                                ) : (
+                                  <ChevronDown className="h-4 w-4" />
+                                )}
+                              </span>
                             </button>
                           </div>
 
@@ -585,7 +618,7 @@ export function FirstFoodsView({
                                 {foodGuide.nutritionTip}
                               </p>
                               {foodGuide.chokingNote && (
-                                <p className="border-l-2 border-signal-danger bg-signal-danger-soft py-1.5 pr-2 pl-2.5 text-[13px] font-medium leading-relaxed text-signal-danger-ink">
+                                <p className="rounded-r-lg border-l-2 border-signal-danger bg-signal-danger-soft py-1.5 pr-2 pl-2.5 text-[13px] font-medium leading-relaxed text-signal-danger-ink">
                                   <strong>Segurança: </strong>
                                   {foodGuide.chokingNote}
                                 </p>
@@ -602,27 +635,33 @@ export function FirstFoodsView({
                           )}
 
                           {planDays && planDays.length > 0 && (
-                            <div className="mt-2 ml-9 flex flex-wrap items-center gap-1.5">
-                              <span className="inline-flex items-center gap-1 text-[12px] font-semibold text-ink-secondary">
+                            <div className="mt-1 ml-9 flex flex-wrap items-center gap-1.5">
+                              <span className="inline-flex items-center gap-1 text-[12px] font-medium text-ink-secondary">
                                 <CalendarCheck className="h-3.5 w-3.5 text-accent" />
                                 Na ementa:
                               </span>
-                              {planDays.map((m, idx) => (
-                                <button
-                                  key={`${m.recipeId}-${idx}`}
-                                  type="button"
-                                  onClick={() => onOpenCook(m.recipeId)}
-                                  className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl bg-subtle px-3 text-[12px] font-semibold text-accent transition-colors hover:bg-accent-soft"
-                                >
-                                  {m.label} →
-                                </button>
-                              ))}
+                              {(isGuideOpen ? planDays : planDays.slice(0, 1)).map(
+                                (m, idx) => (
+                                  <button
+                                    key={`${m.recipeId}-${idx}`}
+                                    type="button"
+                                    onClick={() => onOpenCook(m.recipeId)}
+                                    className="inline-flex min-h-[44px] items-center rounded-xl px-2 text-[12px] font-bold text-accent transition-colors hover:bg-accent-soft"
+                                  >
+                                    {m.label} →
+                                  </button>
+                                ),
+                              )}
+                              {!isGuideOpen && planDays.length > 1 && (
+                                <span className="tabular-nums text-[12px] font-medium text-ink-muted">
+                                  +{planDays.length - 1} na semana
+                                </span>
+                              )}
                             </div>
                           )}
 
                           {isTried && (
-                            <div className="mt-2 ml-9 flex flex-wrap items-center gap-2">
-                              {/* Unified Segmented Reaction Control */}
+                            <div className="mt-1.5 ml-9 flex flex-wrap items-center gap-2">
                               <div
                                 role="group"
                                 aria-label={`Reação a ${food.name}`}

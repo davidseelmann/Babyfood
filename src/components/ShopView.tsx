@@ -19,6 +19,7 @@ import {
 import { formatIsoWeekRangePt } from '../lib/formatters';
 import { formatQuantity, groupGroceriesByAisle } from '../lib/groceryAggregator';
 import { BottomSheet } from './BottomSheet';
+import { WeekSwitcher } from './WeekSwitcher';
 import type {
   Aisle,
   CustomGroceryItem,
@@ -29,10 +30,13 @@ import type {
 interface ShopViewProps {
   activeWeek: WeekSlotKey;
   activeWeekId: string;
+  currentWeekId: string;
+  nextWeekId: string;
   items: GroceryItem[];
   checkedGroceries: Record<string, boolean>;
   hidePantryStaples: boolean;
   customItems: CustomGroceryItem[];
+  onSelectWeek: (week: WeekSlotKey) => void;
   onToggleItem: (key: string) => void;
   onClearChecked: () => void;
   onSetHidePantry: (hide: boolean) => void;
@@ -45,10 +49,13 @@ interface ShopViewProps {
 export function ShopView({
   activeWeek,
   activeWeekId,
+  currentWeekId,
+  nextWeekId,
   items,
   checkedGroceries,
   hidePantryStaples,
   customItems,
+  onSelectWeek,
   onToggleItem,
   onClearChecked,
   onSetHidePantry,
@@ -228,24 +235,32 @@ export function ShopView({
         .length
     : 0;
 
+  const firstUnsentIdx = continenteHandoff.isBatched
+    ? continenteHandoff.batches.findIndex((b) => !sentBatchPrompts[b.prompt])
+    : -1;
+
   return (
-    <section className="mx-auto max-w-md px-4 pt-3 pb-[calc(9rem+env(safe-area-inset-bottom))]">
+    <section className="mx-auto max-w-md px-4 pt-0.5 pb-[calc(5.5rem+env(safe-area-inset-bottom))]">
       <span data-testid="shop-week-context" className="sr-only">
         {weekTitleLabel} · {weekRangeLabel}
       </span>
 
-      {/* Compact Progress & Share Bar (no redundant "Compras" title) */}
-      <div className="flex items-center justify-between gap-3 pb-3">
+      <WeekSwitcher
+        activeWeek={activeWeek}
+        currentWeekId={currentWeekId}
+        nextWeekId={nextWeekId}
+        onSelectWeek={onSelectWeek}
+      />
+
+      {/* Market Ledger Header: Progress + Continente CTA + Share */}
+      <div className="flex items-center justify-between gap-3 py-3">
         <div className="min-w-0 flex-1">
-          <div className="flex items-baseline justify-between gap-2">
-            <p className="tabular-nums text-[15px] font-bold text-ink">
-              Faltam {remainingCount} de {totalCount} artigos
-            </p>
-            <span className="tabular-nums text-[12px] font-semibold text-ink-muted">
-              {donePct}%
-            </span>
-          </div>
-          <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-hairline">
+          <p className="tabular-nums truncate text-[15px] font-bold text-ink">
+            {remainingCount === 0 && totalCount > 0
+              ? 'Lista concluída!'
+              : `Faltam ${remainingCount} de ${totalCount}`}
+          </p>
+          <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-hairline">
             <div
               className="h-full rounded-full bg-accent transition-all duration-200"
               style={{ width: `${donePct}%` }}
@@ -253,20 +268,48 @@ export function ShopView({
           </div>
         </div>
 
-        <button
-          type="button"
-          data-testid="shop-share-btn"
-          onClick={onOpenShare}
-          className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-xl bg-subtle px-3.5 text-[13px] font-semibold text-ink transition-colors hover:bg-hairline"
-        >
-          <Share2 className="h-4 w-4 text-accent" />
-          <span>Partilhar</span>
-        </button>
+        <div className="flex shrink-0 items-center gap-1">
+          {continenteHandoff.isBatched ? (
+            <button
+              type="button"
+              data-testid="continente-batches-trigger"
+              onClick={() => setBatchSheetOpen(true)}
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-signal-danger px-3 text-[13px] font-bold text-white transition-colors hover:bg-signal-danger-hover active:scale-[0.98]"
+            >
+              <ShoppingCart className="h-4 w-4 shrink-0" />
+              <span className="tabular-nums whitespace-nowrap">
+                Continente ({continenteHandoff.batches.length})
+              </span>
+            </button>
+          ) : (
+            <button
+              type="button"
+              data-testid="send-continente-btn"
+              disabled={continenteHandoff.itemCount === 0}
+              onClick={handleSendToContinente}
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-signal-danger px-3 text-[13px] font-bold text-white transition-colors hover:bg-signal-danger-hover disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              <ShoppingCart className="h-4 w-4 shrink-0" />
+              <span className="whitespace-nowrap">Continente</span>
+            </button>
+          )}
+
+          <button
+            type="button"
+            data-testid="shop-share-btn"
+            onClick={onOpenShare}
+            aria-label="Partilhar lista de compras"
+            title="Partilhar lista"
+            className="-mr-1.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-ink-secondary transition-colors hover:bg-subtle hover:text-ink"
+          >
+            <Share2 className="h-[18px] w-[18px]" />
+          </button>
+        </div>
       </div>
 
       {/* Single 44px Utility Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-1.5 border-y border-hairline py-1.5">
-        <div className="flex items-center gap-1">
+      <div className="flex items-center justify-between gap-1 border-y border-hairline py-1">
+        <div className="flex min-w-0 items-center gap-0.5">
           <button
             type="button"
             data-testid="toggle-pantry-btn"
@@ -278,9 +321,9 @@ export function ShopView({
             }`}
           >
             {hidePantryStaples ? (
-              <EyeOff className="h-4 w-4" />
+              <EyeOff className="h-4 w-4 shrink-0" />
             ) : (
-              <Eye className="h-4 w-4" />
+              <Eye className="h-4 w-4 shrink-0" />
             )}
             <span>
               {hidePantryStaples ? `Despensa (${pantryCount})` : 'Ocultar despensa'}
@@ -293,21 +336,40 @@ export function ShopView({
               onClick={onClearChecked}
               className="min-h-[44px] whitespace-nowrap rounded-xl px-2.5 text-[13px] font-semibold text-ink-secondary transition-colors hover:bg-subtle hover:text-ink"
             >
-              Desmarcar ({checkedCount})
+              Limpar ({checkedCount})
             </button>
           )}
         </div>
 
-        <button
-          type="button"
-          data-testid="toggle-custom-item-btn"
-          onClick={() => setAddSheetOpen(true)}
-          aria-expanded={addSheetOpen}
-          className="inline-flex min-h-[44px] shrink-0 items-center gap-1 rounded-xl px-3 text-[13px] font-bold text-accent transition-colors hover:bg-accent-soft"
-        >
-          <Plus className="h-4 w-4" />
-          Extra
-        </button>
+        <div className="flex shrink-0 items-center gap-0.5">
+          {!continenteHandoff.isBatched && continenteHandoff.itemCount > 0 && (
+            <button
+              type="button"
+              data-testid="copy-continente-prompt-btn"
+              onClick={handleCopyContinentePrompt}
+              aria-label="Copiar prompt para o Continente"
+              title="Copiar prompt"
+              className="flex h-11 w-11 items-center justify-center rounded-xl text-ink-secondary transition-colors hover:bg-subtle hover:text-ink"
+            >
+              {copiedKey === 'single' ? (
+                <Check className="h-4 w-4 text-signal-ok" strokeWidth={2.5} />
+              ) : (
+                <Copy className="h-4 w-4" />
+              )}
+            </button>
+          )}
+
+          <button
+            type="button"
+            data-testid="toggle-custom-item-btn"
+            onClick={() => setAddSheetOpen(true)}
+            aria-expanded={addSheetOpen}
+            className="-mr-1.5 inline-flex min-h-[44px] shrink-0 items-center gap-1 rounded-xl px-3 text-[13px] font-bold text-accent transition-colors hover:bg-accent-soft"
+          >
+            <Plus className="h-4 w-4" />
+            Extra
+          </button>
+        </div>
       </div>
 
       {/* Aisle Ledger Groups directly on Open Canvas */}
@@ -321,7 +383,7 @@ export function ShopView({
           </p>
         </div>
       ) : (
-        <div className="flex flex-col gap-6 pt-4">
+        <div className="flex flex-col gap-5 pt-4">
           {aisleGroups.map(({ aisle, recipeItems, aisleCustom }) => (
             <div key={aisle}>
               <div className="flex items-baseline justify-between border-b border-hairline pb-1.5">
@@ -361,13 +423,13 @@ export function ShopView({
 
                         <div className="min-w-0 flex-1">
                           <span
-                            className={`block truncate text-[15px] font-medium ${
+                            className={`block text-[15px] font-medium leading-snug ${
                               checked ? 'text-ink-muted line-through' : 'text-ink'
                             }`}
                           >
                             {item.name}
                           </span>
-                          <span className="block truncate text-[12px] text-ink-muted">
+                          <span className="mt-0.5 block text-[12px] text-ink-muted">
                             {item.meals.length}{' '}
                             {item.meals.length === 1 ? 'refeição' : 'refeições'}
                             {item.is_pantry_staple ? ' · Despensa' : ''}
@@ -413,7 +475,7 @@ export function ShopView({
                       </span>
                       <div className="min-w-0 flex-1">
                         <span
-                          className={`block truncate text-[15px] font-medium ${
+                          className={`block text-[15px] font-medium leading-snug ${
                             item.checked ? 'text-ink-muted line-through' : 'text-ink'
                           }`}
                         >
@@ -428,7 +490,7 @@ export function ShopView({
                       type="button"
                       onClick={() => onRemoveCustomItem(item.id)}
                       aria-label={`Remover ${item.name}`}
-                      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-ink-muted transition-colors hover:bg-signal-danger-soft hover:text-signal-danger"
+                      className="-mr-1.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-ink-muted transition-colors hover:bg-signal-danger-soft hover:text-signal-danger"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>
@@ -440,65 +502,35 @@ export function ShopView({
         </div>
       )}
 
-      {/* Docked Continente Thumb Bar (solid elevated canvas, zero blur) */}
-      <div className="fixed inset-x-0 bottom-[calc(57px+env(safe-area-inset-bottom))] z-30 border-t border-hairline bg-canvas">
-        <div className="mx-auto flex max-w-md items-center gap-2 px-4 py-2">
+      {/* Scroll-end Continente Handoff Action */}
+      {continenteHandoff.itemCount > 0 && (
+        <div className="mt-6 border-t border-hairline pt-4">
           {continenteHandoff.isBatched ? (
             <button
               type="button"
-              data-testid="continente-batches-trigger"
               onClick={() => setBatchSheetOpen(true)}
-              className="inline-flex min-h-[44px] w-full items-center justify-between gap-2 rounded-xl bg-signal-danger px-4 text-[13px] font-bold text-white transition-colors hover:bg-signal-danger-hover active:scale-[0.99]"
+              className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-signal-danger px-4 text-[14px] font-bold text-white transition-colors hover:bg-signal-danger-hover active:scale-[0.99]"
             >
-              <span className="inline-flex items-center gap-2">
-                <ShoppingCart className="h-4 w-4 shrink-0" />
-                <span>
-                  Enviar p/ Continente · {continenteHandoff.batches.length} lotes
-                </span>
-              </span>
-              <span className="tabular-nums rounded-full bg-white/20 px-2 py-0.5 text-[12px] font-bold">
-                {sentBatchesCount > 0
-                  ? `${sentBatchesCount}/${continenteHandoff.batches.length}`
-                  : continenteHandoff.itemCount}
+              <ShoppingCart className="h-4 w-4 shrink-0" />
+              <span>
+                Enviar p/ Continente ({continenteHandoff.batches.length} lotes ·{' '}
+                {continenteHandoff.itemCount} artigos)
               </span>
             </button>
           ) : (
-            <>
-              <button
-                type="button"
-                data-testid="send-continente-btn"
-                disabled={continenteHandoff.itemCount === 0}
-                onClick={handleSendToContinente}
-                className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl bg-signal-danger px-4 text-[13px] font-bold text-white transition-colors hover:bg-signal-danger-hover disabled:cursor-not-allowed disabled:opacity-40"
-              >
-                <ShoppingCart className="h-4 w-4 shrink-0" />
-                <span>Enviar p/ Continente</span>
-                {continenteHandoff.itemCount > 0 && (
-                  <span className="tabular-nums rounded-full bg-white/20 px-2 py-0.5 text-[12px] font-bold">
-                    {continenteHandoff.itemCount}
-                  </span>
-                )}
-              </button>
-
-              <button
-                type="button"
-                data-testid="copy-continente-prompt-btn"
-                disabled={continenteHandoff.itemCount === 0}
-                onClick={handleCopyContinentePrompt}
-                aria-label="Copiar prompt para o Continente"
-                title="Copiar prompt"
-                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-subtle text-ink transition-colors hover:bg-hairline disabled:cursor-not-allowed disabled:opacity-40"
-              >
-                {copiedKey === 'single' ? (
-                  <Check className="h-4 w-4 text-signal-ok" strokeWidth={2.5} />
-                ) : (
-                  <Copy className="h-4 w-4" />
-                )}
-              </button>
-            </>
+            <button
+              type="button"
+              onClick={handleSendToContinente}
+              className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-signal-danger px-4 text-[14px] font-bold text-white transition-colors hover:bg-signal-danger-hover active:scale-[0.99]"
+            >
+              <ShoppingCart className="h-4 w-4 shrink-0" />
+              <span>
+                Enviar p/ Continente ({continenteHandoff.itemCount} artigos)
+              </span>
+            </button>
           )}
         </div>
-      </div>
+      )}
 
       {/* Add Custom Grocery Item Bottom Sheet */}
       {addSheetOpen && (
@@ -576,7 +608,7 @@ export function ShopView({
         </BottomSheet>
       )}
 
-      {/* Flattened Continente Batches Ledger Bottom Sheet */}
+      {/* Guided Continente Batches Queue Bottom Sheet */}
       {batchSheetOpen && continenteHandoff.isBatched && (
         <BottomSheet
           ariaLabel="Enviar para o Continente por lotes"
@@ -599,8 +631,9 @@ export function ShopView({
           )}
 
           <div className="divide-y divide-hairline border-t border-hairline">
-            {continenteHandoff.batches.map((batch) => {
+            {continenteHandoff.batches.map((batch, idx) => {
               const isSent = Boolean(sentBatchPrompts[batch.prompt]);
+              const isNextUp = idx === firstUnsentIdx;
               const copyBtnKey = `batch-${batch.batchIndex}`;
               const isCopied = copiedKey === copyBtnKey;
 
@@ -612,7 +645,11 @@ export function ShopView({
                   <div className="min-w-0 flex-1">
                     <p
                       className={`tabular-nums text-[11px] font-bold uppercase tracking-[0.07em] ${
-                        isSent ? 'text-signal-ok' : 'text-signal-danger'
+                        isSent
+                          ? 'text-signal-ok'
+                          : isNextUp
+                            ? 'text-signal-danger'
+                            : 'text-ink-muted'
                       }`}
                     >
                       Lote {batch.batchIndex}/{batch.batchTotal} · {batch.itemCount}{' '}
@@ -632,7 +669,9 @@ export function ShopView({
                       className={`inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl px-3.5 text-[13px] font-bold transition-colors ${
                         isSent
                           ? 'bg-signal-ok-soft text-signal-ok'
-                          : 'bg-signal-danger text-white hover:bg-signal-danger-hover'
+                          : isNextUp
+                            ? 'bg-signal-danger text-white hover:bg-signal-danger-hover'
+                            : 'bg-subtle text-ink hover:bg-hairline'
                       }`}
                     >
                       {isSent ? (
@@ -653,7 +692,7 @@ export function ShopView({
                       data-testid={`copy-continente-batch-${batch.batchIndex}`}
                       onClick={() => handleCopyBatchPrompt(batch)}
                       aria-label={`Copiar lote ${batch.batchIndex} de ${batch.batchTotal} para o Continente`}
-                      className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-subtle text-ink hover:bg-hairline"
+                      className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-ink-secondary transition-colors hover:bg-subtle hover:text-ink"
                     >
                       {isCopied ? (
                         <Check className="h-4 w-4 text-signal-ok" strokeWidth={2.5} />
@@ -674,9 +713,9 @@ export function ShopView({
           role="status"
           aria-live="polite"
           data-testid="continente-toast"
-          className="fixed bottom-[calc(126px+env(safe-area-inset-bottom))] left-1/2 z-40 w-[calc(100%-2rem)] max-w-md -translate-x-1/2"
+          className="fixed bottom-[calc(74px+env(safe-area-inset-bottom))] left-1/2 z-40 w-[calc(100%-2rem)] max-w-md -translate-x-1/2"
         >
-          <div className="flex items-center justify-between gap-2 rounded-xl bg-ink px-4 py-2 text-[13px] font-semibold text-white shadow-[0_8px_24px_rgba(14,26,43,0.28)]">
+          <div className="flex items-center justify-between gap-2 rounded-xl bg-ink px-4 py-2 text-[13px] font-semibold text-white shadow-[0_8px_24px_rgba(25,25,23,0.28)]">
             <span className="py-1">{toastMessage}</span>
             <button
               type="button"
