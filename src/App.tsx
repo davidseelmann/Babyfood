@@ -347,6 +347,8 @@ export function App() {
             assignSlotMeal(pickerTarget.dayIndex, pickerTarget.slot, recipeId);
             setPickerTarget(null);
           }}
+          onToggleFavorite={toggleFavorite}
+          onToggleBlocked={toggleBlocked}
           onAddCustomRecipe={addCustomRecipe}
           onClose={() => setPickerTarget(null)}
         />
