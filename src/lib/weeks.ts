@@ -1,6 +1,7 @@
 import { DEFAULT_HOUSEHOLD } from './constants';
 import { selectDiverseSlotIds, type WeekPlanEntry } from './mealDiversity';
 import { scoreRecipeAlignment } from './preferences';
+import { getSeasonForWeek, type Season } from './seasonality';
 import {
   cloneHousehold,
   getDefaultWeekPlanState,
@@ -28,6 +29,7 @@ export interface WeekGenerationOptions {
   favoriteIds?: string[];
   excludedAllergens?: Allergen[];
   customRecipes?: Recipe[];
+  season?: Season;
 }
 
 export function isValidIsoWeekId(weekId: string): boolean {
@@ -260,6 +262,7 @@ export function purgeBlockedFromWeekPlan(
     breakfast: [],
     snack: [],
   };
+  const season = options.season ?? getSeasonForWeek(week.weekId);
 
   for (const slot of slots) {
     const pool = getEligibleSlotPool(
@@ -277,6 +280,8 @@ export function purgeBlockedFromWeekPlan(
       lockedByDay: anchoredBySlot[slot],
       scoreBase,
       jitter: 0,
+      season,
+      prioritizePerishablesEarly: true,
     });
     resolvedBySlot[slot] = res.ids;
     accumulated = res.entries;
@@ -326,6 +331,7 @@ export function buildDistinctInitialWeekPlan(
   const favoriteIds = options.favoriteIds ?? [];
   const excludedAllergens = options.excludedAllergens ?? [];
   const customRecipes = options.customRecipes ?? [];
+  const season = options.season ?? getSeasonForWeek(data.week_id);
 
   const blockedSet = new Set(blockedIds);
   const avoidIds = new Set<string>();
@@ -386,6 +392,8 @@ export function buildDistinctInitialWeekPlan(
     existingEntries: accumulated,
     scoreBase,
     jitter: 0,
+    season,
+    prioritizePerishablesEarly: true,
   });
   accumulated = dinnersRes.entries;
 
@@ -396,6 +404,8 @@ export function buildDistinctInitialWeekPlan(
     existingEntries: accumulated,
     scoreBase,
     jitter: 0,
+    season,
+    prioritizePerishablesEarly: true,
   });
   accumulated = lunchesRes.entries;
 
@@ -406,6 +416,8 @@ export function buildDistinctInitialWeekPlan(
     existingEntries: accumulated,
     scoreBase,
     jitter: 0,
+    season,
+    prioritizePerishablesEarly: true,
   });
   accumulated = breakfastsRes.entries;
 
@@ -416,6 +428,8 @@ export function buildDistinctInitialWeekPlan(
     existingEntries: accumulated,
     scoreBase,
     jitter: 0,
+    season,
+    prioritizePerishablesEarly: true,
   });
 
   const plannedIds = dinnersRes.ids.map((id) =>
@@ -501,21 +515,36 @@ export function reconcileTwoWeeksState(
   ]);
 
   const seedHousehold = pickSeedHousehold(prev, currentWeekId);
+  const currentSeason = getSeasonForWeek(currentWeekId);
+  const nextSeason = getSeasonForWeek(nextWeekId);
+  const dataSeason = getSeasonForWeek(data.week_id);
 
   const existingCurrent = prev.weeks[currentWeekId];
   const baseCurrent: WeekPlanState = isWeekPlanValid(existingCurrent, validIds)
     ? { ...existingCurrent, weekId: currentWeekId }
-    : {
-        ...getDefaultWeekPlanState(currentWeekId, seedHousehold),
-        plannedIds: [...data.planned_ids],
-        weekGrid: buildInitialWeekGrid(data),
-      };
+    : currentSeason === dataSeason
+      ? {
+          ...getDefaultWeekPlanState(currentWeekId, seedHousehold),
+          plannedIds: [...data.planned_ids],
+          weekGrid: buildInitialWeekGrid(data),
+        }
+      : {
+          ...getDefaultWeekPlanState(currentWeekId, seedHousehold),
+          ...buildDistinctInitialWeekPlan(data, undefined, {
+            blockedIds: prev.blockedIds,
+            favoriteIds: prev.favoriteIds,
+            excludedAllergens: seedHousehold.excludedAllergens,
+            customRecipes: prev.customRecipes,
+            season: currentSeason,
+          }),
+        };
 
   const resolvedCurrent = purgeBlockedFromWeekPlan(baseCurrent, data, {
     blockedIds: prev.blockedIds,
     favoriteIds: prev.favoriteIds,
     excludedAllergens: baseCurrent.household.excludedAllergens,
     customRecipes: prev.customRecipes,
+    season: currentSeason,
   });
 
   const existingNext = prev.weeks[nextWeekId];
@@ -534,6 +563,7 @@ export function reconcileTwoWeeksState(
             favoriteIds: prev.favoriteIds,
             excludedAllergens: resolvedCurrent.household.excludedAllergens,
             customRecipes: prev.customRecipes,
+            season: nextSeason,
           },
         ),
       };
@@ -543,6 +573,7 @@ export function reconcileTwoWeeksState(
     favoriteIds: prev.favoriteIds,
     excludedAllergens: baseNext.household.excludedAllergens,
     customRecipes: prev.customRecipes,
+    season: nextSeason,
   });
 
   return {

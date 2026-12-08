@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { BRACKET_META, DAY_LABELS } from '../lib/constants';
 import { formatIsoWeekRangePt } from '../lib/formatters';
+import { getSeasonForWeek, SEASON_META } from '../lib/seasonality';
 import { resolveAssetUrl } from '../lib/storage';
 import { MealCard } from './MealCard';
 import { WeekGridView } from './WeekGridView';
@@ -395,6 +396,22 @@ export function PlanView({
           </div>
         </div>
       )}
+
+      {/* Compact Season & Fresh-Start Weekly Notice */}
+      <div
+        data-testid="plan-season-banner"
+        className="flex items-center justify-between gap-2 border-b border-hairline py-1.5 text-[12px] font-medium text-ink-secondary"
+      >
+        <span className="truncate">
+          Época:{' '}
+          <strong className="font-semibold text-ink">
+            {SEASON_META[getSeasonForWeek(activeWeekId)].label}
+          </strong>
+        </span>
+        <span className="shrink-0 whitespace-nowrap text-ink-muted">
+          Frescos em Seg–Qua
+        </span>
+      </div>
 
       {/* 1-Tap Today Focus Shortcut shown only when Today is below the fold (Tue–Sun) */}
       {todayRecipe && todayIndex > 0 && (

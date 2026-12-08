@@ -1,3 +1,8 @@
+import {
+  orderSlotRecipesByPerishability,
+  scorePerishabilityDayFit,
+} from './perishability';
+import { scoreSeasonality, type Season } from './seasonality';
 import type { MealSlotType, Recipe } from '../types/recipe';
 
 export type DiversityTier =
@@ -615,6 +620,19 @@ export function countWeekIngredientFrequency(
   return result;
 }
 
+function getPrimaryProteinFamilyForRecipe(recipe: Recipe): string | undefined {
+  for (const item of getRecipeClassifiedIngredients(recipe)) {
+    if (
+      (item.tier === 'distinctive_protein' ||
+        item.tier === 'weekly_anchor_protein') &&
+      item.family
+    ) {
+      return item.family;
+    }
+  }
+  return undefined;
+}
+
 export function selectDiverseSlotIds(params: {
   pool: Recipe[];
   slot: MealSlotType;
@@ -623,6 +641,8 @@ export function selectDiverseSlotIds(params: {
   lockedByDay?: Map<number, Recipe>;
   scoreBase?: (recipe: Recipe) => number;
   jitter?: number;
+  season?: Season;
+  prioritizePerishablesEarly?: boolean;
 }): { ids: string[]; entries: WeekPlanEntry[] } {
   const {
     pool,
@@ -632,16 +652,25 @@ export function selectDiverseSlotIds(params: {
     lockedByDay,
     scoreBase = () => 0,
     jitter = 0,
+    season,
+    prioritizePerishablesEarly = true,
   } = params;
 
   const workingEntries = [...existingEntries];
   const ids: string[] = Array.from({ length: count }, () => '');
+  const localMap = new Map<string, Recipe>();
+  for (const r of pool) {
+    localMap.set(r.id, r);
+  }
+  const lockedIndices = new Set<number>();
 
   // Register locked slots first so unlocked days avoid repeating their rare ingredients
   for (let dayIdx = 0; dayIdx < count; dayIdx += 1) {
     const locked = lockedByDay?.get(dayIdx);
     if (locked) {
       ids[dayIdx] = locked.id;
+      localMap.set(locked.id, locked);
+      lockedIndices.add(dayIdx);
       workingEntries.push({ recipe: locked, slot, dayIndex: dayIdx });
     }
   }
@@ -657,8 +686,12 @@ export function selectDiverseSlotIds(params: {
       const base = scoreBase(candidate);
       const div = scoreDiversityPenalty(candidate, workingEntries, slot, dayIdx);
       const anchor = scoreWeeklyAnchorBonus(candidate, workingEntries);
+      const seasonal = season ? scoreSeasonality(candidate, season) : 0;
+      const perish = prioritizePerishablesEarly
+        ? scorePerishabilityDayFit(candidate, dayIdx)
+        : 0;
       const noise = jitter > 0 ? Math.random() * jitter : 0;
-      const total = base + div + anchor + noise;
+      const total = base + div + anchor + seasonal + perish + noise;
       if (total > bestScore) {
         bestScore = total;
         bestRecipe = candidate;
@@ -669,5 +702,26 @@ export function selectDiverseSlotIds(params: {
     workingEntries.push({ recipe: bestRecipe, slot, dayIndex: dayIdx });
   }
 
-  return { ids, entries: workingEntries };
+  const orderedIds =
+    prioritizePerishablesEarly && count >= 4
+      ? orderSlotRecipesByPerishability({
+          ids,
+          recipeMap: localMap,
+          slot,
+          lockedDayIndices: lockedIndices,
+          getPrimaryProteinFamily: getPrimaryProteinFamilyForRecipe,
+        })
+      : ids;
+
+  const finalEntries: WeekPlanEntry[] = [...existingEntries];
+  for (let dayIdx = 0; dayIdx < count; dayIdx += 1) {
+    const id = orderedIds[dayIdx];
+    if (!id) continue;
+    const recipe = localMap.get(id);
+    if (recipe) {
+      finalEntries.push({ recipe, slot, dayIndex: dayIdx });
+    }
+  }
+
+  return { ids: orderedIds, entries: finalEntries };
 }

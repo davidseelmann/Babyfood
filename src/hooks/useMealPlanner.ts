@@ -10,10 +10,12 @@ import {
   selectDiverseSlotIds,
   type WeekPlanEntry,
 } from '../lib/mealDiversity';
+import { scorePerishabilityDayFit } from '../lib/perishability';
 import {
   createCustomRecipeFromInput,
   scoreRecipeAlignment,
 } from '../lib/preferences';
+import { getSeasonForWeek, scoreSeasonality } from '../lib/seasonality';
 import { decodeCheckedBitmask, decodeShareHash } from '../lib/shareSync';
 import {
   getDefaultWeekPlanState,
@@ -312,6 +314,10 @@ export function useMealPlanner() {
     activeWeekKey === 'next'
       ? weekWindow.nextWeekId
       : weekWindow.currentWeekId;
+  const activeSeason = useMemo(
+    () => getSeasonForWeek(activeWeekId),
+    [activeWeekId],
+  );
 
   const activeWeekState: WeekPlanState = useMemo(() => {
     return (
@@ -578,26 +584,37 @@ export function useMealPlanner() {
       return pool
         .filter((r) => !blockedSet.has(r.id))
         .sort((a, b) => {
-          const alignDiff =
+          const scoreB =
             scoreRecipeAlignment(
               b,
               state.favoriteIds,
               state.blockedIds,
               recipeMap,
-            ) -
+            ) +
+            scoreSeasonality(b, activeSeason) * 0.5;
+          const scoreA =
             scoreRecipeAlignment(
               a,
               state.favoriteIds,
               state.blockedIds,
               recipeMap,
-            );
+            ) +
+            scoreSeasonality(a, activeSeason) * 0.5;
+          const alignDiff = scoreB - scoreA;
           if (alignDiff !== 0) return alignDiff;
           const safeDiff = Number(isRecipeSafe(b)) - Number(isRecipeSafe(a));
           if (safeDiff !== 0) return safeDiff;
           return a.title.localeCompare(b.title);
         });
     },
-    [getSlotPool, state.blockedIds, state.favoriteIds, recipeMap, isRecipeSafe],
+    [
+      getSlotPool,
+      state.blockedIds,
+      state.favoriteIds,
+      recipeMap,
+      isRecipeSafe,
+      activeSeason,
+    ],
   );
 
   const clearSlot = useCallback(
@@ -668,7 +685,10 @@ export function useMealPlanner() {
                 prev.favoriteIds,
                 prev.blockedIds,
                 recipeMap,
-              ) + scoreDiversityPenalty(r, existingEntries, slot, dayIndex),
+              ) +
+              scoreDiversityPenalty(r, existingEntries, slot, dayIndex) +
+              scoreSeasonality(r, activeSeason) +
+              scorePerishabilityDayFit(r, dayIndex),
           }))
           .sort((a, b) => b.score - a.score);
 
@@ -690,7 +710,14 @@ export function useMealPlanner() {
         return { ...week, weekGrid: nextGrid, plannedIds: nextPlanned };
       });
     },
-    [weekData, updateActiveWeek, getSlotPool, isRecipeSafeForHousehold, recipeMap],
+    [
+      weekData,
+      updateActiveWeek,
+      getSlotPool,
+      isRecipeSafeForHousehold,
+      recipeMap,
+      activeSeason,
+    ],
   );
 
   const swapMeal = useCallback(
@@ -724,14 +751,20 @@ export function useMealPlanner() {
                 prev.favoriteIds,
                 prev.blockedIds,
                 recipeMap,
-              ) + scoreDiversityPenalty(b, existingEntries, 'dinner', dayIndex);
+              ) +
+              scoreDiversityPenalty(b, existingEntries, 'dinner', dayIndex) +
+              scoreSeasonality(b, activeSeason) +
+              scorePerishabilityDayFit(b, dayIndex);
             const scoreA =
               scoreRecipeAlignment(
                 a,
                 prev.favoriteIds,
                 prev.blockedIds,
                 recipeMap,
-              ) + scoreDiversityPenalty(a, existingEntries, 'dinner', dayIndex);
+              ) +
+              scoreDiversityPenalty(a, existingEntries, 'dinner', dayIndex) +
+              scoreSeasonality(a, activeSeason) +
+              scorePerishabilityDayFit(a, dayIndex);
             return scoreB - scoreA;
           },
         );
@@ -748,7 +781,14 @@ export function useMealPlanner() {
         return { ...week, plannedIds: nextPlanned, weekGrid: nextGrid };
       });
     },
-    [weekData, updateActiveWeek, getSlotPool, isRecipeSafeForHousehold, recipeMap],
+    [
+      weekData,
+      updateActiveWeek,
+      getSlotPool,
+      isRecipeSafeForHousehold,
+      recipeMap,
+      activeSeason,
+    ],
   );
 
   const shuffleUnlocked = useCallback(() => {
@@ -791,6 +831,8 @@ export function useMealPlanner() {
             recipeMap,
           ),
         jitter: 4,
+        season: activeSeason,
+        prioritizePerishablesEarly: true,
       });
 
       const resolvedPlanned = week.plannedIds.map((oldId, idx) =>
@@ -806,7 +848,14 @@ export function useMealPlanner() {
 
       return { ...week, plannedIds: resolvedPlanned, weekGrid: nextGrid };
     });
-  }, [weekData, updateActiveWeek, getSlotPool, isRecipeSafeForHousehold, recipeMap]);
+  }, [
+    weekData,
+    updateActiveWeek,
+    getSlotPool,
+    isRecipeSafeForHousehold,
+    recipeMap,
+    activeSeason,
+  ]);
 
   const reSimulateSlot = useCallback(
     (dayIndex: number, slot: MealSlotType) => {
@@ -849,7 +898,10 @@ export function useMealPlanner() {
                 prev.favoriteIds,
                 prev.blockedIds,
                 recipeMap,
-              ) + scoreDiversityPenalty(r, existingEntries, slot, dayIndex),
+              ) +
+              scoreDiversityPenalty(r, existingEntries, slot, dayIndex) +
+              scoreSeasonality(r, activeSeason) +
+              scorePerishabilityDayFit(r, dayIndex),
           }))
           .sort((a, b) => b.score - a.score);
 
@@ -872,7 +924,14 @@ export function useMealPlanner() {
         return { ...week, weekGrid: nextGrid, plannedIds: nextPlanned };
       });
     },
-    [weekData, updateActiveWeek, getSlotPool, recipeMap, isRecipeSafeForHousehold],
+    [
+      weekData,
+      updateActiveWeek,
+      getSlotPool,
+      recipeMap,
+      isRecipeSafeForHousehold,
+      activeSeason,
+    ],
   );
 
   const reSimulateWeek = useCallback(() => {
@@ -932,6 +991,8 @@ export function useMealPlanner() {
         lockedByDay: lockedMapBySlot.dinner,
         scoreBase,
         jitter: 4,
+        season: activeSeason,
+        prioritizePerishablesEarly: true,
       });
       accumulated = dinnersRes.entries;
 
@@ -943,6 +1004,8 @@ export function useMealPlanner() {
         lockedByDay: lockedMapBySlot.lunch,
         scoreBase,
         jitter: 4,
+        season: activeSeason,
+        prioritizePerishablesEarly: true,
       });
       accumulated = lunchesRes.entries;
 
@@ -954,6 +1017,8 @@ export function useMealPlanner() {
         lockedByDay: lockedMapBySlot.breakfast,
         scoreBase,
         jitter: 4,
+        season: activeSeason,
+        prioritizePerishablesEarly: true,
       });
       accumulated = breakfastsRes.entries;
 
@@ -965,6 +1030,8 @@ export function useMealPlanner() {
         lockedByDay: lockedMapBySlot.snack,
         scoreBase,
         jitter: 4,
+        season: activeSeason,
+        prioritizePerishablesEarly: true,
       });
 
       const resolveUnlocked = (nextId: string, oldId: string) =>
@@ -994,7 +1061,14 @@ export function useMealPlanner() {
         plannedIds: nextGrid.map((d) => d.dinner),
       };
     });
-  }, [weekData, updateActiveWeek, getSlotPool, isRecipeSafeForHousehold, recipeMap]);
+  }, [
+    weekData,
+    updateActiveWeek,
+    getSlotPool,
+    isRecipeSafeForHousehold,
+    recipeMap,
+    activeSeason,
+  ]);
 
   const toggleFavorite = useCallback((recipeId: string) => {
     setState((prev) => {

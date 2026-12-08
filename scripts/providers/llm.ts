@@ -1,3 +1,4 @@
+import { getSeasonForWeek, SEASON_META } from '../../src/lib/seasonality';
 import { weekGenerationJsonSchema } from '../recipeSchema';
 import type { WeekData } from '../../src/types/recipe';
 
@@ -23,6 +24,8 @@ export function buildWeeklyPrompt(
   weekId: string,
   preferences?: WeeklyPromptPreferences,
 ): string {
+  const season = getSeasonForWeek(weekId);
+  const seasonMeta = SEASON_META[season];
   const lines = [
     `Generate a complete weekly Portuguese family & baby/toddler-safe meal plan in European Portuguese (PT-PT) for ISO week "${weekId}".`,
     `Requirements:`,
@@ -37,6 +40,7 @@ export function buildWeeklyPrompt(
     `9. Every recipe must set meal_slot (dinner, lunch, breakfast, or snack) and provide detailed, practical age_adaptations for all 5 brackets (6_9m, 9_12m, 12_24m, 2_4y, 4y_plus) with an explicit cut_shape (finger-strip, pincer-dice, quartered-lengthwise, smashed-flat, flaked-fine, or fork-mash), exact cut dimensions, texture cues, and actionable serving notes.`,
     `10. Any round choking hazard (cherry tomatoes / tomate cherry, chickpeas / grão-de-bico, grapes / uvas, blueberries / mirtilos, peas / ervilhas, corn kernels / milho) MUST include explicit PT-PT safe prep instructions (em quartos, esmagados, achatados, triturados) in 6_9m, 9_12m, and 12_24m.`,
     `11. HOUSEHOLD APPLIANCES: The family owns a Ninja Foodi Power (blender, food processor, smoothie bowl maker) and a Ninja Crispi Pro XL (PFAS-free 5.7L/2.3L glass air fryer with Air Fry, Roast, Bake, Max Crisp). Include several meals/snacks that take advantage of these appliances and tag optional appliances: ["ninja-foodi-power"] and/or ["ninja-crispi-pro-xl"] where applicable.`,
+    `12. SEASONALITY & WEEKLY SHOPPING CADENCE: The current season in Portugal is ${seasonMeta.label} (${seasonMeta.summary}). Favor seasonal produce and temperature-appropriate dishes (warm soups, stews, porridges, and muffins in winter; fresh bowls, chilled yogurt, smoothies, and summer produce in summer). Since the family shops once weekly, order Mon–Wed (indices 0–2) with the most perishable fresh ingredients (fresh fish/meat, berries, spinach, mushrooms, avocado, fresh cheese) and Thu–Sun (indices 3–6) with hardy roots, squash, pantry staples, frozen items, and longer-lasting dishes.`,
   ];
 
   if (preferences) {

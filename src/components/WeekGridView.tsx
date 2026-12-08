@@ -11,6 +11,7 @@ import {
   Unlock,
 } from 'lucide-react';
 import { DAY_LABELS } from '../lib/constants';
+import { getRecipePerishability } from '../lib/perishability';
 import { resolveAssetUrl } from '../lib/storage';
 import { BottomSheet } from './BottomSheet';
 import type { DayPlan, EnabledSlots, MealSlotType, Recipe } from '../types/recipe';
@@ -276,6 +277,13 @@ export function WeekGridView({
           const dayLabel = DAY_LABELS[dayIdx] ?? `Dia ${dayIdx + 1}`;
           const isLocked = lockedIndices.includes(dayIdx);
           const isToday = dayIdx === todayIndex;
+          const hasHighPerishability =
+            dayIdx <= 2 &&
+            activeSlotMeta.some(({ slot }) => {
+              const id = dayPlan[slot];
+              const r = id ? recipeMap.get(id) : undefined;
+              return r ? getRecipePerishability(r).tier === 'high' : false;
+            });
 
           return (
             <section key={dayIdx} data-testid={`week-day-card-${dayIdx}`}>
@@ -291,6 +299,14 @@ export function WeekGridView({
                   {isToday && (
                     <span className="rounded-full bg-accent-soft px-2 py-0.5 text-[11px] font-bold text-accent">
                       Hoje
+                    </span>
+                  )}
+                  {hasHighPerishability && (
+                    <span
+                      data-testid={`fresh-day-badge-${dayIdx}`}
+                      className="rounded-full bg-subtle px-2 py-0.5 text-[11px] font-semibold text-ink-secondary"
+                    >
+                      Frescos
                     </span>
                   )}
                 </div>

@@ -13,6 +13,7 @@ import {
   selectDiverseSlotIds,
   type WeekPlanEntry,
 } from '../src/lib/mealDiversity';
+import { getSeasonForWeek } from '../src/lib/seasonality';
 import { generateMealWebp } from './providers/images';
 import {
   buildWeeklyPrompt,
@@ -108,15 +109,19 @@ function normalizeWeekData(
   const snacks = normalizedRecipes.filter((r) => r.meal_slot === 'snack');
 
   const baseScore = (r: Recipe) => scorePromptPreference(r, preferences);
+  const season = getSeasonForWeek(weekId);
 
   // Select diverse Mon-Sun dinners first, then layer lunches, breakfasts, and snacks
-  // so rare ingredients (e.g. sweet_potato, pescada, salmon) stay varied week-wide.
+  // so rare ingredients stay varied, seasonal fit is respected, and quick-spoiling
+  // fresh ingredients land on Mon-Wed after weekly shopping.
   const dinnerRes = selectDiverseSlotIds({
     pool: dinners,
     slot: 'dinner',
     count: Math.min(7, dinners.length),
     existingEntries: [],
     scoreBase: baseScore,
+    season,
+    prioritizePerishablesEarly: true,
   });
 
   let accumulated: WeekPlanEntry[] = dinnerRes.entries;
@@ -127,6 +132,8 @@ function normalizeWeekData(
     count: Math.min(7, lunches.length),
     existingEntries: accumulated,
     scoreBase: baseScore,
+    season,
+    prioritizePerishablesEarly: true,
   });
   accumulated = lunchRes.entries;
 
@@ -136,6 +143,8 @@ function normalizeWeekData(
     count: Math.min(7, breakfasts.length),
     existingEntries: accumulated,
     scoreBase: baseScore,
+    season,
+    prioritizePerishablesEarly: true,
   });
   accumulated = breakfastRes.entries;
 
@@ -145,6 +154,8 @@ function normalizeWeekData(
     count: Math.min(7, snacks.length),
     existingEntries: accumulated,
     scoreBase: baseScore,
+    season,
+    prioritizePerishablesEarly: true,
   });
 
   const orderWithRest = (selected: string[], fullPool: Recipe[]): string[] => {
