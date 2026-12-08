@@ -258,6 +258,16 @@ export const CONTINENTE_EXACT_ALIASES: Record<string, string> = {
   'massa folhada fresca': 'Massa folhada fresca retangular',
   'oleo de coco neutro': 'Óleo de coco para cozinhar',
   'farinha de milho fina': 'Farinha de milho fina',
+  'caldo de vegetais sem sal': 'Caldo de legumes sem sal',
+  natas: 'Natas frescas ou de culinária',
+  'creme fraiche / natas frescas': 'Natas frescas (crème fraîche)',
+  'farinha de amendoa': 'Farinha de amêndoa',
+  'nozes pecan ou nozes': 'Nozes pecan (ou miolo de noz)',
+  'couve-de-bruxelas': 'Couves-de-bruxelas frescas ou ultracongeladas',
+  'couve portuguesa': 'Couve portuguesa',
+  'pao ralado': 'Pão ralado',
+  mostarda: 'Mostarda suave',
+  'pure de abobora cozida': 'Abóbora-manteiga',
 };
 
 /**

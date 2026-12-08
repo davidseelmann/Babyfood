@@ -205,7 +205,7 @@ export const FIRST_FOODS_CATALOG: FirstFoodItem[] = [
     ptName: 'Couve-galega / Lombarda',
     category: 'Vegetables',
     prep6m: 'Cozida muito tenra e cortada em juliana fininha no caldo verde.',
-    canonicalIds: ['kale', 'kale_greens', 'turnip_greens'],
+    canonicalIds: ['kale', 'kale_greens', 'turnip_greens', 'brussels_sprouts'],
   },
   {
     id: 'leek',
@@ -813,7 +813,7 @@ export const FIRST_FOODS_CATALOG: FirstFoodItem[] = [
     category: 'Allergens',
     allergen: 'tree_nut',
     prep6m: 'Misturar 1 c. chá em papas de aveia mornas ou iogurte.',
-    canonicalIds: ['almond_butter'],
+    canonicalIds: ['almond_butter', 'almond_flour'],
   },
   {
     id: 'cashew_butter',
@@ -831,7 +831,7 @@ export const FIRST_FOODS_CATALOG: FirstFoodItem[] = [
     category: 'Allergens',
     allergen: 'tree_nut',
     prep6m: 'Apenas em farinha fina dentro de papas ou queques (nunca inteira).',
-    canonicalIds: ['walnut_meal'],
+    canonicalIds: ['walnut_meal', 'pecans'],
   },
   {
     id: 'soy_tofu',

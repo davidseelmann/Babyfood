@@ -71,6 +71,11 @@ const BASE_STAPLE_IDS = new Set([
   'coconut_oil',
   'black_pepper',
   'cinnamon_stick',
+  'vegetable_broth',
+  'clove',
+  'ground_ginger',
+  'mustard',
+  'breadcrumbs',
 ]);
 
 const DISTINCTIVE_INGREDIENT_MAP: Record<string, { key: string; family?: string }> = {
@@ -140,6 +145,9 @@ const DISTINCTIVE_INGREDIENT_MAP: Record<string, { key: string; family?: string 
   sesame_seeds: { key: 'tahini', family: 'sesame' },
   whole_spelt_flour: { key: 'farro' },
   corn_flour: { key: 'polenta' },
+  brussels_sprouts: { key: 'brussels_sprouts', family: 'crucifer' },
+  pecans: { key: 'walnut_ground' },
+  almond_flour: { key: 'almond_butter', family: 'nut_butter' },
 };
 
 const STRUCTURAL_EVERYDAY_KEYS = new Set([
@@ -225,6 +233,8 @@ const FLEXIBLE_STAPLE_MAP: Record<string, string> = {
   mozzarella: 'mozzarella',
   ghee: 'ghee',
   milk: 'milk',
+  heavy_cream: 'heavy_cream',
+  creme_fraiche: 'creme_fraiche',
   ricotta_cheese: 'ricotta',
   ricotta_requeijao: 'ricotta',
   fresh_cheese_pt: 'fresh_cheese_pt',

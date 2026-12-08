@@ -56,7 +56,9 @@
     "panquecas-batata-doce-coco-sem-grao",
     "waffles-da-madalena",
     "papa-tipo-cerelac-caseira-sem-acucar",
-    "papa-trigo-sarraceno-pera-ia"
+    "papa-trigo-sarraceno-pera-ia",
+    "papa-aveia-abobora-pera",
+    "papa-iogurte-abobora-canela"
   ],
   "lunch_ids": [
     "pataniscas-sardinha-milho-forno",
@@ -105,7 +107,10 @@
     "bulgur-lentilhas-verdes-curgete-hortela",
     "tacos-macios-porco-desfiado-abacate",
     "creme-couve-flor-castanhas-ghee",
-    "sopa-cremosa-beterraba-batata-doce-abobora"
+    "sopa-cremosa-beterraba-batata-doce-abobora",
+    "o-melhor-creme-de-ervilhas",
+    "pure-batata-couve-flor-frango-ia",
+    "sopa-edamame-rica-em-ferro"
   ],
   "snack_ids": [
     "palitos-polenta-ervas-tzatziki",
@@ -158,7 +163,13 @@
     "mini-croissants-maca-canela",
     "barrinha-aveia-morango",
     "cheesecake-japones-viral-bebes",
-    "o-melhor-chocolate-quente"
+    "o-melhor-chocolate-quente",
+    "bolachas-cacau-tahini-vegan",
+    "batata-doce-frita-air-fryer",
+    "mousse-abacate-cacau-tamaras",
+    "mini-muffins-maca-aveia-tamaras",
+    "bolachas-alfarroba-aveia-banana",
+    "linguas-de-veado"
   ],
   "recipes": [
     {
@@ -28365,6 +28376,1530 @@
         "4y_plus": {
           "cut_and_texture": "Tigela nutritiva de trigo-sarraceno e pera.",
           "serving_note": "Acompanhe com nozes picadas ou sementes de cânhamo.",
+          "cut_shape": "pincer-dice"
+        }
+      }
+    },
+    {
+      "id": "o-melhor-creme-de-ervilhas",
+      "title": "O Melhor Creme de Ervilhas",
+      "image_url": "meals/o-melhor-creme-de-ervilhas.webp",
+      "meal_slot": "lunch",
+      "appliances": [
+        "ninja-foodi-power"
+      ],
+      "difficulty": "simples",
+      "chef_tip": "Creme aveludado de ervilhas doces em 20 minutos; passe bem na Ninja Foodi Power e junte umas gotas de sumo de limão no final para realçar a cor verde viva e ajudar a absorver o ferro.",
+      "prep_minutes": 5,
+      "cook_minutes": 15,
+      "base_servings": 4,
+      "min_age_months": 12,
+      "allergens": [
+        "dairy",
+        "wheat"
+      ],
+      "ingredients": [
+        {
+          "canonical_id": "green_peas",
+          "name": "Ervilhas congeladas",
+          "quantity": 500,
+          "unit": "g",
+          "aisle": "Frozen",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "vegetable_broth",
+          "name": "Caldo de vegetais sem sal",
+          "quantity": 750,
+          "unit": "ml",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "unsalted_butter",
+          "name": "Manteiga sem sal",
+          "quantity": 40,
+          "unit": "g",
+          "aisle": "Dairy & Eggs",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "wheat_flour",
+          "name": "Farinha de trigo",
+          "quantity": 40,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "yellow_onion",
+          "name": "Cebola",
+          "quantity": 1,
+          "unit": "pcs",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "heavy_cream",
+          "name": "Natas (ou leite gordo ou natas vegetais)",
+          "quantity": 85,
+          "unit": "ml",
+          "aisle": "Dairy & Eggs",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "creme_fraiche",
+          "name": "Crème fraîche / natas frescas (ou iogurte grego)",
+          "quantity": 120,
+          "unit": "ml",
+          "aisle": "Dairy & Eggs",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "lemon",
+          "name": "Limão (sumo, opcional)",
+          "quantity": 0.5,
+          "unit": "pcs",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        }
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "text": "Derreta a manteiga sem sal num tacho largo e refogue a cebola picada durante 4 minutos em lume brando até ficar translúcida.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 2,
+          "text": "Junte a farinha de trigo e mexa 1 minuto para cozinhar ligeiramente antes de adicionar aos poucos o caldo de vegetais sem sal, mexendo com vara de arames.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 3,
+          "text": "Acrescente as ervilhas congeladas e deixe cozinhar em lume brando durante 10 minutos até ficarem bem macias.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 4,
+          "text": "Transfira para a Ninja Foodi Power (ou use varinha mágica), junte as natas (ou leite gordo), o crème fraîche (ou iogurte grego) e umas gotas de sumo de limão e triture até obter um creme sedoso.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 5,
+          "text": "SEPARAÇÃO DE TEMPERO: Retire primeiro as doses do bebé e das crianças completamente sem sal; tempere a restante panela dos adultos com sal marinho a gosto.",
+          "is_seasoning_split_point": true
+        }
+      ],
+      "age_adaptations": {
+        "6_9m": {
+          "cut_and_texture": "Puré de ervilhas totalmente triturado e sedoso sem sal (substitua as natas por leite materno/fórmula ou iogurte natural sem açúcar).",
+          "serving_note": "As ervilhas ficam 100% trituradas em puré liso; zero sal.",
+          "cut_shape": "fork-mash"
+        },
+        "9_12m": {
+          "cut_and_texture": "Creme aveludado e macio de ervilhas trituradas, sem sal.",
+          "serving_note": "Sirva com tiras macias de pão sem sal para molhar.",
+          "cut_shape": "fork-mash"
+        },
+        "12_24m": {
+          "cut_and_texture": "Creme liso de ervilhas esmagadas e trituradas em tigela infantil.",
+          "serving_note": "Receita original adequada a partir dos 12 meses, mantendo sal mínimo.",
+          "cut_shape": "fork-mash"
+        },
+        "2_4y": {
+          "cut_and_texture": "Tigela cremosa de ervilhas com uma colherada de iogurte ou croutons macios.",
+          "serving_note": "A vitamina C do limão ajuda na absorção do ferro.",
+          "cut_shape": "fork-mash"
+        },
+        "4y_plus": {
+          "cut_and_texture": "Prato familiar de creme de ervilhas com hortelã ou sementes.",
+          "serving_note": "Os adultos podem juntar pimenta preta moída na hora.",
+          "cut_shape": "fork-mash"
+        }
+      }
+    },
+    {
+      "id": "pure-batata-couve-flor-frango-ia",
+      "title": "IA: Fase 2 — Puré de Batata, Couve-Flor e Frango",
+      "image_url": "meals/pure-batata-couve-flor-frango-ia.webp",
+      "meal_slot": "lunch",
+      "appliances": [
+        "ninja-foodi-power"
+      ],
+      "difficulty": "simples",
+      "chef_tip": "Refeição clássica de introdução alimentar (Fase 2) com apenas 3 ingredientes — batata, couve-flor e peito de frango bem cozido para garantir textura macia e segura.",
+      "prep_minutes": 5,
+      "cook_minutes": 15,
+      "base_servings": 1,
+      "min_age_months": 6,
+      "allergens": [],
+      "ingredients": [
+        {
+          "canonical_id": "potato",
+          "name": "Batata (1 unidade média)",
+          "quantity": 200,
+          "unit": "g",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "cauliflower",
+          "name": "Couve-flor (2 floretes)",
+          "quantity": 100,
+          "unit": "g",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "chicken_breast",
+          "name": "Peito de frango",
+          "quantity": 40,
+          "unit": "g",
+          "aisle": "Meat & Fish",
+          "is_pantry_staple": false
+        }
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "text": "Descasque a batata e corte-a em cubos pequenos; separe os floretes de couve-flor e corte o peito de frango em pedacinhos.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 2,
+          "text": "Coza a vapor ou num tachinho com água sem sal durante 15 minutos até a batata e a couve-flor desfazerem e o frango estar totalmente cozinhado.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 3,
+          "text": "Escorra guardando um pouco da água da cozedura para ajustar a consistência do puré.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 4,
+          "text": "Coloque na Ninja Foodi Power (ou triture com varinha mágica) com 2–3 colheres da água da cozedura até obter um puré macio (ou levemente granulado para Fase 2).",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 5,
+          "text": "SEPARAÇÃO DE TEMPERO: Sirva o puré do bebé totalmente sem sal (pode juntar 1 fio de azeite virgem extra em cru no prato); para crianças mais velhas ou adultos tempere o restante com sal e ervas aromáticas.",
+          "is_seasoning_split_point": true
+        }
+      ],
+      "age_adaptations": {
+        "6_9m": {
+          "cut_and_texture": "Puré cremoso liso ou ligeiramente texturizado servido morno em colher pré-carregada com fio de azeite em cru.",
+          "serving_note": "Zero sal; ideal para introdução segura do frango na Fase 2.",
+          "cut_shape": "fork-mash"
+        },
+        "9_12m": {
+          "cut_and_texture": "Puré espesso com pedacinhos bem macios de couve-flor e frango desfiado muito fino.",
+          "serving_note": "Estimula a transição para texturas granuladas.",
+          "cut_shape": "flaked-fine"
+        },
+        "12_24m": {
+          "cut_and_texture": "Puré rústico esmagado com garfo e frango desfiado macio.",
+          "serving_note": "Pode juntar ervas frescas picadas como salsa.",
+          "cut_shape": "fork-mash"
+        },
+        "2_4y": {
+          "cut_and_texture": "Puré de batata e couve-flor com cubinhos tenros de frango.",
+          "serving_note": "Sirva com legumes assados ou brócolos.",
+          "cut_shape": "pincer-dice"
+        },
+        "4y_plus": {
+          "cut_and_texture": "Acompanhamento de puré de batata e couve-flor com frango.",
+          "serving_note": "Os adultos podem juntar sal, pimenta e tomilho.",
+          "cut_shape": "pincer-dice"
+        }
+      }
+    },
+    {
+      "id": "papa-aveia-abobora-pera",
+      "title": "Papa de Aveia, Abóbora e Pera",
+      "image_url": "meals/papa-aveia-abobora-pera.webp",
+      "meal_slot": "breakfast",
+      "appliances": [
+        "ninja-foodi-power"
+      ],
+      "difficulty": "simples",
+      "chef_tip": "Papa perfumada com abóbora, pera madura e coco ralado — lembre-se sempre de retirar por completo o cravinho e o pau de canela inteiros antes de triturar ou servir.",
+      "prep_minutes": 5,
+      "cook_minutes": 10,
+      "base_servings": 1,
+      "min_age_months": 6,
+      "allergens": [],
+      "ingredients": [
+        {
+          "canonical_id": "rolled_oats",
+          "name": "Flocos de aveia",
+          "quantity": 45,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "pear",
+          "name": "Pera",
+          "quantity": 1,
+          "unit": "pcs",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "butternut_squash",
+          "name": "Abóbora em cubos",
+          "quantity": 100,
+          "unit": "g",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "clove",
+          "name": "Cravinho (opcional)",
+          "quantity": 1,
+          "unit": "pcs",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "cinnamon_stick",
+          "name": "Pau de canela (opcional)",
+          "quantity": 1,
+          "unit": "pcs",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "shredded_coconut",
+          "name": "Coco ralado fino sem açúcar",
+          "quantity": 15,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        }
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "text": "Descasque e corte a abóbora e a pera (sem caroço) em cubinhos pequenos.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 2,
+          "text": "Num tachinho, junte os flocos de aveia, a abóbora, a pera, o cravinho e o pau de canela opcionais com 500 ml de água (2 chávenas).",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 3,
+          "text": "Deixe ferver suavemente e cozinhe 10 minutos, mexendo com frequência, até a abóbora ficar muito tenra e a aveia cremosa.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 4,
+          "text": "Retire obrigatoriamente o cravinho inteiro e o pau de canela antes de misturar o coco ralado.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 5,
+          "text": "SEPARAÇÃO DE TEMPERO: Para bebés 6–9m triture na Ninja Foodi Power ou esmague com garfo até ficar macia (sem sal nem açúcar); para crianças maiores e adultos sirva com textura e polvilhe sementes ou frutos secos moídos.",
+          "is_seasoning_split_point": true
+        }
+      ],
+      "age_adaptations": {
+        "6_9m": {
+          "cut_and_texture": "Papa cremosa triturada ou bem esmagada com garfo (confirmando que retirou todo o cravinho e pau de canela).",
+          "serving_note": "Naturalmente doce pela abóbora e pera; sem alergénios principais.",
+          "cut_shape": "fork-mash"
+        },
+        "9_12m": {
+          "cut_and_texture": "Papa texturizada com cubinhos muito macios de pera e abóbora.",
+          "serving_note": "Excelente pequeno-almoço rico em fibra e vitamina A.",
+          "cut_shape": "fork-mash"
+        },
+        "12_24m": {
+          "cut_and_texture": "Tigela de papa cremosa de aveia, abóbora e coco.",
+          "serving_note": "Pode juntar uma colher de iogurte natural.",
+          "cut_shape": "fork-mash"
+        },
+        "2_4y": {
+          "cut_and_texture": "Papa morna de abóbora e pera com coco ralado.",
+          "serving_note": "Sirva com sementes de abóbora ou manteiga de amêndoa.",
+          "cut_shape": "fork-mash"
+        },
+        "4y_plus": {
+          "cut_and_texture": "Taça reconfortante de aveia aromática.",
+          "serving_note": "Ótima para manhãs frescas de outono e inverno.",
+          "cut_shape": "fork-mash"
+        }
+      }
+    },
+    {
+      "id": "bolachas-cacau-tahini-vegan",
+      "title": "Bolachas de Cacau e Tahini (Vegan)",
+      "image_url": "meals/bolachas-cacau-tahini-vegan.webp",
+      "meal_slot": "snack",
+      "appliances": [
+        "ninja-crispi-pro-xl"
+      ],
+      "difficulty": "simples",
+      "chef_tip": "Bolachas veganas e sem ovo com sabor intenso a cacau 100% e um toque tostado de tahini (sésamo); 10 minutos de forno chegam para ficarem firmes sem ressecar.",
+      "prep_minutes": 5,
+      "cook_minutes": 10,
+      "base_servings": 4,
+      "min_age_months": 24,
+      "allergens": [
+        "wheat",
+        "tree_nut",
+        "sesame"
+      ],
+      "ingredients": [
+        {
+          "canonical_id": "farro",
+          "name": "Farinha de espelta branca (ou aveia ou trigo)",
+          "quantity": 120,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "almond_flour",
+          "name": "Farinha de amêndoa",
+          "quantity": 25,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "cocoa_powder",
+          "name": "Cacau em pó 100%",
+          "quantity": 21,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "baking_powder",
+          "name": "Fermento para bolos",
+          "quantity": 1,
+          "unit": "tsp",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "tahini",
+          "name": "Tahini (pasta de sésamo)",
+          "quantity": 2,
+          "unit": "tbsp",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "rice_syrup",
+          "name": "Geleia de arroz (ou xarope de ácer)",
+          "quantity": 60,
+          "unit": "ml",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        }
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "text": "Pré-aqueça o forno a 180 °C (ou a Ninja Crispi Pro XL em modo Bake a 165 °C) e forre um tabuleiro com papel vegetal.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 2,
+          "text": "Numa taça, misture a farinha de espelta (ou aveia), a farinha de amêndoa, o cacau em pó 100% e o fermento.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 3,
+          "text": "Junte o tahini e a geleia de arroz (acrescente 1–2 colheres de sopa de água se necessário) até formar uma massa moldável.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 4,
+          "text": "Molde bolinhas, achate-as em discos finos sobre o tabuleiro (pode carimbar com um molde ou garfo) e leve ao forno 9–10 minutos.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 5,
+          "text": "SEPARAÇÃO DE TEMPERO: Para bebés/crianças < 2 anos substitua o cacau por alfarroba e a geleia por banana esmagada numa porção separada; para +2 anos e adultos deixe arrefecer na grelha até ficarem firmes.",
+          "is_seasoning_split_point": true
+        }
+      ],
+      "age_adaptations": {
+        "6_9m": {
+          "cut_and_texture": "Versão adaptada SEM cacau e SEM geleia (usando alfarroba e banana esmagada), em textura bem macia.",
+          "serving_note": "Evite cacau e xaropes antes dos 2 anos.",
+          "cut_shape": "smashed-flat"
+        },
+        "9_12m": {
+          "cut_and_texture": "Versão adaptada com alfarroba e banana esmagada em pedacinhos macios.",
+          "serving_note": "Excelente forma de manter exposição ao sésamo e amêndoa.",
+          "cut_shape": "pincer-dice"
+        },
+        "12_24m": {
+          "cut_and_texture": "Pequenos pedaços da versão sem cacau/geleia (ou aguarde pelos 2 anos para a versão original).",
+          "serving_note": "Sirva com bebida ou fruta fresca.",
+          "cut_shape": "pincer-dice"
+        },
+        "2_4y": {
+          "cut_and_texture": "Bolacha de cacau e tahini inteira (+2 anos).",
+          "serving_note": "Receita 100% vegetal sem ovo nem lactose.",
+          "cut_shape": "pincer-dice"
+        },
+        "4y_plus": {
+          "cut_and_texture": "Bolachas estaladiças de cacau e tahini.",
+          "serving_note": "Conservam-se bem numa caixa fechada durante 5 dias.",
+          "cut_shape": "pincer-dice"
+        }
+      }
+    },
+    {
+      "id": "batata-doce-frita-air-fryer",
+      "title": "Batata-Doce Frita na Air Fryer",
+      "image_url": "meals/batata-doce-frita-air-fryer.webp",
+      "meal_slot": "snack",
+      "appliances": [
+        "ninja-crispi-pro-xl"
+      ],
+      "difficulty": "simples",
+      "chef_tip": "Palitos dourados de batata-doce na Ninja Crispi Pro XL quase sem gordura — o formato comprido adapta-se perfeitamente ao método BLW sem precisar de faca especial.",
+      "prep_minutes": 5,
+      "cook_minutes": 10,
+      "base_servings": 4,
+      "min_age_months": 12,
+      "allergens": [],
+      "ingredients": [
+        {
+          "canonical_id": "sweet_potato",
+          "name": "Batatas-doces (2 unidades médias)",
+          "quantity": 500,
+          "unit": "g",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "olive_oil",
+          "name": "Azeite virgem extra",
+          "quantity": 2,
+          "unit": "tsp",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "black_pepper",
+          "name": "Pimenta preta moída",
+          "quantity": 0.25,
+          "unit": "tsp",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "sweet_paprika",
+          "name": "Pimentão-doce (opcional)",
+          "quantity": 0.5,
+          "unit": "tsp",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        }
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "text": "Descasque (ou lave muito bem) as batatas-doces e corte-as em palitos regulares da largura aproximada de um dedo.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 2,
+          "text": "Seque os palitos com um pano limpo e envolva-os com o azeite virgem extra e o pimentão-doce suave.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 3,
+          "text": "SEPARAÇÃO DE TEMPERO: Separe os palitos do bebé e crianças < 12m totalmente sem sal nem pimenta preta; tempere os restantes palitos dos adultos com uma pitada de sal marinho e a pimenta preta.",
+          "is_seasoning_split_point": true
+        },
+        {
+          "order": 4,
+          "text": "Disponha os palitos na grelha da Ninja Crispi Pro XL (sem sobrepor em excesso) para circularem bem o ar quente.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 5,
+          "text": "Cozinhe em modo Air Fry a 195–200 °C durante 10–14 minutos, agitando a meio, até ficarem dourados por fora e bem macios por dentro.",
+          "is_seasoning_split_point": false
+        }
+      ],
+      "age_adaptations": {
+        "6_9m": {
+          "cut_and_texture": "Palitos grossos e bem macios por dentro (sem sal nem pimenta; teste se desfazem facilmente entre dois dedos).",
+          "serving_note": "Formato ideal de pega palmar para bebés a partir dos 6 meses.",
+          "cut_shape": "finger-strip"
+        },
+        "9_12m": {
+          "cut_and_texture": "Palitos macios ou cortados ao meio sem sal.",
+          "serving_note": "Sirva com iogurte natural ou húmus sem sal para molhar.",
+          "cut_shape": "finger-strip"
+        },
+        "12_24m": {
+          "cut_and_texture": "Palitos assados macios sem pimenta picante e com sal mínimo.",
+          "serving_note": "Ótimo lanche ou acompanhamento rápido.",
+          "cut_shape": "finger-strip"
+        },
+        "2_4y": {
+          "cut_and_texture": "Batata-doce frita na air fryer dourada e macia.",
+          "serving_note": "Pode acompanhar com molho de iogurte e ervas.",
+          "cut_shape": "finger-strip"
+        },
+        "4y_plus": {
+          "cut_and_texture": "Porção crocante de palitos de batata-doce.",
+          "serving_note": "Pronta em 15 minutos na Crispi Pro XL.",
+          "cut_shape": "finger-strip"
+        }
+      }
+    },
+    {
+      "id": "mousse-abacate-cacau-tamaras",
+      "title": "Mousse de Abacate e Cacau",
+      "image_url": "meals/mousse-abacate-cacau-tamaras.webp",
+      "meal_slot": "snack",
+      "appliances": [
+        "ninja-foodi-power"
+      ],
+      "difficulty": "simples",
+      "chef_tip": "Mousse cremosa e saciante em 10 minutos sem natas nem açúcar refinado; para bebés abaixo de 2 anos separe parte antes do cacau e aromatize com alfarroba ou canela.",
+      "prep_minutes": 10,
+      "cook_minutes": 0,
+      "base_servings": 5,
+      "min_age_months": 24,
+      "allergens": [
+        "tree_nut"
+      ],
+      "ingredients": [
+        {
+          "canonical_id": "avocado",
+          "name": "Abacate maduro",
+          "quantity": 1,
+          "unit": "pcs",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "banana",
+          "name": "Banana madura",
+          "quantity": 1,
+          "unit": "pcs",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "almond_butter",
+          "name": "Manteiga de amêndoa (opcional)",
+          "quantity": 15,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "medjool_dates",
+          "name": "Tâmaras Medjool sem caroço (4 unidades)",
+          "quantity": 80,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "cocoa_powder",
+          "name": "Cacau em pó 100%",
+          "quantity": 21,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        }
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "text": "Retire o caroço às tâmaras Medjool (se estiverem secas, demolhe 5 minutos em água morna e escorra).",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 2,
+          "text": "Coloque a polpa do abacate maduro, a banana madura, as tâmaras e a manteiga de amêndoa no copo da Ninja Foodi Power.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 3,
+          "text": "Junte cerca de 80–120 ml de água aos poucos para ajudar a triturar suavemente.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 4,
+          "text": "SEPARAÇÃO DE TEMPERO: Se houver bebés/crianças < 2 anos, triture e retire primeiro uma porção sem cacau (com alfarroba ou canela); depois junte o cacau em pó 100% ao restante copo para os +2 anos e adultos e bata até ficar brilhante e aerado.",
+          "is_seasoning_split_point": true
+        },
+        {
+          "order": 5,
+          "text": "Distribua por tacinhas e leve ao frigorífico 15–20 minutos para firmar ligeiramente antes de servir.",
+          "is_seasoning_split_point": false
+        }
+      ],
+      "age_adaptations": {
+        "6_9m": {
+          "cut_and_texture": "Versão sem cacau (com alfarroba ou apenas abacate, banana, tâmara e amêndoa) em creme liso na colher pré-carregada.",
+          "serving_note": "O cacau tem cafeína/teobromina; reserve para +2 anos.",
+          "cut_shape": "fork-mash"
+        },
+        "9_12m": {
+          "cut_and_texture": "Creme macio sem cacau servido em tacinha ou sobre pão tostado em tiras.",
+          "serving_note": "Excelente fonte de gorduras saudáveis e fibra.",
+          "cut_shape": "fork-mash"
+        },
+        "12_24m": {
+          "cut_and_texture": "Mousse cremosa de alfarroba e abacate (sem cacau até aos 24 meses).",
+          "serving_note": "Pode servir com morangos frescos.",
+          "cut_shape": "fork-mash"
+        },
+        "2_4y": {
+          "cut_and_texture": "Taça pequena de mousse de abacate e cacau (+2 anos).",
+          "serving_note": "Adoçada naturalmente apenas com banana e tâmaras Medjool.",
+          "cut_shape": "fork-mash"
+        },
+        "4y_plus": {
+          "cut_and_texture": "Taça de mousse de cacau cremosa com frutos vermelhos.",
+          "serving_note": "Sobremesa rápida rica em magnésio e potássio.",
+          "cut_shape": "fork-mash"
+        }
+      }
+    },
+    {
+      "id": "mini-muffins-maca-aveia-tamaras",
+      "title": "Mini Muffins de Maçã e Aveia",
+      "image_url": "meals/mini-muffins-maca-aveia-tamaras.webp",
+      "meal_slot": "snack",
+      "appliances": [
+        "ninja-foodi-power",
+        "ninja-crispi-pro-xl"
+      ],
+      "difficulty": "simples",
+      "chef_tip": "Miniqueques fofos sem açúcar nem farinha refinada, adoçados apenas com maçã e tâmaras Medjool e perfumados com canela, cardamomo e chia hidratada.",
+      "prep_minutes": 5,
+      "cook_minutes": 15,
+      "base_servings": 4,
+      "min_age_months": 12,
+      "allergens": [
+        "egg"
+      ],
+      "ingredients": [
+        {
+          "canonical_id": "rolled_oats",
+          "name": "Flocos finos de aveia",
+          "quantity": 120,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "egg",
+          "name": "Ovo",
+          "quantity": 1,
+          "unit": "pcs",
+          "aisle": "Dairy & Eggs",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "olive_oil",
+          "name": "Azeite virgem extra",
+          "quantity": 4,
+          "unit": "tbsp",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "apple",
+          "name": "Maçã",
+          "quantity": 1,
+          "unit": "pcs",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "ground_cinnamon",
+          "name": "Canela em pó",
+          "quantity": 0.5,
+          "unit": "tsp",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "chia_seeds",
+          "name": "Sementes de chia",
+          "quantity": 1,
+          "unit": "tsp",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "medjool_dates",
+          "name": "Tâmaras Medjool sem caroço (4 unidades)",
+          "quantity": 80,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "baking_powder",
+          "name": "Fermento para bolos (opcional)",
+          "quantity": 0.5,
+          "unit": "tsp",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "cardamom",
+          "name": "Cardamomo em pó (opcional)",
+          "quantity": 0.5,
+          "unit": "tsp",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        }
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "text": "Pré-aqueça o forno a 180 °C (ou a Ninja Crispi Pro XL em modo Bake a 165 °C) e unte ou forre formas de miniqueques.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 2,
+          "text": "Descaroçe as tâmaras Medjool e corte a maçã (sem caroço) em quartos.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 3,
+          "text": "Triture a maçã, as tâmaras, o ovo, o azeite, os flocos finos de aveia, a canela, o cardamomo e o fermento na Ninja Foodi Power até obter uma massa uniforme.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 4,
+          "text": "Envolva as sementes de chia (deixe repousar 3 minutos para hidratarem na massa húmida), distribua pelas formas e leve ao forno 14–16 minutos.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 5,
+          "text": "SEPARAÇÃO DE TEMPERO: Deixe arrefecer e sirva simples às crianças sem açúcar adicionado; os adultos podem acompanhar com iogurte grego ou manteiga de amêndoa.",
+          "is_seasoning_split_point": true
+        }
+      ],
+      "age_adaptations": {
+        "6_9m": {
+          "cut_and_texture": "Tiras macias partidas ao meio (sem açúcar; a chia fica hidratada na cozedura).",
+          "serving_note": "Excelente lanche macio para treino da pega palmar.",
+          "cut_shape": "finger-strip"
+        },
+        "9_12m": {
+          "cut_and_texture": "Pedaços macios cortados em cubos de pinça.",
+          "serving_note": "Naturalmente adoçado com maçã e tâmaras.",
+          "cut_shape": "pincer-dice"
+        },
+        "12_24m": {
+          "cut_and_texture": "Miniqueque macio cortado ao meio.",
+          "serving_note": "Sem lacticínios e fácil de levar fora de casa.",
+          "cut_shape": "pincer-dice"
+        },
+        "2_4y": {
+          "cut_and_texture": "Miniqueques inteiros de maçã, aveia e canela.",
+          "serving_note": "Podem ser congelados até 2 meses.",
+          "cut_shape": "pincer-dice"
+        },
+        "4y_plus": {
+          "cut_and_texture": "Miniqueques fofos com especiarias suaves.",
+          "serving_note": "Ideais para a lancheira escolar.",
+          "cut_shape": "pincer-dice"
+        }
+      }
+    },
+    {
+      "id": "bolachas-alfarroba-aveia-banana",
+      "title": "Bolachas de Alfarroba, Aveia e Banana",
+      "image_url": "meals/bolachas-alfarroba-aveia-banana.webp",
+      "meal_slot": "snack",
+      "appliances": [
+        "ninja-crispi-pro-xl"
+      ],
+      "difficulty": "simples",
+      "chef_tip": "Apenas 4 ingredientes reais e zero cafeína — a farinha de alfarroba dá cor e aroma achocolatado naturalmente doce que combina muito bem com banana da Madeira e manteiga de amendoim.",
+      "prep_minutes": 5,
+      "cook_minutes": 15,
+      "base_servings": 4,
+      "min_age_months": 12,
+      "allergens": [
+        "peanut"
+      ],
+      "ingredients": [
+        {
+          "canonical_id": "banana",
+          "name": "Banana madura (da Madeira ou pequena)",
+          "quantity": 1,
+          "unit": "pcs",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "peanut_butter",
+          "name": "Manteiga de amendoim 100% natural",
+          "quantity": 1,
+          "unit": "tbsp",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "rolled_oats",
+          "name": "Flocos finos de aveia",
+          "quantity": 50,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "carob_powder",
+          "name": "Farinha de alfarroba",
+          "quantity": 20,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        }
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "text": "Pré-aqueça o forno a 180 °C (ou a Ninja Crispi Pro XL em modo Bake a 165 °C) e forre um tabuleiro com papel vegetal.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 2,
+          "text": "Esmague muito bem a banana madura com um garfo numa taça até não ter grumos.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 3,
+          "text": "Misture a manteiga de amendoim 100% natural até ficar um creme homogéneo.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 4,
+          "text": "Envolva os flocos finos de aveia e a farinha de alfarroba até formar uma massa moldável.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 5,
+          "text": "SEPARAÇÃO DE TEMPERO: Forme bolachas achatadas e leve ao forno 12–15 minutos; sirva macias e simples aos mais pequenos (os adultos podem polvilhar amendoim tostado picado ou flor de sal).",
+          "is_seasoning_split_point": true
+        }
+      ],
+      "age_adaptations": {
+        "6_9m": {
+          "cut_and_texture": "Bolacha muito macia partida em tiras largas para agarrar com a mão (coza apenas 12 minutos para não endurecer).",
+          "serving_note": "Alfarroba não tem cafeína e introduz o amendoim cozinhado em segurança.",
+          "cut_shape": "finger-strip"
+        },
+        "9_12m": {
+          "cut_and_texture": "Pedaços macios cortados para pega em pinça.",
+          "serving_note": "Naturalmente sem açúcar, sem ovo e sem lactose.",
+          "cut_shape": "pincer-dice"
+        },
+        "12_24m": {
+          "cut_and_texture": "Bolacha macia inteira ou partida ao meio.",
+          "serving_note": "Excelente lanche nutritivo em apenas 20 minutos.",
+          "cut_shape": "pincer-dice"
+        },
+        "2_4y": {
+          "cut_and_texture": "Bolachas macias de alfarroba e banana.",
+          "serving_note": "Ótimas com um copo de leite ou iogurte.",
+          "cut_shape": "pincer-dice"
+        },
+        "4y_plus": {
+          "cut_and_texture": "Bolachas rústicas de aveia e alfarroba.",
+          "serving_note": "Sem açúcares adicionados para toda a família.",
+          "cut_shape": "pincer-dice"
+        }
+      }
+    },
+    {
+      "id": "linguas-de-veado",
+      "title": "Línguas de Veado",
+      "image_url": "meals/linguas-de-veado.webp",
+      "meal_slot": "snack",
+      "appliances": [
+        "ninja-crispi-pro-xl"
+      ],
+      "difficulty": "simples",
+      "chef_tip": "Biscoitos fininhos e dourados tipo língua de gato com espelta branca — espalhe em tiras bem finas no papel vegetal deixando espaço entre elas para não colarem ao cozer.",
+      "prep_minutes": 10,
+      "cook_minutes": 10,
+      "base_servings": 4,
+      "min_age_months": 24,
+      "allergens": [
+        "dairy",
+        "egg",
+        "wheat"
+      ],
+      "ingredients": [
+        {
+          "canonical_id": "unsalted_butter",
+          "name": "Manteiga sem sal (ou creme vegetal)",
+          "quantity": 100,
+          "unit": "g",
+          "aisle": "Dairy & Eggs",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "xylitol",
+          "name": "Xilitol (ou açúcar mascavado)",
+          "quantity": 120,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "egg",
+          "name": "Ovos",
+          "quantity": 2,
+          "unit": "pcs",
+          "aisle": "Dairy & Eggs",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "milk",
+          "name": "Leite (ou bebida de soja sem açúcar)",
+          "quantity": 25,
+          "unit": "ml",
+          "aisle": "Dairy & Eggs",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "vanilla_extract",
+          "name": "Extrato de baunilha (opcional)",
+          "quantity": 0.5,
+          "unit": "ml",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "farro",
+          "name": "Farinha de espelta branca (ou trigo)",
+          "quantity": 150,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "baking_powder",
+          "name": "Fermento para bolos (opcional)",
+          "quantity": 0.5,
+          "unit": "tsp",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        }
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "text": "Pré-aqueça o forno a 180 °C (ou a Ninja Crispi Pro XL em modo Bake a 165 °C) e forre um tabuleiro com papel vegetal.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 2,
+          "text": "Bata a manteiga amolecida com o xilitol (ou açúcar) até ficar um creme claro e fofo.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 3,
+          "text": "Adicione os ovos um a um, o leite (ou bebida de soja) e o extrato de baunilha, batendo até envolver.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 4,
+          "text": "Incorpore a farinha de espelta branca (ou trigo) e o fermento até obter uma massa lisa e macia.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 5,
+          "text": "SEPARAÇÃO DE TEMPERO: Com um saco de pasteleiro (ou colher), forme tiras finas espaçadas e leve ao forno 8–10 minutos até dourar nas bordas — receita indicada para +2 anos e adultos; para bebés e crianças < 2 anos sirva bolachas de banana e aveia sem adoçantes.",
+          "is_seasoning_split_point": true
+        }
+      ],
+      "age_adaptations": {
+        "6_9m": {
+          "cut_and_texture": "Não recomendado antes dos 2 anos (contém adoçante/xilitol e bordas estaladiças); ofereça fruta macia ou papas sem açúcar.",
+          "serving_note": "Receita pensada para +2 anos e adultos.",
+          "cut_shape": "finger-strip"
+        },
+        "9_12m": {
+          "cut_and_texture": "Reserve para +2 anos devido ao xilitol; ofereça tiras de pão macio ou bolachas sem açúcar aos 9–12m.",
+          "serving_note": "Aguardar pelos 24 meses para doces e adoçantes.",
+          "cut_shape": "finger-strip"
+        },
+        "12_24m": {
+          "cut_and_texture": "Indicado apenas a partir dos 2 anos; para < 24m opte por bolachas de banana e aveia.",
+          "serving_note": "Evite xilitol e açúcares antes dos 24 meses.",
+          "cut_shape": "finger-strip"
+        },
+        "2_4y": {
+          "cut_and_texture": "Biscoito estaladiço de língua de veado partido ao meio (+2 anos).",
+          "serving_note": "Sirva sentados acompanhado de leite ou chá de frutas morno.",
+          "cut_shape": "finger-strip"
+        },
+        "4y_plus": {
+          "cut_and_texture": "Línguas de veado douradas e fininhas.",
+          "serving_note": "Ótimas com mousse de fruta ou iogurte.",
+          "cut_shape": "finger-strip"
+        }
+      }
+    },
+    {
+      "id": "papa-iogurte-abobora-canela",
+      "title": "Papa de Iogurte, Abóbora e Canela",
+      "image_url": "meals/papa-iogurte-abobora-canela.webp",
+      "meal_slot": "breakfast",
+      "difficulty": "simples",
+      "chef_tip": "Pequeno-almoço frio de 5 minutos com especiarias de outono (canela, gengibre e noz-moscada); triture sempre as nozes pecan em farinha bem fina antes de servir a crianças pequenas.",
+      "prep_minutes": 5,
+      "cook_minutes": 0,
+      "base_servings": 2,
+      "min_age_months": 6,
+      "allergens": [
+        "dairy",
+        "tree_nut"
+      ],
+      "ingredients": [
+        {
+          "canonical_id": "butternut_squash",
+          "name": "Puré de abóbora cozida",
+          "quantity": 55,
+          "unit": "g",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "greek_yogurt",
+          "name": "Iogurte grego natural",
+          "quantity": 240,
+          "unit": "g",
+          "aisle": "Dairy & Eggs",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "maple_syrup",
+          "name": "Xarope de ácer (opcional, apenas +2 anos)",
+          "quantity": 15,
+          "unit": "ml",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "ground_cinnamon",
+          "name": "Canela em pó",
+          "quantity": 0.25,
+          "unit": "tsp",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "ground_ginger",
+          "name": "Gengibre em pó",
+          "quantity": 0.25,
+          "unit": "tsp",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "nutmeg",
+          "name": "Noz-moscada (uma pitada)",
+          "quantity": 0.25,
+          "unit": "tsp",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "flaxseed_meal",
+          "name": "Farinha de linhaça (ou sementes de chia)",
+          "quantity": 7,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "pecans",
+          "name": "Nozes pecan ou nozes (finamente moídas para bebés)",
+          "quantity": 20,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        }
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "text": "Certifique-se de que o puré de abóbora cozida está liso e frio.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 2,
+          "text": "Numa taça, envolva o puré de abóbora no iogurte grego natural até ficar cremoso e uniforme.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 3,
+          "text": "Junte a canela em pó, o gengibre em pó, a pitada de noz-moscada e a farinha de linhaça (ou chia hidratada).",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 4,
+          "text": "Moa as nozes pecan (ou nozes) até ficarem em farinha bem fina (NUNCA dê pedaços inteiros de noz a crianças pequenas).",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 5,
+          "text": "SEPARAÇÃO DE TEMPERO: Retire primeiro a porção do bebé e crianças < 2 anos completamente SEM xarope de ácer e envolvida apenas com noz moída em pó fino; depois misture o xarope de ácer na porção dos +2 anos e adultos.",
+          "is_seasoning_split_point": true
+        }
+      ],
+      "age_adaptations": {
+        "6_9m": {
+          "cut_and_texture": "Creme espesso de iogurte e abóbora sem xarope de ácer, com as nozes pecan trituradas em pó muito fino.",
+          "serving_note": "Nunca ofereça nozes inteiras ou em pedaços; sempre finamente moídas e misturadas.",
+          "cut_shape": "fork-mash"
+        },
+        "9_12m": {
+          "cut_and_texture": "Taça cremosa em colher pré-carregada com noz moída fina e sem açúcares adicionados.",
+          "serving_note": "Excelente fonte de probióticos, ómega-3 e vitamina A.",
+          "cut_shape": "fork-mash"
+        },
+        "12_24m": {
+          "cut_and_texture": "Papa fria cremosa sem xarope de ácer (com noz bem moída).",
+          "serving_note": "Pode acompanhar com palitos de banana ou pera madura.",
+          "cut_shape": "fork-mash"
+        },
+        "2_4y": {
+          "cut_and_texture": "Taça de iogurte e abóbora com especiarias e noz moída (+2 anos pode levar um fio leve de xarope de ácer).",
+          "serving_note": "Pronto em 5 minutos para manhãs corridas.",
+          "cut_shape": "fork-mash"
+        },
+        "4y_plus": {
+          "cut_and_texture": "Taça cremosa de iogurte grego, abóbora e nozes pecan.",
+          "serving_note": "Os adultos podem usar nozes pecan picadas grosseiramente por cima.",
+          "cut_shape": "fork-mash"
+        }
+      }
+    },
+    {
+      "id": "sopa-edamame-rica-em-ferro",
+      "title": "Sopa de Edamame (Rica em Ferro!)",
+      "image_url": "meals/sopa-edamame-rica-em-ferro.webp",
+      "meal_slot": "lunch",
+      "appliances": [
+        "ninja-foodi-power"
+      ],
+      "difficulty": "simples",
+      "chef_tip": "Creme verde rico em ferro vegetal, proteína completa de soja e cálcio graças à combinação de edamame descascado, espinafres e couve-flor.",
+      "prep_minutes": 5,
+      "cook_minutes": 10,
+      "base_servings": 6,
+      "min_age_months": 6,
+      "allergens": [
+        "soy"
+      ],
+      "ingredients": [
+        {
+          "canonical_id": "yellow_onion",
+          "name": "Cebola",
+          "quantity": 1,
+          "unit": "pcs",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "garlic_clove",
+          "name": "Dentes de alho",
+          "quantity": 2,
+          "unit": "pcs",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "edamame",
+          "name": "Edamame descascado",
+          "quantity": 350,
+          "unit": "g",
+          "aisle": "Frozen",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "potato",
+          "name": "Batata (1 unidade média)",
+          "quantity": 200,
+          "unit": "g",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "cauliflower",
+          "name": "Couve-flor (meia couve-flor)",
+          "quantity": 300,
+          "unit": "g",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "baby_spinach",
+          "name": "Espinafres (apenas folhas)",
+          "quantity": 100,
+          "unit": "g",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "vegetable_broth",
+          "name": "Caldo de vegetais sem sal",
+          "quantity": 1000,
+          "unit": "ml",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        }
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "text": "Pique a cebola e os dentes de alho; descasque e corte a batata em cubos e separe a couve-flor em floretes.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 2,
+          "text": "Leve ao lume uma panela com o caldo de vegetais sem sal, a cebola, o alho, a batata e a couve-flor durante 8 minutos.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 3,
+          "text": "Adicione o edamame descascado e cozinhe mais 4–5 minutos até ficar macio; junte as folhas de espinafres nos últimos 2 minutos até murcharem.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 4,
+          "text": "Deixe amornar 3 minutos e passe tudo na Ninja Foodi Power (ou varinha mágica) até obter um creme verde brilhante e liso.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 5,
+          "text": "SEPARAÇÃO DE TEMPERO: Retire primeiro as doses do bebé e crianças sem sal (regando com um fio de azeite virgem extra em cru no prato); depois tempere o resto da sopa dos adultos com sal marinho a gosto.",
+          "is_seasoning_split_point": true
+        }
+      ],
+      "age_adaptations": {
+        "6_9m": {
+          "cut_and_texture": "Creme verde totalmente liso sem sal com fio de azeite em cru, servido em colher pré-carregada.",
+          "serving_note": "Excelente forma segura de introduzir soja (edamame) e ferro.",
+          "cut_shape": "fork-mash"
+        },
+        "9_12m": {
+          "cut_and_texture": "Sopa cremosa com tiras macias de pão sem sal para mergulhar.",
+          "serving_note": "Zero sal; o edamame fica completamente triturado.",
+          "cut_shape": "fork-mash"
+        },
+        "12_24m": {
+          "cut_and_texture": "Tigela cremosa de sopa rica em ferro e proteína vegetal.",
+          "serving_note": "Congela muito bem em doses individuais.",
+          "cut_shape": "fork-mash"
+        },
+        "2_4y": {
+          "cut_and_texture": "Creme verde com um toque de limão ou croutons macios.",
+          "serving_note": "Rápida de preparar em apenas 15 minutos.",
+          "cut_shape": "fork-mash"
+        },
+        "4y_plus": {
+          "cut_and_texture": "Sopa familiar verde aveludada de edamame e couve-flor.",
+          "serving_note": "Os adultos podem juntar sementes de sésamo ou azeite aromatizado.",
+          "cut_shape": "fork-mash"
+        }
+      }
+    },
+    {
+      "id": "gratinado-de-vegetais",
+      "title": "Gratinado de Vegetais",
+      "image_url": "meals/gratinado-de-vegetais.webp",
+      "meal_slot": "dinner",
+      "appliances": [
+        "ninja-crispi-pro-xl"
+      ],
+      "difficulty": "media",
+      "chef_tip": "Gratinado reconfortante com molho béchamel caseiro de espelta, couve-flor, couve portuguesa e couve-de-bruxelas — separe um mini ramequim sem sal nem mostarda antes de gratinar.",
+      "prep_minutes": 15,
+      "cook_minutes": 25,
+      "base_servings": 4,
+      "min_age_months": 6,
+      "allergens": [
+        "dairy",
+        "wheat"
+      ],
+      "ingredients": [
+        {
+          "canonical_id": "leek",
+          "name": "Alho-francês (1 unidade)",
+          "quantity": 150,
+          "unit": "g",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "brussels_sprouts",
+          "name": "Couve-de-bruxelas (ou floretes de brócolos)",
+          "quantity": 200,
+          "unit": "g",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "kale",
+          "name": "Couve portuguesa (ou outra couve)",
+          "quantity": 200,
+          "unit": "g",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "cauliflower",
+          "name": "Couve-flor grande (1 unidade)",
+          "quantity": 500,
+          "unit": "g",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "unsalted_butter",
+          "name": "Manteiga sem sal (ou óleo de coco solidificado)",
+          "quantity": 50,
+          "unit": "g",
+          "aisle": "Dairy & Eggs",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "farro",
+          "name": "Farinha de espelta (ou trigo)",
+          "quantity": 50,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "milk",
+          "name": "Leite",
+          "quantity": 500,
+          "unit": "ml",
+          "aisle": "Dairy & Eggs",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "mustard",
+          "name": "Mostarda (+2 anos; opcional)",
+          "quantity": 2,
+          "unit": "tsp",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "black_pepper",
+          "name": "Pimenta preta moída (opcional)",
+          "quantity": 0.5,
+          "unit": "tsp",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "nutmeg",
+          "name": "Noz-moscada (uma pitada)",
+          "quantity": 0.25,
+          "unit": "tsp",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "mozzarella",
+          "name": "Queijo mozzarella ralado",
+          "quantity": 150,
+          "unit": "g",
+          "aisle": "Dairy & Eggs",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "breadcrumbs",
+          "name": "Pão ralado",
+          "quantity": 14,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        }
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "text": "Pré-aqueça o forno a 190 °C (ou a Ninja Crispi Pro XL em modo Bake/Roast a 180 °C). Corte o alho-francês em rodelas, as couves-de-bruxelas em quartos, a couve portuguesa em juliana fina e a couve-flor em floretes.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 2,
+          "text": "Coza os legumes a vapor ou em água sem sal durante 8–10 minutos até ficarem bem macios e escorra muito bem.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 3,
+          "text": "Para o molho branco: derreta a manteiga num tacho, junte a farinha de espelta mexendo 1 minuto, depois adicione o leite aos poucos com vara de arames durante 5 minutos até engrossar; junte a noz-moscada.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 4,
+          "text": "SEPARAÇÃO DE TEMPERO: Transfira uma porção de legumes cozidos e molho branco simples (sem mostarda, sal nem pimenta) para uma taça pequena própria de ir ao forno para bebés/crianças < 2 anos; só depois tempere o molho restante com a mostarda, sal marinho e pimenta preta para os +2 anos e adultos.",
+          "is_seasoning_split_point": true
+        },
+        {
+          "order": 5,
+          "text": "Cubra os legumes na travessa principal com o molho temperado, polvilhe o queijo mozzarella ralado (e o pão ralado apenas na travessa da família, usando mozzarella sem pão ralado no ramequim do bebé).",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 6,
+          "text": "Leve ao forno (ou Crispi Pro XL) durante 18–20 minutos até borbulhar e ficar dourado à superfície.",
+          "is_seasoning_split_point": false
+        }
+      ],
+      "age_adaptations": {
+        "6_9m": {
+          "cut_and_texture": "Ramequim sem sal/mostarda bem cozido: couve-flor e couve-de-bruxelas esmagadas com garfo ou cortadas em quartos muito macios envolvidos no molho.",
+          "serving_note": "Zero sal; use apenas uma pequena quantidade de mozzarella e cozinhe os legumes até desfazerem.",
+          "cut_shape": "fork-mash"
+        },
+        "9_12m": {
+          "cut_and_texture": "Legumes bem macios cortados em cubinhos de pinça (couves-de-bruxelas em quartos) com molho cremoso sem sal.",
+          "serving_note": "Excelente forma cremosa de oferecer couves e vegetais variados.",
+          "cut_shape": "pincer-dice"
+        },
+        "12_24m": {
+          "cut_and_texture": "Legumes gratinados bem tenros cortados em pedaços pequenos sem mostarda nem pimenta.",
+          "serving_note": "Sirva morno acompanhado de ovo cozido ou frango/peixe.",
+          "cut_shape": "pincer-dice"
+        },
+        "2_4y": {
+          "cut_and_texture": "Gratinado de vegetais com queijo derretido (+2 anos).",
+          "serving_note": "Acompanha muito bem carne assada ou peixe no forno.",
+          "cut_shape": "pincer-dice"
+        },
+        "4y_plus": {
+          "cut_and_texture": "Prato familiar de gratinado crocante de vegetais.",
+          "serving_note": "Prato completo vegetariano ou acompanhamento festivo.",
           "cut_shape": "pincer-dice"
         }
       }

@@ -390,6 +390,21 @@ const KITCHEN_RULES: Record<string, MeasureRule> = {
   corn_flakes: { unit: 'g', perUnit: 60, singular: 'chávena', plural: 'chávenas', step: 0.25 },
   sesame_seeds: { unit: 'g', perUnit: 10, singular: 'c. sopa', plural: 'c. sopa', step: 0.5 },
   vanilla_extract: { unit: 'ml', perUnit: 5, singular: 'c. chá', plural: 'c. chá', step: 0.5 },
+  almond_flour: {
+    unit: 'g',
+    perUnit: 100,
+    singular: 'chávena',
+    plural: 'chávenas',
+    step: 0.25,
+    smallThreshold: 60,
+    smallPerUnit: 10,
+    smallSingular: 'c. sopa',
+    smallPlural: 'c. sopa',
+  },
+  pecans: { unit: 'g', perUnit: 10, singular: 'c. sopa', plural: 'c. sopa', step: 0.5 },
+  breadcrumbs: { unit: 'g', perUnit: 7, singular: 'c. sopa', plural: 'c. sopa', step: 0.5 },
+  brussels_sprouts: { unit: 'g', perUnit: 100, singular: 'chávena', plural: 'chávenas', step: 0.5 },
+  carob_powder: { unit: 'g', perUnit: 10, singular: 'c. sopa', plural: 'c. sopa', step: 0.5 },
 };
 
 function roundToStep(value: number, step: 0.25 | 0.5 | 1): number {
