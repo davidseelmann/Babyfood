@@ -644,7 +644,7 @@ export const FIRST_FOODS_CATALOG: FirstFoodItem[] = [
     ptName: 'Farinha de milho / Milharina',
     category: 'Grains',
     prep6m: 'Em papa cremosa ou palitos assados macios.',
-    canonicalIds: ['polenta', 'cornmeal_harina'],
+    canonicalIds: ['polenta', 'cornmeal_harina', 'corn_flour'],
   },
   {
     id: 'millet',
@@ -678,7 +678,7 @@ export const FIRST_FOODS_CATALOG: FirstFoodItem[] = [
     category: 'Grains',
     allergen: 'wheat',
     prep6m: 'Cozida macia e ligeiramente esmagada.',
-    canonicalIds: ['farro'],
+    canonicalIds: ['farro', 'whole_spelt_flour'],
   },
   {
     id: 'rice_cakes',
@@ -858,7 +858,7 @@ export const FIRST_FOODS_CATALOG: FirstFoodItem[] = [
     category: 'Allergens',
     allergen: 'sesame',
     prep6m: 'Diluir 1/2 c. chá com água morna e limão em puré ou húmus.',
-    canonicalIds: ['tahini'],
+    canonicalIds: ['tahini', 'sesame_seeds'],
   },
 ];
 

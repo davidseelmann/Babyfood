@@ -53,7 +53,10 @@
     "papas-semola-diospiro-canela",
     "arepas-milho-abacate-ovo",
     "taca-cottage-uvas-noz-centeio",
-    "panquecas-batata-doce-coco-sem-grao"
+    "panquecas-batata-doce-coco-sem-grao",
+    "waffles-da-madalena",
+    "papa-tipo-cerelac-caseira-sem-acucar",
+    "papa-trigo-sarraceno-pera-ia"
   ],
   "lunch_ids": [
     "pataniscas-sardinha-milho-forno",
@@ -101,7 +104,8 @@
     "tortilha-forno-grelos-batata-queijo",
     "bulgur-lentilhas-verdes-curgete-hortela",
     "tacos-macios-porco-desfiado-abacate",
-    "creme-couve-flor-castanhas-ghee"
+    "creme-couve-flor-castanhas-ghee",
+    "sopa-cremosa-beterraba-batata-doce-abobora"
   ],
   "snack_ids": [
     "palitos-polenta-ervas-tzatziki",
@@ -145,7 +149,16 @@
     "baba-ganoush-beringela-pita",
     "gelado-kefir-cereja-caju",
     "bolinhos-grao-couve-flor-curcuma",
-    "iogurte-diospiro-sementes-cardamomo"
+    "iogurte-diospiro-sementes-cardamomo",
+    "os-melhores-muffins-de-mirtilos",
+    "muffins-de-cenoura-sem-acucar",
+    "mini-cookies-aveia-chocolate",
+    "crocantes-corn-flakes-chocolate",
+    "bolo-de-laranja-humido-sem-gluten",
+    "mini-croissants-maca-canela",
+    "barrinha-aveia-morango",
+    "cheesecake-japones-viral-bebes",
+    "o-melhor-chocolate-quente"
   ],
   "recipes": [
     {
@@ -26488,6 +26501,1870 @@
         "4y_plus": {
           "cut_and_texture": "Estufado africano familiar sobre arroz integral com coentros frescos.",
           "serving_note": "Os adultos podem juntar lima e amendoim torrado picado.",
+          "cut_shape": "pincer-dice"
+        }
+      }
+    },
+    {
+      "id": "os-melhores-muffins-de-mirtilos",
+      "title": "Os Melhores Muffins de Mirtilos",
+      "image_url": "meals/os-melhores-muffins-de-mirtilos.webp",
+      "meal_slot": "snack",
+      "appliances": [
+        "ninja-crispi-pro-xl"
+      ],
+      "difficulty": "simples",
+      "chef_tip": "Muffins fofos de farinha de espelta e iogurte grego com mirtilos suculentos; envolva os mirtilos numa colherada de farinha antes de os juntar à massa para não irem ao fundo.",
+      "prep_minutes": 10,
+      "cook_minutes": 25,
+      "base_servings": 8,
+      "min_age_months": 24,
+      "allergens": [
+        "egg",
+        "dairy",
+        "wheat"
+      ],
+      "ingredients": [
+        {
+          "canonical_id": "egg",
+          "name": "Ovos",
+          "quantity": 2,
+          "unit": "pcs",
+          "aisle": "Dairy & Eggs",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "brown_sugar",
+          "name": "Açúcar mascavado (ou pasta de tâmaras)",
+          "quantity": 100,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "vanilla_bean",
+          "name": "Vagem de baunilha (ou 1 c. chá de extrato)",
+          "quantity": 1,
+          "unit": "pcs",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "unsalted_butter",
+          "name": "Manteiga sem sal derretida",
+          "quantity": 120,
+          "unit": "g",
+          "aisle": "Dairy & Eggs",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "milk",
+          "name": "Leite (ou bebida de soja sem açúcar)",
+          "quantity": 80,
+          "unit": "ml",
+          "aisle": "Dairy & Eggs",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "greek_yogurt",
+          "name": "Iogurte grego natural",
+          "quantity": 80,
+          "unit": "g",
+          "aisle": "Dairy & Eggs",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "lemon",
+          "name": "Limão (5 ml de sumo)",
+          "quantity": 0.5,
+          "unit": "pcs",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "whole_spelt_flour",
+          "name": "Farinha de espelta integral",
+          "quantity": 120,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "farro",
+          "name": "Farinha de espelta",
+          "quantity": 120,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "cornstarch",
+          "name": "Amido de milho",
+          "quantity": 16,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "baking_powder",
+          "name": "Fermento para bolos",
+          "quantity": 3,
+          "unit": "tsp",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "blueberries",
+          "name": "Mirtilos frescos ou congelados",
+          "quantity": 300,
+          "unit": "g",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        }
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "text": "Pré-aqueça o forno a 180 °C (ou a Ninja Crispi Pro XL em modo Bake a 165 °C) e forre uma forma com forminhas de papel para queques.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 2,
+          "text": "Numa taça larga, bata os ovos com as sementes da vagem de baunilha, a manteiga derretida arrefecida, o leite, o iogurte grego e o sumo de limão.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 3,
+          "text": "Peneire e envolva delicadamente a farinha de espelta integral, a farinha de espelta fina, o amido de milho e o fermento sem bater em excesso.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 4,
+          "text": "SEPARAÇÃO DE TEMPERO: Para bebés e crianças < 2 anos, retire uma pequena porção de massa adoçada apenas com pasta de tâmaras (em vez de açúcar mascavado) e junte mirtilos bem esmagados; na massa restante dos +2 anos e adultos misture o açúcar mascavado e os mirtilos inteiros.",
+          "is_seasoning_split_point": true
+        },
+        {
+          "order": 5,
+          "text": "Distribua pelas formas e leve ao forno 22–25 minutos (ou 16–18 minutos na Crispi Pro XL) até ficarem dourados e o palito sair seco.",
+          "is_seasoning_split_point": false
+        }
+      ],
+      "age_adaptations": {
+        "6_9m": {
+          "cut_and_texture": "Versão sem açúcar (com pasta de tâmaras) em tiras macias, garantindo mirtilos bem esmagados e achatados antes de cozer.",
+          "serving_note": "Mirtilos inteiros são risco de engasgamento; sirva sempre com mirtilos esmagados.",
+          "cut_shape": "finger-strip"
+        },
+        "9_12m": {
+          "cut_and_texture": "Versão com pasta de tâmaras em pedaços macios de pinça, com mirtilos completamente esmagados ou achatados.",
+          "serving_note": "Evite açúcar adicionado abaixo dos 24 meses.",
+          "cut_shape": "pincer-dice"
+        },
+        "12_24m": {
+          "cut_and_texture": "Pedaços macios de muffin (versão com pasta de tâmaras) com todos os mirtilos esmagados ou cortados ao meio.",
+          "serving_note": "Excelente lanche macio para levar em passeios.",
+          "cut_shape": "pincer-dice"
+        },
+        "2_4y": {
+          "cut_and_texture": "Miniqueque ou metade de muffin macio de mirtilos.",
+          "serving_note": "Receita original indicada a partir dos +2 anos.",
+          "cut_shape": "pincer-dice"
+        },
+        "4y_plus": {
+          "cut_and_texture": "Muffin inteiro fofo de mirtilos e baunilha.",
+          "serving_note": "Pode servir ao lanche com iogurte natural.",
+          "cut_shape": "pincer-dice"
+        }
+      }
+    },
+    {
+      "id": "muffins-de-cenoura-sem-acucar",
+      "title": "Muffins de Cenoura Sem Açúcar",
+      "image_url": "meals/muffins-de-cenoura-sem-acucar.webp",
+      "meal_slot": "snack",
+      "appliances": [
+        "ninja-foodi-power",
+        "ninja-crispi-pro-xl"
+      ],
+      "difficulty": "simples",
+      "chef_tip": "Adoçados naturalmente com pasta de tâmaras e feitos com farinha de aveia sem glúten na liquidificadora — húmidos, fofos e perfeitos para congelar em doses individuais.",
+      "prep_minutes": 5,
+      "cook_minutes": 15,
+      "base_servings": 8,
+      "min_age_months": 12,
+      "allergens": [
+        "egg"
+      ],
+      "ingredients": [
+        {
+          "canonical_id": "carrot",
+          "name": "Cenouras descascadas (4 médias)",
+          "quantity": 250,
+          "unit": "g",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "grapeseed_oil",
+          "name": "Óleo de grainha de uva",
+          "quantity": 200,
+          "unit": "ml",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "dates",
+          "name": "Pasta de tâmaras",
+          "quantity": 150,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "egg",
+          "name": "Ovos",
+          "quantity": 3,
+          "unit": "pcs",
+          "aisle": "Dairy & Eggs",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "apple_cider_vinegar",
+          "name": "Vinagre de maçã",
+          "quantity": 10,
+          "unit": "ml",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "oat_flour",
+          "name": "Farinha de aveia sem glúten",
+          "quantity": 240,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "baking_powder",
+          "name": "Fermento para bolos",
+          "quantity": 2,
+          "unit": "tsp",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "baking_soda",
+          "name": "Bicarbonato de sódio",
+          "quantity": 0.5,
+          "unit": "tsp",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        }
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "text": "Pré-aqueça o forno a 180 °C (ou a Ninja Crispi Pro XL em modo Bake a 165 °C) e prepare 8 formas de muffin.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 2,
+          "text": "Coloque as cenouras cortadas em rodelas, o óleo de grainha de uva, a pasta de tâmaras, os ovos e o vinagre de maçã na Ninja Foodi Power e triture até obter um creme homogéneo.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 3,
+          "text": "Numa taça, misture a farinha de aveia sem glúten, o fermento e o bicarbonato de sódio; envolva o preparado líquido até ligar sem grumos.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 4,
+          "text": "Distribua a massa pelas formas e leve ao forno durante 15–18 minutos até crescerem e ficarem dourados.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 5,
+          "text": "SEPARAÇÃO DE TEMPERO: Deixe arrefecer e sirva simples e macios às crianças sem coberturas; os adultos podem servir com uma colherada de queijo creme ou nozes picadas.",
+          "is_seasoning_split_point": true
+        }
+      ],
+      "age_adaptations": {
+        "6_9m": {
+          "cut_and_texture": "Tiras macias do centro do muffin (esfarela facilmente nas gengivas), sem adição de açúcar refinado.",
+          "serving_note": "A cenoura fica totalmente triturada e macia na massa.",
+          "cut_shape": "finger-strip"
+        },
+        "9_12m": {
+          "cut_and_texture": "Pedaços macios cortados para pega em pinça.",
+          "serving_note": "Adoçado apenas com cenoura e tâmaras.",
+          "cut_shape": "pincer-dice"
+        },
+        "12_24m": {
+          "cut_and_texture": "Muffin cortado em metades ou cubos macios.",
+          "serving_note": "Excelente opção sem lactose e sem glúten (com aveia certificada).",
+          "cut_shape": "pincer-dice"
+        },
+        "2_4y": {
+          "cut_and_texture": "Muffin inteiro fofo de cenoura.",
+          "serving_note": "Ótimo lanche escolar ou de fim de tarde.",
+          "cut_shape": "pincer-dice"
+        },
+        "4y_plus": {
+          "cut_and_texture": "Muffin de cenoura inteiro com iogurte ou fruta ao lado.",
+          "serving_note": "Pode congelar os restantes e descongelar à temperatura ambiente.",
+          "cut_shape": "pincer-dice"
+        }
+      }
+    },
+    {
+      "id": "waffles-da-madalena",
+      "title": "Waffles da Madalena",
+      "image_url": "meals/waffles-da-madalena.webp",
+      "meal_slot": "breakfast",
+      "difficulty": "simples",
+      "chef_tip": "Massa ultrarrápida de 5 minutos com água e manteiga sem precisar de leite — ideal para pequenos-almoços de fim de semana e fácil de adaptar sem açúcar para os mais pequenos.",
+      "prep_minutes": 5,
+      "cook_minutes": 5,
+      "base_servings": 2,
+      "min_age_months": 24,
+      "allergens": [
+        "dairy",
+        "egg",
+        "wheat"
+      ],
+      "ingredients": [
+        {
+          "canonical_id": "unsalted_butter",
+          "name": "Manteiga sem sal derretida",
+          "quantity": 42,
+          "unit": "g",
+          "aisle": "Dairy & Eggs",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "brown_sugar",
+          "name": "Açúcar mascavado",
+          "quantity": 20,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "egg",
+          "name": "Ovos",
+          "quantity": 2,
+          "unit": "pcs",
+          "aisle": "Dairy & Eggs",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "wheat_flour",
+          "name": "Farinha de trigo",
+          "quantity": 120,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "baking_powder",
+          "name": "Fermento para bolos",
+          "quantity": 1,
+          "unit": "tsp",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        }
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "text": "Derreta a manteiga sem sal em lume brando e deixe amornar. Pré-aqueça a máquina de waffles.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 2,
+          "text": "Bata os ovos com a manteiga derretida e 150 ml de água até obter uma mistura leve.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 3,
+          "text": "Envolva a farinha de trigo e o fermento para bolos com uma vara de arames até a massa ficar lisa e sem grumos.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 4,
+          "text": "SEPARAÇÃO DE TEMPERO: Cozinhe primeiro uma porção da massa sem açúcar para bebés/crianças < 2 anos; depois misture o açúcar mascavado na massa restante dos +2 anos e adultos.",
+          "is_seasoning_split_point": true
+        },
+        {
+          "order": 5,
+          "text": "Coza na máquina de waffles durante 3–5 minutos até dourar ligeiramente e sirva morno com fruta fresca ou iogurte.",
+          "is_seasoning_split_point": false
+        }
+      ],
+      "age_adaptations": {
+        "6_9m": {
+          "cut_and_texture": "Tiras macias de waffle sem açúcar (cozidas ligeiramente menos tempo para não secar), barradas com iogurte ou puré de fruta.",
+          "serving_note": "Omitir o açúcar mascavado antes dos 2 anos.",
+          "cut_shape": "finger-strip"
+        },
+        "9_12m": {
+          "cut_and_texture": "Quadradinhos macios de waffle sem açúcar, fáceis de agarrar em pinça.",
+          "serving_note": "Acompanhar com banana esmagada ou frutos vermelhos esmagados.",
+          "cut_shape": "pincer-dice"
+        },
+        "12_24m": {
+          "cut_and_texture": "Tiras ou triângulos macios de waffle (preferir sem açúcar adicionado).",
+          "serving_note": "Excelente opção rápida com iogurte natural.",
+          "cut_shape": "finger-strip"
+        },
+        "2_4y": {
+          "cut_and_texture": "Waffle inteiro ou cortado em metades crocantes por fora e fofas por dentro.",
+          "serving_note": "Receita original indicada a partir dos +2 anos.",
+          "cut_shape": "finger-strip"
+        },
+        "4y_plus": {
+          "cut_and_texture": "Waffles dourados completos com fruta fresca e iogurte.",
+          "serving_note": "Os adultos podem juntar um fio de xarope de ácer ou canela.",
+          "cut_shape": "finger-strip"
+        }
+      }
+    },
+    {
+      "id": "mini-cookies-aveia-chocolate",
+      "title": "Mini Cookies de Aveia e Chocolate (Tipo Chips Ahoy!)",
+      "image_url": "meals/mini-cookies-aveia-chocolate.webp",
+      "meal_slot": "snack",
+      "appliances": [
+        "ninja-crispi-pro-xl"
+      ],
+      "difficulty": "simples",
+      "chef_tip": "Bolachinhas crocantes com aveia e linhaça para +2 anos; retire uma parte da massa antes de juntar o mel e o chocolate se houver bebés em casa.",
+      "prep_minutes": 8,
+      "cook_minutes": 12,
+      "base_servings": 8,
+      "min_age_months": 24,
+      "allergens": [
+        "egg",
+        "dairy",
+        "wheat"
+      ],
+      "ingredients": [
+        {
+          "canonical_id": "rolled_oats",
+          "name": "Flocos finos de aveia",
+          "quantity": 175,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "flaxseed_meal",
+          "name": "Farinha de linhaça",
+          "quantity": 14,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "egg",
+          "name": "Ovo",
+          "quantity": 1,
+          "unit": "pcs",
+          "aisle": "Dairy & Eggs",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "unsalted_butter",
+          "name": "Manteiga derretida",
+          "quantity": 90,
+          "unit": "g",
+          "aisle": "Dairy & Eggs",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "honey",
+          "name": "Mel (ou geleia de arroz)",
+          "quantity": 75,
+          "unit": "ml",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "vanilla_extract",
+          "name": "Extrato de baunilha",
+          "quantity": 5,
+          "unit": "ml",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "chocolate_chips",
+          "name": "Pepitas de chocolate",
+          "quantity": 100,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "wheat_flour",
+          "name": "Farinha de trigo (ou espelta branca)",
+          "quantity": 150,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        }
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "text": "Pré-aqueça o forno a 180 °C (ou a Ninja Crispi Pro XL em modo Bake a 165 °C) e forre um tabuleiro com papel vegetal.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 2,
+          "text": "Numa taça, misture o ovo batido com a manteiga derretida arrefecida e o extrato de baunilha.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 3,
+          "text": "Junte os flocos finos de aveia, a farinha de linhaça e a farinha de trigo (ou espelta) e envolva até começar a ligar.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 4,
+          "text": "SEPARAÇÃO DE TEMPERO: NUNCA dê mel a bebés < 12 meses nem chocolate < 2 anos — separe primeiro uma porção de massa adoçada apenas com banana esmagada (sem mel nem chocolate); depois incorpore o mel (ou geleia de arroz) e as pepitas de chocolate na massa para +2 anos.",
+          "is_seasoning_split_point": true
+        },
+        {
+          "order": 5,
+          "text": "Molde bolinhas pequenas no tabuleiro, achate ligeiramente com os dedos e leve ao forno durante 10–12 minutos até dourarem nas pontas.",
+          "is_seasoning_split_point": false
+        }
+      ],
+      "age_adaptations": {
+        "6_9m": {
+          "cut_and_texture": "Versão adaptada SEM mel e SEM chocolate (adoçada com banana madura esmagada), em bolacha bem macia desfeita nas gengivas.",
+          "serving_note": "PROIBIDO mel antes dos 12 meses (risco de botulismo infantil).",
+          "cut_shape": "smashed-flat"
+        },
+        "9_12m": {
+          "cut_and_texture": "Versão adaptada SEM mel e SEM chocolate, em pedacinhos macios fáceis de mastigar.",
+          "serving_note": "PROIBIDO mel antes dos 12 meses.",
+          "cut_shape": "pincer-dice"
+        },
+        "12_24m": {
+          "cut_and_texture": "Bolacha macia com geleia de arroz ou banana, evitando pepitas de chocolate antes dos 2 anos.",
+          "serving_note": "Guarde as bolachas sem chocolate numa caixa para os mais pequenos.",
+          "cut_shape": "pincer-dice"
+        },
+        "2_4y": {
+          "cut_and_texture": "Mini cookie inteira de aveia e chocolate (versão original +2 anos).",
+          "serving_note": "Sirva sentados com água ou leite.",
+          "cut_shape": "pincer-dice"
+        },
+        "4y_plus": {
+          "cut_and_texture": "Mini cookies crocantes de aveia e pepitas de chocolate.",
+          "serving_note": "Ideais para o lanche da tarde.",
+          "cut_shape": "pincer-dice"
+        }
+      }
+    },
+    {
+      "id": "crocantes-corn-flakes-chocolate",
+      "title": "Crocantes de Corn Flakes e Chocolate",
+      "image_url": "meals/crocantes-corn-flakes-chocolate.webp",
+      "meal_slot": "snack",
+      "difficulty": "simples",
+      "chef_tip": "Crocantes sem forno feitos com corn flakes 100% milho, manteiga de amêndoa e chocolate 70%; use manteiga de amêndoa natural 100% para uma textura cremosa.",
+      "prep_minutes": 15,
+      "cook_minutes": 5,
+      "base_servings": 4,
+      "min_age_months": 24,
+      "allergens": [
+        "tree_nut"
+      ],
+      "ingredients": [
+        {
+          "canonical_id": "corn_flakes",
+          "name": "Corn flakes (100% milho sem açúcar)",
+          "quantity": 60,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "hemp_seeds",
+          "name": "Sementes de cânhamo descascadas",
+          "quantity": 1,
+          "unit": "tbsp",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "almond_butter",
+          "name": "Manteiga de amêndoa 100% natural",
+          "quantity": 60,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "xylitol",
+          "name": "Xilitol",
+          "quantity": 15,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "rice_syrup",
+          "name": "Geleia de arroz",
+          "quantity": 15,
+          "unit": "ml",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "dark_chocolate",
+          "name": "Chocolate preto 70%",
+          "quantity": 150,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        }
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "text": "Derreta o chocolate preto 70% em banho-maria (3–5 minutos em lume brando), mexendo até ficar brilhante e liso.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 2,
+          "text": "Numa taça, envolva a manteiga de amêndoa, o xilitol e a geleia de arroz até obter um creme uniforme.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 3,
+          "text": "Esmague ligeiramente os corn flakes de milho com as mãos e misture as sementes de cânhamo.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 4,
+          "text": "SEPARAÇÃO DE TEMPERO: Para bebés e crianças < 2 anos, reserve 1 colher de manteiga de amêndoa e sementes de cânhamo para diluir em banana esmagada (sem chocolate nem flocos rijos); depois envolva o creme de amêndoa e o chocolate derretido nos corn flakes para +2 anos e adultos.",
+          "is_seasoning_split_point": true
+        },
+        {
+          "order": 5,
+          "text": "Disponha montinhos sobre papel vegetal e leve ao frigorífico 30 minutos até solidificarem.",
+          "is_seasoning_split_point": false
+        }
+      ],
+      "age_adaptations": {
+        "6_9m": {
+          "cut_and_texture": "Ofereça apenas a manteiga de amêndoa diluída com banana esmagada e sementes de cânhamo (sem chocolate nem cereais rijos triturados).",
+          "serving_note": "Excelente introdução segura à amêndoa em pasta macia.",
+          "cut_shape": "fork-mash"
+        },
+        "9_12m": {
+          "cut_and_texture": "Manteiga de amêndoa diluída em fruta macia esmagada com sementes de cânhamo (ou corn flakes muito triturados e amolecidos em leite).",
+          "serving_note": "Evite chocolate antes dos 24 meses.",
+          "cut_shape": "fork-mash"
+        },
+        "12_24m": {
+          "cut_and_texture": "Papa macia de flocos triturados e amolecidos com manteiga de amêndoa e cânhamo; reserve os crocantes de chocolate para +2 anos.",
+          "serving_note": "Flocos rijos e chocolate são recomendados apenas a partir dos 2 anos.",
+          "cut_shape": "fork-mash"
+        },
+        "2_4y": {
+          "cut_and_texture": "Crocantes partidos em pedaços médios fáceis de trincar (a partir dos +2 anos).",
+          "serving_note": "Sirva sempre sentados devido à textura crocante.",
+          "cut_shape": "pincer-dice"
+        },
+        "4y_plus": {
+          "cut_and_texture": "Crocantes inteiros de corn flakes e chocolate preto.",
+          "serving_note": "Conserve no frigorífico em recipiente hermético.",
+          "cut_shape": "pincer-dice"
+        }
+      }
+    },
+    {
+      "id": "frango-laranja-chines-air-fryer",
+      "title": "Frango com Laranja Chinês (Opção Air Fryer)",
+      "image_url": "meals/frango-laranja-chines-air-fryer.webp",
+      "meal_slot": "dinner",
+      "appliances": [
+        "ninja-crispi-pro-xl"
+      ],
+      "difficulty": "media",
+      "chef_tip": "Cubos de peito de frango suculentos envolvidos numa camada fina de amido de milho na Ninja Crispi Pro XL e glaceados em sumo natural de laranja, gengibre e sésamo.",
+      "prep_minutes": 8,
+      "cook_minutes": 12,
+      "base_servings": 4,
+      "min_age_months": 24,
+      "allergens": [
+        "soy",
+        "wheat",
+        "sesame"
+      ],
+      "ingredients": [
+        {
+          "canonical_id": "chicken_breast",
+          "name": "Peito de frango em cubos",
+          "quantity": 500,
+          "unit": "g",
+          "aisle": "Meat & Fish",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "soy_sauce",
+          "name": "Molho de soja",
+          "quantity": 60,
+          "unit": "ml",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "cornstarch",
+          "name": "Amido de milho",
+          "quantity": 16,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "orange",
+          "name": "Laranjas (250 ml de sumo)",
+          "quantity": 4,
+          "unit": "pcs",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "brown_sugar",
+          "name": "Açúcar mascavado",
+          "quantity": 50,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "rice_vinegar",
+          "name": "Vinagre de arroz",
+          "quantity": 30,
+          "unit": "ml",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "garlic_clove",
+          "name": "Dente de alho pequeno",
+          "quantity": 1,
+          "unit": "pcs",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "fresh_ginger",
+          "name": "Gengibre fresco (ralado)",
+          "quantity": 10,
+          "unit": "g",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "sesame_seeds",
+          "name": "Sementes de sésamo",
+          "quantity": 20,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "spring_onion",
+          "name": "Cebola nova / cebolinho (ou coentros)",
+          "quantity": 4,
+          "unit": "pcs",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        }
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "text": "Corte o peito de frango em cubos (e tiras compridas para bebés) e envolva com metade do amido de milho (1 colher de sopa).",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 2,
+          "text": "Cozinhe o frango na Ninja Crispi Pro XL em modo Air Fry a 190 °C durante 10–12 minutos (agitando a meio) até ficar dourado por fora e bem passado por dentro.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 3,
+          "text": "Esprema as laranjas (250 ml de sumo) e misture numa frigideira larga com o alho picado, o gengibre ralado, o vinagre de arroz e o restante amido de milho dissolvido.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 4,
+          "text": "SEPARAÇÃO DE TEMPERO: Cozinhe primeiro uma porção pequena do frango apenas no molho puro de laranja com alho e gengibre para bebés e crianças < 2 anos (zero molho de soja e zero açúcar); só depois junte o molho de soja e o açúcar mascavado à frigideira principal para os +2 anos e adultos.",
+          "is_seasoning_split_point": true
+        },
+        {
+          "order": 5,
+          "text": "Deixe o molho principal ferver em lume brando 3–4 minutos até engrossar e ficar brilhante.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 6,
+          "text": "Envolva o frango crocante no molho de laranja e sirva polvilhado com sementes de sésamo tostadas e cebolinho ou coentros picados.",
+          "is_seasoning_split_point": false
+        }
+      ],
+      "age_adaptations": {
+        "6_9m": {
+          "cut_and_texture": "Tiras macias e húmidas de frango desfiado, estufadas apenas no sumo de laranja com alho e gengibre (sem molho de soja nem açúcar).",
+          "serving_note": "O molho de soja tem muito sódio; use apenas redução de laranja para bebés.",
+          "cut_shape": "finger-strip"
+        },
+        "9_12m": {
+          "cut_and_texture": "Cubinhos macios de frango desfiado no molho suave de laranja e sésamo (sem molho de soja nem açúcar).",
+          "serving_note": "Acompanhe com arroz branco macio e brócolos cozidos.",
+          "cut_shape": "pincer-dice"
+        },
+        "12_24m": {
+          "cut_and_texture": "Cubinhos tenros de frango picados ou em tiras macias no molho de laranja (sem açúcar adicionado, sódio mínimo).",
+          "serving_note": "Ótima introdução de sésamo polvilhado sobre o frango.",
+          "cut_shape": "pincer-dice"
+        },
+        "2_4y": {
+          "cut_and_texture": "Cubos suculentos de frango com laranja, sésamo e cebolinho (receita completa +2 anos).",
+          "serving_note": "Sirva com arroz basmati ou carolino.",
+          "cut_shape": "pincer-dice"
+        },
+        "4y_plus": {
+          "cut_and_texture": "Prato completo de frango chinês com laranja crocante.",
+          "serving_note": "Os adultos podem juntar flocos de malagueta ou coentros extras.",
+          "cut_shape": "pincer-dice"
+        }
+      }
+    },
+    {
+      "id": "bolo-de-laranja-humido-sem-gluten",
+      "title": "Bolo de Laranja Húmido (Sem Glúten)",
+      "image_url": "meals/bolo-de-laranja-humido-sem-gluten.webp",
+      "meal_slot": "snack",
+      "appliances": [
+        "ninja-foodi-power"
+      ],
+      "difficulty": "simples",
+      "chef_tip": "Bolo aromático de laranja inteira sem glúten e sem lactose, batido em minutos na Ninja Foodi Power para uma textura incrivelmente húmida.",
+      "prep_minutes": 10,
+      "cook_minutes": 30,
+      "base_servings": 8,
+      "min_age_months": 24,
+      "allergens": [
+        "egg"
+      ],
+      "ingredients": [
+        {
+          "canonical_id": "orange",
+          "name": "Laranjas",
+          "quantity": 2,
+          "unit": "pcs",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "egg",
+          "name": "Ovos",
+          "quantity": 4,
+          "unit": "pcs",
+          "aisle": "Dairy & Eggs",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "grapeseed_oil",
+          "name": "Óleo de grainha de uva (ou outro óleo suave)",
+          "quantity": 120,
+          "unit": "ml",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "oat_flour",
+          "name": "Farinha de aveia sem glúten",
+          "quantity": 240,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "baking_powder",
+          "name": "Fermento para bolos",
+          "quantity": 3,
+          "unit": "tsp",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "brown_sugar",
+          "name": "Açúcar mascavado",
+          "quantity": 80,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "maple_syrup",
+          "name": "Xarope de ácer",
+          "quantity": 120,
+          "unit": "ml",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        }
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "text": "Pré-aqueça o forno a 180 °C e forre uma forma redonda de 20 cm com papel vegetal.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 2,
+          "text": "Lave bem as laranjas, rale a casca fina (sem a parte branca) e esprema o sumo (ou use a polpa sem caroços nem pele branca).",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 3,
+          "text": "Coloque os ovos, a laranja, o óleo de grainha de uva, o açúcar mascavado e o xarope de ácer na Ninja Foodi Power e triture até ficar espumoso.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 4,
+          "text": "Envolva a farinha de aveia sem glúten e o fermento numa taça até obter uma massa homogénea e verta na forma.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 5,
+          "text": "SEPARAÇÃO DE TEMPERO: Leve ao forno 30–35 minutos até dourar; para crianças < 2 anos substitua o açúcar/xarope por pasta de tâmaras antes de cozer, e para +2 anos corte em fatias macias após arrefecer.",
+          "is_seasoning_split_point": true
+        }
+      ],
+      "age_adaptations": {
+        "6_9m": {
+          "cut_and_texture": "Adaptação com pasta de tâmaras (sem açúcar nem xarope de ácer), cortada em tiras húmidas de 2 dedos.",
+          "serving_note": "Evite açúcares adicionados e xaropes antes dos 2 anos.",
+          "cut_shape": "finger-strip"
+        },
+        "9_12m": {
+          "cut_and_texture": "Cubinhos macios da versão sem açúcar adicionado.",
+          "serving_note": "Naturalmente sem glúten e sem lactose.",
+          "cut_shape": "pincer-dice"
+        },
+        "12_24m": {
+          "cut_and_texture": "Fatia pequena macia (preferir versão sem açúcar adicionado).",
+          "serving_note": "Sirva ao lanche com iogurte natural.",
+          "cut_shape": "finger-strip"
+        },
+        "2_4y": {
+          "cut_and_texture": "Fatia ou quadradinho de bolo de laranja húmido (+2 anos).",
+          "serving_note": "Excelente opção de lanche caseiro sem trigo.",
+          "cut_shape": "finger-strip"
+        },
+        "4y_plus": {
+          "cut_and_texture": "Fatia generosa de bolo húmido de laranja.",
+          "serving_note": "Mantém-se fofo 3 dias num recipiente fechado.",
+          "cut_shape": "finger-strip"
+        }
+      }
+    },
+    {
+      "id": "mini-croissants-maca-canela",
+      "title": "Mini Croissants de Maçã com Canela (3 Ingredientes!)",
+      "image_url": "meals/mini-croissants-maca-canela.webp",
+      "meal_slot": "snack",
+      "appliances": [
+        "ninja-crispi-pro-xl"
+      ],
+      "difficulty": "simples",
+      "chef_tip": "Lanche relâmpago de apenas 3 ingredientes: massa folhada estaladiça, maçã doce e canela. Na Ninja Crispi Pro XL ficam dourados em poucos minutos.",
+      "prep_minutes": 10,
+      "cook_minutes": 15,
+      "base_servings": 4,
+      "min_age_months": 12,
+      "allergens": [
+        "wheat",
+        "dairy"
+      ],
+      "ingredients": [
+        {
+          "canonical_id": "apple",
+          "name": "Maçã",
+          "quantity": 1,
+          "unit": "pcs",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "puff_pastry",
+          "name": "Massa folhada fresca (1 embalagem)",
+          "quantity": 1,
+          "unit": "pcs",
+          "aisle": "Dairy & Eggs",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "ground_cinnamon",
+          "name": "Canela em pó",
+          "quantity": 0.5,
+          "unit": "tsp",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        }
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "text": "Pré-aqueça o forno a 190 °C (ou a Ninja Crispi Pro XL em modo Bake a 175 °C) e forre um tabuleiro com papel vegetal.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 2,
+          "text": "Descasque a maçã, retire o caroço e corte em gomos bem fininhos (ou rale grosso); envolva com a canela em pó.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 3,
+          "text": "Estenda a placa de massa folhada e corte em 8 a 12 triângulos estreitos.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 4,
+          "text": "Coloque um pedaço de maçã com canela na base larga de cada triângulo e enrole até à ponta formando mini croissants.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 5,
+          "text": "SEPARAÇÃO DE TEMPERO: Leve ao forno 14–16 minutos até folharem e dourarem; sirva simples às crianças 12–24m (verificando se a maçã está bem macia), enquanto os adultos podem polvilhar com canela extra.",
+          "is_seasoning_split_point": true
+        }
+      ],
+      "age_adaptations": {
+        "6_9m": {
+          "cut_and_texture": "Para 6–9m, ofereça apenas a maçã assada bem macia com canela em palitos (a massa folhada tem manteiga/sal e camadas secas).",
+          "serving_note": "A massa folhada recomenda-se apenas a partir dos 12 meses.",
+          "cut_shape": "finger-strip"
+        },
+        "9_12m": {
+          "cut_and_texture": "Ofereça o recheio de maçã cozida macia com canela em pedacinhos ou em puré.",
+          "serving_note": "Reserve o croissant inteiro para depois dos 12 meses.",
+          "cut_shape": "pincer-dice"
+        },
+        "12_24m": {
+          "cut_and_texture": "Centro macio do mini croissant aberto em pedaços pequenos, confirmando que a maçã está totalmente tenra.",
+          "serving_note": "Deixe arrefecer bem por dentro antes de servir.",
+          "cut_shape": "pincer-dice"
+        },
+        "2_4y": {
+          "cut_and_texture": "Mini croissant inteiro de maçã e canela.",
+          "serving_note": "Excelente opção rápida para o lanche da tarde.",
+          "cut_shape": "finger-strip"
+        },
+        "4y_plus": {
+          "cut_and_texture": "Mini croissants dourados e estaladiços.",
+          "serving_note": "Ótimos mornos ou à temperatura ambiente.",
+          "cut_shape": "finger-strip"
+        }
+      }
+    },
+    {
+      "id": "barrinha-aveia-morango",
+      "title": "Barrinha de Aveia e Morango",
+      "image_url": "meals/barrinha-aveia-morango.webp",
+      "meal_slot": "snack",
+      "difficulty": "media",
+      "chef_tip": "Barras crocantes de aveia e espelta integral com recheio natural de morango e limão — faça em tabuleiro quadrado e corte depois de arrefecer bem.",
+      "prep_minutes": 15,
+      "cook_minutes": 35,
+      "base_servings": 8,
+      "min_age_months": 24,
+      "allergens": [
+        "wheat"
+      ],
+      "ingredients": [
+        {
+          "canonical_id": "rolled_oats",
+          "name": "Flocos de aveia",
+          "quantity": 135,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "whole_spelt_flour",
+          "name": "Farinha de espelta integral",
+          "quantity": 120,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "brown_sugar",
+          "name": "Açúcar mascavado",
+          "quantity": 80,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "coconut_oil",
+          "name": "Óleo de coco neutro (ou manteiga)",
+          "quantity": 150,
+          "unit": "ml",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "strawberry",
+          "name": "Morangos frescos",
+          "quantity": 600,
+          "unit": "g",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "cornstarch",
+          "name": "Amido de milho (ou polvilho doce)",
+          "quantity": 8,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "lemon",
+          "name": "Limão (casca e gotas de sumo)",
+          "quantity": 1,
+          "unit": "pcs",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        }
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "text": "Pré-aqueça o forno a 180 °C e forre um tabuleiro quadrado (20×20 cm) com papel vegetal.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 2,
+          "text": "Lave e corte os morangos em pedacinhos; envolva com o amido de milho, 1 tira de casca de limão e algumas gotas de sumo. Cozinhe 5 minutos em lume brando até espessar ligeiramente e retire a casca de limão.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 3,
+          "text": "Numa taça, misture os flocos de aveia, a farinha de espelta integral, o açúcar mascavado e o óleo de coco derretido (ou manteiga) até formar uma areia húmida.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 4,
+          "text": "Pressione 2/3 da mistura de aveia no fundo da forma formando uma base firme e nivelada.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 5,
+          "text": "Espalhe o recheio de morango sobre a base, cubra com o restante crumble de aveia e leve ao forno 30–35 minutos até dourar e borbulhar.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 6,
+          "text": "SEPARAÇÃO DE TEMPERO: Deixe arrefecer completamente antes de cortar em barrinhas; para bebés e crianças < 2 anos sirva apenas o doce natural de morango esmagado sem açúcar misturado com aveia cozida macia, e sirva as barrinhas a partir dos +2 anos.",
+          "is_seasoning_split_point": true
+        }
+      ],
+      "age_adaptations": {
+        "6_9m": {
+          "cut_and_texture": "Sirva o puré macio de morango estufado (sem açúcar) envolvido em papas de aveia cozida.",
+          "serving_note": "Omitir açúcar mascavado e texturas rijas antes dos 2 anos.",
+          "cut_shape": "fork-mash"
+        },
+        "9_12m": {
+          "cut_and_texture": "Compota natural de morango esmagada sobre iogurte ou aveia macia.",
+          "serving_note": "As barrinhas completas contêm açúcar mascavado (+2 anos).",
+          "cut_shape": "fork-mash"
+        },
+        "12_24m": {
+          "cut_and_texture": "Compota de morango sobre pão tostado em tiras macias (ou adapte as barrinhas substituindo o açúcar por pasta de tâmaras).",
+          "serving_note": "Corte em tiras macias se adaptar sem açúcar adicionado.",
+          "cut_shape": "finger-strip"
+        },
+        "2_4y": {
+          "cut_and_texture": "Barrinha quadrada ou tira macia de aveia e morango (+2 anos).",
+          "serving_note": "Excelente lanche caseiro para a lancheira.",
+          "cut_shape": "finger-strip"
+        },
+        "4y_plus": {
+          "cut_and_texture": "Barras generosas de crumble de aveia e morango.",
+          "serving_note": "Conserve no frigorífico até 4 dias.",
+          "cut_shape": "finger-strip"
+        }
+      }
+    },
+    {
+      "id": "cheesecake-japones-viral-bebes",
+      "title": "Cheesecake Japonês Viral para Bebés",
+      "image_url": "meals/cheesecake-japones-viral-bebes.webp",
+      "meal_slot": "snack",
+      "difficulty": "simples",
+      "chef_tip": "Receita viral sem forno em 5 minutos: a aveia e a linhaça absorvem a humidade do iogurte grego e da banana no frigorífico, criando uma textura surpreendentemente cremosa de cheesecake.",
+      "prep_minutes": 5,
+      "cook_minutes": 0,
+      "base_servings": 1,
+      "min_age_months": 6,
+      "allergens": [
+        "dairy"
+      ],
+      "ingredients": [
+        {
+          "canonical_id": "greek_yogurt",
+          "name": "Iogurte grego natural",
+          "quantity": 110,
+          "unit": "g",
+          "aisle": "Dairy & Eggs",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "rolled_oats",
+          "name": "Flocos de aveia finos",
+          "quantity": 10,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "flaxseed_meal",
+          "name": "Farinha de linhaça (ou sementes de chia)",
+          "quantity": 7,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "milk",
+          "name": "Leite do bebé (materno/fórmula) ou leite",
+          "quantity": 30,
+          "unit": "ml",
+          "aisle": "Dairy & Eggs",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "banana",
+          "name": "Banana madura",
+          "quantity": 0.5,
+          "unit": "pcs",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "ground_cinnamon",
+          "name": "Canela em pó",
+          "quantity": 0.5,
+          "unit": "tsp",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        }
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "text": "Esmague muito bem a banana madura com um garfo numa taça pequena até formar um puré liso.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 2,
+          "text": "Junte os flocos de aveia finos, a farinha de linhaça (ou chia) e o leite (materno/fórmula abaixo de 12m, ou leite/bebida vegetal acima de 12m) e deixe hidratar 2 minutos.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 3,
+          "text": "Envolva o iogurte grego natural e a canela em pó até obter um creme aveludado.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 4,
+          "text": "Alise numa tacinha e leve ao frigorífico durante 2–4 horas (ou de um dia para o outro) para firmar como cheesecake.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 5,
+          "text": "SEPARAÇÃO DE TEMPERO: Sirva simples ao bebé (zero açúcar adicionado); para crianças mais velhas e adultos pode decorar com fruta fresca esmagada ou manteiga de frutos secos.",
+          "is_seasoning_split_point": true
+        }
+      ],
+      "age_adaptations": {
+        "6_9m": {
+          "cut_and_texture": "Creme espesso e macio servido em colher pré-carregada; use leite materno ou fórmula na mistura.",
+          "serving_note": "Zero açúcar e rico em ómega-3 da linhaça.",
+          "cut_shape": "fork-mash"
+        },
+        "9_12m": {
+          "cut_and_texture": "Taça cremosa para comer à colher ou com dedinhos.",
+          "serving_note": "Use leite materno/fórmula até aos 12 meses.",
+          "cut_shape": "fork-mash"
+        },
+        "12_24m": {
+          "cut_and_texture": "Cheesecake cremoso em tacinha com colher própria.",
+          "serving_note": "Pode já usar leite gordo de vaca ou bebida de soja fortificada.",
+          "cut_shape": "fork-mash"
+        },
+        "2_4y": {
+          "cut_and_texture": "Taça fresca de cheesecake de aveia, banana e canela.",
+          "serving_note": "Polvilhe um pouco mais de canela ou fruta fresca por cima.",
+          "cut_shape": "fork-mash"
+        },
+        "4y_plus": {
+          "cut_and_texture": "Porção individual cremosa de cheesecake saudável.",
+          "serving_note": "Ótima sobremesa rápida ou lanche nutritivo.",
+          "cut_shape": "fork-mash"
+        }
+      }
+    },
+    {
+      "id": "sopa-cremosa-beterraba-batata-doce-abobora",
+      "title": "Sopa Cremosa de Beterraba, Batata-Doce e Abóbora",
+      "image_url": "meals/sopa-cremosa-beterraba-batata-doce-abobora.webp",
+      "meal_slot": "lunch",
+      "appliances": [
+        "ninja-foodi-power"
+      ],
+      "difficulty": "simples",
+      "chef_tip": "Sopa vibrante cor de rubi naturalmente adocicada pela abóbora Hokkaido e pela batata-doce — o azeite em cru no final dá brilho sedoso e ajuda a absorver o betacaroteno.",
+      "prep_minutes": 10,
+      "cook_minutes": 20,
+      "base_servings": 10,
+      "min_age_months": 6,
+      "allergens": [],
+      "ingredients": [
+        {
+          "canonical_id": "butternut_squash",
+          "name": "Abóbora Hokkaido (ou manteiga)",
+          "quantity": 1000,
+          "unit": "g",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "sweet_potato",
+          "name": "Batata-doce",
+          "quantity": 350,
+          "unit": "g",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "beetroot",
+          "name": "Beterrabas",
+          "quantity": 300,
+          "unit": "g",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "leek",
+          "name": "Alho-francês",
+          "quantity": 150,
+          "unit": "g",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "olive_oil",
+          "name": "Azeite virgem extra",
+          "quantity": 2,
+          "unit": "tsp",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        }
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "text": "Lave, descasque e corte a abóbora Hokkaido, a batata-doce e as beterrabas em cubos médios; lave e corte o alho-francês em rodelas.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 2,
+          "text": "Coloque todos os legumes numa panela grande, cubra com água (sem sal) e leve a ferver em lume médio.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 3,
+          "text": "Tape e deixe cozinhar em lume brando durante 20 minutos até a beterraba e a batata-doce ficarem bem macias ao espetar com um garfo.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 4,
+          "text": "Deixe arrefecer 3–5 minutos e passe tudo na Ninja Foodi Power (ou varinha mágica) com o azeite virgem extra em cru até obter um creme aveludado e sedoso.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 5,
+          "text": "SEPARAÇÃO DE TEMPERO: Retire primeiro as doses do bebé e das crianças completamente sem sal; depois tempere a restante panela dos adultos com sal marinho a gosto e um fio extra de azeite.",
+          "is_seasoning_split_point": true
+        }
+      ],
+      "age_adaptations": {
+        "6_9m": {
+          "cut_and_texture": "Creme aveludado morno sem sal com um fio de azeite em cru, oferecido em colher pré-carregada.",
+          "serving_note": "Zero sal; a beterraba pode tingir ligeiramente fraldas/urina (totalmente normal).",
+          "cut_shape": "fork-mash"
+        },
+        "9_12m": {
+          "cut_and_texture": "Sopa cremosa servida com tiras macias de pão sem sal para mergulhar.",
+          "serving_note": "Sem sal adicionado.",
+          "cut_shape": "fork-mash"
+        },
+        "12_24m": {
+          "cut_and_texture": "Creme rico de legumes em tigela infantil.",
+          "serving_note": "Rende várias doses fáceis de congelar em frascos.",
+          "cut_shape": "fork-mash"
+        },
+        "2_4y": {
+          "cut_and_texture": "Tigela colorida de creme rubi com croutons macios ou sementes moídas.",
+          "serving_note": "A cor vibrante costuma conquistar os mais pequenos.",
+          "cut_shape": "fork-mash"
+        },
+        "4y_plus": {
+          "cut_and_texture": "Sopa cremosa familiar com fio de azeite e ervas frescas.",
+          "serving_note": "Os adultos podem juntar sementes de abóbora tostadas.",
+          "cut_shape": "fork-mash"
+        }
+      }
+    },
+    {
+      "id": "o-melhor-chocolate-quente",
+      "title": "O Melhor Chocolate Quente",
+      "image_url": "meals/o-melhor-chocolate-quente.webp",
+      "meal_slot": "snack",
+      "difficulty": "simples",
+      "chef_tip": "Chocolate quente ultra cremoso graças à combinação de leite de coco com leite de vaca (ou bebida vegetal) e cacau puro 100%, adoçado ligeiramente para os dias frios.",
+      "prep_minutes": 2,
+      "cook_minutes": 8,
+      "base_servings": 2,
+      "min_age_months": 24,
+      "allergens": [
+        "dairy"
+      ],
+      "ingredients": [
+        {
+          "canonical_id": "coconut_milk",
+          "name": "Leite de coco",
+          "quantity": 200,
+          "unit": "ml",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "milk",
+          "name": "Leite de vaca (ou bebida vegetal)",
+          "quantity": 300,
+          "unit": "ml",
+          "aisle": "Dairy & Eggs",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "cocoa_powder",
+          "name": "Cacau em pó 100%",
+          "quantity": 15,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "xylitol",
+          "name": "Xilitol (ou xarope de ácer)",
+          "quantity": 25,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        }
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "text": "Deite o leite de coco e o leite de vaca (ou bebida vegetal sem açúcar) num tachinho em lume médio-baixo.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 2,
+          "text": "Junte o cacau em pó 100% aos poucos, mexendo bem com uma vara de arames para dissolver sem grumos.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 3,
+          "text": "Adicione o xilitol (ou xarope de ácer) e continue a mexer suavemente durante 6–8 minutos sem deixar ferver em cachão.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 4,
+          "text": "Retire do lume quando estiver cremoso, brilhante e aromático.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 5,
+          "text": "SEPARAÇÃO DE TEMPERO: Para bebés/crianças < 2 anos sirva apenas leite morno (ou bebida vegetal) aromatizado com uma pitada de canela ou alfarroba (sem cacau nem adoçantes); na porção dos +2 anos e adultos junte uma pitada mínima de sal marinho para realçar o sabor do cacau.",
+          "is_seasoning_split_point": true
+        }
+      ],
+      "age_adaptations": {
+        "6_9m": {
+          "cut_and_texture": "Não oferecer cacau nem xilitol; ofereça leite materno/fórmula ou água em copo aberto.",
+          "serving_note": "Cacau contém cafeína/teobromina — aguardar pelos +2 anos.",
+          "cut_shape": "fork-mash"
+        },
+        "9_12m": {
+          "cut_and_texture": "Não oferecer cacau nem xilitol; prefira leite materno/fórmula em copo aberto.",
+          "serving_note": "Evite bebidas adoçadas antes dos 2 anos.",
+          "cut_shape": "fork-mash"
+        },
+        "12_24m": {
+          "cut_and_texture": "Sirva leite morno (ou bebida de soja fortificada) com uma pitada de canela ou alfarroba em pó sem adoçante.",
+          "serving_note": "A alfarroba dá sabor achocolatado sem cafeína.",
+          "cut_shape": "fork-mash"
+        },
+        "2_4y": {
+          "cut_and_texture": "Caneca pequena de chocolate quente morno (nunca demasiado quente) para beber devagar.",
+          "serving_note": "Teste sempre a temperatura antes de entregar à criança.",
+          "cut_shape": "fork-mash"
+        },
+        "4y_plus": {
+          "cut_and_texture": "Caneca de chocolate quente cremoso de coco e cacau.",
+          "serving_note": "Ótimo para tardes frias de inverno.",
+          "cut_shape": "fork-mash"
+        }
+      }
+    },
+    {
+      "id": "filetes-pescada-air-fryer",
+      "title": "Filetes de Pescada na Air Fryer",
+      "image_url": "meals/filetes-pescada-air-fryer.webp",
+      "meal_slot": "dinner",
+      "appliances": [
+        "ninja-crispi-pro-xl"
+      ],
+      "difficulty": "simples",
+      "chef_tip": "Panado dourado e naturalmente sem glúten em apenas 10 minutos na Ninja Crispi Pro XL usando farinha de milho fina, ovo e limão.",
+      "prep_minutes": 5,
+      "cook_minutes": 10,
+      "base_servings": 4,
+      "min_age_months": 7,
+      "allergens": [
+        "fish",
+        "egg"
+      ],
+      "ingredients": [
+        {
+          "canonical_id": "hake_white_fish",
+          "name": "Lombos ou filetes de pescada sem espinhas",
+          "quantity": 400,
+          "unit": "g",
+          "aisle": "Meat & Fish",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "corn_flour",
+          "name": "Farinha de milho fina",
+          "quantity": 240,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "egg",
+          "name": "Ovos",
+          "quantity": 2,
+          "unit": "pcs",
+          "aisle": "Dairy & Eggs",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "olive_oil",
+          "name": "Azeite virgem extra",
+          "quantity": 2,
+          "unit": "tsp",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "lemon",
+          "name": "Limão (sumo e raspas)",
+          "quantity": 1,
+          "unit": "pcs",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "black_pepper",
+          "name": "Pimenta preta moída (opcional)",
+          "quantity": 0.5,
+          "unit": "tsp",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        }
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "text": "Seque os lombos ou filetes de pescada com papel de cozinha, confirme com os dedos que não têm espinhas e tempere com o sumo e raspa de limão durante 5 minutos.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 2,
+          "text": "Bata os ovos num prato fundo e coloque a farinha de milho fina noutro prato.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 3,
+          "text": "SEPARAÇÃO DE TEMPERO: Passe primeiro os filetes ou tiras para o bebé e crianças < 12m pelo ovo e pela farinha de milho SEM sal; depois tempere a farinha restante dos adultos com 1 colher de chá de sal e pimenta preta antes de panar os restantes filetes.",
+          "is_seasoning_split_point": true
+        },
+        {
+          "order": 4,
+          "text": "Disponha os filetes panados na grelha da Ninja Crispi Pro XL (ou air fryer) e pincele ou borrife ligeiramente com o azeite virgem extra.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 5,
+          "text": "Cozinhe em modo Air Fry a 190 °C durante 10 minutos (virando suavemente a meio) até a crosta de milho ficar dourada e o peixe lascar com facilidade.",
+          "is_seasoning_split_point": false
+        }
+      ],
+      "age_adaptations": {
+        "6_9m": {
+          "cut_and_texture": "Pescada bem cozinhada em lascas finas e húmidas (sem sal nem pimenta), verificada quanto a espinhas; retire partes muito crocantes da crosta de milho.",
+          "serving_note": "Ofereça em lascas macias ou palitos tenros com legumes cozidos.",
+          "cut_shape": "flaked-fine"
+        },
+        "9_12m": {
+          "cut_and_texture": "Lascas macias ou pedacinhos tenros fáceis de agarrar em pinça, sem sal.",
+          "serving_note": "Confirme sempre ausência total de espinhas.",
+          "cut_shape": "pincer-dice"
+        },
+        "12_24m": {
+          "cut_and_texture": "Filete cortado em tiras ou pedaços macios para pegar com o garfo.",
+          "serving_note": "Acompanhe com puré de batata ou arroz e legumes.",
+          "cut_shape": "pincer-dice"
+        },
+        "2_4y": {
+          "cut_and_texture": "Tiras douradas ou filetes de pescada panados em farinha de milho.",
+          "serving_note": "Sirva com gomos de limão e salada ou ervilhas.",
+          "cut_shape": "finger-strip"
+        },
+        "4y_plus": {
+          "cut_and_texture": "Filetes crocantes inteiros com limão.",
+          "serving_note": "Naturalmente sem glúten e pronto em 15 minutos.",
+          "cut_shape": "finger-strip"
+        }
+      }
+    },
+    {
+      "id": "papa-tipo-cerelac-caseira-sem-acucar",
+      "title": "Papa Tipo Cerelac Caseira (Sem Açúcar)",
+      "image_url": "meals/papa-tipo-cerelac-caseira-sem-acucar.webp",
+      "meal_slot": "breakfast",
+      "appliances": [
+        "ninja-foodi-power"
+      ],
+      "difficulty": "simples",
+      "chef_tip": "Versão caseira e nutritiva inspirada na papa tradicional portuguesa, sem açúcares adicionados — o segredo da textura sedosa como Cerelac é passar na liquidificadora no final.",
+      "prep_minutes": 2,
+      "cook_minutes": 5,
+      "base_servings": 2,
+      "min_age_months": 6,
+      "allergens": [
+        "dairy"
+      ],
+      "ingredients": [
+        {
+          "canonical_id": "apple",
+          "name": "Maçã",
+          "quantity": 1,
+          "unit": "pcs",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "rolled_oats",
+          "name": "Flocos finos de aveia",
+          "quantity": 25,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "cinnamon_stick",
+          "name": "Pau de canela (opcional)",
+          "quantity": 1,
+          "unit": "pcs",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "milk",
+          "name": "Leite (ou bebida de soja sem açúcar)",
+          "quantity": 250,
+          "unit": "ml",
+          "aisle": "Dairy & Eggs",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "ground_cinnamon",
+          "name": "Canela em pó",
+          "quantity": 2,
+          "unit": "tsp",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        }
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "text": "Descasque a maçã, retire o caroço e rale ou corte em cubos pequenos.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 2,
+          "text": "Num tachinho, junte a maçã, os flocos finos de aveia, o leite (ou bebida de soja sem açúcar; para < 12m pode cozer em água e juntar leite materno/fórmula no final) e o pau de canela.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 3,
+          "text": "Cozinhe em lume médio-baixo durante 5 minutos, mexendo sempre, até a maçã ficar macia e a papa engrossar.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 4,
+          "text": "Retire o pau de canela, junte a canela em pó a gosto e triture na Ninja Foodi Power (ou varinha mágica) durante 20–30 segundos até obter um creme liso tipo Cerelac.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 5,
+          "text": "SEPARAÇÃO DE TEMPERO: Sirva morna ao bebé tal como está (sem açúcar); para crianças maiores e adultos pode polvilhar sementes moídas ou manteiga de frutos secos.",
+          "is_seasoning_split_point": true
+        }
+      ],
+      "age_adaptations": {
+        "6_9m": {
+          "cut_and_texture": "Papa cremosa totalmente lisa em colher pré-carregada; abaixo dos 12m use água na cozedura + leite materno/fórmula ou bebida vegetal em pequena quantidade.",
+          "serving_note": "Doçura natural apenas da maçã e canela.",
+          "cut_shape": "fork-mash"
+        },
+        "9_12m": {
+          "cut_and_texture": "Papa ligeiramente mais espessa ou com flocos pouco triturados para estimular a mastigação.",
+          "serving_note": "Excelente pequeno-almoço rápido rico em fibra.",
+          "cut_shape": "fork-mash"
+        },
+        "12_24m": {
+          "cut_and_texture": "Tigela de papa cremosa morna.",
+          "serving_note": "Pode preparar com leite gordo de vaca ou bebida de soja fortificada.",
+          "cut_shape": "fork-mash"
+        },
+        "2_4y": {
+          "cut_and_texture": "Papa tipo Cerelac caseira com canela.",
+          "serving_note": "Acompanhe com frutos vermelhos ou sementes de abóbora.",
+          "cut_shape": "fork-mash"
+        },
+        "4y_plus": {
+          "cut_and_texture": "Tigela quente de papa de aveia, maçã e canela.",
+          "serving_note": "Reconfortante e pronta em 7 minutos.",
+          "cut_shape": "fork-mash"
+        }
+      }
+    },
+    {
+      "id": "papa-trigo-sarraceno-pera-ia",
+      "title": "Papa de Trigo-Sarraceno com Pera (IA)",
+      "image_url": "meals/papa-trigo-sarraceno-pera-ia.webp",
+      "meal_slot": "breakfast",
+      "appliances": [
+        "ninja-foodi-power"
+      ],
+      "difficulty": "simples",
+      "chef_tip": "Papa simples de introdução alimentar (IA) com apenas 3 elementos — trigo-sarraceno naturalmente sem glúten e pera madura, suave para a barriguinha do bebé.",
+      "prep_minutes": 5,
+      "cook_minutes": 15,
+      "base_servings": 1,
+      "min_age_months": 6,
+      "allergens": [],
+      "ingredients": [
+        {
+          "canonical_id": "buckwheat",
+          "name": "Trigo-sarraceno em grão",
+          "quantity": 16,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "pear",
+          "name": "Pera madura com casca",
+          "quantity": 1,
+          "unit": "pcs",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        }
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "text": "Passe o trigo-sarraceno por água corrente num passador fino até a água sair limpa.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 2,
+          "text": "Leve o trigo-sarraceno ao lume num tachinho com 240 ml de água (ou caldo caseiro sem sal) até levantar fervura.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 3,
+          "text": "Baixe o lume, tape e deixe cozer suavemente durante 12–15 minutos até os grãos abrirem e ficarem muito macios.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 4,
+          "text": "Lave a pera madura, retire o caroço e corte em cubinhos (descasque se a casca for rija); junte nos últimos 4–5 minutos da cozedura para amaciar.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 5,
+          "text": "SEPARAÇÃO DE TEMPERO: Para os 6–9m em início de IA triture na Ninja Foodi Power ou esmague com garfo até ficar uma papa macia sem sal nem açúcar; para crianças maiores e adultos sirva com textura e polvilhe canela ou sementes.",
+          "is_seasoning_split_point": true
+        }
+      ],
+      "age_adaptations": {
+        "6_9m": {
+          "cut_and_texture": "Papa macia esmagada com garfo ou ligeiramente triturada, servida morna em colher pré-carregada.",
+          "serving_note": "Excelente cereal sem glúten e hipoalergénico para introdução alimentar.",
+          "cut_shape": "fork-mash"
+        },
+        "9_12m": {
+          "cut_and_texture": "Papa granulada com os grãos inteiros macios de trigo-sarraceno e cubinhos moles de pera.",
+          "serving_note": "Ajuda a treinar a mastigação de texturas suaves.",
+          "cut_shape": "pincer-dice"
+        },
+        "12_24m": {
+          "cut_and_texture": "Tigela cremosa de trigo-sarraceno e pera.",
+          "serving_note": "Pode juntar uma colher de iogurte natural ou manteiga de amêndoa.",
+          "cut_shape": "pincer-dice"
+        },
+        "2_4y": {
+          "cut_and_texture": "Papa quente de trigo-sarraceno com pera aos cubos.",
+          "serving_note": "Polvilhe canela em pó para aromatizar.",
+          "cut_shape": "pincer-dice"
+        },
+        "4y_plus": {
+          "cut_and_texture": "Tigela nutritiva de trigo-sarraceno e pera.",
+          "serving_note": "Acompanhe com nozes picadas ou sementes de cânhamo.",
           "cut_shape": "pincer-dice"
         }
       }

@@ -53,6 +53,24 @@ const BASE_STAPLE_IDS = new Set([
   'water',
   'salt',
   'cardamom',
+  'brown_sugar',
+  'vanilla_bean',
+  'vanilla_extract',
+  'baking_powder',
+  'baking_soda',
+  'grapeseed_oil',
+  'apple_cider_vinegar',
+  'flaxseed_meal',
+  'honey',
+  'xylitol',
+  'rice_syrup',
+  'soy_sauce',
+  'rice_vinegar',
+  'spring_onion',
+  'maple_syrup',
+  'coconut_oil',
+  'black_pepper',
+  'cinnamon_stick',
 ]);
 
 const DISTINCTIVE_INGREDIENT_MAP: Record<string, { key: string; family?: string }> = {
@@ -115,6 +133,13 @@ const DISTINCTIVE_INGREDIENT_MAP: Record<string, { key: string; family?: string 
   cucumber: { key: 'cucumber' },
   bell_pepper: { key: 'bell_pepper' },
   red_bell_pepper: { key: 'bell_pepper' },
+  chocolate_chips: { key: 'chocolate', family: 'cocoa' },
+  dark_chocolate: { key: 'chocolate', family: 'cocoa' },
+  cocoa_powder: { key: 'chocolate', family: 'cocoa' },
+  puff_pastry: { key: 'puff_pastry' },
+  sesame_seeds: { key: 'tahini', family: 'sesame' },
+  whole_spelt_flour: { key: 'farro' },
+  corn_flour: { key: 'polenta' },
 };
 
 const STRUCTURAL_EVERYDAY_KEYS = new Set([
