@@ -4,11 +4,12 @@ import { describe, expect, it } from 'vitest';
 import {
   classifyIngredientForDiversity,
   countWeekIngredientFrequency,
+  pickUniqueSlotReplacement,
   scoreDiversityPenalty,
   selectDiverseSlotIds,
   type WeekPlanEntry,
 } from '../src/lib/mealDiversity';
-import type { Recipe, WeekData } from '../src/types/recipe';
+import type { DayPlan, MealSlotType, Recipe, WeekData } from '../src/types/recipe';
 
 function makeTestRecipe(
   id: string,
@@ -211,5 +212,173 @@ describe('mealDiversity culinary rules', () => {
     ];
     // Repeating yoghurt + bread + fruit across another slot scores 0 penalty
     expect(scoreDiversityPenalty(snack1, existing, 'snack', 4)).toBe(0);
+  });
+
+  it('strongly penalizes cross-slot duplicate recipe IDs (dinner/lunch and breakfast/snack)', () => {
+    const sharedMain = makeTestRecipe('shared-main', 'Arroz de Salmão', 'dinner', [
+      { canonical_id: 'salmon_fillet' },
+      { canonical_id: 'carolino_rice' },
+    ]);
+    const sharedMorning = makeTestRecipe('shared-morning', 'Papas de Aveia', 'breakfast', [
+      { canonical_id: 'rolled_oats' },
+      { canonical_id: 'pear' },
+    ]);
+
+    const dinnerEntry: WeekPlanEntry[] = [{ recipe: sharedMain, slot: 'dinner', dayIndex: 0 }];
+    expect(scoreDiversityPenalty(sharedMain, dinnerEntry, 'lunch', 2)).toBeLessThanOrEqual(-1000);
+
+    const breakfastEntry: WeekPlanEntry[] = [{ recipe: sharedMorning, slot: 'breakfast', dayIndex: 1 }];
+    expect(scoreDiversityPenalty(sharedMorning, breakfastEntry, 'snack', 4)).toBeLessThanOrEqual(-1000);
+  });
+
+  it('never repeats a meal across all 4 slots over 20 randomized runs even with shared pools and locked days', () => {
+    const data = JSON.parse(
+      readFileSync(resolve(process.cwd(), 'public/data/week-current.json'), 'utf-8'),
+    ) as WeekData;
+
+    const savoryPool = data.recipes.filter(
+      (r) => r.meal_slot === 'dinner' || r.meal_slot === 'lunch',
+    );
+    const morningPool = data.recipes.filter(
+      (r) => r.meal_slot === 'breakfast' || r.meal_slot === 'snack',
+    );
+
+    const lockedDinner = savoryPool[0];
+    const lockedLunch = savoryPool[1];
+    const lockedBreakfast = morningPool[0];
+    const lockedSnack = morningPool[1];
+
+    for (let run = 0; run < 20; run += 1) {
+      const lockedEntries: WeekPlanEntry[] = [
+        { recipe: lockedDinner, slot: 'dinner', dayIndex: 0 },
+        { recipe: lockedLunch, slot: 'lunch', dayIndex: 2 },
+        { recipe: lockedBreakfast, slot: 'breakfast', dayIndex: 1 },
+        { recipe: lockedSnack, slot: 'snack', dayIndex: 4 },
+      ];
+
+      const dRes = selectDiverseSlotIds({
+        pool: savoryPool,
+        slot: 'dinner',
+        count: 7,
+        existingEntries: lockedEntries.filter((e) => e.slot !== 'dinner'),
+        lockedByDay: new Map([[0, lockedDinner]]),
+        jitter: 4,
+      });
+      const lRes = selectDiverseSlotIds({
+        pool: savoryPool,
+        slot: 'lunch',
+        count: 7,
+        existingEntries: dRes.entries.filter((e) => e.slot !== 'lunch'),
+        lockedByDay: new Map([[2, lockedLunch]]),
+        jitter: 4,
+      });
+      const bRes = selectDiverseSlotIds({
+        pool: morningPool,
+        slot: 'breakfast',
+        count: 7,
+        existingEntries: lRes.entries.filter((e) => e.slot !== 'breakfast'),
+        lockedByDay: new Map([[1, lockedBreakfast]]),
+        jitter: 4,
+      });
+      const sRes = selectDiverseSlotIds({
+        pool: morningPool,
+        slot: 'snack',
+        count: 7,
+        existingEntries: bRes.entries.filter((e) => e.slot !== 'snack'),
+        lockedByDay: new Map([[4, lockedSnack]]),
+        jitter: 4,
+      });
+
+      const all28 = [...dRes.ids, ...lRes.ids, ...bRes.ids, ...sRes.ids];
+      expect(all28.every(Boolean)).toBe(true);
+      expect(new Set(all28).size).toBe(28);
+    }
+  }, 15_000);
+
+  it('pickUniqueSlotReplacement never picks an existing week meal across slots and returns null when pool exhausted', () => {
+    const data = JSON.parse(
+      readFileSync(resolve(process.cwd(), 'public/data/week-current.json'), 'utf-8'),
+    ) as WeekData;
+    const recipeMap = new Map(data.recipes.map((r) => [r.id, r]));
+
+    const dinners = data.recipes.filter((r) => r.meal_slot === 'dinner');
+    const lunches = data.recipes.filter((r) => r.meal_slot === 'lunch');
+    const breakfasts = data.recipes.filter((r) => r.meal_slot === 'breakfast');
+    const snacks = data.recipes.filter((r) => r.meal_slot === 'snack');
+
+    const savoryPool = [...dinners, ...lunches];
+    const morningPool = [...breakfasts, ...snacks];
+
+    const weekGrid: DayPlan[] = Array.from({ length: 7 }, (_, i) => ({
+      dinner: dinners[i].id,
+      lunch: lunches[i].id,
+      breakfast: breakfasts[i].id,
+      snack: snacks[i].id,
+    }));
+    const plannedIds = weekGrid.map((d) => d.dinner);
+
+    const usedBefore = new Set(
+      weekGrid.flatMap((d) => [d.dinner, d.lunch, d.breakfast, d.snack]),
+    );
+    expect(usedBefore.size).toBe(28);
+
+    const slots: MealSlotType[] = ['dinner', 'lunch', 'breakfast', 'snack'];
+    for (const slot of slots) {
+      const pool =
+        slot === 'breakfast' || slot === 'snack' ? morningPool : savoryPool;
+      for (let dayIndex = 0; dayIndex < 7; dayIndex += 1) {
+        const picked = pickUniqueSlotReplacement({
+          pool,
+          weekGrid,
+          plannedIds,
+          dayIndex,
+          slot,
+          blockedIds: [],
+          favoriteIds: [],
+          excludedAllergens: [],
+          recipeMap,
+          season: 'winter',
+          currentId: weekGrid[dayIndex][slot],
+          topTierMargin: 3.5,
+          deterministic: false,
+        });
+        expect(picked).not.toBeNull();
+        expect(usedBefore.has(picked!.id)).toBe(false);
+      }
+    }
+
+    // Exhausted pool: 14 recipes total, all 14 used in dinner+lunch, 0 spare recipes left
+    const smallSavory = [...dinners.slice(0, 7), ...lunches.slice(0, 7)];
+    const exhaustedPick = pickUniqueSlotReplacement({
+      pool: smallSavory,
+      weekGrid,
+      plannedIds,
+      dayIndex: 0,
+      slot: 'lunch',
+      blockedIds: [],
+      favoriteIds: [],
+      excludedAllergens: [],
+      recipeMap,
+      season: 'winter',
+      currentId: weekGrid[0].lunch,
+    });
+    expect(exhaustedPick).toBeNull();
+
+    // If all non-used recipes are blocked, return null instead of repeating an existing week meal
+    const spareRecipe = dinners[7];
+    const blockedSparePick = pickUniqueSlotReplacement({
+      pool: [...smallSavory, spareRecipe],
+      weekGrid,
+      plannedIds,
+      dayIndex: 0,
+      slot: 'dinner',
+      blockedIds: [spareRecipe.id],
+      favoriteIds: [],
+      excludedAllergens: [],
+      recipeMap,
+      season: 'winter',
+      currentId: weekGrid[0].dinner,
+    });
+    expect(blockedSparePick).toBeNull();
   });
 });

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   ArrowLeft,
   Check,
@@ -49,6 +49,8 @@ interface CookViewProps {
   stepsChecked: Record<number, boolean>;
   untriedFoods: FirstFoodItem[];
   isFavorite: boolean;
+  savedBatchDoses?: number;
+  onSetBatchDoses: (doses: number) => void;
   onToggleFavorite: (recipeId: string) => void;
   onSelectRecipe: (recipeId: string) => void;
   onTogglePrepIngredient: (canonicalId: string) => void;
@@ -68,6 +70,8 @@ export function CookView({
   stepsChecked,
   untriedFoods,
   isFavorite,
+  savedBatchDoses,
+  onSetBatchDoses,
   onToggleFavorite,
   onSelectRecipe,
   onTogglePrepIngredient,
@@ -78,16 +82,47 @@ export function CookView({
 }: CookViewProps) {
   const wakeLock = useWakeLock();
   const [handsFreeOpen, setHandsFreeOpen] = useState(false);
+  const [cookToast, setCookToast] = useState<string | null>(null);
+  const toastTimerRef = useRef<number | null>(null);
+
   const defaultBatchDoses = getRecipeBatchMultiplier(recipe);
-  const [batchDoses, setBatchDoses] = useState<number>(defaultBatchDoses);
+  const batchDoses = savedBatchDoses ?? defaultBatchDoses;
 
   useEffect(() => {
     setHandsFreeOpen(false);
   }, [activeWeekId]);
 
   useEffect(() => {
-    setBatchDoses(defaultBatchDoses);
-  }, [recipe.id, defaultBatchDoses]);
+    return () => {
+      if (toastTimerRef.current !== null) {
+        window.clearTimeout(toastTimerRef.current);
+      }
+    };
+  }, []);
+
+  const showToast = (msg: string) => {
+    setCookToast(msg);
+    if (toastTimerRef.current !== null) {
+      window.clearTimeout(toastTimerRef.current);
+    }
+    toastTimerRef.current = window.setTimeout(() => {
+      setCookToast(null);
+      toastTimerRef.current = null;
+    }, 2400);
+  };
+
+  const handleToggleWakeLock = async () => {
+    const result = await wakeLock.toggle();
+    if (result === 'activated') {
+      showToast('Ecrã sempre ligado');
+    } else if (result === 'deactivated') {
+      showToast('Ecrã sempre ligado desativado');
+    } else if (result === 'unsupported') {
+      showToast('Ecrã sempre ligado não suportado neste navegador');
+    } else {
+      showToast('Não foi possível manter o ecrã ligado');
+    }
+  };
 
   const scaleFactor = getRecipeEffectiveScaleFactor(
     household,
@@ -159,8 +194,7 @@ export function CookView({
             <button
               type="button"
               data-testid="wake-lock-btn"
-              onClick={wakeLock.toggle}
-              disabled={!wakeLock.isSupported}
+              onClick={handleToggleWakeLock}
               aria-pressed={wakeLock.isActive}
               aria-label={
                 wakeLock.isActive
@@ -170,9 +204,9 @@ export function CookView({
               title={wakeLock.isActive ? 'Ecrã ligado' : 'Manter ecrã ligado'}
               className={`flex h-11 w-11 items-center justify-center rounded-xl transition-colors ${
                 wakeLock.isActive
-                  ? 'bg-accent-soft text-accent'
+                  ? 'bg-accent text-white'
                   : 'text-ink-secondary hover:bg-subtle hover:text-ink'
-              } disabled:opacity-50`}
+              } ${!wakeLock.isSupported ? 'opacity-50' : ''}`}
             >
               <Sun className="h-[18px] w-[18px]" />
             </button>
@@ -348,7 +382,7 @@ export function CookView({
             </span>
           </div>
 
-          {defaultBatchDoses > 1 && (
+          {(defaultBatchDoses > 1 || batchDoses > 1) && (
             <div
               data-testid="cook-batch-selector"
               className="mt-2.5 flex items-center justify-between gap-3 border-b border-hairline pb-2.5"
@@ -368,7 +402,7 @@ export function CookView({
                       key={doses}
                       type="button"
                       data-testid={`cook-batch-${doses}x`}
-                      onClick={() => setBatchDoses(doses)}
+                      onClick={() => onSetBatchDoses(doses)}
                       aria-pressed={active}
                       className={`tabular-nums min-h-[44px] min-w-[44px] rounded-[10px] px-2 text-[13px] font-bold transition-colors ${
                         active
@@ -585,6 +619,19 @@ export function CookView({
           batchMultiplier={batchDoses}
           onClose={() => setHandsFreeOpen(false)}
         />
+      )}
+
+      {cookToast && (
+        <div
+          role="status"
+          aria-live="polite"
+          data-testid="cook-feedback-toast"
+          className="pointer-events-none fixed inset-x-0 bottom-[calc(74px+env(safe-area-inset-bottom))] z-40 flex justify-center px-4"
+        >
+          <div className="rounded-full bg-ink px-4 py-2 text-[13px] font-semibold text-white shadow-md">
+            {cookToast}
+          </div>
+        </div>
       )}
     </section>
   );

@@ -92,6 +92,22 @@ export function sanitizeEnabledSlots(
   return slots;
 }
 
+export function sanitizeBatchDoses(
+  raw?: Record<string, number> | null,
+): Record<string, number> {
+  const result: Record<string, number> = {};
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+    return result;
+  }
+  for (const [recipeId, value] of Object.entries(raw)) {
+    if (typeof recipeId !== 'string' || !recipeId) continue;
+    if (typeof value !== 'number' || !Number.isFinite(value)) continue;
+    const clamped = Math.max(1, Math.min(4, Math.round(value)));
+    result[recipeId] = clamped;
+  }
+  return result;
+}
+
 export function getDefaultWeekPlanState(
   weekId: string,
   household: HouseholdConfig = DEFAULT_HOUSEHOLD,
@@ -109,6 +125,7 @@ export function getDefaultWeekPlanState(
     prepChecked: {},
     stepsChecked: {},
     selectedCookRecipeId: null,
+    batchDoses: {},
   };
 }
 
@@ -147,6 +164,7 @@ export function sanitizeWeekPlanState(
       typeof raw?.selectedCookRecipeId === 'string'
         ? raw.selectedCookRecipeId
         : null,
+    batchDoses: sanitizeBatchDoses(raw?.batchDoses),
   };
 }
 

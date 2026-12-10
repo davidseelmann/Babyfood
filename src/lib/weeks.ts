@@ -141,6 +141,7 @@ function getEligibleSlotPool(
   blockedSet: Set<string>,
   excludedAllergens: Allergen[],
   customRecipes: Recipe[] = [],
+  usedIds?: Set<string>,
 ): Recipe[] {
   const customFor = (s: MealSlotType) =>
     customRecipes.filter((r) => r.meal_slot === s);
@@ -155,19 +156,27 @@ function getEligibleSlotPool(
           ? [...customFor('snack'), ...getRecipesBySlot(data, 'snack')]
           : [...customFor('breakfast'), ...getRecipesBySlot(data, 'breakfast')];
 
-  const primaryNonBlocked = primary.filter((r) => !blockedSet.has(r.id));
-  const primarySafe = primaryNonBlocked.filter((r) =>
-    isAllergenSafe(r, excludedAllergens),
-  );
-  if (primarySafe.length > 0) return primarySafe;
-  if (primaryNonBlocked.length > 0) return primaryNonBlocked;
+  const dedupeEligible = (list: Recipe[], onlySafe: boolean): Recipe[] => {
+    const seen = new Set<string>();
+    const out: Recipe[] = [];
+    for (const r of list) {
+      if (seen.has(r.id)) continue;
+      if (blockedSet.has(r.id)) continue;
+      if (usedIds?.has(r.id)) continue;
+      if (onlySafe && !isAllergenSafe(r, excludedAllergens)) continue;
+      seen.add(r.id);
+      out.push(r);
+    }
+    return out;
+  };
 
-  const secondaryNonBlocked = secondary.filter((r) => !blockedSet.has(r.id));
-  const secondarySafe = secondaryNonBlocked.filter((r) =>
-    isAllergenSafe(r, excludedAllergens),
-  );
-  if (secondarySafe.length > 0) return secondarySafe;
-  return secondaryNonBlocked;
+  const primarySafe = dedupeEligible(primary, true);
+  if (primarySafe.length >= 7) return primarySafe;
+
+  const combinedSafe = dedupeEligible([...primary, ...secondary], true);
+  if (combinedSafe.length > 0) return combinedSafe;
+
+  return dedupeEligible([...primary, ...secondary], false);
 }
 
 export function buildInitialWeekGrid(data: WeekData): DayPlan[] {
@@ -186,13 +195,33 @@ export function buildInitialWeekGrid(data: WeekData): DayPlan[] {
   const bPool = pickSlotList(data.breakfast_ids, 'breakfast');
   const lPool = pickSlotList(data.lunch_ids, 'lunch');
   const sPool = pickSlotList(data.snack_ids, 'snack');
-  const dIds = data.planned_ids ?? [];
+  const dPool = pickSlotList(data.planned_ids, 'dinner');
+
+  const usedIds = new Set<string>();
+  const takeSevenUnique = (pool: Recipe[]): string[] => {
+    const picked: string[] = [];
+    for (const r of pool) {
+      if (picked.length >= 7) break;
+      if (!r.id || usedIds.has(r.id)) continue;
+      usedIds.add(r.id);
+      picked.push(r.id);
+    }
+    while (picked.length < 7) {
+      picked.push('');
+    }
+    return picked;
+  };
+
+  const dIds = takeSevenUnique(dPool);
+  const lIds = takeSevenUnique(lPool);
+  const bIds = takeSevenUnique(bPool);
+  const sIds = takeSevenUnique(sPool);
 
   return Array.from({ length: 7 }, (_, idx) => ({
-    breakfast: bPool[idx % Math.max(1, bPool.length)]?.id ?? dIds[idx] ?? '',
-    lunch: lPool[idx % Math.max(1, lPool.length)]?.id ?? dIds[idx] ?? '',
-    snack: sPool[idx % Math.max(1, sPool.length)]?.id ?? dIds[idx] ?? '',
-    dinner: dIds[idx] ?? '',
+    breakfast: bIds[idx],
+    lunch: lIds[idx],
+    snack: sIds[idx],
+    dinner: dIds[idx],
   }));
 }
 
@@ -265,12 +294,14 @@ export function purgeBlockedFromWeekPlan(
   const season = options.season ?? getSeasonForWeek(week.weekId);
 
   for (const slot of slots) {
+    const usedIds = new Set(accumulated.map((e) => e.recipe.id));
     const pool = getEligibleSlotPool(
       data,
       slot,
       blockedSet,
       excludedAllergens,
       customRecipes,
+      usedIds,
     );
     const res = selectDiverseSlotIds({
       pool,
@@ -319,8 +350,8 @@ export function purgeBlockedFromWeekPlan(
 /**
  * Deterministically builds a balanced, diverse 7-day plan across all 4 slots
  * that strictly excludes blocked recipes, respects favorites & allergen exclusions,
- * and avoids repeating recipes from `avoidPlan` (so current week & next week
- * start completely distinct whenever the catalog has enough recipes).
+ * never repeats a recipe within the week, and avoids repeating recipes from `avoidPlan`
+ * (so current week & next week start completely distinct whenever the catalog has enough recipes).
  */
 export function buildDistinctInitialWeekPlan(
   data: WeekData,
@@ -354,37 +385,16 @@ export function buildDistinctInitialWeekPlan(
     scoreRecipeAlignment(r, favoriteIds, blockedIds, recipeMap) +
     (avoidIds.has(r.id) ? -250 : 0);
 
+  let accumulated: WeekPlanEntry[] = [];
+
   const dinnerPool = getEligibleSlotPool(
     data,
     'dinner',
     blockedSet,
     excludedAllergens,
     customRecipes,
+    new Set(accumulated.map((e) => e.recipe.id)),
   );
-  const lunchPool = getEligibleSlotPool(
-    data,
-    'lunch',
-    blockedSet,
-    excludedAllergens,
-    customRecipes,
-  );
-  const breakfastPool = getEligibleSlotPool(
-    data,
-    'breakfast',
-    blockedSet,
-    excludedAllergens,
-    customRecipes,
-  );
-  const snackPool = getEligibleSlotPool(
-    data,
-    'snack',
-    blockedSet,
-    excludedAllergens,
-    customRecipes,
-  );
-
-  let accumulated: WeekPlanEntry[] = [];
-
   const dinnersRes = selectDiverseSlotIds({
     pool: dinnerPool,
     slot: 'dinner',
@@ -397,6 +407,14 @@ export function buildDistinctInitialWeekPlan(
   });
   accumulated = dinnersRes.entries;
 
+  const lunchPool = getEligibleSlotPool(
+    data,
+    'lunch',
+    blockedSet,
+    excludedAllergens,
+    customRecipes,
+    new Set(accumulated.map((e) => e.recipe.id)),
+  );
   const lunchesRes = selectDiverseSlotIds({
     pool: lunchPool,
     slot: 'lunch',
@@ -409,6 +427,14 @@ export function buildDistinctInitialWeekPlan(
   });
   accumulated = lunchesRes.entries;
 
+  const breakfastPool = getEligibleSlotPool(
+    data,
+    'breakfast',
+    blockedSet,
+    excludedAllergens,
+    customRecipes,
+    new Set(accumulated.map((e) => e.recipe.id)),
+  );
   const breakfastsRes = selectDiverseSlotIds({
     pool: breakfastPool,
     slot: 'breakfast',
@@ -421,6 +447,14 @@ export function buildDistinctInitialWeekPlan(
   });
   accumulated = breakfastsRes.entries;
 
+  const snackPool = getEligibleSlotPool(
+    data,
+    'snack',
+    blockedSet,
+    excludedAllergens,
+    customRecipes,
+    new Set(accumulated.map((e) => e.recipe.id)),
+  );
   const snacksRes = selectDiverseSlotIds({
     pool: snackPool,
     slot: 'snack',

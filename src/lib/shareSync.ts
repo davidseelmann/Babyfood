@@ -16,6 +16,24 @@ export interface SharePayload {
   p: string[]; // planned_ids (dinners)
   c: CustomGroceryItem[];
   k: string; // checked grocery bitmask (base36 or binary string)
+  b?: Record<string, number>; // optional batchDoses overrides
+}
+
+function sanitizeShareBatchDoses(
+  raw?: Record<string, number> | null,
+): Record<string, number> | undefined {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+    return undefined;
+  }
+  const result: Record<string, number> = {};
+  let hasAny = false;
+  for (const [recipeId, value] of Object.entries(raw)) {
+    if (typeof recipeId !== 'string' || !recipeId) continue;
+    if (typeof value !== 'number' || !Number.isFinite(value)) continue;
+    result[recipeId] = Math.max(1, Math.min(4, Math.round(value)));
+    hasAny = true;
+  }
+  return hasAny ? result : undefined;
 }
 
 export function encodeCheckedBitmask(
@@ -50,7 +68,9 @@ export function encodeSharePayload(params: {
   customItems: CustomGroceryItem[];
   groceryItems: GroceryItem[];
   checkedGroceries: Record<string, boolean>;
+  batchDoses?: Record<string, number>;
 }): string {
+  const cleanBatch = sanitizeShareBatchDoses(params.batchDoses);
   const payload: SharePayload = {
     v: 2,
     w: params.weekId,
@@ -60,6 +80,7 @@ export function encodeSharePayload(params: {
     p: params.plannedIds,
     c: params.customItems,
     k: encodeCheckedBitmask(params.groceryItems, params.checkedGroceries),
+    ...(cleanBatch ? { b: cleanBatch } : {}),
   };
   const compressed = compressToEncodedURIComponent(JSON.stringify(payload));
   return `#s=${compressed}`;
@@ -96,6 +117,8 @@ export function decodeShareHash(hash: string): SharePayload | null {
       return null;
     }
 
+    const cleanBatch = sanitizeShareBatchDoses(parsed.b);
+
     return {
       v: 2,
       w: parsed.w,
@@ -105,6 +128,7 @@ export function decodeShareHash(hash: string): SharePayload | null {
       p: parsed.p,
       c: Array.isArray(parsed.c) ? parsed.c : [],
       k: typeof parsed.k === 'string' ? parsed.k : '',
+      ...(cleanBatch ? { b: cleanBatch } : {}),
     };
   } catch {
     return null;

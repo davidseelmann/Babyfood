@@ -110,4 +110,28 @@ describe('groceryAggregator', () => {
     const oats = snackGroceries.find((i) => i.canonical_id === 'rolled_oats')!;
     expect(oats.quantity).toBe(380);
   });
+
+  it('respects batchOverrides when aggregating groceries for soups and snacks', () => {
+    const hh: HouseholdConfig = {
+      adults: 2,
+      activeBrackets: ['6_9m', '2_4y'],
+      excludedAllergens: [],
+    };
+    const soup = weekData.recipes.find(
+      (r) => r.id === 'creme-abobora-curgete-requeijao',
+    )!;
+    const snack = weekData.recipes.find(
+      (r) => r.id === 'banana-oat-baby-muffins',
+    )!;
+
+    // Soup overridden from 4x to 2x -> 400 * 0.7 * 2 = 560g
+    const soupHalf = aggregateGroceries([soup], hh, { [soup.id]: 2 });
+    const squashHalf = soupHalf.find((i) => i.canonical_id === 'butternut_squash')!;
+    expect(squashHalf.quantity).toBe(560);
+
+    // Snack overridden from 3x to 1x -> 180 * 0.7 * 1 = 126 -> 130g
+    const snackSingle = aggregateGroceries([snack], hh, { [snack.id]: 1 });
+    const oatsSingle = snackSingle.find((i) => i.canonical_id === 'rolled_oats')!;
+    expect(oatsSingle.quantity).toBe(130);
+  });
 });

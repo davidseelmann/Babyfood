@@ -109,6 +109,7 @@ export interface WeekPlanState {
   prepChecked: Record<string, Record<string, boolean>>;
   stepsChecked: Record<string, Record<number, boolean>>;
   selectedCookRecipeId: string | null;
+  batchDoses: Record<string, number>;
 }
 
 export interface GroceryItem {

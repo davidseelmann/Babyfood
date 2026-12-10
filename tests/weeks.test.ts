@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import {
   getDefaultPersistedState,
   parsePersistedState,
+  sanitizeWeekPlanState,
 } from '../src/lib/storage';
 import {
   addIsoWeeks,
@@ -12,6 +13,7 @@ import {
   extractPlannedRecipesForSlot,
   getIsoWeekId,
   getTwoWeekWindow,
+  purgeBlockedFromWeekPlan,
   reconcileTwoWeeksState,
 } from '../src/lib/weeks';
 import type { WeekData } from '../src/types/recipe';
@@ -324,5 +326,91 @@ describe('two-week ISO calendar window & state separation', () => {
         (d) => d.breakfast === '' && d.lunch === '' && d.snack === '' && d.dinner === '',
       ),
     ).toBe(true);
+  });
+
+  it('never duplicates meals within a week across initial grid, distinct plan, or blocked purge even when primary slot pools are heavily blocked', () => {
+    const grid = buildInitialWeekGrid(weekData);
+    const gridIds = grid.flatMap((d) => [d.breakfast, d.lunch, d.snack, d.dinner]);
+    expect(gridIds.every(Boolean)).toBe(true);
+    expect(new Set(gridIds).size).toBe(28);
+
+    // Block all but 3 lunch recipes so lunch must pull from dinner fallback pool without duplicating any dinner
+    const allLunches = weekData.recipes.filter((r) => r.meal_slot === 'lunch');
+    const allBreakfasts = weekData.recipes.filter((r) => r.meal_slot === 'breakfast');
+    const blockedMany = [
+      ...allLunches.slice(3).map((r) => r.id),
+      ...allBreakfasts.slice(3).map((r) => r.id),
+    ];
+
+    const distinctPlan = buildDistinctInitialWeekPlan(weekData, undefined, {
+      blockedIds: blockedMany,
+    });
+    const nonEmptyDistinct = distinctPlan.weekGrid.flatMap((d) =>
+      [d.breakfast, d.lunch, d.snack, d.dinner].filter(Boolean),
+    );
+    expect(nonEmptyDistinct.length).toBe(28);
+    expect(new Set(nonEmptyDistinct).size).toBe(28);
+
+    // Block two meals in an existing valid week and purge -> still 28 unique meals with zero duplicates
+    const baseState = reconcileTwoWeeksState(getDefaultPersistedState(), weekData, {
+      currentWeekId: '2026-W49',
+      nextWeekId: '2026-W50',
+    });
+    const w49 = baseState.weeks['2026-W49'];
+    const purged = purgeBlockedFromWeekPlan(w49, weekData, {
+      blockedIds: [
+        w49.weekGrid[1].dinner,
+        w49.weekGrid[3].lunch,
+        w49.weekGrid[2].breakfast,
+        ...blockedMany,
+      ],
+    });
+    const purgedIds = purged.weekGrid.flatMap((d) =>
+      [d.breakfast, d.lunch, d.snack, d.dinner].filter(Boolean),
+    );
+    expect(purgedIds.length).toBe(28);
+    expect(new Set(purgedIds).size).toBe(28);
+  });
+
+  it('persists, sanitizes, and rolls over batchDoses per week cleanly', () => {
+    const sanitized = sanitizeWeekPlanState('2026-W50', {
+      batchDoses: {
+        'creme-abobora-curgete-requeijao': 2,
+        'banana-oat-baby-muffins': 99,
+        'bad-zero': 0,
+        'bad-nan': Number.NaN,
+      },
+    });
+    expect(sanitized.batchDoses).toEqual({
+      'creme-abobora-curgete-requeijao': 2,
+      'banana-oat-baby-muffins': 4,
+      'bad-zero': 1,
+    });
+
+    const parsed = parsePersistedState(
+      JSON.stringify({
+        activeWeek: 'next',
+        weeks: {
+          '2026-W50': {
+            weekId: '2026-W50',
+            plannedIds: weekData.planned_ids,
+            weekGrid: buildInitialWeekGrid(weekData),
+            batchDoses: { 'creme-abobora-curgete-requeijao': 2 },
+          },
+        },
+      }),
+    );
+    expect(parsed.weeks['2026-W50'].batchDoses).toEqual({
+      'creme-abobora-curgete-requeijao': 2,
+    });
+
+    const rolled = reconcileTwoWeeksState(parsed, weekData, {
+      currentWeekId: '2026-W50',
+      nextWeekId: '2026-W51',
+    });
+    expect(rolled.weeks['2026-W50'].batchDoses).toEqual({
+      'creme-abobora-curgete-requeijao': 2,
+    });
+    expect(rolled.weeks['2026-W51'].batchDoses).toEqual({});
   });
 });

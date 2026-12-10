@@ -60,6 +60,7 @@ export function App() {
     removeCustomItem,
     togglePrepIngredient,
     toggleCookStep,
+    setRecipeBatchDoses,
     getUntriedFoodsInRecipe,
     toggleFirstFood,
     incrementFoodExposure,
@@ -138,6 +139,7 @@ export function App() {
       customItems: activeWeekState.customItems,
       groceryItems,
       checkedGroceries: activeWeekState.checkedGroceries,
+      batchDoses: activeWeekState.batchDoses,
     });
   }, [
     shareModalOpen,
@@ -150,6 +152,7 @@ export function App() {
     activeWeekState.customItems,
     groceryItems,
     activeWeekState.checkedGroceries,
+    activeWeekState.batchDoses,
   ]);
 
   const handleOpenCook = (recipeId: string) => {
@@ -312,6 +315,10 @@ export function App() {
             stepsChecked={activeWeekState.stepsChecked[activeCookRecipe.id] ?? {}}
             untriedFoods={getUntriedFoodsInRecipe(activeCookRecipe)}
             isFavorite={state.favoriteIds.includes(activeCookRecipe.id)}
+            savedBatchDoses={activeWeekState.batchDoses[activeCookRecipe.id]}
+            onSetBatchDoses={(doses) =>
+              setRecipeBatchDoses(activeCookRecipe.id, doses)
+            }
             onToggleFavorite={toggleFavorite}
             onSelectRecipe={selectCookRecipe}
             onTogglePrepIngredient={(cid) =>

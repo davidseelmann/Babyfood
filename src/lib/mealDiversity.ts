@@ -2,8 +2,9 @@ import {
   orderSlotRecipesByPerishability,
   scorePerishabilityDayFit,
 } from './perishability';
+import { scoreRecipeAlignment } from './preferences';
 import { scoreSeasonality, type Season } from './seasonality';
-import type { MealSlotType, Recipe } from '../types/recipe';
+import type { Allergen, DayPlan, MealSlotType, Recipe } from '../types/recipe';
 
 export type DiversityTier =
   | 'base_staple'
@@ -440,8 +441,10 @@ export function scoreDiversityPenalty(
   const minDayGap = new Map<string, number>();
   const adjacentDinnerFamilies = new Set<string>();
   const activeSlotIds = new Set<string>();
+  const weekRecipeIds = new Set<string>();
 
   for (const entry of existingEntries) {
+    weekRecipeIds.add(entry.recipe.id);
     if (entry.slot === targetSlot) {
       activeSlotIds.add(entry.recipe.id);
     }
@@ -472,9 +475,9 @@ export function scoreDiversityPenalty(
 
   let penalty = 0;
 
-  // Never repeat the exact same recipe in the same weekly slot when avoidable
-  if (activeSlotIds.has(candidate.id)) {
-    penalty -= 50;
+  // Never repeat the exact same recipe anywhere in the same week (including across slots)
+  if (activeSlotIds.has(candidate.id) || weekRecipeIds.has(candidate.id)) {
+    penalty -= 1000;
   }
 
   const candidateItems = getRecipeClassifiedIngredients(candidate);
@@ -659,30 +662,42 @@ export function selectDiverseSlotIds(params: {
   const workingEntries = [...existingEntries];
   const ids: string[] = Array.from({ length: count }, () => '');
   const localMap = new Map<string, Recipe>();
+  const uniquePool: Recipe[] = [];
   for (const r of pool) {
-    localMap.set(r.id, r);
+    if (!localMap.has(r.id)) {
+      localMap.set(r.id, r);
+      uniquePool.push(r);
+    }
   }
+
+  const usedWeekIds = new Set<string>();
+  for (const entry of existingEntries) {
+    usedWeekIds.add(entry.recipe.id);
+  }
+
   const lockedIndices = new Set<number>();
 
-  // Register locked slots first so unlocked days avoid repeating their rare ingredients
+  // Register locked slots first so unlocked days avoid repeating their rare ingredients or recipes
   for (let dayIdx = 0; dayIdx < count; dayIdx += 1) {
     const locked = lockedByDay?.get(dayIdx);
     if (locked) {
       ids[dayIdx] = locked.id;
       localMap.set(locked.id, locked);
       lockedIndices.add(dayIdx);
+      usedWeekIds.add(locked.id);
       workingEntries.push({ recipe: locked, slot, dayIndex: dayIdx });
     }
   }
 
   for (let dayIdx = 0; dayIdx < count; dayIdx += 1) {
     if (ids[dayIdx]) continue;
-    if (pool.length === 0) continue;
+    const available = uniquePool.filter((r) => !usedWeekIds.has(r.id));
+    if (available.length === 0) continue;
 
-    let bestRecipe = pool[0];
+    let bestRecipe = available[0];
     let bestScore = -Infinity;
 
-    for (const candidate of pool) {
+    for (const candidate of available) {
       const base = scoreBase(candidate);
       const div = scoreDiversityPenalty(candidate, workingEntries, slot, dayIdx);
       const anchor = scoreWeeklyAnchorBonus(candidate, workingEntries);
@@ -699,6 +714,7 @@ export function selectDiverseSlotIds(params: {
     }
 
     ids[dayIdx] = bestRecipe.id;
+    usedWeekIds.add(bestRecipe.id);
     workingEntries.push({ recipe: bestRecipe, slot, dayIndex: dayIdx });
   }
 
@@ -724,4 +740,120 @@ export function selectDiverseSlotIds(params: {
   }
 
   return { ids: orderedIds, entries: finalEntries };
+}
+
+const ALL_SLOTS: MealSlotType[] = ['dinner', 'lunch', 'breakfast', 'snack'];
+
+export function collectUsedWeekRecipeIds(
+  weekGrid: DayPlan[],
+  plannedIds: string[],
+  exclude?: { dayIndex: number; slot: MealSlotType },
+): Set<string> {
+  const used = new Set<string>();
+  weekGrid.forEach((day, dayIndex) => {
+    for (const slot of ALL_SLOTS) {
+      if (exclude && exclude.dayIndex === dayIndex && exclude.slot === slot) {
+        continue;
+      }
+      const id =
+        slot === 'dinner' ? (plannedIds[dayIndex] ?? day.dinner) : day[slot];
+      if (id) {
+        used.add(id);
+      }
+    }
+  });
+  return used;
+}
+
+export function pickUniqueSlotReplacement(params: {
+  pool: Recipe[];
+  weekGrid: DayPlan[];
+  plannedIds: string[];
+  dayIndex: number;
+  slot: MealSlotType;
+  blockedIds: string[];
+  favoriteIds: string[];
+  excludedAllergens: Allergen[];
+  recipeMap: Map<string, Recipe>;
+  season: Season;
+  currentId?: string;
+  topTierMargin?: number;
+  deterministic?: boolean;
+  rng?: () => number;
+}): Recipe | null {
+  const {
+    pool,
+    weekGrid,
+    plannedIds,
+    dayIndex,
+    slot,
+    blockedIds,
+    favoriteIds,
+    excludedAllergens,
+    recipeMap,
+    season,
+    currentId,
+    topTierMargin = 3.5,
+    deterministic = false,
+    rng = Math.random,
+  } = params;
+
+  const usedWeekIds = collectUsedWeekRecipeIds(weekGrid, plannedIds);
+  if (currentId) {
+    usedWeekIds.add(currentId);
+  }
+
+  const blockedSet = new Set(blockedIds);
+  const uniquePool: Recipe[] = [];
+  const seenPoolIds = new Set<string>();
+  for (const r of pool) {
+    if (!seenPoolIds.has(r.id)) {
+      seenPoolIds.add(r.id);
+      uniquePool.push(r);
+    }
+  }
+
+  const unusedNonBlocked = uniquePool.filter(
+    (r) => !blockedSet.has(r.id) && !usedWeekIds.has(r.id),
+  );
+  const safe = unusedNonBlocked.filter(
+    (r) =>
+      excludedAllergens.length === 0 ||
+      !r.allergens.some((a) => excludedAllergens.includes(a)),
+  );
+
+  const candidates = safe.length > 0 ? safe : unusedNonBlocked;
+  if (candidates.length === 0) return null;
+
+  const existingEntries: WeekPlanEntry[] = [];
+  weekGrid.forEach((day, idx) => {
+    for (const s of ALL_SLOTS) {
+      if (idx === dayIndex && s === slot) continue;
+      const id = s === 'dinner' ? (plannedIds[idx] ?? day.dinner) : day[s];
+      if (!id) continue;
+      const recipe = recipeMap.get(id);
+      if (recipe) {
+        existingEntries.push({ recipe, slot: s, dayIndex: idx });
+      }
+    }
+  });
+
+  const scored = candidates
+    .map((r) => ({
+      recipe: r,
+      score:
+        scoreRecipeAlignment(r, favoriteIds, blockedIds, recipeMap) +
+        scoreDiversityPenalty(r, existingEntries, slot, dayIndex) +
+        scoreSeasonality(r, season) +
+        scorePerishabilityDayFit(r, dayIndex),
+    }))
+    .sort((a, b) => b.score - a.score);
+
+  if (deterministic) {
+    return scored[0].recipe;
+  }
+
+  const topCutoff = scored[0].score - topTierMargin;
+  const topTier = scored.filter((item) => item.score >= topCutoff);
+  return topTier[Math.floor(rng() * topTier.length)].recipe;
 }

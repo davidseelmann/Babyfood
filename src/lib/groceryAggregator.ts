@@ -104,11 +104,16 @@ export function formatQuantity(quantity: number, unit: MetricUnit): string {
 export function aggregateGroceries(
   plannedRecipes: Recipe[],
   household: HouseholdConfig,
+  batchOverrides?: Record<string, number>,
 ): GroceryItem[] {
   const merged = new Map<string, GroceryItem>();
 
   for (const recipe of plannedRecipes) {
-    const scale = getRecipeEffectiveScaleFactor(household, recipe);
+    const scale = getRecipeEffectiveScaleFactor(
+      household,
+      recipe,
+      batchOverrides?.[recipe.id],
+    );
 
     for (const ing of recipe.ingredients) {
       const normalized = normalizeIngredientUnit(ing.quantity * scale, ing.unit);

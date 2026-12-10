@@ -88,6 +88,42 @@ describe('shareSync URL hash encoding/decoding', () => {
     expect(fullUrl.startsWith('https://example.github.io/Babyfood/#s=')).toBe(true);
   });
 
+  it('round-trips optional batchDoses overrides and remains compatible without b', () => {
+    const hashWithBatch = encodeSharePayload({
+      weekId: '2026-W48',
+      household: { adults: 2, activeBrackets: ['6_9m'], excludedAllergens: [] },
+      enabledSlots: { breakfast: true, lunch: true, snack: true, dinner: true },
+      weekGrid: [],
+      plannedIds: ['creme-abobora-curgete-requeijao'],
+      customItems: [],
+      groceryItems: sampleGroceries,
+      checkedGroceries: {},
+      batchDoses: {
+        'creme-abobora-curgete-requeijao': 2,
+        'banana-oat-baby-muffins': 9,
+      },
+    });
+
+    const decodedWithBatch = decodeShareHash(hashWithBatch);
+    expect(decodedWithBatch?.b).toEqual({
+      'creme-abobora-curgete-requeijao': 2,
+      'banana-oat-baby-muffins': 4,
+    });
+
+    const hashWithoutBatch = encodeSharePayload({
+      weekId: '2026-W48',
+      household: { adults: 2, activeBrackets: ['6_9m'], excludedAllergens: [] },
+      enabledSlots: { breakfast: false, lunch: false, snack: false, dinner: true },
+      weekGrid: [],
+      plannedIds: ['lemon-herb-baked-salmon'],
+      customItems: [],
+      groceryItems: sampleGroceries,
+      checkedGroceries: {},
+    });
+    const decodedWithoutBatch = decodeShareHash(hashWithoutBatch);
+    expect(decodedWithoutBatch?.b).toBeUndefined();
+  });
+
   it('returns null safely for malformed or empty hashes', () => {
     expect(decodeShareHash('')).toBeNull();
     expect(decodeShareHash('#s=invalid_garbage_123')).toBeNull();
