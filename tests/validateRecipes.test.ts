@@ -129,7 +129,7 @@ describe('validateRecipes & seeded week-current.json', () => {
       'pasta_penne', 'orzo_pasta', 'lentil_pasta', 'rice_noodles', 'lasagna_sheets',
       'couscous', 'quinoa', 'bulgur', 'barley', 'millet', 'polenta', 'farro', 'cornmeal_harina',
       'sourdough_bread', 'whole_wheat_bread', 'rye_bread', 'spelt_bread', 'pita_bread', 'tortilla_wraps', 'cornbread_broa',
-      'rolled_oats', 'oat_flour', 'wheat_flour', 'whole_spelt_flour', 'chickpea_flour', 'corn_flour',
+      'rolled_oats', 'oat_flour', 'oat_bran', 'wheat_flour', 'whole_spelt_flour', 'chickpea_flour', 'corn_flour',
       'canned_chickpeas', 'chickpeas', 'white_beans', 'black_beans', 'black_eyed_peas', 'red_kidney_beans', 'butter_beans', 'red_lentils', 'brown_lentils', 'green_lentils', 'fava_beans', 'chestnuts',
     ]);
     const VEG_OR_GREENS = new Set([

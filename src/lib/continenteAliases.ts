@@ -299,6 +299,11 @@ export const CONTINENTE_EXACT_ALIASES: Record<string, string> = {
   'couve roxa': 'Couve roxa fresca',
   'arroz de sushi ou grao curto': 'Arroz para sushi ou arroz carolino',
   'pernas de pato': 'Pernas de pato frescas',
+  'farelo de aveia': 'Farelo de aveia',
+  'caldo de carne caseiro sem sal': 'Caldo de carne sem sal',
+  'paprica defumada': 'Pimentão-doce fumado (páprica fumada)',
+  'cebola roxa': 'Cebola roxa',
+  'esparguete integral': 'Esparguete integral',
 };
 
 /**

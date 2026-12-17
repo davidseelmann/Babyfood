@@ -91,6 +91,8 @@ const BASE_STAPLE_IDS = new Set([
   'apple_juice',
   'tomato_paste',
   'white_miso',
+  'beef_broth',
+  'smoked_paprika',
 ]);
 
 const DISTINCTIVE_INGREDIENT_MAP: Record<string, { key: string; family?: string }> = {
@@ -169,6 +171,7 @@ const DISTINCTIVE_INGREDIENT_MAP: Record<string, { key: string; family?: string 
   parmesan_cheese: { key: 'parmesan_cheese' },
   rolled_oats: { key: 'oats' },
   oat_flour: { key: 'oats' },
+  oat_bran: { key: 'oats' },
   sunflower_seeds: { key: 'sunflower_seeds' },
   red_cabbage: { key: 'red_cabbage', family: 'crucifer' },
 };

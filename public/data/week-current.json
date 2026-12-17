@@ -66,7 +66,8 @@
     "pao-com-azeite",
     "panquecas-de-beterraba",
     "papa-adormecida-aveia-banana",
-    "ovos-cozidos"
+    "ovos-cozidos",
+    "panquecas-de-banana-e-aveia"
   ],
   "lunch_ids": [
     "bolinhos-corvina-batata-coentros",
@@ -123,7 +124,11 @@
     "sopa-edamame-rica-em-ferro",
     "almondegas-rapidas-atum",
     "arroz-de-tomate-malandrinho",
-    "nuggets-frango-corn-flakes"
+    "nuggets-frango-corn-flakes",
+    "bulgur-cozido-com-legumes",
+    "quinoa-com-ervilhas",
+    "bolonhesa-rapida-de-lentilhas",
+    "molho-de-tomate-assado-massa"
   ],
   "snack_ids": [
     "bolinhos-grao-couve-flor-curcuma",
@@ -195,7 +200,10 @@
     "bolo-de-pera-e-nozes",
     "bolo-de-aniversario-sem-acucar",
     "muffins-de-mirtilos-bebes",
-    "compota-de-frutos-vermelhos-sem-acucar"
+    "compota-de-frutos-vermelhos-sem-acucar",
+    "batatas-assadas-com-alecrim",
+    "pure-de-maca-applesauce",
+    "bolo-de-banana-maca-e-coco"
   ],
   "recipes": [
     {
@@ -34945,6 +34953,1462 @@
           "cut_and_texture": "Ovos cozidos inteiros ou partidos ao meio com ervas ou pimentão-doce.",
           "serving_note": "6–7 minutos para gema cremosa, 9 minutos para gema firme.",
           "cut_shape": "quartered-lengthwise"
+        }
+      }
+    },
+    {
+      "id": "batatas-assadas-com-alecrim",
+      "title": "Batatas Assadas com Alecrim e Curcuma",
+      "image_url": "meals/batatas-assadas-com-alecrim.webp",
+      "meal_slot": "snack",
+      "difficulty": "simples",
+      "chef_tip": "Cortar as batatas em palitos ou gomos uniformes e espalhá-los numa só camada sem sobrepor garante um exterior levemente dourado e um interior bem macio — perfeitos para bebés agarrarem com autonomia no BLW!",
+      "prep_minutes": 10,
+      "cook_minutes": 25,
+      "base_servings": 4,
+      "min_age_months": 6,
+      "allergens": [],
+      "ingredients": [
+        {
+          "canonical_id": "potato",
+          "name": "Batatas médias",
+          "quantity": 750,
+          "unit": "g",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "olive_oil",
+          "name": "Azeite",
+          "quantity": 60,
+          "unit": "ml",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "ground_turmeric",
+          "name": "Curcuma em pó",
+          "quantity": 0.25,
+          "unit": "tsp",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "fresh_rosemary",
+          "name": "Alecrim fresco ou seco picado",
+          "quantity": 2,
+          "unit": "tsp",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        }
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "text": "Pré-aqueça o forno a 200 °C e forre um tabuleiro largo com papel vegetal.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 2,
+          "text": "Lave bem e descasque as batatas (para bebés <12m retire a casca); corte em palitos grossos ou gomos uniformes do tamanho de um dedo adulto.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 3,
+          "text": "Numa taça larga, envolva as batatas com o azeite, a curcuma e o alecrim bem picado até ficarem uniformemente revestidas.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 4,
+          "text": "Disponha num tabuleiro sem sobrepor e asse 25 a 30 minutos, virando a meio, até ficarem douradas por fora e muito macias ao espetar com um garfo.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 5,
+          "text": "Retire primeiro a porção dos bebés (<12 meses) sem sal; polvilhe uma pitada ligeira de sal fino apenas nas batatas dos adultos e crianças mais velhas.",
+          "is_seasoning_split_point": true
+        }
+      ],
+      "age_adaptations": {
+        "6_9m": {
+          "cut_and_texture": "Palitos grossos sem casca, assados até desmancharem facilmente entre o polegar e o indicador, sem bordas rijas.",
+          "serving_note": "Deixe arrefecer bem; sirva sem sal com um pouco de abacate ou iogurte natural para molhar.",
+          "cut_shape": "finger-strip"
+        },
+        "9_12m": {
+          "cut_and_texture": "Cubinhos macios ou palitos tenros fáceis de apanhar com pinça fina.",
+          "serving_note": "Excelente lanche salgado energético sem sal adicionado.",
+          "cut_shape": "pincer-dice"
+        },
+        "12_24m": {
+          "cut_and_texture": "Gomos ou palitos macios com ervas aromáticas.",
+          "serving_note": "Ótimo lanche quente ou morno com húmus ou requeijão.",
+          "cut_shape": "finger-strip"
+        },
+        "2_4y": {
+          "cut_and_texture": "Gomos de batata assada dourados e aromáticos.",
+          "serving_note": "Funciona como lanche salgado ou acompanhamento rápido.",
+          "cut_shape": "finger-strip"
+        },
+        "4y_plus": {
+          "cut_and_texture": "Batatas assadas estaladiças com casca lavada, alecrim e flor de sal.",
+          "serving_note": "Sirva ainda quentes com azeite aromatizado.",
+          "cut_shape": "finger-strip"
+        }
+      }
+    },
+    {
+      "id": "peito-de-frango-com-curcuma",
+      "title": "Peito de Frango com Curcuma, Arroz Basmati e Brócolos",
+      "image_url": "meals/peito-de-frango-com-curcuma.webp",
+      "meal_slot": "dinner",
+      "difficulty": "simples",
+      "chef_tip": "Selar os peitos de frango 2 a 3 minutos de cada lado numa frigideira quente antes de os terminar no forno a 190 °C (e deixá-los repousar 5 minutos) mantém o interior suculento e fácil de mastigar para toda a família.",
+      "prep_minutes": 10,
+      "cook_minutes": 25,
+      "base_servings": 4,
+      "min_age_months": 6,
+      "allergens": [],
+      "ingredients": [
+        {
+          "canonical_id": "chicken_breast",
+          "name": "Peito de frango inteiro sem osso nem pele",
+          "quantity": 600,
+          "unit": "g",
+          "aisle": "Meat & Fish",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "olive_oil",
+          "name": "Azeite",
+          "quantity": 40,
+          "unit": "ml",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "ground_turmeric",
+          "name": "Curcuma em pó",
+          "quantity": 1,
+          "unit": "tsp",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "dried_oregano",
+          "name": "Orégãos secos",
+          "quantity": 1,
+          "unit": "tsp",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "parsley",
+          "name": "Salsa fresca picada",
+          "quantity": 15,
+          "unit": "g",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "basmati_rice",
+          "name": "Arroz basmati (acompanhamento)",
+          "quantity": 240,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "broccoli_florets",
+          "name": "Floretes de brócolos (acompanhamento)",
+          "quantity": 250,
+          "unit": "g",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        }
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "text": "Pré-aqueça o forno a 190 °C. Numa tigela pequena, misture o azeite com a curcuma e os orégãos secos e envolva bem os peitos de frango nessa marinada dourada.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 2,
+          "text": "Aqueça uma frigideira que possa ir ao forno (ou transfira depois para uma assadeira) em lume médio-alto e sele os peitos de frango 2 a 3 minutos de cada lado até ganharem cor.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 3,
+          "text": "Leve o frango ao forno durante 16 a 18 minutos até o interior atingir 75 °C (totalmente cozinhado, sem partes rosadas). Entretanto, coza o arroz basmati em água sem sal e coza os floretes de brócolos a vapor durante 7 a 8 minutos até ficarem bem macios.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 4,
+          "text": "Retire o frango do forno e deixe repousar 5 minutos antes de fatiar na diagonal para conservar todos os sucos.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 5,
+          "text": "Separe a porção dos bebés (<12 meses) sem sal com salsa fresca picada; tempere os pratos dos adultos com flor de sal e pimenta preta moída na hora.",
+          "is_seasoning_split_point": true
+        }
+      ],
+      "age_adaptations": {
+        "6_9m": {
+          "cut_and_texture": "Frango bem desfiado fino e húmido nos próprios sucos (ou tiras largas tenras para segurar), acompanhado de brócolos a vapor bem macios e bolinhas de arroz húmido.",
+          "serving_note": "Regue com um fio de azeite virgem extra para facilitar a mastigação.",
+          "cut_shape": "flaked-fine"
+        },
+        "9_12m": {
+          "cut_and_texture": "Cubinhos tenros de frango desfiado ou picado, arroz macio e floretes pequenos de brócolos.",
+          "serving_note": "Mantenha sem sal adicionado até aos 12 meses.",
+          "cut_shape": "pincer-dice"
+        },
+        "12_24m": {
+          "cut_and_texture": "Tiras curtas e macias de frango fatiado na diagonal com arroz solto e brócolos tenros.",
+          "serving_note": "A salsa fresca picada por cima adiciona cor e vitamina C.",
+          "cut_shape": "pincer-dice"
+        },
+        "2_4y": {
+          "cut_and_texture": "Peito de frango fatiado em tiras com arroz basmati e brócolos salpicados de azeite.",
+          "serving_note": "Os restos frios ficam ótimos em sanduíches ou saladas no dia seguinte.",
+          "cut_shape": "finger-strip"
+        },
+        "4y_plus": {
+          "cut_and_texture": "Peito de frango assado fatiado na diagonal, arroz basmati solto e brócolos a vapor com flor de sal e limão.",
+          "serving_note": "Jantar proteico leve e dourado pronto em 35 minutos.",
+          "cut_shape": "finger-strip"
+        }
+      }
+    },
+    {
+      "id": "panquecas-de-banana-e-aveia",
+      "title": "Panquecas de Banana e Aveia (4 Ingredientes)",
+      "image_url": "meals/panquecas-de-banana-e-aveia.webp",
+      "meal_slot": "breakfast",
+      "difficulty": "simples",
+      "chef_tip": "Use bananas bem maduras (com pintinhas castanhas na casca) para doçura natural sem precisar de açúcar, e cozinhe em lume baixo-médio com tampa 2 minutos para ficarem fofinhas e totalmente cozinhadas no centro.",
+      "prep_minutes": 4,
+      "cook_minutes": 6,
+      "base_servings": 4,
+      "min_age_months": 6,
+      "allergens": [
+        "egg"
+      ],
+      "ingredients": [
+        {
+          "canonical_id": "banana",
+          "name": "Bananas maduras",
+          "quantity": 2,
+          "unit": "pcs",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "egg",
+          "name": "Ovos",
+          "quantity": 2,
+          "unit": "pcs",
+          "aisle": "Dairy & Eggs",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "oat_flour",
+          "name": "Farinha de aveia",
+          "quantity": 32,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "ground_cinnamon",
+          "name": "Canela em pó",
+          "quantity": 0.5,
+          "unit": "tsp",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        }
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "text": "Descasque as bananas maduras e esmague-as muito bem com um garfo numa taça média até obter um puré quase liso.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 2,
+          "text": "Junte os ovos e bata energicamente com um garfo ou vara de arames até incorporar por completo.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 3,
+          "text": "Adicione a farinha de aveia e a canela em pó, mexendo até formar uma massa homogénea (deixe repousar 2 minutos para a aveia hidratar).",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 4,
+          "text": "Aqueça uma frigideira antiaderente em lume médio-baixo, verta colheres de sopa de massa formando minipanquecas e cozinhe cerca de 2 minutos de cada lado até dourarem e firmarem.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 5,
+          "text": "Sirva simples ou com puré de fruta aos bebés (<12 meses); para adultos e crianças mais velhas pode acrescentar iogurte natural, fruta fresca, canela extra ou manteiga de frutos secos.",
+          "is_seasoning_split_point": true
+        }
+      ],
+      "age_adaptations": {
+        "6_9m": {
+          "cut_and_texture": "Panquecas bem cozinhadas cortadas em tiras macias da largura de dois dedos para fácil preensão palmar.",
+          "serving_note": "Sem açúcar nem sal adicionados; ótima forma de expor o bebé ao ovo.",
+          "cut_shape": "finger-strip"
+        },
+        "9_12m": {
+          "cut_and_texture": "Pedaços macios do tamanho de uma unha para treino da pinça fina.",
+          "serving_note": "Acompanhe com iogurte natural ou fruta madura esmagada.",
+          "cut_shape": "pincer-dice"
+        },
+        "12_24m": {
+          "cut_and_texture": "Minipanquecas inteiras macias ou cortadas ao meio.",
+          "serving_note": "Podem ser congeladas entre folhas de papel vegetal e aquecidas na torradeira.",
+          "cut_shape": "finger-strip"
+        },
+        "2_4y": {
+          "cut_and_texture": "Pilha de minipanquecas fofas com fruta fresca fatiada.",
+          "serving_note": "Pequeno-almoço pronto em 10 minutos para dias de escola.",
+          "cut_shape": "finger-strip"
+        },
+        "4y_plus": {
+          "cut_and_texture": "Panquecas de banana e aveia servidas quentes com iogurte grego, canela e fruta.",
+          "serving_note": "Simples, nutritivas e naturalmente doces.",
+          "cut_shape": "finger-strip"
+        }
+      }
+    },
+    {
+      "id": "pure-de-maca-applesauce",
+      "title": "Puré de Maçã com Canela (Applesauce)",
+      "image_url": "meals/pure-de-maca-applesauce.webp",
+      "meal_slot": "snack",
+      "difficulty": "simples",
+      "chef_tip": "Use variedades naturalmente doces como Gala, Fuji ou Pink Lady e cozinhe em lume brando tapado com um pau de canela — além de lanche perfeito para bebés, este puré substitui o açúcar em bolos, panquecas e papas!",
+      "prep_minutes": 5,
+      "cook_minutes": 10,
+      "base_servings": 4,
+      "min_age_months": 6,
+      "allergens": [],
+      "ingredients": [
+        {
+          "canonical_id": "apple",
+          "name": "Maçãs doces (ex.: Gala ou Fuji)",
+          "quantity": 6,
+          "unit": "pcs",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "cinnamon_stick",
+          "name": "Pau de canela (opcional)",
+          "quantity": 1,
+          "unit": "pcs",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        }
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "text": "Lave, descasque e retire os caroços às maçãs; corte-as em cubos médios para cozerem depressa e por igual.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 2,
+          "text": "Coloque os cubos de maçã num tacho médio com 60 ml de água e o pau de canela (se usar).",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 3,
+          "text": "Tape o tacho e cozinhe em lume médio-baixo durante 10 a 12 minutos, mexendo ocasionalmente, até as maçãs estarem muito macias e quase desfeitas.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 4,
+          "text": "Desligue o lume, retire e descarte o pau de canela e triture com a varinha mágica (ou esmague com um garfo para uma textura mais rústica).",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 5,
+          "text": "Sirva morno ou fresco ao natural para bebés (<12 meses); para adultos e crianças >12 meses pode polvilhar com canela extra, granola ou nozes picadas.",
+          "is_seasoning_split_point": true
+        }
+      ],
+      "age_adaptations": {
+        "6_9m": {
+          "cut_and_texture": "Puré liso e macio servido numa colher pré-carregada ou misturado com iogurte natural.",
+          "serving_note": "Maçã sempre cozinhada e macia (nunca crua em pedaços) para eliminar risco de engasgo.",
+          "cut_shape": "fork-mash"
+        },
+        "9_12m": {
+          "cut_and_texture": "Puré ligeiramente esmagado a garfo com textura macia e úmida.",
+          "serving_note": "Ótimo como acompanhamento de panquecas, papas ou pão macio.",
+          "cut_shape": "fork-mash"
+        },
+        "12_24m": {
+          "cut_and_texture": "Compota/puré macio natural sem açúcar para comer à colher.",
+          "serving_note": "Conserva-se 4 dias no frigorífico em frasco hermético ou pode ser congelado em cuvetes.",
+          "cut_shape": "fork-mash"
+        },
+        "2_4y": {
+          "cut_and_texture": "Puré cremoso de maçã e canela acompanhado de iogurte ou tostas.",
+          "serving_note": "Base versátil para adoçar receitas de forno sem açúcar.",
+          "cut_shape": "fork-mash"
+        },
+        "4y_plus": {
+          "cut_and_texture": "Applesauce caseiro servido morno ou fresco com canela e frutos secos tostados.",
+          "serving_note": "Lanche leve e reconfortante para toda a família.",
+          "cut_shape": "fork-mash"
+        }
+      }
+    },
+    {
+      "id": "empadao-de-carne-com-legumes",
+      "title": "Empadão de Carne com Curgete, Cenoura e Ervilhas",
+      "image_url": "meals/empadao-de-carne-com-legumes.webp",
+      "meal_slot": "dinner",
+      "difficulty": "media",
+      "chef_tip": "Ralar a cenoura e a curgete antes de as juntar à carne faz com que se fundam no estufado, trazendo doçura e humidade extra sem pedaços duros — e reservar a porção do bebé antes de juntar o molho de soja garante uma só panela para todos!",
+      "prep_minutes": 15,
+      "cook_minutes": 40,
+      "base_servings": 6,
+      "min_age_months": 6,
+      "allergens": [
+        "dairy",
+        "soy"
+      ],
+      "ingredients": [
+        {
+          "canonical_id": "ground_beef",
+          "name": "Carne de vaca picada magra",
+          "quantity": 500,
+          "unit": "g",
+          "aisle": "Meat & Fish",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "potato",
+          "name": "Batatas para puré",
+          "quantity": 1200,
+          "unit": "g",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "green_peas",
+          "name": "Ervilhas congeladas",
+          "quantity": 160,
+          "unit": "g",
+          "aisle": "Frozen",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "carrot",
+          "name": "Cenoura ralada",
+          "quantity": 120,
+          "unit": "g",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "zucchini",
+          "name": "Curgete ralada",
+          "quantity": 200,
+          "unit": "g",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "yellow_onion",
+          "name": "Cebola picada ou ralada",
+          "quantity": 1,
+          "unit": "pcs",
+          "aisle": "Produce",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "olive_oil",
+          "name": "Azeite",
+          "quantity": 15,
+          "unit": "ml",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "tomato_paste",
+          "name": "Concentrado de tomate sem sal",
+          "quantity": 30,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "dried_thyme",
+          "name": "Tomilho seco",
+          "quantity": 1,
+          "unit": "tsp",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "beef_broth",
+          "name": "Caldo de carne caseiro sem sal",
+          "quantity": 500,
+          "unit": "ml",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "unsalted_butter",
+          "name": "Manteiga sem sal",
+          "quantity": 50,
+          "unit": "g",
+          "aisle": "Dairy & Eggs",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "milk",
+          "name": "Leite",
+          "quantity": 120,
+          "unit": "ml",
+          "aisle": "Dairy & Eggs",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "soy_sauce",
+          "name": "Molho de soja (só para >12m/adultos)",
+          "quantity": 15,
+          "unit": "ml",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        }
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "text": "Descasque e corte as batatas em pedaços; coza-as num tacho com água sem sal durante 18 a 20 minutos até ficarem muito macias. Entretanto, rale a cebola, a cenoura e a curgete.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 2,
+          "text": "Numa frigideira larga ou tacho em lume alto, aqueça o azeite e salteie a carne picada até perder a cor rosada. Junte a cebola, a cenoura e a curgete raladas e refogue 5 minutos até amolecerem.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 3,
+          "text": "Adicione o concentrado de tomate e o tomilho seco, mexa 1 minuto e junte o caldo de carne sem sal e as ervilhas congeladas. Reduza para lume médio-baixo e deixe apurar 15 minutos até o molho engrossar.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 4,
+          "text": "Retire a porção de carne e legumes do bebé (<12 meses) sem sal nem molho de soja (esmagando as ervilhas); junte o molho de soja ao restante estufado da família.",
+          "is_seasoning_split_point": true
+        },
+        {
+          "order": 5,
+          "text": "Escorra as batatas, esmague-as e envolva a manteiga sem sal e o leite em lume brando até formar um puré cremoso. Monte o empadão numa assadeira (carne por baixo, puré riscado com garfo por cima) e leve ao forno pré-aquecido a 200 °C durante 20 minutos até dourar.",
+          "is_seasoning_split_point": false
+        }
+      ],
+      "age_adaptations": {
+        "6_9m": {
+          "cut_and_texture": "Carne bem picada e húmida com legumes ralados, ervilhas cuidadosamente esmagadas e puré macio de batata servido em colher pré-carregada.",
+          "serving_note": "Retirado antes do molho de soja; use leite em pequena quantidade culinária (ou bebida vegetal sem açúcar).",
+          "cut_shape": "fork-mash"
+        },
+        "9_12m": {
+          "cut_and_texture": "Empadão macio com as ervilhas levemente esmagadas com garfo para segurança, servido em pequenas porções fáceis de apanhar ou à colher.",
+          "serving_note": "Sem molho de soja nem sal adicionado até aos 12 meses.",
+          "cut_shape": "fork-mash"
+        },
+        "12_24m": {
+          "cut_and_texture": "Porção morna de empadão macio com ervilhas bem cozidas e levemente esmagadas se necessário.",
+          "serving_note": "Refeição reconfortante que congela muito bem em doses individuais.",
+          "cut_shape": "fork-mash"
+        },
+        "2_4y": {
+          "cut_and_texture": "Empadão gratinado cortado em quadrado morno, fácil de comer com garfo.",
+          "serving_note": "Ótimo prato único com proteína, hidratos e três vegetais escondidos.",
+          "cut_shape": "fork-mash"
+        },
+        "4y_plus": {
+          "cut_and_texture": "Empadão de carne dourado no forno com puré cremoso e estufado suculento.",
+          "serving_note": "Pode gratinar com um toque de queijo parmesão na parte dos adultos.",
+          "cut_shape": "fork-mash"
+        }
+      }
+    },
+    {
+      "id": "bolo-de-banana-maca-e-coco",
+      "title": "Bolo de Banana, Maçã e Coco",
+      "image_url": "meals/bolo-de-banana-maca-e-coco.webp",
+      "meal_slot": "snack",
+      "difficulty": "simples",
+      "chef_tip": "A combinação de banana esmagada com maçã ralada mantém este bolo húmido durante dias sem uma grama de açúcar — perfeito para fatiar e congelar para lanches rápidos da semana!",
+      "prep_minutes": 10,
+      "cook_minutes": 25,
+      "base_servings": 8,
+      "min_age_months": 6,
+      "allergens": [
+        "egg",
+        "tree_nut"
+      ],
+      "ingredients": [
+        {
+          "canonical_id": "coconut_oil",
+          "name": "Óleo de coco derretido (ou azeite)",
+          "quantity": 30,
+          "unit": "ml",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "egg",
+          "name": "Ovos",
+          "quantity": 2,
+          "unit": "pcs",
+          "aisle": "Dairy & Eggs",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "shredded_coconut",
+          "name": "Coco ralado sem açúcar",
+          "quantity": 15,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "almond_flour",
+          "name": "Farinha de amêndoa",
+          "quantity": 25,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "baking_powder",
+          "name": "Fermento para bolos",
+          "quantity": 1,
+          "unit": "tsp",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "oat_bran",
+          "name": "Farelo de aveia",
+          "quantity": 60,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "oat_flour",
+          "name": "Farinha de aveia",
+          "quantity": 60,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "banana",
+          "name": "Bananas maduras",
+          "quantity": 2,
+          "unit": "pcs",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "apple",
+          "name": "Maçãs (1 ralada na massa + 0,5 em fatias finas no topo)",
+          "quantity": 1.5,
+          "unit": "pcs",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        }
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "text": "Pré-aqueça o forno a 180 °C e unte uma forma de bolo inglês (ou forre com papel vegetal) com um pouco de óleo de coco.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 2,
+          "text": "Esmague bem as bananas maduras numa taça larga, junte os ovos e o óleo de coco derretido e misture bem até ficar homogéneo.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 3,
+          "text": "Descasque e rale finamente 1 maçã; incorpore-a na taça juntamente com o coco ralado, a farinha de amêndoa, o farelo de aveia e a farinha de aveia.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 4,
+          "text": "Adicione o fermento por último, envolva suavemente, verta na forma e disponha por cima fatias muito finas da restante meia maçã. Leve ao forno 20 a 25 minutos até o palito sair seco.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 5,
+          "text": "Deixe arrefecer completamente antes de fatiar; sirva ao natural para bebés (<12 meses) e com iogurte ou manteiga de amêndoa para adultos e crianças mais velhas.",
+          "is_seasoning_split_point": true
+        }
+      ],
+      "age_adaptations": {
+        "6_9m": {
+          "cut_and_texture": "Tiras macias da largura de dois dedos, garantindo que as fatias finas de maçã do topo ficaram bem assadas e moles (ou retire-as para a primeira fase).",
+          "serving_note": "Contém ovo e amêndoa (alergénios); sem açúcar adicionado.",
+          "cut_shape": "finger-strip"
+        },
+        "9_12m": {
+          "cut_and_texture": "Cubinhos húmidos e macios fáceis de segurar com os dedos.",
+          "serving_note": "Acompanhe com fruta fresca ou iogurte natural.",
+          "cut_shape": "pincer-dice"
+        },
+        "12_24m": {
+          "cut_and_texture": "Fatias macias cortadas em tiras ou quadrados.",
+          "serving_note": "Mantém-se húmido 3 dias no frigorífico ou 3 meses congelado em fatias.",
+          "cut_shape": "finger-strip"
+        },
+        "2_4y": {
+          "cut_and_texture": "Fatia inteira de bolo de banana, maçã e coco para o lanche.",
+          "serving_note": "Rico em fibra e naturalmente doce graças à fruta.",
+          "cut_shape": "finger-strip"
+        },
+        "4y_plus": {
+          "cut_and_texture": "Fatia generosa ligeiramente tostada com iogurte grego e canela.",
+          "serving_note": "Excelente opção para lancheiras e pequenos-almoços em movimento.",
+          "cut_shape": "finger-strip"
+        }
+      }
+    },
+    {
+      "id": "bulgur-cozido-com-legumes",
+      "title": "Bulgur Cozido com Legumes Salteados e Ovo",
+      "image_url": "meals/bulgur-cozido-com-legumes.webp",
+      "meal_slot": "lunch",
+      "difficulty": "simples",
+      "chef_tip": "O bulgur é trigo pré-cozido que fica solto e macio em apenas 15 minutos na proporção exata de 180 g de bulgur para 500 ml de água — cozer os legumes em paralelo cria um almoço completo, rico em ferro e fibra, num piscar de olhos.",
+      "prep_minutes": 5,
+      "cook_minutes": 15,
+      "base_servings": 4,
+      "min_age_months": 6,
+      "allergens": [
+        "wheat",
+        "egg"
+      ],
+      "ingredients": [
+        {
+          "canonical_id": "bulgur",
+          "name": "Bulgur",
+          "quantity": 180,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "broccoli_florets",
+          "name": "Floretes de brócolos (acompanhamento)",
+          "quantity": 200,
+          "unit": "g",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "carrot",
+          "name": "Cenoura cortada em palitos finos (acompanhamento)",
+          "quantity": 120,
+          "unit": "g",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "egg",
+          "name": "Ovos (cozidos ou mexidos macios)",
+          "quantity": 4,
+          "unit": "pcs",
+          "aisle": "Dairy & Eggs",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "olive_oil",
+          "name": "Azeite virgem extra",
+          "quantity": 15,
+          "unit": "ml",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        }
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "text": "Enxague rapidamente o bulgur num coador fino sob água corrente. Leve 500 ml de água a ferver num tacho médio.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 2,
+          "text": "Quando ferver, junte o bulgur, reduza para lume baixo, tape e cozinhe 12 a 15 minutos até absorver toda a água e ficar bem macio. Desligue, deixe repousar tapado 3 minutos e solte com um garfo.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 3,
+          "text": "Enquanto o bulgur coze, coza os floretes de brócolos e os palitos de cenoura a vapor durante 8 a 10 minutos até ficarem muito tenros.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 4,
+          "text": "Coza os ovos 9 minutos (ou faça ovos mexidos bem cozinhados num fio de azeite) e envolva um fio de azeite virgem extra no bulgur quente.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 5,
+          "text": "Emprate primeiro a porção dos bebés (<12 meses) sem sal; tempere os pratos dos adultos com flor de sal, pimenta preta e sumo de limão ou ervas frescas.",
+          "is_seasoning_split_point": true
+        }
+      ],
+      "age_adaptations": {
+        "6_9m": {
+          "cut_and_texture": "Bulgur bem macio e húmido (oferecido em colher pré-carregada ou moldado em bolinhas com azeite), acompanhado de brócolos e cenoura bem moles e ovo cozido em quartos.",
+          "serving_note": "O bulgur introduz o trigo numa textura suave e fácil de gerir.",
+          "cut_shape": "fork-mash"
+        },
+        "9_12m": {
+          "cut_and_texture": "Bulgur solto com legumes macios em cubinhos e ovo cozido picado fino.",
+          "serving_note": "Ótimo treino para colher e pinça fina, sem sal adicionado.",
+          "cut_shape": "pincer-dice"
+        },
+        "12_24m": {
+          "cut_and_texture": "Taça colorida de bulgur com legumes tenros e quartos de ovo cozido.",
+          "serving_note": "O bulgur cozido aguenta 4 dias no frigorífico como base para outras refeições.",
+          "cut_shape": "pincer-dice"
+        },
+        "2_4y": {
+          "cut_and_texture": "Bulgur solto regado com azeite, acompanhado de legumes a vapor e ovo.",
+          "serving_note": "Almoço equilibrado e leve pronto em 20 minutos.",
+          "cut_shape": "pincer-dice"
+        },
+        "4y_plus": {
+          "cut_and_texture": "Taça de bulgur aromático com legumes tenros, ovo, ervas frescas e um fio de azeite e limão.",
+          "serving_note": "Fica delicioso tanto quente como morno em marmita.",
+          "cut_shape": "pincer-dice"
+        }
+      }
+    },
+    {
+      "id": "quinoa-com-ervilhas",
+      "title": "Quinoa Aromática com Ervilhas e Curcuma",
+      "image_url": "meals/quinoa-com-ervilhas.webp",
+      "meal_slot": "lunch",
+      "difficulty": "simples",
+      "chef_tip": "Demolhar e lavar muito bem a quinoa num coador fino remove as saponinas (que dão sabor amargo) e melhora a digestibilidade — e juntar as ervilhas só nos últimos 7 minutos preserva a sua cor verde vibrante e doçura!",
+      "prep_minutes": 10,
+      "cook_minutes": 20,
+      "base_servings": 4,
+      "min_age_months": 6,
+      "allergens": [],
+      "ingredients": [
+        {
+          "canonical_id": "quinoa",
+          "name": "Quinoa (demolhada e bem lavada)",
+          "quantity": 180,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "green_peas",
+          "name": "Ervilhas congeladas",
+          "quantity": 160,
+          "unit": "g",
+          "aisle": "Frozen",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "tomato_paste",
+          "name": "Concentrado de tomate sem sal",
+          "quantity": 15,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "olive_oil",
+          "name": "Azeite",
+          "quantity": 15,
+          "unit": "ml",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "ground_turmeric",
+          "name": "Curcuma em pó",
+          "quantity": 0.25,
+          "unit": "tsp",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "bay_leaf",
+          "name": "Folhas de louro",
+          "quantity": 2,
+          "unit": "pcs",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "yellow_onion",
+          "name": "Cebola picada",
+          "quantity": 1,
+          "unit": "pcs",
+          "aisle": "Produce",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "garlic_clove",
+          "name": "Dentes de alho picados",
+          "quantity": 2,
+          "unit": "pcs",
+          "aisle": "Produce",
+          "is_pantry_staple": true
+        }
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "text": "Se possível, demolhe a quinoa 4 horas antes; escorra e lave muito bem em água corrente num coador fino até a água sair límpida.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 2,
+          "text": "Leve um tacho médio ao lume com o azeite, a cebola picada, os dentes de alho e as folhas de louro; refogue em lume médio 4 a 5 minutos até a cebola ficar macia e translúcida.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 3,
+          "text": "Junte o concentrado de tomate e a curcuma, envolva bem e adicione a quinoa escorrida, salteando 1 a 2 minutos para absorver os aromas.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 4,
+          "text": "Acrescente 500 ml de água, deixe levantar fervura, reduza para lume médio-baixo e cozinhe tapado cerca de 15 a 20 minutos; quando faltarem 7 minutos, envolva as ervilhas congeladas até toda a água ser absorvida.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 5,
+          "text": "Descarte as folhas de louro e retire primeiro a porção dos bebés (<12 meses) sem sal (esmagando as ervilhas); tempere o tacho da família com flor de sal e pimenta preta.",
+          "is_seasoning_split_point": true
+        }
+      ],
+      "age_adaptations": {
+        "6_9m": {
+          "cut_and_texture": "Quinoa bem húmida com as ervilhas completamente esmagadas com garfo, oferecida em colher pré-carregada ou moldada em bolinhos macios com abacate.",
+          "serving_note": "Retire sempre as folhas de louro e esmague todas as ervilhas antes de servir.",
+          "cut_shape": "fork-mash"
+        },
+        "9_12m": {
+          "cut_and_texture": "Quinoa macia com ervilhas esmagadas ou achatadas com os dedos para segurança na pinça fina.",
+          "serving_note": "Fonte completa de proteína vegetal e ferro; sirva sem sal.",
+          "cut_shape": "smashed-flat"
+        },
+        "12_24m": {
+          "cut_and_texture": "Quinoa aromática macia com ervilhas bem tenras (esmagadas ligeiramente se a criança ainda estiver a treinar a mastigação).",
+          "serving_note": "Fica ótima servida sozinha ou acompanhada de ovo cozido ou peixe grelhado.",
+          "cut_shape": "fork-mash"
+        },
+        "2_4y": {
+          "cut_and_texture": "Taça solta e colorida de quinoa dourada com ervilhas doces.",
+          "serving_note": "Almoço vegetariano completo, rápido e rico em proteína.",
+          "cut_shape": "pincer-dice"
+        },
+        "4y_plus": {
+          "cut_and_texture": "Quinoa solta com ervilhas, curcuma e um fio de azeite e limão.",
+          "serving_note": "Excelente prato principal vegetariano ou acompanhamento nutritivo.",
+          "cut_shape": "pincer-dice"
+        }
+      }
+    },
+    {
+      "id": "massa-a-bolonhesa-abobora",
+      "title": "Massa à Bolonhesa com Abóbora e Alho-Francês",
+      "image_url": "meals/massa-a-bolonhesa-abobora.webp",
+      "meal_slot": "dinner",
+      "difficulty": "simples",
+      "chef_tip": "Cozer a abóbora na mesma água onde depois coze a massa e esmagá-la diretamente no molho cria uma bolonhesa naturalmente aveludada, adocicada e cheia de legumes sem sujar tachos extra!",
+      "prep_minutes": 10,
+      "cook_minutes": 25,
+      "base_servings": 4,
+      "min_age_months": 6,
+      "allergens": [
+        "wheat"
+      ],
+      "ingredients": [
+        {
+          "canonical_id": "ground_beef",
+          "name": "Carne de vaca picada",
+          "quantity": 500,
+          "unit": "g",
+          "aisle": "Meat & Fish",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "pasta_penne",
+          "name": "Esparguete integral (ou penne/fusilli para bebés)",
+          "quantity": 250,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "butternut_squash",
+          "name": "Abóbora descascada em cubos",
+          "quantity": 100,
+          "unit": "g",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "leek",
+          "name": "Alho-francês (parte branca e verde clara)",
+          "quantity": 100,
+          "unit": "g",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "yellow_onion",
+          "name": "Cebola picada",
+          "quantity": 1,
+          "unit": "pcs",
+          "aisle": "Produce",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "garlic_clove",
+          "name": "Dentes de alho picados",
+          "quantity": 2,
+          "unit": "pcs",
+          "aisle": "Produce",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "tomato_paste",
+          "name": "Concentrado de tomate sem sal",
+          "quantity": 15,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "tomato_passata",
+          "name": "Molho de tomate natural sem sal",
+          "quantity": 500,
+          "unit": "ml",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "olive_oil",
+          "name": "Azeite",
+          "quantity": 15,
+          "unit": "ml",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "black_pepper",
+          "name": "Pimenta preta (opcional)",
+          "quantity": 0.5,
+          "unit": "tsp",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "pumpkin_seeds",
+          "name": "Sementes de abóbora tostadas (moídas para <3 anos)",
+          "quantity": 2,
+          "unit": "tbsp",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        }
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "text": "Leve um tacho com água sem sal a ferver, junte os cubos de abóbora e coza cerca de 10 minutos até ficarem muito macios. Retire a abóbora com uma escumadeira, esmague-a em puré com um garfo e aproveite a mesma água para cozer a massa bem tenra.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 2,
+          "text": "Pique a cebola, o alho-francês e os dentes de alho. Num tacho largo com azeite, refogue esta mistura em lume médio 5 minutos até ficar macia e perfumada.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 3,
+          "text": "Adicione a carne de vaca picada e o concentrado de tomate, desfazendo bem a carne com uma colher de pau, e refogue cerca de 5 minutos.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 4,
+          "text": "Envolva a abóbora esmagada e o molho de tomate natural; deixe cozinhar em lume brando 15 a 20 minutos, juntando um pouco da água da cozedura da massa se necessário.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 5,
+          "text": "Separe a porção dos bebés (<12 meses) sem sal e polvilhe apenas com sementes de abóbora finamente moídas; tempere o resto com sal, pimenta preta e sementes de abóbora tostadas.",
+          "is_seasoning_split_point": true
+        }
+      ],
+      "age_adaptations": {
+        "6_9m": {
+          "cut_and_texture": "Prefira massa larga bem cozida (penne ou fusilli) envolvida no molho macio de carne e abóbora; use sementes de abóbora sempre trituradas em pó fino.",
+          "serving_note": "Sem sal adicionado; excelente combinação de ferro da carne com vitamina C do tomate.",
+          "cut_shape": "finger-strip"
+        },
+        "9_12m": {
+          "cut_and_texture": "Massa macia cortada em pedacinhos pequenos com bolonhesa húmida e sementes de abóbora moídas.",
+          "serving_note": "Nunca ofereça sementes inteiras antes dos 3–4 anos.",
+          "cut_shape": "pincer-dice"
+        },
+        "12_24m": {
+          "cut_and_texture": "Esparguete cortado curto ou massa penne macia com molho rico e sementes de abóbora finamente trituradas.",
+          "serving_note": "Molho congela perfeitamente para jantares expresso.",
+          "cut_shape": "pincer-dice"
+        },
+        "2_4y": {
+          "cut_and_texture": "Esparguete integral bem macio com bolonhesa cremosa de abóbora e sementes moídas ou picadas.",
+          "serving_note": "Os legumes fundem-se no molho sem criar resistência à mesa.",
+          "cut_shape": "pincer-dice"
+        },
+        "4y_plus": {
+          "cut_and_texture": "Esparguete integral à bolonhesa com sementes de abóbora tostadas por cima.",
+          "serving_note": "Sirva quente com queijo parmesão ou manjericão fresco se desejar.",
+          "cut_shape": "pincer-dice"
+        }
+      }
+    },
+    {
+      "id": "bolonhesa-rapida-de-lentilhas",
+      "title": "Bolonhesa Rápida de Lentilhas Vermelhas com Massa",
+      "image_url": "meals/bolonhesa-rapida-de-lentilhas.webp",
+      "meal_slot": "lunch",
+      "difficulty": "simples",
+      "chef_tip": "Triturar rapidamente a cebola, o alho, a cenoura, a curgete e o pimento no processador antes de refogar reduz o tempo de preparação para 5 minutos e dá às lentilhas vermelhas uma textura de bolonhesa incrivelmente cremosa!",
+      "prep_minutes": 8,
+      "cook_minutes": 17,
+      "base_servings": 4,
+      "min_age_months": 6,
+      "allergens": [
+        "wheat"
+      ],
+      "ingredients": [
+        {
+          "canonical_id": "red_lentils",
+          "name": "Lentilhas vermelhas bem lavadas",
+          "quantity": 100,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "crushed_tomatoes",
+          "name": "Tomate pelado em lata sem sal",
+          "quantity": 400,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "zucchini",
+          "name": "Curgete",
+          "quantity": 120,
+          "unit": "g",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "carrot",
+          "name": "Cenoura",
+          "quantity": 120,
+          "unit": "g",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "red_bell_pepper",
+          "name": "Pimento vermelho",
+          "quantity": 90,
+          "unit": "g",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "yellow_onion",
+          "name": "Cebola",
+          "quantity": 1,
+          "unit": "pcs",
+          "aisle": "Produce",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "garlic_clove",
+          "name": "Dentes de alho",
+          "quantity": 2,
+          "unit": "pcs",
+          "aisle": "Produce",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "olive_oil",
+          "name": "Azeite",
+          "quantity": 15,
+          "unit": "ml",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "ground_cumin",
+          "name": "Cominhos moídos",
+          "quantity": 1,
+          "unit": "tsp",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "sweet_paprika",
+          "name": "Pimentão-doce",
+          "quantity": 0.5,
+          "unit": "tsp",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "smoked_paprika",
+          "name": "Páprica defumada",
+          "quantity": 0.5,
+          "unit": "tsp",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "pasta_penne",
+          "name": "Massa penne ou fusilli (acompanhamento)",
+          "quantity": 240,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        }
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "text": "Lave bem as lentilhas vermelhas num coador fino. Num processador de alimentos, triture em picado fino a cebola, os dentes de alho, a cenoura, a curgete e o pimento vermelho.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 2,
+          "text": "Leve um tacho largo ao lume com o azeite e refogue os vegetais picados durante 2 a 3 minutos até começarem a amolecer. Ao lado, coloque água a ferver para cozer a massa.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 3,
+          "text": "Junte as lentilhas vermelhas, os cominhos, o pimentão-doce e a páprica defumada; envolva e refogue 30 segundos para libertar o aroma das especiarias.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 4,
+          "text": "Adicione o tomate pelado (esmagando-o com as costas da colher de pau) e 250 ml de água. Cozinhe em lume médio-baixo 15 minutos até as lentilhas se desfazerem num molho encorpado, enquanto coze a massa bem macia.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 5,
+          "text": "Retire primeiro a porção dos bebés (<12 meses) sem sal; tempere a bolonhesa dos adultos e crianças mais velhas com sal a gosto e envolva na massa escorrida.",
+          "is_seasoning_split_point": true
+        }
+      ],
+      "age_adaptations": {
+        "6_9m": {
+          "cut_and_texture": "Massa penne/fusilli bem cozida e macia coberta com o molho cremoso de lentilhas vermelhas e legumes triturados.",
+          "serving_note": "O pimento e o tomate fornecem vitamina C que potencia a absorção do ferro das lentilhas.",
+          "cut_shape": "finger-strip"
+        },
+        "9_12m": {
+          "cut_and_texture": "Massa macia cortada em pedacinhos com molho espesso de lentilhas fácil de comer com a mão ou colher.",
+          "serving_note": "Refeição vegetariana completa sem sal adicionado.",
+          "cut_shape": "pincer-dice"
+        },
+        "12_24m": {
+          "cut_and_texture": "Massa envolvida na bolonhesa aromática de lentilhas vermelhas.",
+          "serving_note": "Conserva-se 3 dias no frigorífico e congela muito bem em doses individuais.",
+          "cut_shape": "pincer-dice"
+        },
+        "2_4y": {
+          "cut_and_texture": "Prato de massa com bolonhesa cremosa de lentilhas e especiarias suaves.",
+          "serving_note": "Pode também servir sobre arroz branco ou puré de batata.",
+          "cut_shape": "pincer-dice"
+        },
+        "4y_plus": {
+          "cut_and_texture": "Massa com bolonhesa rica de lentilhas, pimentão fumado e ervas frescas.",
+          "serving_note": "Almoço vegetal saciante pronto em 25 minutos.",
+          "cut_shape": "pincer-dice"
+        }
+      }
+    },
+    {
+      "id": "molho-de-tomate-assado-massa",
+      "title": "Massa com Molho de Tomate Assado e Beterraba",
+      "image_url": "meals/molho-de-tomate-assado-massa.webp",
+      "meal_slot": "lunch",
+      "difficulty": "simples",
+      "chef_tip": "Assar o tomate com cenoura, pimento vermelho, cebola roxa e meia beterraba carameliza os açúcares naturais dos legumes, reduz a acidez sem açúcar e cria um molho rubi vibrante — congele o excedente em frascos para massas ou pizzas futuras!",
+      "prep_minutes": 10,
+      "cook_minutes": 40,
+      "base_servings": 4,
+      "min_age_months": 6,
+      "allergens": [
+        "wheat"
+      ],
+      "ingredients": [
+        {
+          "canonical_id": "fresh_tomato",
+          "name": "Tomates maduros (cerca de 8 unidades)",
+          "quantity": 1000,
+          "unit": "g",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "red_onion",
+          "name": "Cebola roxa",
+          "quantity": 1,
+          "unit": "pcs",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "carrot",
+          "name": "Cenoura",
+          "quantity": 120,
+          "unit": "g",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "red_bell_pepper",
+          "name": "Pimento vermelho",
+          "quantity": 90,
+          "unit": "g",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "beetroot",
+          "name": "Beterraba descascada (0,5 unidade)",
+          "quantity": 100,
+          "unit": "g",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "garlic_clove",
+          "name": "Dente de alho pequeno",
+          "quantity": 1,
+          "unit": "pcs",
+          "aisle": "Produce",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "olive_oil",
+          "name": "Azeite",
+          "quantity": 15,
+          "unit": "ml",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "dried_oregano",
+          "name": "Orégãos secos",
+          "quantity": 1,
+          "unit": "tsp",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "fresh_basil",
+          "name": "Folhas de manjericão fresco (4 c. sopa)",
+          "quantity": 20,
+          "unit": "g",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "pasta_penne",
+          "name": "Massa penne ou fusilli (acompanhamento)",
+          "quantity": 280,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        }
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "text": "Pré-aqueça o forno a 180 °C. Lave e corte grosseiramente os tomates, a cebola roxa, a cenoura, o pimento vermelho e a beterraba (em pedaços mais pequenos para assar depressa) e disponha tudo numa assadeira com o dente de alho.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 2,
+          "text": "Regue os legumes com o azeite, polvilhe os orégãos secos, envolva bem e asse durante 35 a 45 minutos até os legumes ficarem muito macios e levemente caramelizados.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 3,
+          "text": "Nos últimos 12 minutos de forno, coza a massa em água a ferver sem sal até ficar bem macia e escorra (reservando um pouco da água da cozedura).",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 4,
+          "text": "Transfira os legumes assados e todos os sucos do tabuleiro para um liquidificador ou copo da varinha mágica, junte as folhas de manjericão fresco e triture até obter um molho liso e aveludado.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 5,
+          "text": "Envolva parte do molho sem sal na massa dos bebés (<12 meses); tempere o restante molho da família com sal, pimenta preta e um fio de azeite virgem extra.",
+          "is_seasoning_split_point": true
+        }
+      ],
+      "age_adaptations": {
+        "6_9m": {
+          "cut_and_texture": "Massa penne ou fusilli bem macia generosamente coberta com o molho aveludado de tomate e legumes assados.",
+          "serving_note": "A cor intensa vem da beterraba natural (pode colorir levemente as fezes, o que é totalmente normal).",
+          "cut_shape": "finger-strip"
+        },
+        "9_12m": {
+          "cut_and_texture": "Massa macia cortada em pedacinhos pequenos envolvida no molho rico em 5 legumes.",
+          "serving_note": "Sem sal nem açúcar adicionado; congele o molho que sobrar em frascos.",
+          "cut_shape": "pincer-dice"
+        },
+        "12_24m": {
+          "cut_and_texture": "Massa com molho cremoso de tomate assado e manjericão fresco.",
+          "serving_note": "Pode juntar ovo cozido, grão-de-bico ou queijo fresco ao prato se desejar proteína extra.",
+          "cut_shape": "pincer-dice"
+        },
+        "2_4y": {
+          "cut_and_texture": "Massa cor-de-rubi divertida e naturalmente doce com molho de legumes assados.",
+          "serving_note": "Excelente forma de incluir beterraba e pimento sem resistência.",
+          "cut_shape": "pincer-dice"
+        },
+        "4y_plus": {
+          "cut_and_texture": "Massa envolvida em molho de tomate assado aromático com folhas de manjericão e queijo ralado.",
+          "serving_note": "Rende molho extra para guardar no frigorífico (4 dias) ou congelador (3 meses).",
+          "cut_shape": "pincer-dice"
         }
       }
     }

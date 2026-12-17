@@ -140,6 +140,17 @@ const KITCHEN_RULES: Record<string, MeasureRule> = {
     smallSingular: 'c. sopa',
     smallPlural: 'c. sopa',
   },
+  oat_bran: {
+    unit: 'g',
+    perUnit: 100,
+    singular: 'chávena',
+    plural: 'chávenas',
+    step: 0.25,
+    smallThreshold: 75,
+    smallPerUnit: 10,
+    smallSingular: 'c. sopa',
+    smallPlural: 'c. sopa',
+  },
   wheat_flour: {
     unit: 'g',
     perUnit: 120,
