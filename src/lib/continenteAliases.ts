@@ -294,6 +294,11 @@ export const CONTINENTE_EXACT_ALIASES: Record<string, string> = {
   'concentrado de tomate': 'Concentrado de tomate',
   'queijo mascarpone': 'Queijo mascarpone',
   'folhas de lasanha fresca': 'Massa fresca para lasanha',
+  'sementes de girassol': 'Sementes de girassol descascadas',
+  'pasta de miso branca': 'Pasta de miso branca',
+  'couve roxa': 'Couve roxa fresca',
+  'arroz de sushi ou grao curto': 'Arroz para sushi ou arroz carolino',
+  'pernas de pato': 'Pernas de pato frescas',
 };
 
 /**

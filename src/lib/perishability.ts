@@ -105,6 +105,7 @@ const SCORE_5_IDS = new Set([
   'kale',
   'kale_greens',
   'brussels_sprouts',
+  'red_cabbage',
   'leek',
   'grapes',
   // Fresh bakery & pastry

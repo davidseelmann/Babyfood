@@ -474,6 +474,8 @@ const KITCHEN_RULES: Record<string, MeasureRule> = {
     smallSingular: 'c. sopa',
     smallPlural: 'c. sopa',
   },
+  sunflower_seeds: { unit: 'g', perUnit: 10, singular: 'c. sopa', plural: 'c. sopa', step: 0.5 },
+  red_cabbage: { unit: 'g', perUnit: 100, singular: 'chávena', plural: 'chávenas', step: 0.5 },
 };
 
 function roundToStep(value: number, step: 0.25 | 0.5 | 1): number {

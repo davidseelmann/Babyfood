@@ -63,7 +63,10 @@
     "papa-iogurte-morango-amendoa",
     "panquecas-simples-sem-ovo",
     "corn-flakes-com-bebida-vegetal",
-    "pao-com-azeite"
+    "pao-com-azeite",
+    "panquecas-de-beterraba",
+    "papa-adormecida-aveia-banana",
+    "ovos-cozidos"
   ],
   "lunch_ids": [
     "bolinhos-corvina-batata-coentros",
@@ -118,7 +121,9 @@
     "sopa-cremosa-beterraba-batata-doce-abobora",
     "pure-batata-couve-flor-frango-ia",
     "sopa-edamame-rica-em-ferro",
-    "almondegas-rapidas-atum"
+    "almondegas-rapidas-atum",
+    "arroz-de-tomate-malandrinho",
+    "nuggets-frango-corn-flakes"
   ],
   "snack_ids": [
     "bolinhos-grao-couve-flor-curcuma",
@@ -188,7 +193,9 @@
     "leite-de-creme-vegan",
     "bolachas-de-batata-doce",
     "bolo-de-pera-e-nozes",
-    "bolo-de-aniversario-sem-acucar"
+    "bolo-de-aniversario-sem-acucar",
+    "muffins-de-mirtilos-bebes",
+    "compota-de-frutos-vermelhos-sem-acucar"
   ],
   "recipes": [
     {
@@ -11092,6 +11099,14 @@
           "quantity": 2,
           "unit": "pcs",
           "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "hemp_seeds",
+          "name": "Sementes de cânhamo descascadas (opcional)",
+          "quantity": 1,
+          "unit": "tbsp",
+          "aisle": "Pantry",
           "is_pantry_staple": false
         }
       ],
@@ -33629,6 +33644,1307 @@
           "cut_and_texture": "Fatia generosa de lasanha gratinada acompanhada de espinafres salteados.",
           "serving_note": "Deixe repousar 5 minutos fora do forno para cortar fatias perfeitas.",
           "cut_shape": "finger-strip"
+        }
+      }
+    },
+    {
+      "id": "panquecas-de-beterraba",
+      "title": "Panquecas de Beterraba",
+      "image_url": "meals/panquecas-de-beterraba.webp",
+      "meal_slot": "breakfast",
+      "appliances": [
+        "ninja-foodi-power"
+      ],
+      "difficulty": "simples",
+      "chef_tip": "Panquecas rosa vibrantes sem corantes nem açúcar: a beterraba cozida e meia banana madura deixam a massa naturalmente adocicada e fofa. Use beterraba já cozida a vácuo para fazer em 10 minutos!",
+      "prep_minutes": 5,
+      "cook_minutes": 10,
+      "base_servings": 4,
+      "min_age_months": 6,
+      "allergens": [
+        "egg",
+        "wheat"
+      ],
+      "ingredients": [
+        {
+          "canonical_id": "beetroot",
+          "name": "Beterraba cozida (1 unidade pequena)",
+          "quantity": 60,
+          "unit": "g",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "egg",
+          "name": "Ovo",
+          "quantity": 1,
+          "unit": "pcs",
+          "aisle": "Dairy & Eggs",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "plant_milk",
+          "name": "Bebida vegetal (ou leite de coco)",
+          "quantity": 60,
+          "unit": "ml",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "olive_oil",
+          "name": "Azeite",
+          "quantity": 15,
+          "unit": "ml",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "banana",
+          "name": "Banana madura",
+          "quantity": 0.5,
+          "unit": "pcs",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "farro",
+          "name": "Farinha de espelta",
+          "quantity": 120,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "baking_powder",
+          "name": "Fermento para bolos (opcional)",
+          "quantity": 0.5,
+          "unit": "tsp",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        }
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "text": "Retire a pele da beterraba cozida (ou coza previamente a vapor até ficar macia) e corte-a em pedaços.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 2,
+          "text": "Na Ninja Foodi Power (ou liquidificadora), triture a beterraba cozida, o ovo, a bebida vegetal, o azeite e meia banana madura até obter um creme cor-de-rosa completamente liso.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 3,
+          "text": "Transfira o creme para uma tigela, junte a farinha de espelta peneirada e o fermento para bolos e envolva suavemente até ficar homogéneo.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 4,
+          "text": "Aqueça uma frigideira antiaderente em lume médio, reduza para médio-baixo e cozinhe pequenas panquecas durante 3 a 4 minutos de cada lado até ficarem fofas e cozinhadas no centro.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 5,
+          "text": "Sirva ao natural ou com iogurte natural para bebés e crianças; adultos podem adicionar fruta fresca, manteiga de amêndoa ou um fio de xarope de ácer.",
+          "is_seasoning_split_point": true
+        }
+      ],
+      "age_adaptations": {
+        "6_9m": {
+          "cut_and_texture": "Cortar em tiras compridas macias da largura de dois dedos para o bebé segurar facilmente.",
+          "serving_note": "Zero açúcar; a cor rosa desperta curiosidade sem precisar de adoçantes.",
+          "cut_shape": "finger-strip"
+        },
+        "9_12m": {
+          "cut_and_texture": "Cortar em quadradinhos macios para treino da pinça, opcionalmente com fina camada de iogurte natural.",
+          "serving_note": "A beterraba pode tingir ligeiramente a urina/fezes — é totalmente normal.",
+          "cut_shape": "pincer-dice"
+        },
+        "12_24m": {
+          "cut_and_texture": "Minipanquecas inteiras ou partidas ao meio.",
+          "serving_note": "Congelam muito bem separadas com papel vegetal.",
+          "cut_shape": "finger-strip"
+        },
+        "2_4y": {
+          "cut_and_texture": "Panquecas rosa inteiras empilhadas com fruta ou iogurte.",
+          "serving_note": "Excelentes também para a lancheira.",
+          "cut_shape": "finger-strip"
+        },
+        "4y_plus": {
+          "cut_and_texture": "Torre de panquecas com iogurte, frutos vermelhos e manteiga de frutos secos.",
+          "serving_note": "Aquece em 1 minuto na torradeira.",
+          "cut_shape": "finger-strip"
+        }
+      }
+    },
+    {
+      "id": "arroz-de-pato-colorido",
+      "title": "Arroz de Pato Colorido com Legumes e Laranja",
+      "image_url": "meals/arroz-de-pato-colorido.webp",
+      "meal_slot": "dinner",
+      "difficulty": "elaborada",
+      "chef_tip": "Fazer o caldo caseiro na panela de pressão com as pernas de pato, laranja, gengibre e cravinho dispensa chouriço e enchidos salgados, deixando o arroz integral repleto de sabor e legumes coloridos para toda a família.",
+      "prep_minutes": 15,
+      "cook_minutes": 45,
+      "base_servings": 4,
+      "min_age_months": 6,
+      "allergens": [],
+      "ingredients": [
+        {
+          "canonical_id": "duck_leg_shredded",
+          "name": "Pernas de pato (2 unidades ou meio pato)",
+          "quantity": 500,
+          "unit": "g",
+          "aisle": "Meat & Fish",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "garlic_clove",
+          "name": "Dentes de alho",
+          "quantity": 2,
+          "unit": "pcs",
+          "aisle": "Produce",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "orange",
+          "name": "Laranja inteira com casca (sumo e casca)",
+          "quantity": 1,
+          "unit": "pcs",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "bay_leaf",
+          "name": "Folhas de louro",
+          "quantity": 2,
+          "unit": "pcs",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "fresh_ginger",
+          "name": "Gengibre fresco (2 rodelas)",
+          "quantity": 15,
+          "unit": "g",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "clove",
+          "name": "Cravinhos",
+          "quantity": 2,
+          "unit": "pcs",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "brown_rice",
+          "name": "Arroz integral (2 chávenas)",
+          "quantity": 380,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "yellow_onion",
+          "name": "Cebolas",
+          "quantity": 2,
+          "unit": "pcs",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "carrot",
+          "name": "Cenouras (2 unidades)",
+          "quantity": 180,
+          "unit": "g",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "red_bell_pepper",
+          "name": "Pimento vermelho (1 unidade)",
+          "quantity": 160,
+          "unit": "g",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "leek",
+          "name": "Alho-francês (parte verde para caldo e branca para arroz)",
+          "quantity": 150,
+          "unit": "g",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "olive_oil",
+          "name": "Azeite",
+          "quantity": 15,
+          "unit": "ml",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        }
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "text": "Corte grosseiramente 1 cebola, 1 cenoura, metade do pimento e a parte verde do alho-francês para o caldo. Lave bem a laranja, esprema o sumo e reserve a casca.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 2,
+          "text": "Numa panela de pressão quente, doure as pernas de pato com a pele para baixo até alourar dos dois lados; retire o pato e refogue os legumes do caldo na gordura natural, deglaceando com o sumo de laranja.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 3,
+          "text": "Volte a colocar o pato na panela com a casca de laranja, o gengibre, os cravinhos, o louro, os dentes de alho e água até cobrir; coza 20 minutos após ganhar pressão. Retire o pato, descarte pele e ossos, desfie bem a carne e coe o caldo.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 4,
+          "text": "Pique finamente a restante cebola, a outra cenoura, a parte branca do alho-francês e a outra metade do pimento vermelho e refogue num tacho largo com o azeite até ficarem macios.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 5,
+          "text": "Junte o arroz integral, o pato desfiado e 6 chávenas do caldo coado; coza cerca de 30 minutos até o arroz ficar macio e absorver o caldo. Retire primeiro a porção sem sal para bebés (<12 meses) antes de ajustar o sal para a família.",
+          "is_seasoning_split_point": true
+        },
+        {
+          "order": 6,
+          "text": "Pré-aqueça o forno a 200 ºC, transfira o arroz de pato para uma assadeira de vidro ou cerâmica e leve ao forno 10 minutos para dourar ligeiramente por cima.",
+          "is_seasoning_split_point": false
+        }
+      ],
+      "age_adaptations": {
+        "6_9m": {
+          "cut_and_texture": "Confirmar zero ossinhos/cartilagens no pato desfiado muito fino e envolver no arroz integral bem cozido e húmido (junte um pouco do caldo morno se necessário).",
+          "serving_note": "Totalmente sem sal nem enchidos; rico em ferro e vitamina C da laranja e do pimento.",
+          "cut_shape": "flaked-fine"
+        },
+        "9_12m": {
+          "cut_and_texture": "Pato desfiado em fios curtos com legumes picados macios e arroz húmido fácil de apanhar.",
+          "serving_note": "Remova cravinhos, louro e gengibre ao coar o caldo.",
+          "cut_shape": "pincer-dice"
+        },
+        "12_24m": {
+          "cut_and_texture": "Porção normal de arroz de pato bem solto mas húmido, sem rodelas de chouriço.",
+          "serving_note": "Excelente prato de domingo que rende sobras ótimas.",
+          "cut_shape": "pincer-dice"
+        },
+        "2_4y": {
+          "cut_and_texture": "Arroz de pato douradinho com legumes coloridos e gomos de laranja ao lado.",
+          "serving_note": "Pode acompanhar com salada fresca.",
+          "cut_shape": "pincer-dice"
+        },
+        "4y_plus": {
+          "cut_and_texture": "Porção completa saída do forno bem dourada por cima.",
+          "serving_note": "Congela muito bem em doses individuais.",
+          "cut_shape": "flaked-fine"
+        }
+      }
+    },
+    {
+      "id": "arroz-de-tomate-malandrinho",
+      "title": "Arroz de Tomate Malandrinho com Legumes e Sementes",
+      "image_url": "meals/arroz-de-tomate-malandrinho.webp",
+      "meal_slot": "lunch",
+      "difficulty": "simples",
+      "chef_tip": "Um arroz de tomate malandrinho super reconfortante e cheio de legumes ralados (alho-francês, cenoura, pimento e tomate) que derretem no caldo — perfeito como prato vegetariano completo com sementes tostadas ou para acompanhar peixe ou ovos.",
+      "prep_minutes": 10,
+      "cook_minutes": 25,
+      "base_servings": 4,
+      "min_age_months": 6,
+      "allergens": [],
+      "ingredients": [
+        {
+          "canonical_id": "rice",
+          "name": "Arroz agulha ou carolino (2 chávenas)",
+          "quantity": 380,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "olive_oil",
+          "name": "Azeite",
+          "quantity": 30,
+          "unit": "ml",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "yellow_onion",
+          "name": "Cebola",
+          "quantity": 1,
+          "unit": "pcs",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "garlic_clove",
+          "name": "Dentes de alho",
+          "quantity": 2,
+          "unit": "pcs",
+          "aisle": "Produce",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "leek",
+          "name": "Alho-francês (parte branca)",
+          "quantity": 150,
+          "unit": "g",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "red_bell_pepper",
+          "name": "Pimento vermelho (1/2 unidade)",
+          "quantity": 80,
+          "unit": "g",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "carrot",
+          "name": "Cenoura (1/2 unidade)",
+          "quantity": 50,
+          "unit": "g",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "fresh_tomato",
+          "name": "Tomate maduro (1 unidade)",
+          "quantity": 150,
+          "unit": "g",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "tomato_passata",
+          "name": "Molho de tomate natural sem sal (1/2 chávena)",
+          "quantity": 120,
+          "unit": "ml",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "black_pepper",
+          "name": "Pimenta preta moída",
+          "quantity": 0.5,
+          "unit": "tsp",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "parsley",
+          "name": "Salsa fresca picada (4 c. sopa)",
+          "quantity": 20,
+          "unit": "g",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "sunflower_seeds",
+          "name": "Sementes de girassol (moídas para <4 anos)",
+          "quantity": 8,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "pumpkin_seeds",
+          "name": "Sementes de abóbora (moídas para <4 anos)",
+          "quantity": 1.5,
+          "unit": "tbsp",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        }
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "text": "Pique finamente a cebola, os dentes de alho e a parte branca do alho-francês. Rale a cenoura e o pimento vermelho e corte o tomate maduro em cubinhos pequenos.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 2,
+          "text": "Leve um tacho largo ao lume com o azeite e refogue a cebola, o alho, o alho-francês, a cenoura e o pimento durante 5 a 7 minutos até ficarem bem macios.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 3,
+          "text": "Junte o tomate em cubos e o arroz, envolva e deixe refogar mais 2 minutos. Acrescente 1500 ml de água (6 chávenas) e o molho de tomate natural.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 4,
+          "text": "Quando levantar fervura, tape o tacho e cozinhe em lume brando durante cerca de 18 a 20 minutos até o arroz ficar macio e malandrinho. Entretanto, toste ligeiramente as sementes numa frigideira seca (e triture-as em farinha para crianças <4 anos).",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 5,
+          "text": "Retire primeiro a porção sem sal para bebés (<12 meses); tempere o restante arroz com sal marinho e pimenta preta para crianças maiores e adultos.",
+          "is_seasoning_split_point": true
+        },
+        {
+          "order": 6,
+          "text": "Envolva a salsa fresca picada, polvilhe com as sementes (moídas para bebés/crianças pequenas, inteiras para adultos) e sirva logo bem quente.",
+          "is_seasoning_split_point": false
+        }
+      ],
+      "age_adaptations": {
+        "6_9m": {
+          "cut_and_texture": "Arroz malandrinho bem macio com legumes derretidos e sementes de girassol e abóbora finamente moídas por cima (nunca sementes inteiras).",
+          "serving_note": "Excelente base rica em ferro vegetal e zinco; sirva em colher pré-carregada.",
+          "cut_shape": "fork-mash"
+        },
+        "9_12m": {
+          "cut_and_texture": "Arroz caldoso macio com salsa picada e sementes moídas finamente.",
+          "serving_note": "Ótimo combinado com ovo cozido, peixe ou leguminosas.",
+          "cut_shape": "fork-mash"
+        },
+        "12_24m": {
+          "cut_and_texture": "Taça de arroz de tomate malandrinho com sementes moídas para mastigação segura.",
+          "serving_note": "Zero sal na versão infantil e cheio de vegetais.",
+          "cut_shape": "fork-mash"
+        },
+        "2_4y": {
+          "cut_and_texture": "Arroz malandrinho com sementes trituradas grosseiramente ou moídas.",
+          "serving_note": "Sirva de imediato para manter a textura cremosa.",
+          "cut_shape": "fork-mash"
+        },
+        "4y_plus": {
+          "cut_and_texture": "Porção completa com sementes tostadas inteiras e salsa fresca.",
+          "serving_note": "Prato económico e delicioso para toda a família.",
+          "cut_shape": "fork-mash"
+        }
+      }
+    },
+    {
+      "id": "muffins-de-mirtilos-bebes",
+      "title": "Muffins de Mirtilos (Bebés +6 Meses)",
+      "image_url": "meals/muffins-de-mirtilos-bebes.webp",
+      "meal_slot": "snack",
+      "appliances": [
+        "ninja-crispi-pro-xl"
+      ],
+      "difficulty": "simples",
+      "chef_tip": "Versão sem açúcar e sem glúten dos clássicos muffins de mirtilos e limão, pensada desde os 6 meses! Esmague ligeiramente os mirtilos antes de os envolver na massa para rebentarem no forno e ficarem totalmente seguros para bebés.",
+      "prep_minutes": 10,
+      "cook_minutes": 20,
+      "base_servings": 6,
+      "min_age_months": 6,
+      "allergens": [
+        "egg",
+        "dairy"
+      ],
+      "ingredients": [
+        {
+          "canonical_id": "oat_flour",
+          "name": "Farinha de aveia",
+          "quantity": 135,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "cornstarch",
+          "name": "Amido de milho (ou farinha de araruta)",
+          "quantity": 20,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "baking_powder",
+          "name": "Fermento para bolos",
+          "quantity": 1,
+          "unit": "tsp",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "baking_soda",
+          "name": "Bicarbonato de sódio",
+          "quantity": 0.5,
+          "unit": "tsp",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "egg",
+          "name": "Ovo",
+          "quantity": 1,
+          "unit": "pcs",
+          "aisle": "Dairy & Eggs",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "banana",
+          "name": "Banana madura (1/2 chávena amassada)",
+          "quantity": 1,
+          "unit": "pcs",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "greek_yogurt",
+          "name": "Iogurte natural sem açúcar (1/4 chávena)",
+          "quantity": 60,
+          "unit": "g",
+          "aisle": "Dairy & Eggs",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "coconut_oil",
+          "name": "Óleo de coco derretido (ou óleo de girassol)",
+          "quantity": 40,
+          "unit": "ml",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "blueberries",
+          "name": "Mirtilos frescos ou congelados (1/2 chávena)",
+          "quantity": 90,
+          "unit": "g",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "lemon",
+          "name": "Limão (raspas apenas)",
+          "quantity": 1,
+          "unit": "pcs",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        }
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "text": "Pré-aqueça o forno a 180 ºC (ou a Ninja Crispi Pro XL a 165 ºC) e prepare 6 formas de muffins (ou 12 mini-formas).",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 2,
+          "text": "Numa tigela, esmague muito bem a banana madura com um garfo e misture o ovo batido, o iogurte natural, o óleo de coco derretido e as raspas de 1 limão.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 3,
+          "text": "Noutra tigela, misture a farinha de aveia, o amido de milho, o fermento para bolos e o bicarbonato de sódio.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 4,
+          "text": "Envolva os ingredientes secos na mistura húmida apenas até ficar uniforme. Esmague ou corte ao meio os mirtilos e incorpore delicadamente na massa.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 5,
+          "text": "Distribua pelas formas sem qualquer açúcar adicionado para bebés e crianças; se quiser, polvilhe umas lascas de amêndoa ou açúcar mascavado apenas nos muffins dos adultos.",
+          "is_seasoning_split_point": true
+        },
+        {
+          "order": 6,
+          "text": "Asse durante 18 a 22 minutos (ou 14–16 min na air fryer) até o palito sair limpo e deixe arrefecer numa grelha.",
+          "is_seasoning_split_point": false
+        }
+      ],
+      "age_adaptations": {
+        "6_9m": {
+          "cut_and_texture": "Mirtilos previamente esmagados/achatados e cozidos na massa macia de aveia e amido de milho; servir em tiras largas macias.",
+          "serving_note": "Zero açúcar adicionado; naturalmente doce da banana madura e perfumado com raspa de limão.",
+          "cut_shape": "finger-strip"
+        },
+        "9_12m": {
+          "cut_and_texture": "Cortar o muffin macio em cubinhos para treino da pinça, garantindo que todos os mirtilos estão esmagados ou cortados.",
+          "serving_note": "Prático para lanches fora de casa.",
+          "cut_shape": "pincer-dice"
+        },
+        "12_24m": {
+          "cut_and_texture": "Meio muffin ou muffin inteiro macio com mirtilos cozidos bem tenros e esmagados.",
+          "serving_note": "Congela perfeitamente até 3 meses.",
+          "cut_shape": "finger-strip"
+        },
+        "2_4y": {
+          "cut_and_texture": "Muffin inteiro fofo e aromático de mirtilos e limão.",
+          "serving_note": "Acompanhe com iogurte natural ou fruta fresca.",
+          "cut_shape": "finger-strip"
+        },
+        "4y_plus": {
+          "cut_and_texture": "Muffin inteiro morno ou à temperatura ambiente.",
+          "serving_note": "Conserve em caixa hermética 3 dias no frigorífico.",
+          "cut_shape": "finger-strip"
+        }
+      }
+    },
+    {
+      "id": "papa-adormecida-aveia-banana",
+      "title": "Papa Adormecida de Aveia e Banana com Amendoim",
+      "image_url": "meals/papa-adormecida-aveia-banana.webp",
+      "meal_slot": "breakfast",
+      "difficulty": "simples",
+      "chef_tip": "Prepare em 3 minutos num frasco de vidro à noite e acorde com o pequeno-almoço pronto no frigorífico! As sementes de chia hidratam totalmente durante a noite, criando uma consistência cremosa tipo pudim.",
+      "prep_minutes": 5,
+      "cook_minutes": 0,
+      "base_servings": 1,
+      "min_age_months": 6,
+      "allergens": [
+        "dairy",
+        "peanut",
+        "tree_nut"
+      ],
+      "ingredients": [
+        {
+          "canonical_id": "greek_yogurt",
+          "name": "Iogurte natural sem açúcar (1 iogurte)",
+          "quantity": 125,
+          "unit": "g",
+          "aisle": "Dairy & Eggs",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "plant_milk",
+          "name": "Bebida de amêndoa (ou outra bebida vegetal)",
+          "quantity": 30,
+          "unit": "ml",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "rolled_oats",
+          "name": "Flocos finos de aveia (2 c. sopa)",
+          "quantity": 20,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "chia_seeds",
+          "name": "Sementes de chia (1 c. chá)",
+          "quantity": 1,
+          "unit": "tsp",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "banana",
+          "name": "Banana madura",
+          "quantity": 1,
+          "unit": "pcs",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "peanut_butter",
+          "name": "Manteiga de amendoim 100% natural (1 c. sopa)",
+          "quantity": 1,
+          "unit": "tbsp",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        }
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "text": "Descasque a banana madura: esmague metade com um garfo até ficar em puré e corte a outra metade em tiras ou rodelas para servir no dia seguinte.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 2,
+          "text": "Num frasco de vidro com tampa, misture a banana esmagada, o iogurte natural e a bebida de amêndoa até ficar cremoso.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 3,
+          "text": "Junte os flocos finos de aveia e as sementes de chia e mexa muito bem para que toda a chia fique submersa e hidrate uniformemente.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 4,
+          "text": "Adicione a manteiga de amendoim 100% natural, envolvendo bem (especialmente para bebés, para ficar totalmente diluída sem grumos espessos), feche o frasco e leve ao frigorífico durante a noite.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 5,
+          "text": "De manhã, mexa bem (junte um fio extra de bebida vegetal se engrossou muito) e finalize com a restante banana ao natural para o bebé; adultos podem juntar canela ou pepitas de cacau.",
+          "is_seasoning_split_point": true
+        }
+      ],
+      "age_adaptations": {
+        "6_9m": {
+          "cut_and_texture": "Papa fria ou à temperatura ambiente bem cremosa com chia totalmente hidratada e manteiga de amendoim diluída; sirva a banana restante em palitos compridos ou esmagada.",
+          "serving_note": "Excelente para manter exposição regular a amendoim, amêndoa e laticínios.",
+          "cut_shape": "fork-mash"
+        },
+        "9_12m": {
+          "cut_and_texture": "Textura cremosa com banana em cubinhos pequenos macios por cima.",
+          "serving_note": "Retire do frigorífico 10 minutos antes se o bebé preferir menos frio.",
+          "cut_shape": "fork-mash"
+        },
+        "12_24m": {
+          "cut_and_texture": "Taça cremosa com rodelas finas de banana partidas ao meio.",
+          "serving_note": "Pronto a sair de manhã sem sujar tachos.",
+          "cut_shape": "fork-mash"
+        },
+        "2_4y": {
+          "cut_and_texture": "Frasco pronto de papa adormecida com rodelas de banana e canela.",
+          "serving_note": "Ótima opção refrescante para primavera e verão.",
+          "cut_shape": "fork-mash"
+        },
+        "4y_plus": {
+          "cut_and_texture": "Porção completa com banana e sementes ou frutos secos por cima.",
+          "serving_note": "Conserva-se até 2 dias no frigorífico.",
+          "cut_shape": "fork-mash"
+        }
+      }
+    },
+    {
+      "id": "compota-de-frutos-vermelhos-sem-acucar",
+      "title": "Compota de Frutos Vermelhos (Sem Açúcar)",
+      "image_url": "meals/compota-de-frutos-vermelhos-sem-acucar.webp",
+      "meal_slot": "snack",
+      "difficulty": "simples",
+      "chef_tip": "Apenas 3 ingredientes e 20 minutos ao lume para substituir compotas cheias de açúcar! As sementes de chia gelificam naturalmente os frutos vermelhos — perfeita em tostas com manteiga de amêndoa, iogurte ou panquecas.",
+      "prep_minutes": 5,
+      "cook_minutes": 15,
+      "base_servings": 4,
+      "min_age_months": 9,
+      "allergens": [],
+      "ingredients": [
+        {
+          "canonical_id": "strawberry",
+          "name": "Morangos ou frutos vermelhos variados (2 chávenas)",
+          "quantity": 320,
+          "unit": "g",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "chia_seeds",
+          "name": "Sementes de chia (3 c. sopa)",
+          "quantity": 3,
+          "unit": "tbsp",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "medjool_dates",
+          "name": "Tâmaras Medjool sem caroço (2 unidades, opcional)",
+          "quantity": 40,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        }
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "text": "Lave bem os morangos (ou mistura de amoras, mirtilos e framboesas), retire os pés verdes e corte-os em pedaços pequenos. Pique finamente as tâmaras Medjool sem caroço se estiver a usar.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 2,
+          "text": "Coloque a fruta picada e as tâmaras num tachinho em lume brando e deixe cozinhar durante 15 a 20 minutos, mexendo com frequência.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 3,
+          "text": "À medida que a fruta amolece e liberta sumo, esmague-a bem com as costas de uma colher ou garfo até obter uma textura de compota rústica e macia.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 4,
+          "text": "Retire do lume, junte as sementes de chia, envolva muito bem e deixe repousar 5 a 10 minutos para a chia hidratar e espessar naturalmente a compota.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 5,
+          "text": "Transfira para um frasco de vidro esterilizado sem adicionar açúcar para bebés e crianças (adultos podem acrescentar raspa de limão ou baunilha a gosto) e conserve no frigorífico até 5 dias.",
+          "is_seasoning_split_point": true
+        }
+      ],
+      "age_adaptations": {
+        "6_9m": {
+          "cut_and_texture": "Frutos vermelhos completamente cozidos e esmagados em compota lisa com chia hidratada; barrar muito fino em tostas ou envolver em iogurte natural.",
+          "serving_note": "Zero açúcar refinado; omita as tâmaras se a fruta da época já for muito doce.",
+          "cut_shape": "fork-mash"
+        },
+        "9_12m": {
+          "cut_and_texture": "Compota macia e bem esmagada servida sobre panquecas, iogurte natural ou tiras de pão macio.",
+          "serving_note": "Rica em fibra e ómega-3 das sementes de chia.",
+          "cut_shape": "fork-mash"
+        },
+        "12_24m": {
+          "cut_and_texture": "Compota caseira de frutos vermelhos para barrar em pão ou envolver em iogurte e papas.",
+          "serving_note": "Pode congelar em cuvetes de gelo para ter sempre doses prontas.",
+          "cut_shape": "fork-mash"
+        },
+        "2_4y": {
+          "cut_and_texture": "Compota em tostas com manteiga de amêndoa ou sobre waffles e crepes.",
+          "serving_note": "Sabor intenso a fruta real sem açúcares refinados.",
+          "cut_shape": "fork-mash"
+        },
+        "4y_plus": {
+          "cut_and_texture": "Compota completa para pequenos-almoços e lanches de toda a família.",
+          "serving_note": "Conserva-se 5 a 7 dias no frigorífico.",
+          "cut_shape": "fork-mash"
+        }
+      }
+    },
+    {
+      "id": "nuggets-frango-corn-flakes",
+      "title": "Nuggets de Frango Crocantes com Arroz e Feijão-Verde",
+      "image_url": "meals/nuggets-frango-corn-flakes.webp",
+      "meal_slot": "lunch",
+      "appliances": [
+        "ninja-foodi-power",
+        "ninja-crispi-pro-xl"
+      ],
+      "difficulty": "media",
+      "chef_tip": "Marinar o peito de frango em leite com sumo de limão (tipo buttermilk caseiro) deixa os nuggets incrivelmente tenros por dentro, enquanto a crosta de corn flakes sem açúcar com sementes de girassol fica super crocante no forno ou na Ninja Crispi Pro XL!",
+      "prep_minutes": 15,
+      "cook_minutes": 25,
+      "base_servings": 4,
+      "min_age_months": 9,
+      "allergens": [
+        "dairy",
+        "egg",
+        "wheat"
+      ],
+      "ingredients": [
+        {
+          "canonical_id": "chicken_breast",
+          "name": "Peitos de frango sem pele nem osso",
+          "quantity": 600,
+          "unit": "g",
+          "aisle": "Meat & Fish",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "milk",
+          "name": "Leite (ou bebida vegetal, para marinar)",
+          "quantity": 120,
+          "unit": "ml",
+          "aisle": "Dairy & Eggs",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "lemon",
+          "name": "Limão (sumo e raspa)",
+          "quantity": 0.5,
+          "unit": "pcs",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "egg",
+          "name": "Ovos",
+          "quantity": 2,
+          "unit": "pcs",
+          "aisle": "Dairy & Eggs",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "breadcrumbs",
+          "name": "Pão ralado (1 chávena)",
+          "quantity": 120,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "corn_flakes",
+          "name": "Corn flakes 100% milho sem açúcar (3/4 chávena)",
+          "quantity": 45,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "sunflower_seeds",
+          "name": "Sementes de girassol",
+          "quantity": 8,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "sweet_paprika",
+          "name": "Pimentão-doce",
+          "quantity": 0.5,
+          "unit": "tsp",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "ground_turmeric",
+          "name": "Curcuma em pó",
+          "quantity": 0.5,
+          "unit": "tsp",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "black_pepper",
+          "name": "Pimenta preta moída (opcional)",
+          "quantity": 0.5,
+          "unit": "tsp",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "olive_oil",
+          "name": "Azeite (para pincelar)",
+          "quantity": 15,
+          "unit": "ml",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "rice",
+          "name": "Arroz agulha ou carolino (para acompanhar)",
+          "quantity": 200,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "green_beans",
+          "name": "Feijão-verde tenro sem fios (para acompanhar)",
+          "quantity": 220,
+          "unit": "g",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        }
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "text": "Corte os peitos de frango em tiras ou pedaços tipo nuggets. Misture o leite com o sumo e raspa de meio limão num recipiente, envolva o frango e deixe marinar no frigorífico 30 minutos (ou durante a noite) para ficar bem macio.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 2,
+          "text": "Pré-aqueça o forno a 220 ºC (ou a Ninja Crispi Pro XL a 190 ºC) e forre um tabuleiro com papel vegetal untado com azeite. Triture os corn flakes sem açúcar com as sementes de girassol na Ninja Foodi Power até ficar em migalhas finas (sem grãos duros para bebés).",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 3,
+          "text": "Misture os corn flakes triturados com o pão ralado, o pimentão-doce e a curcuma. Separe uma pequena parte do panado sem sal para os nuggets dos bebés (<12 meses); tempere o restante panado com sal e pimenta preta para crianças maiores e adultos.",
+          "is_seasoning_split_point": true
+        },
+        {
+          "order": 4,
+          "text": "Bata os ovos num prato fundo, passe cada pedaço de frango pelo ovo e depois pelo panado crocante, disponha no tabuleiro e pincele com um fio de azeite.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 5,
+          "text": "Asse 15 a 20 minutos virando a meio (ou 12–14 min na air fryer) até ficarem bem dourados e cozinhados no centro. Enquanto assam, coza o arroz em água sem sal (12 min) e o feijão-verde a vapor (8 a 10 min).",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 6,
+          "text": "Sirva os nuggets dourados acompanhados do arroz solto e do feijão-verde tenro regado com um fio de azeite.",
+          "is_seasoning_split_point": false
+        }
+      ],
+      "age_adaptations": {
+        "6_9m": {
+          "cut_and_texture": "Triturar os corn flakes e sementes de girassol bem finos em farinha para uma crosta macia (sem pedaços rijos); servir em tiras largas macias com arroz cozido e feijão-verde tenro.",
+          "serving_note": "Versão sem sal para <12 meses; ideal a partir dos 9m.",
+          "cut_shape": "finger-strip"
+        },
+        "9_12m": {
+          "cut_and_texture": "Corn flakes bem triturados no panado; cortar os nuggets macios em cubinhos ou tiras e acompanhar com arroz macio e tiras tenras de feijão-verde.",
+          "serving_note": "Sem sal adicionado na porção do bebé.",
+          "cut_shape": "pincer-dice"
+        },
+        "12_24m": {
+          "cut_and_texture": "Nuggets com crosta fina triturada e interior macio cortados em pedaços cómodos, acompanhados de arroz e feijão-verde macio.",
+          "serving_note": "Acompanhe com molho de iogurte natural ou tomate caseiro.",
+          "cut_shape": "pincer-dice"
+        },
+        "2_4y": {
+          "cut_and_texture": "Nuggets crocantes inteiros com arroz solto e feijão-verde.",
+          "serving_note": "Congelam muito bem já assados — reaqueça 5 min na air fryer!",
+          "cut_shape": "finger-strip"
+        },
+        "4y_plus": {
+          "cut_and_texture": "Nuggets super crocantes com arroz, feijão-verde e gomo de limão.",
+          "serving_note": "Muito mais saudáveis e saborosos do que nuggets industriais.",
+          "cut_shape": "finger-strip"
+        }
+      }
+    },
+    {
+      "id": "poke-de-salmao-e-manga",
+      "title": "Poke de Salmão Assado, Manga e Abacate",
+      "image_url": "meals/poke-de-salmao-e-manga.webp",
+      "meal_slot": "dinner",
+      "difficulty": "media",
+      "chef_tip": "Um poke bowl colorido e seguro para bebés porque o salmão vai ao forno (bem cozinhado!) numa marinada suave de miso branco e laranja. Reserve os cubos do bebé marinados apenas em azeite e sumo de laranja antes de juntar o miso e o molho de soja.",
+      "prep_minutes": 15,
+      "cook_minutes": 15,
+      "base_servings": 4,
+      "min_age_months": 6,
+      "allergens": [
+        "fish",
+        "soy",
+        "tree_nut",
+        "sesame"
+      ],
+      "ingredients": [
+        {
+          "canonical_id": "salmon_fillet",
+          "name": "Lombos de salmão (4 unidades)",
+          "quantity": 500,
+          "unit": "g",
+          "aisle": "Meat & Fish",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "soy_sauce",
+          "name": "Molho de soja baixo teor de sódio (apenas +12m/adultos)",
+          "quantity": 15,
+          "unit": "ml",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "white_miso",
+          "name": "Pasta de miso branca (apenas +12m/adultos)",
+          "quantity": 2,
+          "unit": "tbsp",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "orange",
+          "name": "Laranja (sumo)",
+          "quantity": 0.5,
+          "unit": "pcs",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "carolino_rice",
+          "name": "Arroz de sushi ou grão curto (1 chávena)",
+          "quantity": 185,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "mango",
+          "name": "Manga madura",
+          "quantity": 1,
+          "unit": "pcs",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "avocado",
+          "name": "Abacate maduro",
+          "quantity": 1,
+          "unit": "pcs",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "cucumber",
+          "name": "Pepino fresco descascado sem sementes",
+          "quantity": 0.5,
+          "unit": "pcs",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "red_cabbage",
+          "name": "Couve roxa fatiada muito fina (1 chávena)",
+          "quantity": 120,
+          "unit": "g",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "spring_onion",
+          "name": "Cebolinho / cebola nova",
+          "quantity": 4,
+          "unit": "pcs",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "raw_cashews",
+          "name": "Castanha de caju (tostada e picada/moída)",
+          "quantity": 50,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "sesame_seeds",
+          "name": "Sementes de sésamo",
+          "quantity": 20,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "olive_oil",
+          "name": "Azeite (para a porção do bebé)",
+          "quantity": 10,
+          "unit": "ml",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        }
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "text": "Lave bem o arroz de sushi (ou carolino) e coza em água sem sal durante 12 a 15 minutos até ficar macio e ligeiramente pegajoso. Pré-aqueça o forno a 180 ºC.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 2,
+          "text": "Corte os lombos de salmão em cubos. Separe primeiro a porção do bebé (<12 meses) num cantinho do tabuleiro temperada apenas com azeite e sumo de laranja; envolva o restante salmão na mistura de pasta de miso branca, molho de soja, 30 ml de água e sumo de laranja.",
+          "is_seasoning_split_point": true
+        },
+        {
+          "order": 3,
+          "text": "Toste ligeiramente as castanhas de caju no forno 5 a 8 minutos (retire e triture finamente para crianças <4 anos). Asse o salmão durante 10 a 12 minutos até ficar bem cozinhado e suculento.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 4,
+          "text": "Corte a manga e o abacate maduros em cubos (ou fatias). Corte o pepino ao meio na vertical, retire as sementes com uma colher e fatie fino (ou rale para bebés).",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 5,
+          "text": "Rale ou fatie a couve roxa muito fininha (para bebés, salteie 3 minutos em azeite e água ou coza a vapor para ficar bem macia; para adultos, deixe amaciar num fio de vinagre).",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 6,
+          "text": "Monte as taças individuais com o arroz na base, o salmão assado, a manga, o abacate, a couve roxa e o pepino, finalizando com cebolinho picado, sementes de sésamo e caju (moído para <4 anos).",
+          "is_seasoning_split_point": false
+        }
+      ],
+      "age_adaptations": {
+        "6_9m": {
+          "cut_and_texture": "Salmão assado só com azeite e laranja bem desfeito em lascas (sem espinhas), manga e abacate em tiras macias, pepino ralado ou em palitos finos sem sementes, couve roxa cozida macia e caju apenas moído em farinha fina.",
+          "serving_note": "Sem miso nem molho de soja antes dos 12 meses; nunca ofereça caju inteiro.",
+          "cut_shape": "flaked-fine"
+        },
+        "9_12m": {
+          "cut_and_texture": "Lascas pequenas de salmão sem sal, cubinhos macios de manga e abacate, arroz macio, pepino ralado e sementes de sésamo/caju finamente moídos.",
+          "serving_note": "Taça riquíssima em ómega-3 e gorduras boas.",
+          "cut_shape": "pincer-dice"
+        },
+        "12_24m": {
+          "cut_and_texture": "Cubos macios de salmão cozinhado, manga, abacate, arroz, pepino em tiras muito finas sem sementes e couve roxa ligeiramente amolecida; caju sempre moído.",
+          "serving_note": "Modere o molho de soja/miso nesta idade.",
+          "cut_shape": "pincer-dice"
+        },
+        "2_4y": {
+          "cut_and_texture": "Poke bowl desconstruído no prato com arroz, salmão, manga, abacate, pepino fino e couve roxa fininha; caju picado bem fino.",
+          "serving_note": "Deixar a criança montar a sua taça aumenta muito a aceitação!",
+          "cut_shape": "pincer-dice"
+        },
+        "4y_plus": {
+          "cut_and_texture": "Poke bowl completo com caju tostado picado, sementes de sésamo, cebolinho e gotas extras de molho de soja.",
+          "serving_note": "Refeição fresca e vibrante perfeita para primavera e verão.",
+          "cut_shape": "pincer-dice"
+        }
+      }
+    },
+    {
+      "id": "ovos-cozidos",
+      "title": "Ovos Cozidos Perfeitos",
+      "image_url": "meals/ovos-cozidos.webp",
+      "meal_slot": "breakfast",
+      "difficulty": "simples",
+      "chef_tip": "Transferir os ovos cozidos imediatamente para uma taça com água fria e gelo interrompe a cozedura no ponto exato e faz a casca sair sem esforço. Coza 9 minutos para bebés (gema totalmente cozinhada) ou 6–7 minutos para gema cremosa de adultos!",
+      "prep_minutes": 2,
+      "cook_minutes": 10,
+      "base_servings": 4,
+      "min_age_months": 6,
+      "allergens": [
+        "egg"
+      ],
+      "ingredients": [
+        {
+          "canonical_id": "egg",
+          "name": "Ovos frescos",
+          "quantity": 4,
+          "unit": "pcs",
+          "aisle": "Dairy & Eggs",
+          "is_pantry_staple": false
+        }
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "text": "Coloque os ovos delicadamente num tacho largo e cubra-os completamente com água fria.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 2,
+          "text": "Tape o tacho e leve ao lume alto até levantar fervura.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 3,
+          "text": "Assim que a água ferver, reduza para lume médio e conte 9 minutos para bebés e crianças pequenas (gema totalmente cozida); se os adultos preferirem gema mais cremosa, retire os seus aos 6 a 7 minutos.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 4,
+          "text": "Entretanto, prepare uma taça com água bem fria e alguns cubos de gelo; mal termine o tempo, transfira os ovos com uma escumadeira para o banho frio durante 3 minutos e descasque.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 5,
+          "text": "Sirva ao natural (sem sal, opcionalmente esmagado com um fio de azeite ou abacate) para bebés; tempere com flor de sal, pimenta preta ou pimentão-doce apenas para adultos.",
+          "is_seasoning_split_point": true
+        }
+      ],
+      "age_adaptations": {
+        "6_9m": {
+          "cut_and_texture": "Gema sempre 100% cozinhada (9 min); corte o ovo em quartos no sentido do comprimento ou esmague com um fio de azeite, iogurte ou leite para não ficar seco.",
+          "serving_note": "Excelente forma simples de introduzir e manter exposição ao ovo.",
+          "cut_shape": "quartered-lengthwise"
+        },
+        "9_12m": {
+          "cut_and_texture": "Ovo bem cozido cortado em cubinhos pequenos macios (misturar a gema com um fio de azeite ou abacate facilita a deglutição).",
+          "serving_note": "Acompanhe com pão macio e fruta fresca.",
+          "cut_shape": "pincer-dice"
+        },
+        "12_24m": {
+          "cut_and_texture": "Ovo cozido cortado em quartos ou rodelas macias.",
+          "serving_note": "Conserve cozidos com casca no frigorífico até 4 dias para manhãs rápidas.",
+          "cut_shape": "quartered-lengthwise"
+        },
+        "2_4y": {
+          "cut_and_texture": "Metades ou quartos de ovo cozido acompanhados de pão e fruta.",
+          "serving_note": "Ótima proteína portátil para pequenos-almoços e lanches.",
+          "cut_shape": "quartered-lengthwise"
+        },
+        "4y_plus": {
+          "cut_and_texture": "Ovos cozidos inteiros ou partidos ao meio com ervas ou pimentão-doce.",
+          "serving_note": "6–7 minutos para gema cremosa, 9 minutos para gema firme.",
+          "cut_shape": "quartered-lengthwise"
         }
       }
     }

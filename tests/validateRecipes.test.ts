@@ -136,7 +136,7 @@ describe('validateRecipes & seeded week-current.json', () => {
       'broccoli_florets', 'cauliflower', 'green_beans', 'baby_spinach', 'kale', 'kale_greens', 'turnip_greens', 'brussels_sprouts',
       'zucchini', 'carrot', 'butternut_squash', 'leek', 'asparagus', 'fennel', 'eggplant', 'bell_pepper', 'red_bell_pepper',
       'fresh_tomato', 'cherry_tomatoes', 'crushed_tomatoes', 'tomato_passata', 'mushrooms', 'green_peas', 'peas', 'sweet_corn',
-      'beetroot', 'turnip', 'chayote', 'cucumber', 'avocado', 'edamame',
+      'beetroot', 'turnip', 'chayote', 'cucumber', 'avocado', 'edamame', 'red_cabbage',
     ]);
 
     for (const r of weekData.recipes) {
