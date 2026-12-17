@@ -189,6 +189,7 @@ const COOL_DAIRY_IDS = new Set([
 const WINTER_PRODUCE_IDS = new Set([
   'butternut_squash',
   'chestnuts',
+  'chestnut_flour',
   'persimmon',
   'quince_apple',
   'parsnip',
@@ -206,8 +207,6 @@ const WINTER_PRODUCE_IDS = new Set([
   'apple',
   'kiwi',
   'broccoli_florets',
-  'oat_flour',
-  'rolled_oats',
 ]);
 
 const HEAVY_WINTER_PRODUCE_IDS = new Set([
@@ -279,6 +278,7 @@ const AUTUMN_PRODUCE_IDS = new Set([
   'butternut_squash',
   'sweet_potato',
   'chestnuts',
+  'chestnut_flour',
   'persimmon',
   'quince_apple',
   'pear',
@@ -290,8 +290,6 @@ const AUTUMN_PRODUCE_IDS = new Set([
   'grapes',
   'fig',
   'kale',
-  'oat_flour',
-  'rolled_oats',
 ]);
 
 function matchesAny(text: string, patterns: RegExp[]): boolean {

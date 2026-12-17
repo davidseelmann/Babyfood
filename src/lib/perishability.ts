@@ -139,6 +139,7 @@ const SCORE_2_IDS = new Set([
   'pear',
   'orange',
   'lemon',
+  'lime',
   'kiwi',
   'persimmon',
   'quince_apple',

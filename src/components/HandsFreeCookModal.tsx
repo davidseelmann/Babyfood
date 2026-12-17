@@ -35,6 +35,7 @@ interface HandsFreeCookModalProps {
   recipe: Recipe;
   household?: HouseholdConfig;
   batchMultiplier?: number;
+  onSetBatchDoses?: (doses: number) => void;
   onClose: () => void;
 }
 
@@ -60,6 +61,7 @@ export function HandsFreeCookModal({
   recipe,
   household,
   batchMultiplier,
+  onSetBatchDoses,
   onClose,
 }: HandsFreeCookModalProps) {
   const [stepIdx, setStepIdx] = useState(0);
@@ -424,10 +426,46 @@ export function HandsFreeCookModal({
             data-testid="hands-free-ingredients-list"
             className="mt-2 mb-1 max-h-[52dvh] divide-y divide-white/10 overflow-y-auto overscroll-contain rounded-xl border border-white/12 bg-kitchen-surface px-3.5 py-1.5"
           >
-            {activeBatch > 1 && (
-              <li className="py-1.5 text-[11px] font-bold uppercase tracking-[0.07em] text-kitchen-accent-light">
-                {activeBatch} doses família
+            {onSetBatchDoses ? (
+              <li
+                data-testid="hands-free-batch-selector"
+                className="flex items-center justify-between gap-2 py-2"
+              >
+                <span className="text-[12px] font-bold uppercase tracking-[0.06em] text-kitchen-accent-light">
+                  Doses família
+                </span>
+                <div
+                  role="group"
+                  aria-label="Escolher número de doses familiares"
+                  className="grid grid-cols-4 gap-1 rounded-lg bg-black/30 p-0.5"
+                >
+                  {[1, 2, 3, 4].map((doses) => {
+                    const active = activeBatch === doses;
+                    return (
+                      <button
+                        key={doses}
+                        type="button"
+                        data-testid={`hands-free-batch-${doses}x`}
+                        onClick={() => onSetBatchDoses(doses)}
+                        aria-pressed={active}
+                        className={`tabular-nums min-h-[36px] min-w-[38px] rounded-md px-1.5 text-[12px] font-bold transition-colors ${
+                          active
+                            ? 'bg-kitchen-accent text-white'
+                            : 'text-white/75 hover:text-white'
+                        }`}
+                      >
+                        {doses}×
+                      </button>
+                    );
+                  })}
+                </div>
               </li>
+            ) : (
+              activeBatch > 1 && (
+                <li className="py-1.5 text-[11px] font-bold uppercase tracking-[0.07em] text-kitchen-accent-light">
+                  {activeBatch} doses família
+                </li>
+              )
             )}
             {recipe.ingredients.map((ing) => {
               const scaledQty = roundMetricQuantity(

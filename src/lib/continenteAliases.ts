@@ -268,6 +268,23 @@ export const CONTINENTE_EXACT_ALIASES: Record<string, string> = {
   'pao ralado': 'Pão ralado',
   mostarda: 'Mostarda suave',
   'pure de abobora cozida': 'Abóbora-manteiga',
+  'farinha de castanhas': 'Farinha de castanha',
+  'xarope de agave': 'Xarope de agave',
+  'creme vegetal': 'Creme vegetal para barrar e cozinhar',
+  'castanha de caju crua sem sal': 'Caju ao natural sem sal',
+  'castanha de caju crua': 'Caju ao natural sem sal',
+  'levedura nutricional': 'Levedura nutricional em flocos',
+  'queijo parmesao': 'Queijo parmesão ralado',
+  'queijo parmesao ralado': 'Queijo parmesão ralado',
+  'avelas inteiras sem sal': 'Miolo de avelã ao natural sem sal',
+  avelas: 'Miolo de avelã ao natural sem sal',
+  lima: 'Lima fresca',
+  'pure de maca 100% sem acucar': 'Puré de maçã 100% fruta sem açúcar',
+  'pure de maca': 'Puré de maçã 100% fruta sem açúcar',
+  'bebida vegetal sem acucar': 'Bebida vegetal sem açúcar (soja ou aveia)',
+  'bebida vegetal': 'Bebida vegetal sem açúcar (soja ou aveia)',
+  'bebida de amendoa': 'Bebida de amêndoa sem açúcar',
+  'bifes de frango finos': 'Bifes de peito de frango frescos',
 };
 
 /**

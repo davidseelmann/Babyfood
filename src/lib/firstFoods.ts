@@ -247,7 +247,7 @@ export const FIRST_FOODS_CATALOG: FirstFoodItem[] = [
     ptName: 'Maçã',
     category: 'Fruits',
     prep6m: 'Assada ou cozida a vapor em palitos macios (nunca crua aos cubos).',
-    canonicalIds: ['apple'],
+    canonicalIds: ['apple', 'apple_puree'],
   },
   {
     id: 'peach',
@@ -822,7 +822,7 @@ export const FIRST_FOODS_CATALOG: FirstFoodItem[] = [
     category: 'Allergens',
     allergen: 'tree_nut',
     prep6m: 'Diluir 1/2 c. chá em puré de fruta ou papa.',
-    canonicalIds: ['cashew_butter'],
+    canonicalIds: ['cashew_butter', 'raw_cashews'],
   },
   {
     id: 'walnut_ground',
@@ -831,7 +831,7 @@ export const FIRST_FOODS_CATALOG: FirstFoodItem[] = [
     category: 'Allergens',
     allergen: 'tree_nut',
     prep6m: 'Apenas em farinha fina dentro de papas ou queques (nunca inteira).',
-    canonicalIds: ['walnut_meal', 'pecans'],
+    canonicalIds: ['walnut_meal', 'walnut_ground', 'pecans', 'hazelnuts'],
   },
   {
     id: 'soy_tofu',

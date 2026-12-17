@@ -382,41 +382,39 @@ export function CookView({
             </span>
           </div>
 
-          {(defaultBatchDoses > 1 || batchDoses > 1) && (
+          <div
+            data-testid="cook-batch-selector"
+            className="mt-2.5 flex items-center justify-between gap-3 border-b border-hairline pb-2.5"
+          >
+            <span className="text-[13px] font-semibold text-ink-secondary">
+              Doses família
+            </span>
             <div
-              data-testid="cook-batch-selector"
-              className="mt-2.5 flex items-center justify-between gap-3 border-b border-hairline pb-2.5"
+              role="group"
+              aria-label="Escolher número de doses familiares"
+              className="grid grid-cols-4 rounded-xl bg-subtle p-0.5"
             >
-              <span className="text-[13px] font-semibold text-ink-secondary">
-                Doses família
-              </span>
-              <div
-                role="group"
-                aria-label="Escolher número de doses familiares"
-                className="grid grid-cols-4 rounded-xl bg-subtle p-0.5"
-              >
-                {[1, 2, 3, 4].map((doses) => {
-                  const active = batchDoses === doses;
-                  return (
-                    <button
-                      key={doses}
-                      type="button"
-                      data-testid={`cook-batch-${doses}x`}
-                      onClick={() => onSetBatchDoses(doses)}
-                      aria-pressed={active}
-                      className={`tabular-nums min-h-[44px] min-w-[44px] rounded-[10px] px-2 text-[13px] font-bold transition-colors ${
-                        active
-                          ? 'bg-elevated text-accent shadow-xs'
-                          : 'text-ink-secondary hover:text-ink'
-                      }`}
-                    >
-                      {doses}×
-                    </button>
-                  );
-                })}
-              </div>
+              {[1, 2, 3, 4].map((doses) => {
+                const active = batchDoses === doses;
+                return (
+                  <button
+                    key={doses}
+                    type="button"
+                    data-testid={`cook-batch-${doses}x`}
+                    onClick={() => onSetBatchDoses(doses)}
+                    aria-pressed={active}
+                    className={`tabular-nums min-h-[44px] min-w-[44px] rounded-[10px] px-2 text-[13px] font-bold transition-colors ${
+                      active
+                        ? 'bg-elevated text-accent shadow-xs'
+                        : 'text-ink-secondary hover:text-ink'
+                    }`}
+                  >
+                    {doses}×
+                  </button>
+                );
+              })}
             </div>
-          )}
+          </div>
 
           <ul className="divide-y divide-hairline">
             {recipe.ingredients.map((ing) => {
@@ -617,6 +615,7 @@ export function CookView({
           recipe={recipe}
           household={household}
           batchMultiplier={batchDoses}
+          onSetBatchDoses={onSetBatchDoses}
           onClose={() => setHandsFreeOpen(false)}
         />
       )}

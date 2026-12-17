@@ -381,4 +381,61 @@ describe('mealDiversity culinary rules', () => {
     });
     expect(blockedSparePick).toBeNull();
   });
+
+  it('keeps oat recipes (rolled_oats and oat_flour) rare across seeded and simulated weekly plans', () => {
+    expect(classifyIngredientForDiversity('rolled_oats')).toEqual({
+      key: 'oats',
+      tier: 'distinctive_ingredient',
+      family: undefined,
+    });
+    expect(classifyIngredientForDiversity('oat_flour')).toEqual({
+      key: 'oats',
+      tier: 'distinctive_ingredient',
+      family: undefined,
+    });
+
+    const data = JSON.parse(
+      readFileSync(resolve(process.cwd(), 'public/data/week-current.json'), 'utf-8'),
+    ) as WeekData;
+    const byId = new Map(data.recipes.map((r) => [r.id, r]));
+
+    // Seeded default week should stay <= 2 oat meals total
+    const seededAll = [
+      ...data.planned_ids.slice(0, 7),
+      ...(data.lunch_ids ?? []).slice(0, 7),
+      ...(data.breakfast_ids ?? []).slice(0, 7),
+      ...(data.snack_ids ?? []).slice(0, 7),
+    ].map((id) => byId.get(id)!);
+    expect(countWeekIngredientFrequency(seededAll).oats?.count ?? 0).toBeLessThanOrEqual(2);
+
+    // Simulated winter and autumn 4-slot weeks should stay <= 2 oat meals total and <= 1 per slot
+    const pools: Record<MealSlotType, Recipe[]> = {
+      dinner: data.recipes.filter((r) => r.meal_slot === 'dinner'),
+      lunch: data.recipes.filter((r) => r.meal_slot === 'lunch'),
+      breakfast: data.recipes.filter((r) => r.meal_slot === 'breakfast'),
+      snack: data.recipes.filter((r) => r.meal_slot === 'snack'),
+    };
+    for (const season of ['winter', 'autumn', 'spring', 'summer'] as const) {
+      let entries: WeekPlanEntry[] = [];
+      for (const slot of ['dinner', 'lunch', 'breakfast', 'snack'] as MealSlotType[]) {
+        const res = selectDiverseSlotIds({
+          pool: pools[slot],
+          slot,
+          count: 7,
+          existingEntries: entries,
+          season,
+          jitter: 0,
+        });
+        const slotOats = countWeekIngredientFrequency(
+          res.ids.map((id) => byId.get(id)!),
+        ).oats?.count ?? 0;
+        expect(slotOats, `${season} ${slot} oat count`).toBeLessThanOrEqual(1);
+        entries = res.entries;
+      }
+      const totalOats = countWeekIngredientFrequency(
+        entries.map((e) => e.recipe),
+      ).oats?.count ?? 0;
+      expect(totalOats, `${season} total oat count`).toBeLessThanOrEqual(2);
+    }
+  });
 });

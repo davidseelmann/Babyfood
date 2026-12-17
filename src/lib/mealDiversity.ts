@@ -82,6 +82,10 @@ const BASE_STAPLE_IDS = new Set([
   'ground_ginger',
   'mustard',
   'breadcrumbs',
+  'agave_syrup',
+  'lime',
+  'nutritional_yeast',
+  'vegetable_spread',
 ]);
 
 const DISTINCTIVE_INGREDIENT_MAP: Record<string, { key: string; family?: string }> = {
@@ -154,12 +158,16 @@ const DISTINCTIVE_INGREDIENT_MAP: Record<string, { key: string; family?: string 
   brussels_sprouts: { key: 'brussels_sprouts', family: 'crucifer' },
   pecans: { key: 'walnut_ground' },
   almond_flour: { key: 'almond_butter', family: 'nut_butter' },
+  chestnut_flour: { key: 'chestnuts' },
+  raw_cashews: { key: 'cashew_butter', family: 'nut_butter' },
+  hazelnuts: { key: 'hazelnuts', family: 'nut_butter' },
+  parmesan_cheese: { key: 'parmesan_cheese' },
+  rolled_oats: { key: 'oats' },
+  oat_flour: { key: 'oats' },
 };
 
 const STRUCTURAL_EVERYDAY_KEYS = new Set([
   'egg',
-  'rolled_oats',
-  'oat_flour',
   'greek_yogurt',
   'cottage_cheese',
   'kefir',
@@ -230,8 +238,6 @@ const FLEXIBLE_STAPLE_MAP: Record<string, string> = {
   green_beans: 'green_beans',
   egg: 'egg',
   eggs: 'egg',
-  rolled_oats: 'rolled_oats',
-  oat_flour: 'oat_flour',
   greek_yogurt: 'greek_yogurt',
   plain_yogurt: 'greek_yogurt',
   kefir: 'kefir',
@@ -239,6 +245,7 @@ const FLEXIBLE_STAPLE_MAP: Record<string, string> = {
   mozzarella: 'mozzarella',
   ghee: 'ghee',
   milk: 'milk',
+  plant_milk: 'milk',
   heavy_cream: 'heavy_cream',
   creme_fraiche: 'creme_fraiche',
   ricotta_cheese: 'ricotta',
@@ -246,6 +253,7 @@ const FLEXIBLE_STAPLE_MAP: Record<string, string> = {
   fresh_cheese_pt: 'fresh_cheese_pt',
   banana: 'banana',
   apple: 'apple',
+  apple_puree: 'apple',
   orange: 'orange',
   mango: 'mango',
   blueberries: 'blueberries',
@@ -529,6 +537,9 @@ export function scoreDiversityPenalty(
     }
 
     if (item.tier === 'distinctive_ingredient') {
+      if (item.key === 'oats') {
+        penalty -= 2;
+      }
       if (slotCount >= 1) {
         penalty -= 26 * slotCount;
       } else if (weekCount === 1) {

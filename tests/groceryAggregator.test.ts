@@ -133,5 +133,23 @@ describe('groceryAggregator', () => {
     const snackSingle = aggregateGroceries([snack], hh, { [snack.id]: 1 });
     const oatsSingle = snackSingle.find((i) => i.canonical_id === 'rolled_oats')!;
     expect(oatsSingle.quantity).toBe(130);
+
+    // Regular dinner overridden from 1x to 3x scales quantities 3x
+    const dinner = initialPlanned[0];
+    const dinnerBase = aggregateGroceries([dinner], hh);
+    const dinnerTriple = aggregateGroceries([dinner], hh, { [dinner.id]: 3 });
+    const dinnerIng = dinner.ingredients[0];
+    const baseItem = dinnerBase.find((i) => i.canonical_id === dinnerIng.canonical_id)!;
+    const tripleItem = dinnerTriple.find((i) => i.canonical_id === dinnerIng.canonical_id)!;
+    expect(tripleItem.quantity).toBeGreaterThan(baseItem.quantity * 2);
+
+    // Breakfast overridden from 1x to 2x scales quantities ~2x
+    const breakfast = weekData.recipes.find((r) => r.meal_slot === 'breakfast')!;
+    const bfBase = aggregateGroceries([breakfast], hh);
+    const bfDouble = aggregateGroceries([breakfast], hh, { [breakfast.id]: 2 });
+    const bfIng = breakfast.ingredients[0];
+    const bfBaseItem = bfBase.find((i) => i.canonical_id === bfIng.canonical_id)!;
+    const bfDoubleItem = bfDouble.find((i) => i.canonical_id === bfIng.canonical_id)!;
+    expect(bfDoubleItem.quantity).toBeGreaterThan(bfBaseItem.quantity);
   });
 });
