@@ -285,6 +285,15 @@ export const CONTINENTE_EXACT_ALIASES: Record<string, string> = {
   'bebida vegetal': 'Bebida vegetal sem açúcar (soja ou aveia)',
   'bebida de amendoa': 'Bebida de amêndoa sem açúcar',
   'bifes de frango finos': 'Bifes de peito de frango frescos',
+  'alecrim fresco': 'Alecrim fresco',
+  'talo de aipo': 'Aipo fresco',
+  aipo: 'Aipo fresco',
+  'sumo de maca 100% sem acucar': 'Sumo de maçã 100% natural',
+  'sumo de maca': 'Sumo de maçã 100% natural',
+  'concentrado de tomate sem sal': 'Concentrado de tomate',
+  'concentrado de tomate': 'Concentrado de tomate',
+  'queijo mascarpone': 'Queijo mascarpone',
+  'folhas de lasanha fresca': 'Massa fresca para lasanha',
 };
 
 /**

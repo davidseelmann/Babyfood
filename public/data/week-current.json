@@ -60,7 +60,10 @@
     "papa-aveia-abobora-pera",
     "papa-iogurte-abobora-canela",
     "fatias-douradas-sem-acucar",
-    "papa-iogurte-morango-amendoa"
+    "papa-iogurte-morango-amendoa",
+    "panquecas-simples-sem-ovo",
+    "corn-flakes-com-bebida-vegetal",
+    "pao-com-azeite"
   ],
   "lunch_ids": [
     "bolinhos-corvina-batata-coentros",
@@ -114,7 +117,8 @@
     "creme-couve-flor-castanhas-ghee",
     "sopa-cremosa-beterraba-batata-doce-abobora",
     "pure-batata-couve-flor-frango-ia",
-    "sopa-edamame-rica-em-ferro"
+    "sopa-edamame-rica-em-ferro",
+    "almondegas-rapidas-atum"
   ],
   "snack_ids": [
     "bolinhos-grao-couve-flor-curcuma",
@@ -183,7 +187,8 @@
     "bolo-de-chocolate-fofinho-banana",
     "leite-de-creme-vegan",
     "bolachas-de-batata-doce",
-    "bolo-de-pera-e-nozes"
+    "bolo-de-pera-e-nozes",
+    "bolo-de-aniversario-sem-acucar"
   ],
   "recipes": [
     {
@@ -2655,7 +2660,7 @@
     },
     {
       "id": "croquetes-forno-frango-batata",
-      "title": "Croquetes Macios de Frango e Batata no Forno",
+      "title": "Croquetes Macios de Frango e Batata no Forno com Feijão-Verde",
       "image_url": "meals/croquetes-forno-frango-batata.webp",
       "meal_slot": "lunch",
       "prep_minutes": 15,
@@ -2713,6 +2718,14 @@
           "unit": "tbsp",
           "aisle": "Pantry",
           "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "green_beans",
+          "name": "Feijão-verde tenro sem fios (para acompanhar)",
+          "quantity": 220,
+          "unit": "g",
+          "aisle": "Produce",
+          "is_pantry_staple": false
         }
       ],
       "steps": [
@@ -2745,22 +2758,27 @@
           "order": 6,
           "text": "Polvilhe os croquetes dos adultos com flor de sal, pimenta preta moída e salsa fresca picada, servindo com salada verde temperada com azeite e sumo de limão ou um molho de iogurte.",
           "is_seasoning_split_point": false
+        },
+        {
+          "order": 7,
+          "text": "Enquanto os croquetes assam no forno, coza o feijão-verde a vapor durante 8 a 10 minutos até ficar bem macio, regue com um fio de azeite e sirva ao lado.",
+          "is_seasoning_split_point": false
         }
       ],
       "age_adaptations": {
         "6_9m": {
           "cut_and_texture": "Sirva o croquete inteiro em formato de dedo (cerca de 6 cm × 2 cm), com crosta suave e interior bem húmido que cede facilmente entre os dedos.",
-          "serving_note": "Zero sal; formato ergonómico ideal para o bebé segurar sozinho em BLW.",
+          "serving_note": "Zero sal; formato ergonómico ideal para o bebé segurar sozinho em BLW. Acompanhar com feijão-verde bem macio cozido a vapor.",
           "cut_shape": "finger-strip"
         },
         "9_12m": {
           "cut_and_texture": "Corte os croquetes arrefecidos em rodelas ou cubos macios de 1,5 cm para treinar o movimento de pinça.",
-          "serving_note": "Zero sal; verifique que a temperatura interior está morna antes de servir.",
+          "serving_note": "Zero sal; verifique que a temperatura interior está morna antes de servir. Acompanhar com feijão-verde bem macio cozido a vapor.",
           "cut_shape": "pincer-dice"
         },
         "12_24m": {
           "cut_and_texture": "Croquetes inteiros ou partidos ao meio, macios por dentro e fáceis de trincar com os primeiros molares.",
-          "serving_note": "Práticos para o almoço diário ou marmita da creche; podem acompanhar com iogurte natural.",
+          "serving_note": "Práticos para o almoço diário ou marmita da creche; podem acompanhar com iogurte natural. Acompanhar com feijão-verde bem macio cozido a vapor.",
           "cut_shape": "finger-strip"
         },
         "2_4y": {
@@ -2779,7 +2797,7 @@
     },
     {
       "id": "pateis-atum-batata-doce",
-      "title": "Patéis Macios de Atum, Batata-Doce e Aveia",
+      "title": "Patéis Macios de Atum, Batata-Doce e Aveia com Ervilhas",
       "image_url": "meals/pateis-atum-batata-doce.webp",
       "meal_slot": "lunch",
       "prep_minutes": 10,
@@ -2830,6 +2848,14 @@
           "unit": "tbsp",
           "aisle": "Pantry",
           "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "green_peas",
+          "name": "Ervilhas congeladas (para acompanhar)",
+          "quantity": 180,
+          "unit": "g",
+          "aisle": "Frozen",
+          "is_pantry_staple": false
         }
       ],
       "steps": [
@@ -2862,22 +2888,27 @@
           "order": 6,
           "text": "Finalize os patéis dos adultos com uma pitada de flor de sal, pimenta preta moída, raspa e sumo de limão e salsa fresca picada, acompanhando com salada verde ou iogurte grego natural.",
           "is_seasoning_split_point": false
+        },
+        {
+          "order": 7,
+          "text": "Coza as ervilhas congeladas a vapor ou em água sem sal durante 5 minutos, regue com um fio de azeite e sirva ao lado dos patéis dourados (esmagadas para bebés).",
+          "is_seasoning_split_point": false
         }
       ],
       "age_adaptations": {
         "6_9m": {
           "cut_and_texture": "Corte os patéis macios em tiras compridas da largura de 2 dedos, com textura húmida que se desfaz facilmente com a pressão das gengivas.",
-          "serving_note": "Zero sal; use sempre atum ao natural lavado e bem verificado sem espinhas.",
+          "serving_note": "Zero sal; use sempre atum ao natural lavado e bem verificado sem espinhas. Esmagar ligeiramente as ervilhas cozidas para servir de forma segura ao lado dos patéis.",
           "cut_shape": "finger-strip"
         },
         "9_12m": {
           "cut_and_texture": "Corte cada patel em cubinhos macios de 1,5 cm fáceis de agarrar com os dedos em pinça.",
-          "serving_note": "Zero sal; ótimo almoço rico em proteínas e hidratos complexos.",
+          "serving_note": "Zero sal; ótimo almoço rico em proteínas e hidratos complexos. Esmagar ligeiramente as ervilhas cozidas para servir de forma segura ao lado dos patéis.",
           "cut_shape": "pincer-dice"
         },
         "12_24m": {
           "cut_and_texture": "Minipatéis inteiros ou cortados ao meio, ideais para comer à mão ou espetar com garfo infantil.",
-          "serving_note": "Acompanhe com iogurte natural ou legumes cozidos macios.",
+          "serving_note": "Acompanhe com iogurte natural ou legumes cozidos macios. Esmagar ligeiramente as ervilhas cozidas para servir de forma segura ao lado dos patéis.",
           "cut_shape": "finger-strip"
         },
         "2_4y": {
@@ -2896,7 +2927,7 @@
     },
     {
       "id": "avocado-egg-toast-strips",
-      "title": "Tirinhas de Pão de Mistura com Abacate e Ovo",
+      "title": "Tirinhas de Pão com Abacate, Ovo e Tomate Maduro",
       "image_url": "meals/avocado-egg-toast-strips.webp",
       "meal_slot": "lunch",
       "prep_minutes": 5,
@@ -2947,6 +2978,14 @@
           "unit": "tbsp",
           "aisle": "Pantry",
           "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "fresh_tomato",
+          "name": "Tomate maduro sem pele (para acompanhar)",
+          "quantity": 200,
+          "unit": "g",
+          "aisle": "Produce",
+          "is_pantry_staple": false
         }
       ],
       "steps": [
@@ -2974,22 +3013,27 @@
           "order": 5,
           "text": "Monte as tostas dos adultos com o restante abacate e ovo, finalizando com flor de sal, pimenta preta moída na hora, mais umas gotas de sumo de limão, um fio de azeite em cru e sementes tostadas ou cebolinho picado.",
           "is_seasoning_split_point": false
+        },
+        {
+          "order": 6,
+          "text": "Escalde e retire a pele ao tomate maduro, corte em gomos grandes (ou cubinhos macios) e regue com um fio de azeite para servir como acompanhamento fresco ao lado das tostas.",
+          "is_seasoning_split_point": false
         }
       ],
       "age_adaptations": {
         "6_9m": {
           "cut_and_texture": "Pão ligeiramente torrado cortado em tiras compridas da largura de 2 dedos, barrado com abacate esmagado e ovo totalmente cozido bem picado ou esmagado por cima.",
-          "serving_note": "Zero sal; o pão ligeiramente torrado não empasta na boca e o ovo deve estar 100 % cozinhado.",
+          "serving_note": "Zero sal; o pão ligeiramente torrado não empasta na boca e o ovo deve estar 100 % cozinhado. Servir o tomate maduro sem pele em gomos grandes macios ou cubinhos sem sementes.",
           "cut_shape": "finger-strip"
         },
         "9_12m": {
           "cut_and_texture": "Tosta cortada em quadradinhos de 1,5 cm com fina camada de abacate e pedacinhos macios de ovo cozinhado.",
-          "serving_note": "Zero sal; formato ideal para o bebé praticar a pinça fina.",
+          "serving_note": "Zero sal; formato ideal para o bebé praticar a pinça fina. Servir o tomate maduro sem pele em gomos grandes macios ou cubinhos sem sementes.",
           "cut_shape": "pincer-dice"
         },
         "12_24m": {
           "cut_and_texture": "Tosta cortada em 4 triângulos ou tiras largas, coberta de abacate cremoso e ovo bem passado.",
-          "serving_note": "Sal mínimo; almoço nutritivo rico em gorduras boas e colina.",
+          "serving_note": "Sal mínimo; almoço nutritivo rico em gorduras boas e colina. Servir o tomate maduro sem pele em gomos grandes macios ou cubinhos sem sementes.",
           "cut_shape": "quartered-lengthwise"
         },
         "2_4y": {
@@ -3008,7 +3052,7 @@
     },
     {
       "id": "zucchini-cheddar-fritters",
-      "title": "Pataniscas Macias de Curgete e Queijo no Forno",
+      "title": "Pataniscas Macias de Curgete e Queijo no Forno com Arroz de Tomate",
       "image_url": "meals/zucchini-cheddar-fritters.webp",
       "meal_slot": "lunch",
       "prep_minutes": 10,
@@ -3059,6 +3103,22 @@
           "unit": "tbsp",
           "aisle": "Pantry",
           "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "carolino_rice",
+          "name": "Arroz carolino (para o arroz de tomate)",
+          "quantity": 200,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "tomato_passata",
+          "name": "Polpa de tomate natural sem sal (para o arroz)",
+          "quantity": 120,
+          "unit": "ml",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
         }
       ],
       "steps": [
@@ -3091,22 +3151,27 @@
           "order": 6,
           "text": "Polvilhe as pataniscas dos adultos com flor de sal, pimenta preta moída e cebolinho ou orégãos picados, servindo quentes com iogurte grego natural e salada verde.",
           "is_seasoning_split_point": false
+        },
+        {
+          "order": 7,
+          "text": "Enquanto as pataniscas assam, prepare um arroz de tomate suave cozinhando o arroz carolino com a polpa de tomate, um fio de azeite e 500 ml de água durante 14 minutos até ficar malandrinho.",
+          "is_seasoning_split_point": false
         }
       ],
       "age_adaptations": {
         "6_9m": {
           "cut_and_texture": "Corte as pataniscas macias em tiras compridas da largura de 2 dedos, firmes o suficiente para o bebé segurar mas que se desfazem com facilidade.",
-          "serving_note": "Zero sal adicionado; escolha um queijo suave com baixo teor de sódio.",
+          "serving_note": "Zero sal adicionado; escolha um queijo suave com baixo teor de sódio. Acompanhar com arroz de tomate malandrinho e bem macio.",
           "cut_shape": "finger-strip"
         },
         "9_12m": {
           "cut_and_texture": "Corte em quadradinhos macios de 1,5 cm ideais para apanhar com os dedos.",
-          "serving_note": "Zero sal extra; pode acompanhar com uma colherada de iogurte natural sem açúcar.",
+          "serving_note": "Zero sal extra; pode acompanhar com uma colherada de iogurte natural sem açúcar. Acompanhar com arroz de tomate malandrinho e bem macio.",
           "cut_shape": "pincer-dice"
         },
         "12_24m": {
           "cut_and_texture": "Pataniscas cortadas ao meio ou em quartos, servidas com iogurte natural para molhar.",
-          "serving_note": "Ótima opção prática para almoço rápido ou lancheira da creche.",
+          "serving_note": "Ótima opção prática para almoço rápido ou lancheira da creche. Acompanhar com arroz de tomate malandrinho e bem macio.",
           "cut_shape": "finger-strip"
         },
         "2_4y": {
@@ -3250,7 +3315,7 @@
     },
     {
       "id": "omelete-atum-ervilhas",
-      "title": "Omelete Fofa de Atum, Ervilhas Esmagadas e Salsa",
+      "title": "Omelete Fofa de Atum, Ervilhas e Salsa com Arroz Branco",
       "image_url": "meals/omelete-atum-ervilhas.webp",
       "meal_slot": "lunch",
       "prep_minutes": 5,
@@ -3293,6 +3358,14 @@
           "unit": "tbsp",
           "aisle": "Pantry",
           "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "rice",
+          "name": "Arroz agulha ou carolino (para acompanhar)",
+          "quantity": 200,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
         }
       ],
       "steps": [
@@ -3320,22 +3393,27 @@
           "order": 5,
           "text": "Tempere as fatias dos adultos com flor de sal, pimenta preta moída na hora, salsa fresca picada e umas gotas de sumo de limão, servindo com salada verde ou pão de mistura torrado.",
           "is_seasoning_split_point": false
+        },
+        {
+          "order": 6,
+          "text": "Coza o arroz em água sem sal durante 12 minutos antes de preparar a omelete e sirva com um fio de azeite a acompanhar.",
+          "is_seasoning_split_point": false
         }
       ],
       "age_adaptations": {
         "6_9m": {
           "cut_and_texture": "Com todas as ervilhas sempre esmagadas na massa, corte a omelete bem passada em tiras compridas da largura de 2 dedos para agarrar com a mão.",
-          "serving_note": "Zero sal; ovo totalmente cozinhado e rico em proteína e ómega-3.",
+          "serving_note": "Zero sal; ovo totalmente cozinhado e rico em proteína e ómega-3. Acompanhar com arroz bem macio e ervilhas esmagadas na omelete.",
           "cut_shape": "smashed-flat"
         },
         "9_12m": {
           "cut_and_texture": "Omelete cortada em quadradinhos macios de 1 cm com todas as ervilhas bem esmagadas e atum desfiado.",
-          "serving_note": "Zero sal; nunca oferecer ervilhas inteiras.",
+          "serving_note": "Zero sal; nunca oferecer ervilhas inteiras. Acompanhar com arroz bem macio e ervilhas esmagadas na omelete.",
           "cut_shape": "smashed-flat"
         },
         "12_24m": {
           "cut_and_texture": "Tiras curtas ou quadrados de omelete fofa com ervilhas amassadas e textura húmida.",
-          "serving_note": "Sal mínimo; almoço relâmpago pronto em 13 minutos.",
+          "serving_note": "Sal mínimo; almoço relâmpago pronto em 13 minutos. Acompanhar com arroz bem macio e ervilhas esmagadas na omelete.",
           "cut_shape": "smashed-flat"
         },
         "2_4y": {
@@ -4951,7 +5029,7 @@
     },
     {
       "id": "pescada-gomes-de-sa-suave",
-      "title": "Pescada à Gomes de Sá Suave sem Azeitonas Inteiras",
+      "title": "Pescada à Gomes de Sá Suave com Espinafres Salteados",
       "image_url": "meals/pescada-gomes-de-sa-suave.webp",
       "meal_slot": "dinner",
       "prep_minutes": 15,
@@ -5010,6 +5088,14 @@
           "unit": "tbsp",
           "aisle": "Pantry",
           "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "baby_spinach",
+          "name": "Espinafres baby (para acompanhar)",
+          "quantity": 140,
+          "unit": "g",
+          "aisle": "Produce",
+          "is_pantry_staple": false
         }
       ],
       "steps": [
@@ -5047,22 +5133,27 @@
           "order": 7,
           "text": "Transfira o restante preparado para uma travessa de forno, tempere os adultos com flor de sal e pimenta preta moída, regue com o restante azeite (1 c. sopa) e leve ao forno a 190 °C por 10 minutos até borbulhar. Finalize com os ovos cozidos em gomos e salsa fresca picada e sirva bem quente.",
           "is_seasoning_split_point": false
+        },
+        {
+          "order": 8,
+          "text": "Salteie os espinafres baby numa frigideira com um fio de azeite durante 2 minutos até murcharem e sirva como acompanhamento verde ao lado da pescada à Gomes de Sá.",
+          "is_seasoning_split_point": false
         }
       ],
       "age_adaptations": {
         "6_9m": {
           "cut_and_texture": "Desfaça a pescada em lascas finas sem espinhas e esmague com batata cozida, cebola bem macia, ovo totalmente cozido e azeite em cru.",
-          "serving_note": "Zero sal e sem azeitonas inteiras; sabor suave da cebolada lenta.",
+          "serving_note": "Zero sal e sem azeitonas inteiras; sabor suave da cebolada lenta. Acompanhar com espinafres salteados bem tenros e picados finamente.",
           "cut_shape": "flaked-fine"
         },
         "9_12m": {
           "cut_and_texture": "Lascas macias de pescada, cubinhos de batata tenra, cebola bem picada e ovo cozido em quartos ou esmagado.",
-          "serving_note": "Zero sal; confirme cuidadosamente a ausência de espinhas em cada lasca.",
+          "serving_note": "Zero sal; confirme cuidadosamente a ausência de espinhas em cada lasca. Acompanhar com espinafres salteados bem tenros e picados finamente.",
           "cut_shape": "pincer-dice"
         },
         "12_24m": {
           "cut_and_texture": "Pedaços macios de pescada e batata para espetar com garfo, acompanhados de ovo cozido picado e fio de azeite.",
-          "serving_note": "Sal mínimo ou nulo; sirva morno.",
+          "serving_note": "Sal mínimo ou nulo; sirva morno. Acompanhar com espinafres salteados bem tenros e picados finamente.",
           "cut_shape": "pincer-dice"
         },
         "2_4y": {
@@ -5081,7 +5172,7 @@
     },
     {
       "id": "favas-estufadas-ovo-cenoura",
-      "title": "Favas Estufadas Macias com Cenoura e Ovo Escalfado",
+      "title": "Favas Estufadas Macias com Cenoura, Ovo Escalfado e Arroz",
       "image_url": "meals/favas-estufadas-ovo-cenoura.webp",
       "meal_slot": "dinner",
       "prep_minutes": 15,
@@ -5139,6 +5230,14 @@
           "unit": "tbsp",
           "aisle": "Pantry",
           "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "carolino_rice",
+          "name": "Arroz carolino (para acompanhar)",
+          "quantity": 200,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
         }
       ],
       "steps": [
@@ -5176,22 +5275,27 @@
           "order": 7,
           "text": "Tempere o restante tacho dos adultos com flor de sal, pimenta preta moída, coentros frescos picados (ou hortelã, ao estilo tradicional português) e um fio de azeite em cru. Deixe repousar 2 minutos e sirva quente.",
           "is_seasoning_split_point": false
+        },
+        {
+          "order": 8,
+          "text": "Coza o arroz carolino em água sem sal durante 12 a 14 minutos enquanto as favas estufam, para servir com o molho suave de tomate e o ovo.",
+          "is_seasoning_split_point": false
         }
       ],
       "age_adaptations": {
         "6_9m": {
           "cut_and_texture": "Retire a película exterior das favas e esmague-as completamente em puré grosseiro com a cenoura macia e o ovo bem cozido, humedecendo com o molho de tomate.",
-          "serving_note": "Zero sal, ovo 100% cozinhado e nunca favas inteiras com pele.",
+          "serving_note": "Zero sal, ovo 100% cozinhado e nunca favas inteiras com pele. Acompanhar com arroz carolino bem macio embebido no molho suave.",
           "cut_shape": "fork-mash"
         },
         "9_12m": {
           "cut_and_texture": "Favas descascadas e achatadas entre os dedos (nunca inteiras), cubinhos muito macios de cenoura e tiras ou pedacinhos de ovo bem cozido.",
-          "serving_note": "Zero sal; retirar a pele e achatar as favas elimina o risco de engasgamento.",
+          "serving_note": "Zero sal; retirar a pele e achatar as favas elimina o risco de engasgamento. Acompanhar com arroz carolino bem macio embebido no molho suave.",
           "cut_shape": "smashed-flat"
         },
         "12_24m": {
           "cut_and_texture": "Favas bem cozidas achatadas ou esmagadas ao garfo com cenoura macia e ovo totalmente cozinhado picado.",
-          "serving_note": "Excelente fonte de ferro vegetal, fibra e proteína completa.",
+          "serving_note": "Excelente fonte de ferro vegetal, fibra e proteína completa. Acompanhar com arroz carolino bem macio embebido no molho suave.",
           "cut_shape": "smashed-flat"
         },
         "2_4y": {
@@ -5701,7 +5805,7 @@
     },
     {
       "id": "lulas-estufadas-macias-pure",
-      "title": "Lulas Estufadas Macias com Tomate e Puré de Batata",
+      "title": "Lulas Estufadas Macias com Puré de Batata e Feijão-Verde",
       "image_url": "meals/lulas-estufadas-macias-pure.webp",
       "meal_slot": "dinner",
       "prep_minutes": 15,
@@ -5760,6 +5864,14 @@
           "unit": "tbsp",
           "aisle": "Pantry",
           "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "green_beans",
+          "name": "Feijão-verde sem fios (para acompanhar)",
+          "quantity": 200,
+          "unit": "g",
+          "aisle": "Produce",
+          "is_pantry_staple": false
         }
       ],
       "steps": [
@@ -5797,22 +5909,27 @@
           "order": 7,
           "text": "Tempere o estufado e o puré dos adultos com flor de sal, pimenta preta moída, uma pitada de noz-moscada no puré e salsa fresca picada sobre as lulas. Sirva logo bem quente.",
           "is_seasoning_split_point": false
+        },
+        {
+          "order": 8,
+          "text": "Coza o feijão-verde a vapor durante 8 a 10 minutos até ficar bem tenro e sirva com um fio de azeite a acompanhar as lulas estufadas e o puré de batata.",
+          "is_seasoning_split_point": false
         }
       ],
       "age_adaptations": {
         "6_9m": {
           "cut_and_texture": "Pique muito finamente ou desfaça as lulas super tenras (confirmando que não estão borrachudas) e envolva-as no molho de tomate e puré cremoso à colher.",
-          "serving_note": "Alergénio molusco introduzido em textura macia e segura; zero sal adicionado.",
+          "serving_note": "Alergénio molusco introduzido em textura macia e segura; zero sal adicionado. Acompanhar com tiras macias de feijão-verde cozido a vapor.",
           "cut_shape": "flaked-fine"
         },
         "9_12m": {
           "cut_and_texture": "Tiras muito finas e curtas ou pedacinhos picados de lula macia no molho, acompanhados de puré cremoso.",
-          "serving_note": "Zero sal; teste sempre uma tira entre os dedos para garantir que está bem tenra.",
+          "serving_note": "Zero sal; teste sempre uma tira entre os dedos para garantir que está bem tenra. Acompanhar com tiras macias de feijão-verde cozido a vapor.",
           "cut_shape": "pincer-dice"
         },
         "12_24m": {
           "cut_and_texture": "Tiras ou argolas cortadas ao meio em pedaços macios para garfo, envolvidos no molho de tomate com puré.",
-          "serving_note": "Sal mínimo ou nulo; vigie sinais de reação na introdução de marisco/moluscos.",
+          "serving_note": "Sal mínimo ou nulo; vigie sinais de reação na introdução de marisco/moluscos. Acompanhar com tiras macias de feijão-verde cozido a vapor.",
           "cut_shape": "quartered-lengthwise"
         },
         "2_4y": {
@@ -6211,7 +6328,7 @@
     },
     {
       "id": "feijao-frade-atum-ovo-salsa",
-      "title": "Salada Morna de Feijão-Frade com Atum e Ovo Cozido",
+      "title": "Salada Morna de Feijão-Frade com Atum, Ovo, Tomate e Salsa",
       "image_url": "meals/feijao-frade-atum-ovo-salsa.webp",
       "meal_slot": "lunch",
       "prep_minutes": 10,
@@ -6262,6 +6379,22 @@
           "unit": "tbsp",
           "aisle": "Pantry",
           "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "fresh_tomato",
+          "name": "Tomate maduro sem pele em cubos (para acompanhar)",
+          "quantity": 180,
+          "unit": "g",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "parsley",
+          "name": "Salsa fresca picada",
+          "quantity": 15,
+          "unit": "g",
+          "aisle": "Produce",
+          "is_pantry_staple": false
         }
       ],
       "steps": [
@@ -6289,22 +6422,27 @@
           "order": 5,
           "text": "Disponha os ovos cozidos cortados em gomos sobre a saladeira dos adultos e finalize com flor de sal, pimenta preta moída, a restante colher de sopa de azeite em cru, um toque de vinagre de vinho branco ou sumo de limão e bastante salsa fresca picada.",
           "is_seasoning_split_point": false
+        },
+        {
+          "order": 6,
+          "text": "Envolva o tomate maduro descascado em cubinhos macios e a salsa fresca picada na salada morna de feijão-frade, atum, batata-doce e ovo antes de servir.",
+          "is_seasoning_split_point": false
         }
       ],
       "age_adaptations": {
         "6_9m": {
           "cut_and_texture": "Esmague bem o feijão-frade com azeite, cubos de batata-doce e gema/clara cozida, juntando lascas muito finas de atum.",
-          "serving_note": "Zero sal; o feijão-frade deve estar sempre esmagado para eliminar o formato redondo.",
+          "serving_note": "Zero sal; o feijão-frade deve estar sempre esmagado para eliminar o formato redondo. Servir também com cubinhos macios de tomate maduro sem pele nem sementes e salsa picada fina.",
           "cut_shape": "smashed-flat"
         },
         "9_12m": {
           "cut_and_texture": "Feijão-frade achatado ao garfo, batata-doce em cubinhos macios, atum desfiado fino e pedacinhos de ovo cozido.",
-          "serving_note": "Zero sal; refeição colorida fácil de comer com os dedos.",
+          "serving_note": "Zero sal; refeição colorida fácil de comer com os dedos. Servir também com cubinhos macios de tomate maduro sem pele nem sementes e salsa picada fina.",
           "cut_shape": "smashed-flat"
         },
         "12_24m": {
           "cut_and_texture": "Feijão-frade ligeiramente esmagado ou achatado, cubos de batata-doce, lascas de atum e ovo cozido cortado em quartos.",
-          "serving_note": "Sal mínimo; refeição morna ou fria pronta em 20 minutos.",
+          "serving_note": "Sal mínimo; refeição morna ou fria pronta em 20 minutos. Servir também com cubinhos macios de tomate maduro sem pele nem sementes e salsa picada fina.",
           "cut_shape": "quartered-lengthwise"
         },
         "2_4y": {
@@ -6673,7 +6811,7 @@
     },
     {
       "id": "pataniscas-bacalhau-curgete-forno",
-      "title": "Pataniscas de Bacalhau e Curgete Assadas no Forno",
+      "title": "Pataniscas de Bacalhau e Curgete no Forno com Arroz de Tomate",
       "image_url": "meals/pataniscas-bacalhau-curgete-forno.webp",
       "meal_slot": "lunch",
       "prep_minutes": 15,
@@ -6725,6 +6863,22 @@
           "unit": "tbsp",
           "aisle": "Pantry",
           "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "carolino_rice",
+          "name": "Arroz carolino (para o arroz de tomate)",
+          "quantity": 200,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "tomato_passata",
+          "name": "Polpa de tomate natural sem sal (para o arroz)",
+          "quantity": 150,
+          "unit": "ml",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
         }
       ],
       "steps": [
@@ -6757,22 +6911,27 @@
           "order": 6,
           "text": "Deixe arrefecer 3 minutos no tabuleiro; sirva as pataniscas sem sal ao bebé e crianças e finalize as dos adultos com salsa fresca picada e rodelas de limão para espremer à mesa, acompanhando com arroz de tomate ou salada.",
           "is_seasoning_split_point": false
+        },
+        {
+          "order": 7,
+          "text": "Enquanto as pataniscas assam no forno, cozinhe o arroz carolino com a polpa de tomate natural, um fio de azeite e 500 ml de água durante 14 minutos até obter um arroz de tomate malandrinho.",
+          "is_seasoning_split_point": false
         }
       ],
       "age_adaptations": {
         "6_9m": {
           "cut_and_texture": "Patanisca macia cortada em tiras compridas da largura de 2 dedos, húmida no interior graças à curgete e fácil de segurar.",
-          "serving_note": "Zero sal adicionado e sem fritura; confirme rigorosamente a ausência de espinhas no bacalhau bem demolhado.",
+          "serving_note": "Zero sal adicionado e sem fritura; confirme rigorosamente a ausência de espinhas no bacalhau bem demolhado. Acompanhar com arroz de tomate bem macio sem sal.",
           "cut_shape": "finger-strip"
         },
         "9_12m": {
           "cut_and_texture": "Tiras curtas ou cubos macios de 1,5 cm fáceis de agarrar com a pinça fina.",
-          "serving_note": "Zero sal extra; ótimo formato para autonomia à mesa.",
+          "serving_note": "Zero sal extra; ótimo formato para autonomia à mesa. Acompanhar com arroz de tomate bem macio sem sal.",
           "cut_shape": "finger-strip"
         },
         "12_24m": {
           "cut_and_texture": "Minipataniscas inteiras ou ao meio, macias para trincar à mão ou espetar com garfo.",
-          "serving_note": "Excelentes quentes ao almoço ou frias na lancheira.",
+          "serving_note": "Excelentes quentes ao almoço ou frias na lancheira. Acompanhar com arroz de tomate bem macio sem sal.",
           "cut_shape": "finger-strip"
         },
         "2_4y": {
@@ -8484,7 +8643,7 @@
     },
     {
       "id": "rolo-carne-cenoura-pure",
-      "title": "Rolo de Carne Macio com Cenoura e Puré de Batata-Doce",
+      "title": "Rolo de Carne Macio com Puré de Batata-Doce e Ervilhas",
       "image_url": "meals/rolo-carne-cenoura-pure.webp",
       "meal_slot": "dinner",
       "prep_minutes": 15,
@@ -8542,6 +8701,14 @@
           "unit": "tbsp",
           "aisle": "Pantry",
           "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "green_peas",
+          "name": "Ervilhas congeladas (para acompanhar)",
+          "quantity": 180,
+          "unit": "g",
+          "aisle": "Frozen",
+          "is_pantry_staple": false
         }
       ],
       "steps": [
@@ -8579,22 +8746,27 @@
           "order": 7,
           "text": "Tempere o puré dos adultos com flor de sal, pimenta preta moída e uma pitada de noz-moscada, regue as fatias de rolo dos adultos com o molho libertado no tabuleiro e salsa picada, e sirva bem quente.",
           "is_seasoning_split_point": false
+        },
+        {
+          "order": 8,
+          "text": "Coza as ervilhas congeladas em água ou a vapor durante 5 a 6 minutos, regue com um fio de azeite e sirva ao lado das fatias de rolo de carne e do puré de batata-doce.",
+          "is_seasoning_split_point": false
         }
       ],
       "age_adaptations": {
         "6_9m": {
           "cut_and_texture": "Fatia pequena do mini-rolo sem sal cortada em tiras húmidas da largura de dois dedos, acompanhada de puré cremoso de batata-doce.",
-          "serving_note": "Zero sal; a cenoura e a aveia deixam a carne extremamente macia para bebés.",
+          "serving_note": "Zero sal; a cenoura e a aveia deixam a carne extremamente macia para bebés. Esmagar ligeiramente as ervilhas cozidas para servir ao lado do puré macio.",
           "cut_shape": "finger-strip"
         },
         "9_12m": {
           "cut_and_texture": "Cubinhos macios de 1 cm do mini-rolo sem sal com puré de batata-doce à colher ou em montinhos.",
-          "serving_note": "Zero sal; ótima combinação de ferro heme e vitamina A.",
+          "serving_note": "Zero sal; ótima combinação de ferro heme e vitamina A. Esmagar ligeiramente as ervilhas cozidas para servir ao lado do puré macio.",
           "cut_shape": "pincer-dice"
         },
         "12_24m": {
           "cut_and_texture": "Fatia fina cortada em pedaços práticos para garfo acompanhada de puré alaranjado.",
-          "serving_note": "Sal mínimo ou nulo; muito nutritivo e fácil de mastigar.",
+          "serving_note": "Sal mínimo ou nulo; muito nutritivo e fácil de mastigar. Esmagar ligeiramente as ervilhas cozidas para servir ao lado do puré macio.",
           "cut_shape": "pincer-dice"
         },
         "2_4y": {
@@ -8742,7 +8914,7 @@
     },
     {
       "id": "quiche-sem-massa-atum-espinafres",
-      "title": "Tarte Salgada no Forno de Atum, Espinafres e Requeijão",
+      "title": "Tarte Salgada de Atum, Espinafres e Requeijão com Arroz Basmati",
       "image_url": "meals/quiche-sem-massa-atum-espinafres.webp",
       "meal_slot": "dinner",
       "prep_minutes": 10,
@@ -8794,6 +8966,14 @@
           "unit": "g",
           "aisle": "Produce",
           "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "basmati_rice",
+          "name": "Arroz basmati (para acompanhar)",
+          "quantity": 200,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
         }
       ],
       "steps": [
@@ -8831,22 +9011,27 @@
           "order": 7,
           "text": "Retire do forno e deixe repousar 5 minutos antes de desenformar e cortar em fatias limpas. Finalize a tarte dos adultos com um fio de azeite em cru e ervas frescas e sirva acompanhada de salada verde.",
           "is_seasoning_split_point": false
+        },
+        {
+          "order": 8,
+          "text": "Enquanto a tarte assa no forno, coza o arroz basmati em água sem sal durante 12 minutos até ficar solto e macio para acompanhar cada fatia.",
+          "is_seasoning_split_point": false
         }
       ],
       "age_adaptations": {
         "6_9m": {
           "cut_and_texture": "Tiras largas e esponjosas da tarte sem sal; assegure que todos os pedaços de tomate cherry estão cortados em quartos e bem esmagados no cozimento.",
-          "serving_note": "Zero sal; textura fofa e húmida ideal para bebés explorarem com a mão.",
+          "serving_note": "Zero sal; textura fofa e húmida ideal para bebés explorarem com a mão. Acompanhar com arroz basmati bem macio (fácil de juntar com o garfo ou à mão).",
           "cut_shape": "quartered-lengthwise"
         },
         "9_12m": {
           "cut_and_texture": "Cubinhos macios de 1,5 cm da tarte com tomate cherry sempre em quartos e ligeiramente achatado.",
-          "serving_note": "Zero sal; excelente para treinar a pega em pinça e levar em passeios.",
+          "serving_note": "Zero sal; excelente para treinar a pega em pinça e levar em passeios. Acompanhar com arroz basmati bem macio (fácil de juntar com o garfo ou à mão).",
           "cut_shape": "quartered-lengthwise"
         },
         "12_24m": {
           "cut_and_texture": "Fatia fina cortada em cubos com tomate cherry assado em quartos (nunca inteiro).",
-          "serving_note": "Sal mínimo ou nulo; deliciosa morna ou à temperatura ambiente.",
+          "serving_note": "Sal mínimo ou nulo; deliciosa morna ou à temperatura ambiente. Acompanhar com arroz basmati bem macio (fácil de juntar com o garfo ou à mão).",
           "cut_shape": "quartered-lengthwise"
         },
         "2_4y": {
@@ -8865,7 +9050,7 @@
     },
     {
       "id": "hamburgueres-grao-beterraba-forno",
-      "title": "Hambúrgueres Macios de Grão e Beterraba no Forno",
+      "title": "Hambúrgueres Macios de Grão e Beterraba com Batata-Doce e Feijão-Verde",
       "image_url": "meals/hamburgueres-grao-beterraba-forno.webp",
       "meal_slot": "dinner",
       "prep_minutes": 12,
@@ -8923,6 +9108,14 @@
           "unit": "tbsp",
           "aisle": "Pantry",
           "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "green_beans",
+          "name": "Feijão-verde tenro sem fios (para acompanhar)",
+          "quantity": 220,
+          "unit": "g",
+          "aisle": "Produce",
+          "is_pantry_staple": false
         }
       ],
       "steps": [
@@ -8960,22 +9153,27 @@
           "order": 7,
           "text": "Deixe repousar 3 minutos fora do forno para estabilizarem. Polvilhe os palitos de batata-doce dos adultos com flor de sal e sirva os hambúrgueres com salada fresca e iogurte natural com gotas de limão.",
           "is_seasoning_split_point": false
+        },
+        {
+          "order": 8,
+          "text": "Enquanto os hambúrgueres assam, coza o feijão-verde a vapor durante 8 a 10 minutos até ficar bem macio e regue com azeite para servir como acompanhamento verde.",
+          "is_seasoning_split_point": false
         }
       ],
       "age_adaptations": {
         "6_9m": {
           "cut_and_texture": "Grão-de-bico totalmente triturado em hambúrguer macio cortado em tiras largas fáceis de agarrar, servido com palitos bem macios de batata-doce assada.",
-          "serving_note": "Zero sal; grão-de-bico completamente esmagado e alerta ao alergénio sésamo (tahini).",
+          "serving_note": "Zero sal; grão-de-bico completamente esmagado e alerta ao alergénio sésamo (tahini). Acompanhar com feijão-verde cozido a vapor bem macio (em tiras ou picado fino).",
           "cut_shape": "finger-strip"
         },
         "9_12m": {
           "cut_and_texture": "Pedacinhos macios e achatados de hambúrguer cor-de-rosa (grão totalmente triturado) e cubinhos de batata-doce assada.",
-          "serving_note": "Zero sal; cor divertida que desperta a curiosidade dos bebés.",
+          "serving_note": "Zero sal; cor divertida que desperta a curiosidade dos bebés. Acompanhar com feijão-verde cozido a vapor bem macio (em tiras ou picado fino).",
           "cut_shape": "smashed-flat"
         },
         "12_24m": {
           "cut_and_texture": "Mini-hambúrguer partido ao meio ou esmagado em pedaços macios com palitos de batata-doce.",
-          "serving_note": "Sal mínimo ou nulo; contém sésamo (tahini).",
+          "serving_note": "Sal mínimo ou nulo; contém sésamo (tahini). Acompanhar com feijão-verde cozido a vapor bem macio (em tiras ou picado fino).",
           "cut_shape": "smashed-flat"
         },
         "2_4y": {
@@ -9357,7 +9555,7 @@
     },
     {
       "id": "feijoada-branca-suave-legumes",
-      "title": "Feijoada Branca Suave de Abóbora, Couve e Cenoura",
+      "title": "Feijoada Branca Suave de Abóbora, Couve e Cenoura com Arroz",
       "image_url": "meals/feijoada-branca-suave-legumes.webp",
       "meal_slot": "dinner",
       "prep_minutes": 12,
@@ -9413,6 +9611,14 @@
           "unit": "tbsp",
           "aisle": "Pantry",
           "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "carolino_rice",
+          "name": "Arroz carolino (para acompanhar)",
+          "quantity": 220,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
         }
       ],
       "steps": [
@@ -9450,22 +9656,27 @@
           "order": 7,
           "text": "Tempere o restante tacho dos adultos com flor de sal, pimenta preta moída, uma pitada de cominhos ou colorau doce e coentros ou salsa picados. Deixe repousar 3 minutos e sirva quente, simples ou com arroz branco.",
           "is_seasoning_split_point": false
+        },
+        {
+          "order": 8,
+          "text": "Entretanto, coza o arroz carolino em água sem sal durante 12 a 14 minutos até ficar macio e sirva a feijoada cremosa de legumes sobre o arroz.",
+          "is_seasoning_split_point": false
         }
       ],
       "age_adaptations": {
         "6_9m": {
           "cut_and_texture": "Esmague completamente todos os grãos de feijão branco com o garfo junto com a abóbora em puré grosseiro e couve muito picada.",
-          "serving_note": "Zero sal; refeição vegetal rica em ferro (com vitamina C do tomate e couve).",
+          "serving_note": "Zero sal; refeição vegetal rica em ferro (com vitamina C do tomate e couve). Envolver a feijoada macia (feijão ligeiramente esmagado) com arroz carolino cozido.",
           "cut_shape": "smashed-flat"
         },
         "9_12m": {
           "cut_and_texture": "Feijões brancos achatados entre os dedos, cubinhos muito macios de abóbora e cenoura e couve picada no molho.",
-          "serving_note": "Zero sal; nunca oferecer feijão redondo inteiro sem achatar.",
+          "serving_note": "Zero sal; nunca oferecer feijão redondo inteiro sem achatar. Envolver a feijoada macia (feijão ligeiramente esmagado) com arroz carolino cozido.",
           "cut_shape": "smashed-flat"
         },
         "12_24m": {
           "cut_and_texture": "Feijão branco ligeiramente esmagado ao garfo com legumes bem tenros.",
-          "serving_note": "Sal mínimo ou nulo; excelente acompanhado com um pouco de arroz branco.",
+          "serving_note": "Sal mínimo ou nulo; excelente acompanhado com um pouco de arroz branco. Envolver a feijoada macia (feijão ligeiramente esmagado) com arroz carolino cozido.",
           "cut_shape": "smashed-flat"
         },
         "2_4y": {
@@ -9945,7 +10156,7 @@
     },
     {
       "id": "omelete-curgete-queijo-ervas",
-      "title": "Omelete Macia de Curgete, Queijo Fresco e Ervas",
+      "title": "Omelete Macia de Curgete e Queijo Fresco com Batata Cozida",
       "image_url": "meals/omelete-curgete-queijo-ervas.webp",
       "meal_slot": "lunch",
       "prep_minutes": 5,
@@ -9988,6 +10199,14 @@
           "unit": "tbsp",
           "aisle": "Pantry",
           "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "white_potato",
+          "name": "Batatas em cubinhos (para acompanhar)",
+          "quantity": 400,
+          "unit": "g",
+          "aisle": "Produce",
+          "is_pantry_staple": false
         }
       ],
       "steps": [
@@ -10015,22 +10234,27 @@
           "order": 5,
           "text": "Corte a omelete dos adultos ao meio ou em fatias, finalize com orégãos frescos ou salsa picada e um fio de azeite em cru, e sirva imediatamente com salada verde ou pão de mistura torrado.",
           "is_seasoning_split_point": false
+        },
+        {
+          "order": 6,
+          "text": "Coza as batatas descascadas em cubos ou gomos em água sem sal durante 12 a 15 minutos até ficarem macias; regue com azeite e sirva ao lado da omelete.",
+          "is_seasoning_split_point": false
         }
       ],
       "age_adaptations": {
         "6_9m": {
           "cut_and_texture": "Mini-omelete bem passada (ovo 100 % coagulado) cortada em tiras compridas da largura de 2 dedos, macia e fácil de agarrar.",
-          "serving_note": "Zero sal; o queijo fresco derretido mantém a omelete muito húmida.",
+          "serving_note": "Zero sal; o queijo fresco derretido mantém a omelete muito húmida. Servir com gomos macios de batata cozida com um fio de azeite.",
           "cut_shape": "finger-strip"
         },
         "9_12m": {
           "cut_and_texture": "Quadradinhos macios de 1,5 cm fáceis de pegar com os dedos em pinça.",
-          "serving_note": "Zero sal; almoço relâmpago pronto em 13 minutos.",
+          "serving_note": "Zero sal; almoço relâmpago pronto em 13 minutos. Servir com gomos macios de batata cozida com um fio de azeite.",
           "cut_shape": "pincer-dice"
         },
         "12_24m": {
           "cut_and_texture": "Tiras finas ou pequenos triângulos de omelete macia de curgete e queijo fresco.",
-          "serving_note": "Sal mínimo; pode acompanhar com tomate-cereja cortado em quartos.",
+          "serving_note": "Sal mínimo; pode acompanhar com tomate-cereja cortado em quartos. Servir com gomos macios de batata cozida com um fio de azeite.",
           "cut_shape": "finger-strip"
         },
         "2_4y": {
@@ -10049,7 +10273,7 @@
     },
     {
       "id": "wrap-macio-frango-abacate-queijo",
-      "title": "Enroladinhos Macios de Frango Desfiado e Abacate",
+      "title": "Enroladinhos Macios de Frango e Abacate com Palitos de Cenoura",
       "image_url": "meals/wrap-macio-frango-abacate-queijo.webp",
       "meal_slot": "lunch",
       "prep_minutes": 8,
@@ -10092,6 +10316,14 @@
           "unit": "g",
           "aisle": "Dairy & Eggs",
           "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "carrot",
+          "name": "Cenouras em palitos (para cozer a vapor)",
+          "quantity": 200,
+          "unit": "g",
+          "aisle": "Produce",
+          "is_pantry_staple": false
         }
       ],
       "steps": [
@@ -10119,22 +10351,27 @@
           "order": 5,
           "text": "Espalhe o recheio nas tortilhas deixando 2 cm livres nas margens, dobre as laterais para dentro e enrole firmemente em cilindro; corte a tortilha das crianças em rodelas finas macias e os wraps dos adultos na diagonal ao meio.",
           "is_seasoning_split_point": false
+        },
+        {
+          "order": 6,
+          "text": "Corte as cenouras descascadas em palitos e coza a vapor durante 10 a 12 minutos até ficarem bem macias (cedem à pressão dos dedos); sirva com um fio de azeite a acompanhar os enroladinhos.",
+          "is_seasoning_split_point": false
         }
       ],
       "age_adaptations": {
         "6_9m": {
           "cut_and_texture": "Ofereça apenas o recheio cremoso de frango muito finamente picado, abacate e requeijão à colher ou barrado sobre tiras de pão ligeiramente torrado.",
-          "serving_note": "Zero sal; evite tortilhas de trigo moles antes dos 9 meses pois podem colar-se ao palato.",
+          "serving_note": "Zero sal; evite tortilhas de trigo moles antes dos 9 meses pois podem colar-se ao palato. Oferecer os palitos de cenoura sempre bem cozidos a vapor e macios (nunca crus).",
           "cut_shape": "flaked-fine"
         },
         "9_12m": {
           "cut_and_texture": "Pequenos triângulos ou quadradinhos de tortilha ligeiramente tostada (ou pão tostado) com pasta húmida de frango bem desfiado e abacate.",
-          "serving_note": "Zero sal; o frango deve estar em fios curtos e bem envolvido no creme.",
+          "serving_note": "Zero sal; o frango deve estar em fios curtos e bem envolvido no creme. Oferecer os palitos de cenoura sempre bem cozidos a vapor e macios (nunca crus).",
           "cut_shape": "pincer-dice"
         },
         "12_24m": {
           "cut_and_texture": "Rodelas finas de enroladinho (pinwheels) com cerca de 2 cm, macias e fáceis de segurar com a mão.",
-          "serving_note": "Sal mínimo; prático para passeios e dias fora de casa.",
+          "serving_note": "Sal mínimo; prático para passeios e dias fora de casa. Oferecer os palitos de cenoura sempre bem cozidos a vapor e macios (nunca crus).",
           "cut_shape": "finger-strip"
         },
         "2_4y": {
@@ -12135,7 +12372,7 @@
     },
     {
       "id": "salmao-crocante-aveia-crispi",
-      "title": "Salmão Crocante de Aveia e Limão na Crispi Pro XL",
+      "title": "Salmão Crocante de Aveia e Limão na Crispi Pro XL com Batatinhas e Curgete",
       "image_url": "meals/salmao-crocante-aveia-crispi.webp",
       "meal_slot": "dinner",
       "appliances": [
@@ -12189,6 +12426,14 @@
           "unit": "tbsp",
           "aisle": "Pantry",
           "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "white_potato",
+          "name": "Batatinhas novas ou batata em cubos (para assar)",
+          "quantity": 450,
+          "unit": "g",
+          "aisle": "Produce",
+          "is_pantry_staple": false
         }
       ],
       "steps": [
@@ -12226,22 +12471,27 @@
           "order": 7,
           "text": "Deixe repousar 2 minutos antes de servir. Finalize as porções dos adultos com o restante sumo de limão fresco e salsa ou aneto picado e leve diretamente do vidro para a mesa.",
           "is_seasoning_split_point": false
+        },
+        {
+          "order": 8,
+          "text": "Corte as batatas em gomos pequenos, envolva num fio de azeite e asse primeiro na Crispi Pro XL (ou coza a vapor) durante 12 a 15 minutos até ficarem douradas e macias para acompanhar o salmão e a curgete.",
+          "is_seasoning_split_point": false
         }
       ],
       "age_adaptations": {
         "6_9m": {
           "cut_and_texture": "Salmão lascado fino sem pele nem espinhas (retirando eventual borda mais crocante da aveia) e palitos de curgete assada muito macios.",
-          "serving_note": "Zero sal; rico em ómega-3 e com textura fácil de agarrar pela mão do bebé.",
+          "serving_note": "Zero sal; rico em ómega-3 e com textura fácil de agarrar pela mão do bebé. Acompanhar com gomos macios de batata cozida ou assada e curgete tenra.",
           "cut_shape": "flaked-fine"
         },
         "9_12m": {
           "cut_and_texture": "Lascas húmidas de salmão com crosta suave de aveia (que amolece facilmente na boca) e cubinhos macios de curgete.",
-          "serving_note": "Zero sal; excelente treino de pega em pinça.",
+          "serving_note": "Zero sal; excelente treino de pega em pinça. Acompanhar com gomos macios de batata cozida ou assada e curgete tenra.",
           "cut_shape": "pincer-dice"
         },
         "12_24m": {
           "cut_and_texture": "Tiras de salmão crocante sem sal e palitos macios de curgete para comer à mão ou com garfo.",
-          "serving_note": "A raspa de limão dá um perfume fresco adorado pelas crianças.",
+          "serving_note": "A raspa de limão dá um perfume fresco adorado pelas crianças. Acompanhar com gomos macios de batata cozida ou assada e curgete tenra.",
           "cut_shape": "finger-strip"
         },
         "2_4y": {
@@ -12382,7 +12632,7 @@
     },
     {
       "id": "palitos-pescada-crocantes-crispi",
-      "title": "Palitos Crocantes de Pescada e Ervas na Crispi Pro XL",
+      "title": "Palitos Crocantes de Pescada na Crispi Pro XL com Puré de Batata e Ervilhas",
       "image_url": "meals/palitos-pescada-crocantes-crispi.webp",
       "meal_slot": "dinner",
       "appliances": [
@@ -12436,6 +12686,22 @@
           "unit": "tbsp",
           "aisle": "Pantry",
           "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "white_potato",
+          "name": "Batatas para puré (para acompanhar)",
+          "quantity": 450,
+          "unit": "g",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "green_peas",
+          "name": "Ervilhas congeladas (para acompanhar)",
+          "quantity": 180,
+          "unit": "g",
+          "aisle": "Frozen",
+          "is_pantry_staple": false
         }
       ],
       "steps": [
@@ -12473,22 +12739,27 @@
           "order": 7,
           "text": "Retire primeiro os palitos sem sal das crianças. Tempere os palitos de pescada e cenoura dos adultos com flor de sal, pimenta preta moída e gotas de limão fresco, servindo logo com iogurte natural aromatizado com ervas para molhar.",
           "is_seasoning_split_point": false
+        },
+        {
+          "order": 8,
+          "text": "Coza as batatas descascadas em cubos (15 min) e junte as ervilhas congeladas nos últimos 5 minutos; escorra, esmague as batatas em puré com um fio de azeite e sirva com as ervilhas (esmagadas para bebés) ao lado dos palitos de pescada.",
+          "is_seasoning_split_point": false
         }
       ],
       "age_adaptations": {
         "6_9m": {
           "cut_and_texture": "Tiras grandes e macias de pescada (retirando eventual ponta muito crocante) e palitos de cenoura assada até cederem facilmente entre dois dedos.",
-          "serving_note": "Zero sal; confirme sempre a ausência total de espinhas no interior.",
+          "serving_note": "Zero sal; confirme sempre a ausência total de espinhas no interior. Servir com puré de batata macio e ervilhas cozidas ligeiramente esmagadas.",
           "cut_shape": "finger-strip"
         },
         "9_12m": {
           "cut_and_texture": "Palitos de pescada cortados em cubinhos macios de 1,5 cm acompanhados de cubinhos tenros de cenoura.",
-          "serving_note": "Zero sal; perfeitos para o treino de pega em pinça.",
+          "serving_note": "Zero sal; perfeitos para o treino de pega em pinça. Servir com puré de batata macio e ervilhas cozidas ligeiramente esmagadas.",
           "cut_shape": "pincer-dice"
         },
         "12_24m": {
           "cut_and_texture": "Palitos de pescada inteiros crocantes por fora e húmidos por dentro com cenoura macia.",
-          "serving_note": "Umas gotas de limão dão frescura sem necessidade de sal.",
+          "serving_note": "Umas gotas de limão dão frescura sem necessidade de sal. Servir com puré de batata macio e ervilhas cozidas ligeiramente esmagadas.",
           "cut_shape": "finger-strip"
         },
         "2_4y": {
@@ -12507,7 +12778,7 @@
     },
     {
       "id": "legumes-assados-grao-crispi",
-      "title": "Legumes Assados com Grão Crocante e Azeite na Crispi Pro XL",
+      "title": "Legumes Assados com Grão Crocante na Crispi Pro XL e Arroz Solto",
       "image_url": "meals/legumes-assados-grao-crispi.webp",
       "meal_slot": "lunch",
       "appliances": [
@@ -12558,6 +12829,14 @@
           "unit": "tbsp",
           "aisle": "Pantry",
           "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "carolino_rice",
+          "name": "Arroz carolino (para acompanhar)",
+          "quantity": 200,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
         }
       ],
       "steps": [
@@ -12590,22 +12869,27 @@
           "order": 6,
           "text": "Polvilhe os legumes e o grão restantes ainda quentes com flor de sal, uma pitada de cominhos moídos, pimenta preta e um fio de azeite em cru, envolvendo bem; sirva com uma colherada de iogurte natural e coentros ou salsa fresca.",
           "is_seasoning_split_point": false
+        },
+        {
+          "order": 7,
+          "text": "Enquanto os legumes e o grão assam na Crispi Pro XL, coza o arroz carolino em água sem sal durante 12 a 14 minutos para servir como base macia do prato.",
+          "is_seasoning_split_point": false
         }
       ],
       "age_adaptations": {
         "6_9m": {
           "cut_and_texture": "Grão-de-bico sempre bem esmagado em puré rústico com um fio de azeite e cubos de abóbora, curgete e palitos de cenoura assados muito macios (que cedam sob pressão dos dedos).",
-          "serving_note": "Zero sal; nunca oferecer grão-de-bico inteiro nesta idade e evitar grãos demasiado secos.",
+          "serving_note": "Zero sal; nunca oferecer grão-de-bico inteiro nesta idade e evitar grãos demasiado secos. Acompanhar os legumes macios e grão esmagado com arroz carolino bem cozido.",
           "cut_shape": "smashed-flat"
         },
         "9_12m": {
           "cut_and_texture": "Grão-de-bico esmagado ou achatado ao garfo acompanhado de cubinhos macios de abóbora, curgete e cenoura assada.",
-          "serving_note": "Zero sal; mistura naturalmente doce e colorida para treinar a pinça.",
+          "serving_note": "Zero sal; mistura naturalmente doce e colorida para treinar a pinça. Acompanhar os legumes macios e grão esmagado com arroz carolino bem cozido.",
           "cut_shape": "smashed-flat"
         },
         "12_24m": {
           "cut_and_texture": "Grão-de-bico achatado ou em puré rústico (evitando grãos muito rijos ou secos) com legumes assados tenros em cubos.",
-          "serving_note": "Sal mínimo; juntar uma colher de iogurte natural ajuda a humedecer o prato.",
+          "serving_note": "Sal mínimo; juntar uma colher de iogurte natural ajuda a humedecer o prato. Acompanhar os legumes macios e grão esmagado com arroz carolino bem cozido.",
           "cut_shape": "smashed-flat"
         },
         "2_4y": {
@@ -12624,7 +12908,7 @@
     },
     {
       "id": "nuggets-caseiros-frango-curgete-crispi",
-      "title": "Nuggets Caseiros de Frango e Curgete (Foodi Power + Crispi Pro XL)",
+      "title": "Nuggets Caseiros de Frango e Curgete com Arroz e Ervilhas",
       "image_url": "meals/nuggets-caseiros-frango-curgete-crispi.webp",
       "meal_slot": "lunch",
       "appliances": [
@@ -12678,6 +12962,22 @@
           "unit": "tbsp",
           "aisle": "Pantry",
           "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "rice",
+          "name": "Arroz agulha ou carolino (para acompanhar)",
+          "quantity": 200,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "green_peas",
+          "name": "Ervilhas congeladas (para acompanhar)",
+          "quantity": 180,
+          "unit": "g",
+          "aisle": "Frozen",
+          "is_pantry_staple": false
         }
       ],
       "steps": [
@@ -12710,22 +13010,27 @@
           "order": 6,
           "text": "Deixe repousar 3 minutos fora do recipiente; sirva os nuggets sem sal ao bebé e crianças e acompanhe os dos adultos com um molho de iogurte grego temperado com limão, cebolinho e flor de sal e uma salada fresca.",
           "is_seasoning_split_point": false
+        },
+        {
+          "order": 7,
+          "text": "Enquanto os nuggets assam, coza o arroz em água sem sal (12 min) juntando as ervilhas congeladas nos últimos 5 minutos; regue com um fio de azeite e sirva como acompanhamento.",
+          "is_seasoning_split_point": false
         }
       ],
       "age_adaptations": {
         "6_9m": {
           "cut_and_texture": "Nugget oval macio cortado em tiras largas fáceis de agarrar; a curgete mantém o interior húmido e fácil de desfazer.",
-          "serving_note": "Zero sal e sem fritura; confirme que arrefeceu até ficar morno no centro.",
+          "serving_note": "Zero sal e sem fritura; confirme que arrefeceu até ficar morno no centro. Acompanhar com arroz bem macio e ervilhas cozidas ligeiramente esmagadas.",
           "cut_shape": "finger-strip"
         },
         "9_12m": {
           "cut_and_texture": "Nuggets partidos em cubinhos macios de 1,5 cm para o bebé apanhar com os dedos.",
-          "serving_note": "Zero sal e sem aditivos; ótima proteína portátil.",
+          "serving_note": "Zero sal e sem aditivos; ótima proteína portátil. Acompanhar com arroz bem macio e ervilhas cozidas ligeiramente esmagadas.",
           "cut_shape": "pincer-dice"
         },
         "12_24m": {
           "cut_and_texture": "Nuggets pequenos inteiros, dourados por fora e macios por dentro.",
-          "serving_note": "Excelentes para congelar e reaquecer rapidamente no modo Re-crisp.",
+          "serving_note": "Excelentes para congelar e reaquecer rapidamente no modo Re-crisp. Acompanhar com arroz bem macio e ervilhas cozidas ligeiramente esmagadas.",
           "cut_shape": "finger-strip"
         },
         "2_4y": {
@@ -12744,7 +13049,7 @@
     },
     {
       "id": "almofadinhas-batata-atum-crispi",
-      "title": "Bolinhos Dourados de Atum e Batata na Crispi Pro XL",
+      "title": "Bolinhos Dourados de Atum e Batata na Crispi Pro XL com Feijão-Verde",
       "image_url": "meals/almofadinhas-batata-atum-crispi.webp",
       "meal_slot": "dinner",
       "appliances": [
@@ -12798,6 +13103,14 @@
           "unit": "tbsp",
           "aisle": "Pantry",
           "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "green_beans",
+          "name": "Feijão-verde tenro sem fios (para acompanhar)",
+          "quantity": 220,
+          "unit": "g",
+          "aisle": "Produce",
+          "is_pantry_staple": false
         }
       ],
       "steps": [
@@ -12835,22 +13148,27 @@
           "order": 7,
           "text": "Deixe repousar 3 minutos para firmarem antes de retirar. Sirva os bolinhos dos adultos bem quentes com salada verde fresca, tomate e gomos de limão.",
           "is_seasoning_split_point": false
+        },
+        {
+          "order": 8,
+          "text": "Enquanto os bolinhos douram, coza o feijão-verde a vapor durante 8 a 10 minutos até ficar bem macio, regue com um fio de azeite e sirva como acompanhamento verde.",
+          "is_seasoning_split_point": false
         }
       ],
       "age_adaptations": {
         "6_9m": {
           "cut_and_texture": "Bolinhos moldados em formato de croquete comprido e muito macio, fáceis de segurar com a palma da mão.",
-          "serving_note": "Zero sal; desfazem-se facilmente na boca sem crosta rija.",
+          "serving_note": "Zero sal; desfazem-se facilmente na boca sem crosta rija. Acompanhar com feijão-verde bem tenro cozido a vapor (em tiras ou picado fino).",
           "cut_shape": "finger-strip"
         },
         "9_12m": {
           "cut_and_texture": "Bolinhos partidos em pedacinhos macios de 1,5 cm ideais para praticar a pega em pinça.",
-          "serving_note": "Zero sal; use sempre atum ao natural bem escorrido e passado por água.",
+          "serving_note": "Zero sal; use sempre atum ao natural bem escorrido e passado por água. Acompanhar com feijão-verde bem tenro cozido a vapor (em tiras ou picado fino).",
           "cut_shape": "pincer-dice"
         },
         "12_24m": {
           "cut_and_texture": "Bolinhos dourados inteiros ou partidos ao meio acompanhados de legumes cozidos macios.",
-          "serving_note": "Sal mínimo ou nulo; ótimos também frios para passeios.",
+          "serving_note": "Sal mínimo ou nulo; ótimos também frios para passeios. Acompanhar com feijão-verde bem tenro cozido a vapor (em tiras ou picado fino).",
           "cut_shape": "finger-strip"
         },
         "2_4y": {
@@ -15518,7 +15836,7 @@
     },
     {
       "id": "falafel-forno-grao-ervas-tahini",
-      "title": "Falafel Assado de Grão-de-Bico e Ervas com Molho de Tahini",
+      "title": "Falafel Assado de Grão e Ervas com Arroz Basmati, Pepino e Tahini",
       "image_url": "meals/falafel-forno-grao-ervas-tahini.webp",
       "meal_slot": "lunch",
       "appliances": [
@@ -15623,6 +15941,22 @@
           "unit": "tbsp",
           "aisle": "Pantry",
           "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "basmati_rice",
+          "name": "Arroz basmati (para acompanhar)",
+          "quantity": 200,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "cucumber",
+          "name": "Pepino fresco descascado (para acompanhar)",
+          "quantity": 1,
+          "unit": "pcs",
+          "aisle": "Produce",
+          "is_pantry_staple": false
         }
       ],
       "steps": [
@@ -15660,22 +15994,27 @@
           "order": 7,
           "text": "Deixe arrefecer 5 minutos e sirva os falafel mornos com o molho de tahini (excelente com palitos de pepino sem casca ou cenoura cozida).",
           "is_seasoning_split_point": false
+        },
+        {
+          "order": 8,
+          "text": "Enquanto o falafel assa, coza o arroz basmati em água sem sal (12 min) e corte o pepino descascado em tiras finas (ou ralado para bebés) para servir com o molho cremoso de tahini.",
+          "is_seasoning_split_point": false
         }
       ],
       "age_adaptations": {
         "6_9m": {
           "cut_and_texture": "Ofereça os falafel moldados em palitos macios (grão totalmente triturado) ou esfarelados com o molho diluído de tahini e iogurte.",
-          "serving_note": "Zero sal; contém sésamo e lacticínios (ótimo para manutenção de alergénios).",
+          "serving_note": "Zero sal; contém sésamo e lacticínios (ótimo para manutenção de alergénios). Acompanhar com arroz basmati macio e pepino descascado ralado ou em palitos finos sem sementes.",
           "cut_shape": "finger-strip"
         },
         "9_12m": {
           "cut_and_texture": "Falafel triturado partido em pedacinhos macios de 1 cm mergulhados no molho de tahini para humedecer.",
-          "serving_note": "O molho de iogurte e tahini evita que o falafel fique seco na boca.",
+          "serving_note": "O molho de iogurte e tahini evita que o falafel fique seco na boca. Acompanhar com arroz basmati macio e pepino descascado ralado ou em palitos finos sem sementes.",
           "cut_shape": "pincer-dice"
         },
         "12_24m": {
           "cut_and_texture": "Medalhões macios partidos ao meio para mergulhar no molho cremoso de tahini e limão.",
-          "serving_note": "Zero grãos inteiros — tudo triturado de forma segura.",
+          "serving_note": "Zero grãos inteiros — tudo triturado de forma segura. Acompanhar com arroz basmati macio e pepino descascado ralado ou em palitos finos sem sementes.",
           "cut_shape": "finger-strip"
         },
         "2_4y": {
@@ -19746,7 +20085,7 @@
     },
     {
       "id": "pataniscas-sardinha-milho-forno",
-      "title": "Pataniscas Macias de Sardinha, Milho Doce e Salsa no Forno",
+      "title": "Pataniscas Macias de Sardinha e Milho no Forno com Arroz e Feijão-Verde",
       "image_url": "meals/pataniscas-sardinha-milho-forno.webp",
       "meal_slot": "lunch",
       "appliances": [
@@ -19827,6 +20166,22 @@
           "unit": "tbsp",
           "aisle": "Pantry",
           "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "rice",
+          "name": "Arroz agulha ou carolino (para acompanhar)",
+          "quantity": 200,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "green_beans",
+          "name": "Feijão-verde sem fios (para acompanhar)",
+          "quantity": 200,
+          "unit": "g",
+          "aisle": "Produce",
+          "is_pantry_staple": false
         }
       ],
       "steps": [
@@ -19859,22 +20214,27 @@
           "order": 6,
           "text": "Asse 15–16 minutos no forno (ou 11 minutos na Crispi Pro XL) virando a meio até ficarem douradas e cozinhadas por dentro. Sirva mornas com gotas de limão.",
           "is_seasoning_split_point": false
+        },
+        {
+          "order": 7,
+          "text": "Enquanto as pataniscas assam, coza o arroz em água sem sal (12 min) e coza o feijão-verde a vapor (8 a 10 min) até ficar macio; sirva tudo com um fio de azeite.",
+          "is_seasoning_split_point": false
         }
       ],
       "age_adaptations": {
         "6_9m": {
           "cut_and_texture": "Pataniscas macias cortadas em tiras largas de 2 dedos; milho doce previamente picado e sardinha bem esmagada sem espinhas.",
-          "serving_note": "Zero sal adicionado; excelente peixe azul rico em ómega-3 e cálcio.",
+          "serving_note": "Zero sal adicionado; excelente peixe azul rico em ómega-3 e cálcio. Servir com arroz bem cozido e tiras macias de feijão-verde a vapor.",
           "cut_shape": "finger-strip"
         },
         "9_12m": {
           "cut_and_texture": "Patanisca cortada em cubinhos macios de 1 cm (milho já picado e peixe desfiado).",
-          "serving_note": "Pode servir com um pouco de iogurte natural ou tomate maduro em quartos.",
+          "serving_note": "Pode servir com um pouco de iogurte natural ou tomate maduro em quartos. Servir com arroz bem cozido e tiras macias de feijão-verde a vapor.",
           "cut_shape": "pincer-dice"
         },
         "12_24m": {
           "cut_and_texture": "Pataniscas partidas ao meio ou em tiras macias, com milho bem picado na massa.",
-          "serving_note": "Ótimas quentes ou frias para levar de passeio.",
+          "serving_note": "Ótimas quentes ou frias para levar de passeio. Servir com arroz bem cozido e tiras macias de feijão-verde a vapor.",
           "cut_shape": "finger-strip"
         },
         "2_4y": {
@@ -19891,7 +20251,7 @@
     },
     {
       "id": "bolinhos-quinoa-couve-flor-cheddar",
-      "title": "Bolinhos Dourados de Quinoa, Couve-Flor e Queijo Cheddar no Forno",
+      "title": "Bolinhos Dourados de Quinoa, Couve-Flor e Cheddar com Espinafres Salteados",
       "image_url": "meals/bolinhos-quinoa-couve-flor-cheddar.webp",
       "meal_slot": "lunch",
       "appliances": [
@@ -19963,6 +20323,14 @@
           "unit": "tbsp",
           "aisle": "Pantry",
           "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "baby_spinach",
+          "name": "Espinafres baby (para acompanhar)",
+          "quantity": 140,
+          "unit": "g",
+          "aisle": "Produce",
+          "is_pantry_staple": false
         }
       ],
       "steps": [
@@ -19995,22 +20363,27 @@
           "order": 6,
           "text": "Pincele ligeiramente com o restante azeite e asse 18–20 minutos no forno (ou 13 minutos na Crispi Pro XL) até ficarem dourados e firmes. Deixe repousar 5 minutos antes de servir.",
           "is_seasoning_split_point": false
+        },
+        {
+          "order": 7,
+          "text": "Enquanto os bolinhos assam, salteie os espinafres baby com um fio de azeite durante 2 minutos até ficarem macios e sirva como acompanhamento verde.",
+          "is_seasoning_split_point": false
         }
       ],
       "age_adaptations": {
         "6_9m": {
           "cut_and_texture": "Discos macios partidos em tiras ou metades fáceis de agarrar, que se desfazem suavemente nas gengivas.",
-          "serving_note": "Zero sal adicionado; sem glúten e rico em proteína completa da quinoa e ovo.",
+          "serving_note": "Zero sal adicionado; sem glúten e rico em proteína completa da quinoa e ovo. Servir com espinafres baby salteados bem picados.",
           "cut_shape": "finger-strip"
         },
         "9_12m": {
           "cut_and_texture": "Bolinhos cortados em cubinhos macios de 1 cm para pega em pinça.",
-          "serving_note": "Pode acompanhar com iogurte natural ou tomate maduro em quartos.",
+          "serving_note": "Pode acompanhar com iogurte natural ou tomate maduro em quartos. Servir com espinafres baby salteados bem picados.",
           "cut_shape": "pincer-dice"
         },
         "12_24m": {
           "cut_and_texture": "Bolinhos partidos ao meio para comer à mão ou com garfo.",
-          "serving_note": "Congelam muito bem até 2 meses.",
+          "serving_note": "Congelam muito bem até 2 meses. Servir com espinafres baby salteados bem picados.",
           "cut_shape": "smashed-flat"
         },
         "2_4y": {
@@ -20724,7 +21097,7 @@
     },
     {
       "id": "croquetes-painco-cenoura-grao",
-      "title": "Croquetes Macios de Painço (Millet), Cenoura e Ervas no Forno",
+      "title": "Croquetes Macios de Painço, Cenoura e Grão com Brócolos a Vapor",
       "image_url": "meals/croquetes-painco-cenoura-grao.webp",
       "meal_slot": "lunch",
       "appliances": [
@@ -20793,6 +21166,14 @@
           "unit": "tbsp",
           "aisle": "Pantry",
           "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "broccoli_florets",
+          "name": "Brócolos em floretes (para acompanhar)",
+          "quantity": 220,
+          "unit": "g",
+          "aisle": "Produce",
+          "is_pantry_staple": false
         }
       ],
       "steps": [
@@ -20825,22 +21206,27 @@
           "order": 6,
           "text": "Pincele com o restante azeite e asse no forno a 190°C durante 18–20 minutos (ou na Ninja Crispi Pro XL a 185°C por 12 minutos) até dourarem ligeiramente.",
           "is_seasoning_split_point": false
+        },
+        {
+          "order": 7,
+          "text": "Enquanto os croquetes douram no forno, coza os floretes de brócolos a vapor durante 6 a 8 minutos até ficarem bem tenros e regue com azeite para acompanhar.",
+          "is_seasoning_split_point": false
         }
       ],
       "age_adaptations": {
         "6_9m": {
           "cut_and_texture": "Croquetes macios em formato de dedo (grão-de-bico totalmente esmagado e painço muito cozido) fáceis de agarrar.",
-          "serving_note": "100% livre dos 9 alergénios principais e zero sal; excelente para BLW.",
+          "serving_note": "100% livre dos 9 alergénios principais e zero sal; excelente para BLW. Acompanhar com floretes grandes de brócolos bem macios cozidos a vapor.",
           "cut_shape": "finger-strip"
         },
         "9_12m": {
           "cut_and_texture": "Croquetes partidos em pedacinhos macios de 1 cm (grão triturado em pasta) para pega em pinça.",
-          "serving_note": "Zero sal; pode servir com tomate maduro em quartos para vitamina C.",
+          "serving_note": "Zero sal; pode servir com tomate maduro em quartos para vitamina C. Acompanhar com floretes grandes de brócolos bem macios cozidos a vapor.",
           "cut_shape": "pincer-dice"
         },
         "12_24m": {
           "cut_and_texture": "Croquetes macios inteiros ou partidos ao meio (grão esmagado na massa).",
-          "serving_note": "Congelam muito bem — ideais para ter sempre prontos no congelador.",
+          "serving_note": "Congelam muito bem — ideais para ter sempre prontos no congelador. Acompanhar com floretes grandes de brócolos bem macios cozidos a vapor.",
           "cut_shape": "finger-strip"
         },
         "2_4y": {
@@ -24396,7 +24782,7 @@
     },
     {
       "id": "hamburgueres-feijao-manteiga-cogumelos",
-      "title": "Hambúrgueres Macios de Feijão-Manteiga, Cogumelos e Quinoa no Forno",
+      "title": "Hambúrgueres Macios de Feijão-Manteiga e Cogumelos com Feijão-Verde",
       "image_url": "meals/hamburgueres-feijao-manteiga-cogumelos.webp",
       "meal_slot": "lunch",
       "appliances": [
@@ -24465,6 +24851,14 @@
           "unit": "tbsp",
           "aisle": "Pantry",
           "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "green_beans",
+          "name": "Feijão-verde tenro sem fios (para acompanhar)",
+          "quantity": 220,
+          "unit": "g",
+          "aisle": "Produce",
+          "is_pantry_staple": false
         }
       ],
       "steps": [
@@ -24497,22 +24891,27 @@
           "order": 6,
           "text": "Pincele com o restante azeite e asse no forno a 190°C durante 18 minutos (ou na Ninja Crispi Pro XL a 185°C por 12 minutos) virando a meio até ficarem dourados por fora e tenros por dentro.",
           "is_seasoning_split_point": false
+        },
+        {
+          "order": 7,
+          "text": "Enquanto os hambúrgueres assam, coza o feijão-verde a vapor durante 8 a 10 minutos até ficar bem macio, tempere com um fio de azeite e sirva ao lado.",
+          "is_seasoning_split_point": false
         }
       ],
       "age_adaptations": {
         "6_9m": {
           "cut_and_texture": "Mini hambúrguer macio cortado em tiras largas de 2 dedos fáceis de agarrar; feijão totalmente esmagado e cogumelos muito bem picados.",
-          "serving_note": "Zero sal e livre dos 9 alergénios principais; rico em proteína completa e ferro.",
+          "serving_note": "Zero sal e livre dos 9 alergénios principais; rico em proteína completa e ferro. Acompanhar com feijão-verde bem macio cozido a vapor.",
           "cut_shape": "finger-strip"
         },
         "9_12m": {
           "cut_and_texture": "Hambúrguer partido em cubinhos macios de 1 cm para pega em pinça.",
-          "serving_note": "Pode acompanhar com tomate maduro ou laranja para potenciar o ferro.",
+          "serving_note": "Pode acompanhar com tomate maduro ou laranja para potenciar o ferro. Acompanhar com feijão-verde bem macio cozido a vapor.",
           "cut_shape": "pincer-dice"
         },
         "12_24m": {
           "cut_and_texture": "Mini hambúrguer partido em quartos macios.",
-          "serving_note": "Congelam muito bem entre folhas de papel vegetal.",
+          "serving_note": "Congelam muito bem entre folhas de papel vegetal. Acompanhar com feijão-verde bem macio cozido a vapor.",
           "cut_shape": "smashed-flat"
         },
         "2_4y": {
@@ -24649,7 +25048,7 @@
     },
     {
       "id": "bolinhos-corvina-batata-coentros",
-      "title": "Bolinhos Macios de Corvina, Batata e Coentros no Forno",
+      "title": "Bolinhos Macios de Corvina, Batata e Coentros com Brócolos a Vapor",
       "image_url": "meals/bolinhos-corvina-batata-coentros.webp",
       "meal_slot": "lunch",
       "appliances": [
@@ -24713,6 +25112,14 @@
           "unit": "tbsp",
           "aisle": "Pantry",
           "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "broccoli_florets",
+          "name": "Brócolos em floretes (para acompanhar)",
+          "quantity": 240,
+          "unit": "g",
+          "aisle": "Produce",
+          "is_pantry_staple": false
         }
       ],
       "steps": [
@@ -24745,22 +25152,27 @@
           "order": 6,
           "text": "Pincele com o restante azeite e asse 16–18 minutos no forno (ou 12 minutos na Crispi Pro XL) até dourarem ligeiramente. Sirva mornos.",
           "is_seasoning_split_point": false
+        },
+        {
+          "order": 7,
+          "text": "Enquanto os bolinhos de corvina assam, coza os floretes de brócolos a vapor durante 6 a 8 minutos até ficarem bem macios e regue com um fio de azeite e gotas de limão.",
+          "is_seasoning_split_point": false
         }
       ],
       "age_adaptations": {
         "6_9m": {
           "cut_and_texture": "Bolinhos macios em formato de dedo que cedem facilmente nas gengivas, com peixe finamente desfiado e sem espinhas.",
-          "serving_note": "Zero sal, sem glúten e sem lacticínios; excelente alternativa à pescada.",
+          "serving_note": "Zero sal, sem glúten e sem lacticínios; excelente alternativa à pescada. Servir com floretes grandes de brócolos cozidos a vapor bem macios.",
           "cut_shape": "finger-strip"
         },
         "9_12m": {
           "cut_and_texture": "Bolinhos partidos em pedacinhos macios de 1 cm para pega em pinça.",
-          "serving_note": "Pode servir com iogurte natural ou tomate maduro em quartos.",
+          "serving_note": "Pode servir com iogurte natural ou tomate maduro em quartos. Servir com floretes grandes de brócolos cozidos a vapor bem macios.",
           "cut_shape": "pincer-dice"
         },
         "12_24m": {
           "cut_and_texture": "Bolinhos de peixe inteiros ou partidos ao meio.",
-          "serving_note": "Fáceis de levar na lancheira ou congelar já assados.",
+          "serving_note": "Fáceis de levar na lancheira ou congelar já assados. Servir com floretes grandes de brócolos cozidos a vapor bem macios.",
           "cut_shape": "finger-strip"
         },
         "2_4y": {
@@ -25538,7 +25950,7 @@
     },
     {
       "id": "carne-porco-alentejana-suave-coentros",
-      "title": "Carne de Porco à Alentejana Suave com Amêijoas, Batata Assada e Coentros",
+      "title": "Carne de Porco à Alentejana Suave com Amêijoas, Batata Assada e Feijão-Verde",
       "image_url": "meals/carne-porco-alentejana-suave-coentros.webp",
       "meal_slot": "dinner",
       "difficulty": "elaborada",
@@ -25622,6 +26034,14 @@
           "unit": "tbsp",
           "aisle": "Pantry",
           "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "green_beans",
+          "name": "Feijão-verde tenro sem fios (para acompanhar)",
+          "quantity": 200,
+          "unit": "g",
+          "aisle": "Produce",
+          "is_pantry_staple": false
         }
       ],
       "steps": [
@@ -25647,6 +26067,11 @@
         },
         {
           "order": 5,
+          "text": "Enquanto a batata assa, coza o feijão-verde a vapor durante 8 a 10 minutos até ficar bem macio e sirva com um fio de azeite como acompanhamento verde da carne de porco à alentejana.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 6,
           "text": "SEPARAÇÃO DE TEMPERO: Retire a folha de louro, envolva metade dos coentros e separe as porções do bebé e da criança sem sal com as batatas assadas; tempere o restante prato dos adultos com flor de sal, pimenta preta, coentros e o restante limão.",
           "is_seasoning_split_point": true
         }
@@ -25654,17 +26079,17 @@
       "age_adaptations": {
         "6_9m": {
           "cut_and_texture": "Carne de porco desfiada em fios curtos húmidos no molho de pimentão, amêijoa picada muito finamente e batatas assadas bem macias.",
-          "serving_note": "Zero sal e zero vinho; a amêijoa é uma das fontes mais concentradas de ferro e B12.",
+          "serving_note": "Zero sal e zero vinho; a amêijoa é uma das fontes mais concentradas de ferro e B12. Acompanhar com tiras macias de feijão-verde cozido a vapor.",
           "cut_shape": "flaked-fine"
         },
         "9_12m": {
           "cut_and_texture": "Cubinhos muito tenros de porco, amêijoa picada miudinha e cubos macios de batata envolvidos no molho.",
-          "serving_note": "Zero sal; o sumo de limão ajuda na absorção do ferro.",
+          "serving_note": "Zero sal; o sumo de limão ajuda na absorção do ferro. Acompanhar com tiras macias de feijão-verde cozido a vapor.",
           "cut_shape": "pincer-dice"
         },
         "12_24m": {
           "cut_and_texture": "Pedacinhos macios de porco, amêijoa picada e batata assada com coentros.",
-          "serving_note": "Sabor icónico português sem fritura nem excesso de sódio.",
+          "serving_note": "Sabor icónico português sem fritura nem excesso de sódio. Acompanhar com tiras macias de feijão-verde cozido a vapor.",
           "cut_shape": "pincer-dice"
         },
         "2_4y": {
@@ -27215,7 +27640,7 @@
     },
     {
       "id": "frango-laranja-chines-air-fryer",
-      "title": "Frango com Laranja Chinês (Opção Air Fryer)",
+      "title": "Frango com Laranja Chinês (Air Fryer) com Arroz Basmati e Brócolos",
       "image_url": "meals/frango-laranja-chines-air-fryer.webp",
       "meal_slot": "dinner",
       "appliances": [
@@ -27312,6 +27737,22 @@
           "unit": "pcs",
           "aisle": "Produce",
           "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "basmati_rice",
+          "name": "Arroz basmati (para acompanhar)",
+          "quantity": 240,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "broccoli_florets",
+          "name": "Brócolos em floretes (para acompanhar)",
+          "quantity": 240,
+          "unit": "g",
+          "aisle": "Produce",
+          "is_pantry_staple": false
         }
       ],
       "steps": [
@@ -27344,22 +27785,27 @@
           "order": 6,
           "text": "Envolva o frango crocante no molho de laranja e sirva polvilhado com sementes de sésamo tostadas e cebolinho ou coentros picados.",
           "is_seasoning_split_point": false
+        },
+        {
+          "order": 7,
+          "text": "Enquanto o frango cozinha, coza o arroz basmati em água sem sal (12 min) e coza os floretes de brócolos a vapor durante 6 a 8 minutos até ficarem bem tenros; sirva o frango com molho de laranja sobre o arroz e os brócolos.",
+          "is_seasoning_split_point": false
         }
       ],
       "age_adaptations": {
         "6_9m": {
           "cut_and_texture": "Tiras macias e húmidas de frango desfiado, estufadas apenas no sumo de laranja com alho e gengibre (sem molho de soja nem açúcar).",
-          "serving_note": "O molho de soja tem muito sódio; use apenas redução de laranja para bebés.",
+          "serving_note": "O molho de soja tem muito sódio; use apenas redução de laranja para bebés. Acompanhar com arroz basmati bem macio e floretes grandes de brócolos tenros a vapor.",
           "cut_shape": "finger-strip"
         },
         "9_12m": {
           "cut_and_texture": "Cubinhos macios de frango desfiado no molho suave de laranja e sésamo (sem molho de soja nem açúcar).",
-          "serving_note": "Acompanhe com arroz branco macio e brócolos cozidos.",
+          "serving_note": "Acompanhe com arroz branco macio e brócolos cozidos. Acompanhar com arroz basmati bem macio e floretes grandes de brócolos tenros a vapor.",
           "cut_shape": "pincer-dice"
         },
         "12_24m": {
           "cut_and_texture": "Cubinhos tenros de frango picados ou em tiras macias no molho de laranja (sem açúcar adicionado, sódio mínimo).",
-          "serving_note": "Ótima introdução de sésamo polvilhado sobre o frango.",
+          "serving_note": "Ótima introdução de sésamo polvilhado sobre o frango. Acompanhar com arroz basmati bem macio e floretes grandes de brócolos tenros a vapor.",
           "cut_shape": "pincer-dice"
         },
         "2_4y": {
@@ -28071,7 +28517,7 @@
     },
     {
       "id": "filetes-pescada-air-fryer",
-      "title": "Filetes de Pescada na Air Fryer",
+      "title": "Filetes de Pescada na Air Fryer com Batata Cozida e Feijão-Verde",
       "image_url": "meals/filetes-pescada-air-fryer.webp",
       "meal_slot": "dinner",
       "appliances": [
@@ -28135,6 +28581,22 @@
           "unit": "tsp",
           "aisle": "Pantry",
           "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "white_potato",
+          "name": "Batatas para cozer (para acompanhar)",
+          "quantity": 450,
+          "unit": "g",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "green_beans",
+          "name": "Feijão-verde sem fios (para acompanhar)",
+          "quantity": 220,
+          "unit": "g",
+          "aisle": "Produce",
+          "is_pantry_staple": false
         }
       ],
       "steps": [
@@ -28162,22 +28624,27 @@
           "order": 5,
           "text": "Cozinhe em modo Air Fry a 190 °C durante 10 minutos (virando suavemente a meio) até a crosta de milho ficar dourada e o peixe lascar com facilidade.",
           "is_seasoning_split_point": false
+        },
+        {
+          "order": 6,
+          "text": "Coza as batatas descascadas em gomos e o feijão-verde limpo em água ou a vapor (12 a 15 minutos) até ficarem macios; regue com um fio de azeite e sirva a acompanhar os filetes dourados.",
+          "is_seasoning_split_point": false
         }
       ],
       "age_adaptations": {
         "6_9m": {
           "cut_and_texture": "Pescada bem cozinhada em lascas finas e húmidas (sem sal nem pimenta), verificada quanto a espinhas; retire partes muito crocantes da crosta de milho.",
-          "serving_note": "Ofereça em lascas macias ou palitos tenros com legumes cozidos.",
+          "serving_note": "Ofereça em lascas macias ou palitos tenros com legumes cozidos. Servir com gomos macios de batata cozida e tiras tenras de feijão-verde com um fio de azeite.",
           "cut_shape": "flaked-fine"
         },
         "9_12m": {
           "cut_and_texture": "Lascas macias ou pedacinhos tenros fáceis de agarrar em pinça, sem sal.",
-          "serving_note": "Confirme sempre ausência total de espinhas.",
+          "serving_note": "Confirme sempre ausência total de espinhas. Servir com gomos macios de batata cozida e tiras tenras de feijão-verde com um fio de azeite.",
           "cut_shape": "pincer-dice"
         },
         "12_24m": {
           "cut_and_texture": "Filete cortado em tiras ou pedaços macios para pegar com o garfo.",
-          "serving_note": "Acompanhe com puré de batata ou arroz e legumes.",
+          "serving_note": "Acompanhe com puré de batata ou arroz e legumes. Servir com gomos macios de batata cozida e tiras tenras de feijão-verde com um fio de azeite.",
           "cut_shape": "pincer-dice"
         },
         "2_4y": {
@@ -29744,7 +30211,7 @@
     },
     {
       "id": "gratinado-de-vegetais",
-      "title": "Gratinado de Vegetais",
+      "title": "Gratinado de Vegetais com Arroz Solto",
       "image_url": "meals/gratinado-de-vegetais.webp",
       "meal_slot": "dinner",
       "appliances": [
@@ -29856,6 +30323,14 @@
           "unit": "g",
           "aisle": "Pantry",
           "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "rice",
+          "name": "Arroz agulha ou carolino (para acompanhar)",
+          "quantity": 220,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
         }
       ],
       "steps": [
@@ -29888,22 +30363,27 @@
           "order": 6,
           "text": "Leve ao forno (ou Crispi Pro XL) durante 18–20 minutos até borbulhar e ficar dourado à superfície.",
           "is_seasoning_split_point": false
+        },
+        {
+          "order": 7,
+          "text": "Enquanto o gratinado doura no forno, coza o arroz em água sem sal durante 12 a 14 minutos e sirva ao lado para uma refeição completa.",
+          "is_seasoning_split_point": false
         }
       ],
       "age_adaptations": {
         "6_9m": {
           "cut_and_texture": "Ramequim sem sal/mostarda bem cozido: couve-flor e couve-de-bruxelas esmagadas com garfo ou cortadas em quartos muito macios envolvidos no molho.",
-          "serving_note": "Zero sal; use apenas uma pequena quantidade de mozzarella e cozinhe os legumes até desfazerem.",
+          "serving_note": "Zero sal; use apenas uma pequena quantidade de mozzarella e cozinhe os legumes até desfazerem. Servir o gratinado macio acompanhado de arroz bem cozido.",
           "cut_shape": "fork-mash"
         },
         "9_12m": {
           "cut_and_texture": "Legumes bem macios cortados em cubinhos de pinça (couves-de-bruxelas em quartos) com molho cremoso sem sal.",
-          "serving_note": "Excelente forma cremosa de oferecer couves e vegetais variados.",
+          "serving_note": "Excelente forma cremosa de oferecer couves e vegetais variados. Servir o gratinado macio acompanhado de arroz bem cozido.",
           "cut_shape": "pincer-dice"
         },
         "12_24m": {
           "cut_and_texture": "Legumes gratinados bem tenros cortados em pedaços pequenos sem mostarda nem pimenta.",
-          "serving_note": "Sirva morno acompanhado de ovo cozido ou frango/peixe.",
+          "serving_note": "Sirva morno acompanhado de ovo cozido ou frango/peixe. Servir o gratinado macio acompanhado de arroz bem cozido.",
           "cut_shape": "pincer-dice"
         },
         "2_4y": {
@@ -30625,7 +31105,7 @@
     },
     {
       "id": "molho-de-caju-substitui-natas",
-      "title": "Molho de Caju (Substitui Molho de Natas)",
+      "title": "Massa com Molho de Caju (Substitui Natas) e Brócolos",
       "image_url": "meals/molho-de-caju-substitui-natas.webp",
       "meal_slot": "lunch",
       "appliances": [
@@ -30639,7 +31119,8 @@
       "min_age_months": 6,
       "allergens": [
         "tree_nut",
-        "soy"
+        "soy",
+        "wheat"
       ],
       "ingredients": [
         {
@@ -30681,6 +31162,22 @@
           "unit": "tsp",
           "aisle": "Pantry",
           "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "pasta_penne",
+          "name": "Massa penne ou fusilli (para acompanhar)",
+          "quantity": 280,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "broccoli_florets",
+          "name": "Brócolos em floretes (para acompanhar)",
+          "quantity": 240,
+          "unit": "g",
+          "aisle": "Produce",
+          "is_pantry_staple": false
         }
       ],
       "steps": [
@@ -30713,22 +31210,27 @@
           "order": 6,
           "text": "Envolva imediatamente em massa cozida, arroz ou legumes salteados, ou aqueça em lume brando mexendo sempre até engrossar ligeiramente.",
           "is_seasoning_split_point": false
+        },
+        {
+          "order": 7,
+          "text": "Coza a massa em água sem sal até ficar bem macia e junte os floretes de brócolos nos últimos 5 minutos; escorra e envolva a massa e os brócolos no molho cremoso de caju (separando primeiro a porção sem molho de soja para bebés <12m).",
+          "is_seasoning_split_point": false
         }
       ],
       "age_adaptations": {
         "6_9m": {
           "cut_and_texture": "Molho completamente liso e sem molho de soja, envolvido em massa bem cozida ou legumes macios a vapor.",
-          "serving_note": "Excelente forma segura de introduzir caju (alergénio de fruto seco) em textura sedosa.",
+          "serving_note": "Excelente forma segura de introduzir caju (alergénio de fruto seco) em textura sedosa. Servir a massa bem cozida e os floretes grandes de brócolos tenros envolvidos no molho de caju sem molho de soja.",
           "cut_shape": "fork-mash"
         },
         "9_12m": {
           "cut_and_texture": "Molho cremoso sem molho de soja sobre legumes em cubinhos macios ou massa curta bem cozida.",
-          "serving_note": "A levedura nutricional dá sabor suave a queijo sem sal.",
+          "serving_note": "A levedura nutricional dá sabor suave a queijo sem sal. Servir a massa bem cozida e os floretes grandes de brócolos tenros envolvidos no molho de caju sem molho de soja.",
           "cut_shape": "fork-mash"
         },
         "12_24m": {
           "cut_and_texture": "Molho cremoso (com apenas umas gotas de molho de soja baixo sal, opcional) em massa ou gratinados.",
-          "serving_note": "Guarda-se até 4 dias no frigorífico em frasco fechado.",
+          "serving_note": "Guarda-se até 4 dias no frigorífico em frasco fechado. Servir a massa bem cozida e os floretes grandes de brócolos tenros envolvidos no molho de caju sem molho de soja.",
           "cut_shape": "fork-mash"
         },
         "2_4y": {
@@ -30902,7 +31404,7 @@
     },
     {
       "id": "almondegas-frango-lentilhas",
-      "title": "Almôndegas de Frango e Lentilhas",
+      "title": "Almôndegas de Frango e Lentilhas com Arroz Basmati e Feijão-Verde",
       "image_url": "meals/almondegas-frango-lentilhas.webp",
       "meal_slot": "lunch",
       "appliances": [
@@ -30964,6 +31466,22 @@
           "unit": "ml",
           "aisle": "Pantry",
           "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "basmati_rice",
+          "name": "Arroz basmati (para acompanhar)",
+          "quantity": 220,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "green_beans",
+          "name": "Feijão-verde sem fios (para acompanhar)",
+          "quantity": 220,
+          "unit": "g",
+          "aisle": "Produce",
+          "is_pantry_staple": false
         }
       ],
       "steps": [
@@ -30996,22 +31514,27 @@
           "order": 6,
           "text": "Asse durante 12 a 15 minutos (ou 10 a 12 min na air fryer) até ficarem ligeiramente douradas por fora e totalmente cozinhadas no centro.",
           "is_seasoning_split_point": false
+        },
+        {
+          "order": 7,
+          "text": "Enquanto as almôndegas assam, coza o arroz basmati em água sem sal (12 min) e coza o feijão-verde a vapor (8 a 10 min) até ficar macio; regue com azeite e sirva a acompanhar as almôndegas.",
+          "is_seasoning_split_point": false
         }
       ],
       "age_adaptations": {
         "6_9m": {
           "cut_and_texture": "Molde em croquetes alongados macios ou corte cada almôndega em quartos / esmague ligeiramente com um fio de azeite ou molho de tomate caseiro.",
-          "serving_note": "Totalmente sem sal e rica em ferro (frango + lentilhas); combine com vitamina C (ex.: laranja ou pimento).",
+          "serving_note": "Totalmente sem sal e rica em ferro (frango + lentilhas); combine com vitamina C (ex.: laranja ou pimento). Acompanhar com arroz basmati bem cozido e feijão-verde tenro a vapor.",
           "cut_shape": "finger-strip"
         },
         "9_12m": {
           "cut_and_texture": "Cortar em cubinhos macios ou pedaços fáceis de agarrar com pinça.",
-          "serving_note": "Servir com puré de legumes, arroz ou massa macia.",
+          "serving_note": "Servir com puré de legumes, arroz ou massa macia. Acompanhar com arroz basmati bem cozido e feijão-verde tenro a vapor.",
           "cut_shape": "pincer-dice"
         },
         "12_24m": {
           "cut_and_texture": "Cortadas ao meio ou em quartos para mastigação segura.",
-          "serving_note": "Excelentes com molho de tomate ou molho de caju.",
+          "serving_note": "Excelentes com molho de tomate ou molho de caju. Acompanhar com arroz basmati bem cozido e feijão-verde tenro a vapor.",
           "cut_shape": "quartered-lengthwise"
         },
         "2_4y": {
@@ -31144,7 +31667,7 @@
     },
     {
       "id": "frango-a-parmegiana",
-      "title": "Frango à Parmegiana",
+      "title": "Frango à Parmegiana com Arroz Branco e Espinafres Salteados",
       "image_url": "meals/frango-a-parmegiana.webp",
       "meal_slot": "dinner",
       "appliances": [
@@ -31241,6 +31764,22 @@
           "unit": "ml",
           "aisle": "Pantry",
           "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "rice",
+          "name": "Arroz agulha ou carolino (para acompanhar)",
+          "quantity": 240,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "baby_spinach",
+          "name": "Espinafres baby (para saltear)",
+          "quantity": 120,
+          "unit": "g",
+          "aisle": "Produce",
+          "is_pantry_staple": false
         }
       ],
       "steps": [
@@ -31273,22 +31812,27 @@
           "order": 6,
           "text": "Retire do forno, cubra os bifes com o molho de tomate, distribua a mozzarella ralada e (apenas para +2 anos e adultos) o parmesão ralado, e volte a levar ao forno 5 a 7 minutos até gratinar.",
           "is_seasoning_split_point": false
+        },
+        {
+          "order": 7,
+          "text": "Enquanto o frango gratina no forno, coza o arroz em água sem sal até ficar macio e salteie rapidamente os espinafres baby numa frigideira com um fio de azeite (2 minutos) para servir como acompanhamento.",
+          "is_seasoning_split_point": false
         }
       ],
       "age_adaptations": {
         "6_9m": {
           "cut_and_texture": "Para bebés <12m use a versão sem sal nem parmesão, com menos mozzarella, cortada em tiras macias contra a fibra do frango.",
-          "serving_note": "O pão ralado e o queijo moderam-se para não exceder o sódio.",
+          "serving_note": "O pão ralado e o queijo moderam-se para não exceder o sódio. Acompanhar com arroz bem cozido e espinafres baby salteados picados finamente.",
           "cut_shape": "finger-strip"
         },
         "9_12m": {
           "cut_and_texture": "Tiras finas ou cubinhos bem tenros de frango com molho de tomate e um toque de mozzarella derretida (sem sal nem parmesão).",
-          "serving_note": "Acompanhar com arroz macio ou puré de legumes.",
+          "serving_note": "Acompanhar com arroz macio ou puré de legumes. Acompanhar com arroz bem cozido e espinafres baby salteados picados finamente.",
           "cut_shape": "pincer-dice"
         },
         "12_24m": {
           "cut_and_texture": "Cortar em cubos ou tiras pequenas fáceis de mastigar, evitando o parmesão por ser mais salgado.",
-          "serving_note": "Sirva morno para o queijo ficar macio e não fibroso.",
+          "serving_note": "Sirva morno para o queijo ficar macio e não fibroso. Acompanhar com arroz bem cozido e espinafres baby salteados picados finamente.",
           "cut_shape": "pincer-dice"
         },
         "2_4y": {
@@ -31928,6 +32472,1162 @@
         "4y_plus": {
           "cut_and_texture": "Muffin inteiro morno ou à temperatura ambiente.",
           "serving_note": "Guarde 3 dias em caixa fechada ou congele individualmente.",
+          "cut_shape": "finger-strip"
+        }
+      }
+    },
+    {
+      "id": "bifes-peru-grelhados-alecrim-limao",
+      "title": "Bifes de Peru Grelhados com Alecrim, Batata e Feijão-Verde",
+      "image_url": "meals/bifes-peru-grelhados-alecrim-limao.webp",
+      "meal_slot": "dinner",
+      "difficulty": "simples",
+      "chef_tip": "Marinar os bifes de peru com limão, alho laminado, louro e alecrim fresco (mesmo só 15 min ou de véspera) garante carne super tenra e aromática sem precisar de sal para o bebé.",
+      "prep_minutes": 10,
+      "cook_minutes": 15,
+      "base_servings": 4,
+      "min_age_months": 6,
+      "allergens": [],
+      "ingredients": [
+        {
+          "canonical_id": "turkey_breast",
+          "name": "Bifes de peru",
+          "quantity": 500,
+          "unit": "g",
+          "aisle": "Meat & Fish",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "olive_oil",
+          "name": "Azeite",
+          "quantity": 15,
+          "unit": "ml",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "garlic_clove",
+          "name": "Dentes de alho",
+          "quantity": 2,
+          "unit": "pcs",
+          "aisle": "Produce",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "bay_leaf",
+          "name": "Folha de louro",
+          "quantity": 1,
+          "unit": "pcs",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "fresh_rosemary",
+          "name": "Alecrim fresco (2 ramos)",
+          "quantity": 4,
+          "unit": "tsp",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "lemon",
+          "name": "Limão (sumo e raspa)",
+          "quantity": 0.5,
+          "unit": "pcs",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "black_pepper",
+          "name": "Pimenta preta moída",
+          "quantity": 0.25,
+          "unit": "tsp",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "white_potato",
+          "name": "Batatas em gomos (para acompanhar)",
+          "quantity": 450,
+          "unit": "g",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "green_beans",
+          "name": "Feijão-verde tenro sem fios (para acompanhar)",
+          "quantity": 220,
+          "unit": "g",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        }
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "text": "Coloque os bifes de peru num recipiente com tampa e marine com um fio de azeite, o sumo e a raspa de meio limão, os dentes de alho laminados, a folha de louro e os ramos de alecrim fresco (idealmente 15 a 30 minutos ou de véspera no frigorífico).",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 2,
+          "text": "Entretanto, coza as batatas descascadas em gomos e o feijão-verde limpo a vapor (ou em água sem sal) durante 12 a 15 minutos até ficarem bem macios; regue com um fio de azeite.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 3,
+          "text": "Aqueça bem uma frigideira larga em lume médio-alto com um fio de azeite e disponha os bifes de peru com a folha de louro e os ramos de alecrim.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 4,
+          "text": "Grelhe 3 a 4 minutos de cada lado até ficarem dourados por fora e totalmente cozinhados no centro sem secar. Retire a folha de louro e os ramos de alecrim.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 5,
+          "text": "Separe primeiro a porção sem sal para bebés (<12 meses); tempere os restantes bifes com uma pitada de sal marinho e pimenta preta para crianças maiores e adultos e sirva com a batata e o feijão-verde.",
+          "is_seasoning_split_point": true
+        }
+      ],
+      "age_adaptations": {
+        "6_9m": {
+          "cut_and_texture": "Desfiar o peru bem tenro ou cortar em tiras largas contra a fibra; servir com gomos macios de batata cozida e tiras tenras de feijão-verde.",
+          "serving_note": "Sem sal; regue com um fio de azeite virgem extra para manter o peru bem húmido.",
+          "cut_shape": "finger-strip"
+        },
+        "9_12m": {
+          "cut_and_texture": "Cubinhos muito pequenos de peru tenro misturados com batata esmagada e feijão-verde picado macio.",
+          "serving_note": "O limão da marinada ajuda na absorção do ferro.",
+          "cut_shape": "pincer-dice"
+        },
+        "12_24m": {
+          "cut_and_texture": "Tiras finas ou cubos macios de peru grelhado com batata cozida e feijão-verde.",
+          "serving_note": "Jantar leve e rápido de semana.",
+          "cut_shape": "pincer-dice"
+        },
+        "2_4y": {
+          "cut_and_texture": "Bife de peru cortado em tiras com batata cozida e feijão-verde.",
+          "serving_note": "Pode servir com um fio de azeite ou molho de iogurte.",
+          "cut_shape": "finger-strip"
+        },
+        "4y_plus": {
+          "cut_and_texture": "Bife grelhado inteiro com batata, feijão-verde e gomo de limão.",
+          "serving_note": "Excelente também frio em sanduíches ou saladas no dia seguinte.",
+          "cut_shape": "finger-strip"
+        }
+      }
+    },
+    {
+      "id": "panquecas-simples-sem-ovo",
+      "title": "Panquecas Simples (Sem Ovo)",
+      "image_url": "meals/panquecas-simples-sem-ovo.webp",
+      "meal_slot": "breakfast",
+      "difficulty": "simples",
+      "chef_tip": "Apenas 4 ingredientes de despensa para panquecas fofinhas 100% sem ovo nem laticínios — ótimas para bebés com alergia ao ovo ou manhãs sem ovos em casa. Sirva com fruta madura ou manteiga de amêndoa diluída.",
+      "prep_minutes": 5,
+      "cook_minutes": 10,
+      "base_servings": 4,
+      "min_age_months": 6,
+      "allergens": [
+        "wheat"
+      ],
+      "ingredients": [
+        {
+          "canonical_id": "farro",
+          "name": "Farinha de espelta (ou farinha de trigo)",
+          "quantity": 200,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "baking_powder",
+          "name": "Fermento para bolos",
+          "quantity": 2,
+          "unit": "tsp",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "plant_milk",
+          "name": "Bebida vegetal (ou leite de vaca)",
+          "quantity": 360,
+          "unit": "ml",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "coconut_oil",
+          "name": "Óleo de coco derretido (ou azeite)",
+          "quantity": 30,
+          "unit": "ml",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        }
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "text": "Numa tigela grande, misture a farinha de espelta (ou trigo) com o fermento para bolos.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 2,
+          "text": "Faça uma cavidade no centro, junte a bebida vegetal (ou leite) e o óleo de coco derretido (ou azeite) e envolva com vara de arames ou espátula até obter uma massa lisa e sem grumos.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 3,
+          "text": "Aqueça uma frigideira antiaderente em lume médio e unte muito ligeiramente com um pouco de óleo de coco ou azeite.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 4,
+          "text": "Verta pequenas conchas de massa e cozinhe 2 minutos até surgirem bolhas na superfície e a base dourar; vire e cozinhe mais 1 a 2 minutos do outro lado.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 5,
+          "text": "Sirva ao natural ou com fruta fresca esmagada/picada para bebés e crianças; adultos podem finalizar com manteiga de frutos secos, canela ou um fio de xarope de ácer.",
+          "is_seasoning_split_point": true
+        }
+      ],
+      "age_adaptations": {
+        "6_9m": {
+          "cut_and_texture": "Cortar as panquecas macias em tiras largas da largura de dois dedos para o bebé agarrar facilmente.",
+          "serving_note": "Zero açúcar, sem ovo e sem laticínios; pode juntar canela ou fruta esmagada na massa.",
+          "cut_shape": "finger-strip"
+        },
+        "9_12m": {
+          "cut_and_texture": "Cortar em quadradinhos macios para treino da pinça, acompanhados de fruta madura.",
+          "serving_note": "Pode barrar uma camada muito fina de manteiga de amêndoa ou iogurte.",
+          "cut_shape": "pincer-dice"
+        },
+        "12_24m": {
+          "cut_and_texture": "Minipanquecas inteiras ou partidas ao meio.",
+          "serving_note": "Congelam muito bem separadas por papel vegetal para manhãs corridas.",
+          "cut_shape": "finger-strip"
+        },
+        "2_4y": {
+          "cut_and_texture": "Panquecas inteiras empilhadas com fruta fresca ou iogurte natural.",
+          "serving_note": "Ótima base neutra para coberturas doces ou salgadas.",
+          "cut_shape": "finger-strip"
+        },
+        "4y_plus": {
+          "cut_and_texture": "Torre de panquecas com fruta, manteiga de frutos secos e canela.",
+          "serving_note": "Aquece em 1 minuto na torradeira diretamente do congelador.",
+          "cut_shape": "finger-strip"
+        }
+      }
+    },
+    {
+      "id": "arroz-de-peixe-malandrinho",
+      "title": "Arroz de Peixe Malandrinho com Pescada, Camarão e Ervilhas",
+      "image_url": "meals/arroz-de-peixe-malandrinho.webp",
+      "meal_slot": "dinner",
+      "difficulty": "media",
+      "chef_tip": "Cozer primeiro a pescada e o camarão no caldo aromático e retirá-los enquanto o arroz coze impede que o peixe se desfaça ou fique seco — no final envolve-se tudo com coentros frescos para um verdadeiro arroz malandrinho português.",
+      "prep_minutes": 10,
+      "cook_minutes": 25,
+      "base_servings": 4,
+      "min_age_months": 6,
+      "allergens": [
+        "fish",
+        "shellfish"
+      ],
+      "ingredients": [
+        {
+          "canonical_id": "olive_oil",
+          "name": "Azeite",
+          "quantity": 30,
+          "unit": "ml",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "yellow_onion",
+          "name": "Cebola",
+          "quantity": 1,
+          "unit": "pcs",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "garlic_clove",
+          "name": "Dentes de alho",
+          "quantity": 3,
+          "unit": "pcs",
+          "aisle": "Produce",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "celery",
+          "name": "Talo de aipo",
+          "quantity": 1,
+          "unit": "pcs",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "red_bell_pepper",
+          "name": "Pimento vermelho (1/2 unidade)",
+          "quantity": 80,
+          "unit": "g",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "bay_leaf",
+          "name": "Folha de louro",
+          "quantity": 1,
+          "unit": "pcs",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "apple_juice",
+          "name": "Sumo de maçã 100% sem açúcar (ou sumo de meio limão)",
+          "quantity": 40,
+          "unit": "ml",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "hake_white_fish",
+          "name": "Lombos de pescada sem espinhas (ou outro peixe branco)",
+          "quantity": 600,
+          "unit": "g",
+          "aisle": "Meat & Fish",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "tomato_paste",
+          "name": "Concentrado de tomate sem sal (1 c. sopa)",
+          "quantity": 15,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "shrimp",
+          "name": "Miolo de camarão limpo",
+          "quantity": 100,
+          "unit": "g",
+          "aisle": "Meat & Fish",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "rice",
+          "name": "Arroz agulha ou carolino",
+          "quantity": 240,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "tomato_passata",
+          "name": "Molho de tomate natural sem sal",
+          "quantity": 250,
+          "unit": "ml",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "green_peas",
+          "name": "Ervilhas congeladas",
+          "quantity": 160,
+          "unit": "g",
+          "aisle": "Frozen",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "fresh_coriander",
+          "name": "Coentros frescos (talos e folhas)",
+          "quantity": 25,
+          "unit": "g",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "lemon",
+          "name": "Limão (sumo e gomos para servir)",
+          "quantity": 1,
+          "unit": "pcs",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "black_pepper",
+          "name": "Pimenta preta moída",
+          "quantity": 0.5,
+          "unit": "tsp",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        }
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "text": "Pique finamente a cebola, os dentes de alho, o talo de aipo e o pimento vermelho. Separe os talos das folhas de coentros, pique ambos e junte os talos aos legumes (reserve as folhas).",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 2,
+          "text": "Refogue os legumes picados num tacho largo com o azeite e a folha de louro em lume médio até amolecerem. Corte os lombos de pescada em cubos e tempere o peixe e o camarão com sumo de meio limão.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 3,
+          "text": "Junte o sumo de maçã (ou limão) e o concentrado de tomate ao refogado e deixe cozinhar 2 minutos. Acrescente 1200 ml de água, deixe levantar fervura, junte a pescada (7 min) e o camarão nos últimos 3 minutos; retire o peixe e o camarão com uma escumadeira e reserve.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 4,
+          "text": "Adicione o arroz, o molho de tomate e as ervilhas congeladas ao caldo fervente e cozinhe em lume médio durante 15 a 18 minutos até o arroz ficar macio e caldoso.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 5,
+          "text": "Volte a envolver a pescada e o camarão reservados e retire a folha de louro. Separe primeiro a porção sem sal para bebés (<12 meses); tempere o tacho restante com sal marinho e pimenta preta para a família.",
+          "is_seasoning_split_point": true
+        },
+        {
+          "order": 6,
+          "text": "Finalize com um fio de azeite, as folhas de coentros picadas por cima e sirva de imediato com gomos de limão.",
+          "is_seasoning_split_point": false
+        }
+      ],
+      "age_adaptations": {
+        "6_9m": {
+          "cut_and_texture": "Confirmar zero espinhas na pescada, picar finamente o camarão cozido, esmagar ligeiramente as ervilhas cozidas e servir misturado no arroz malandrinho bem macio.",
+          "serving_note": "Introduz peixe e marisco (camarão) em simultâneo — ofereça de preferência numa refeição diurna se for a 1.ª exposição ao camarão.",
+          "cut_shape": "flaked-fine"
+        },
+        "9_12m": {
+          "cut_and_texture": "Lascas pequenas de pescada, camarão picado em pedacinhos pequenos e ervilhas esmagadas com o arroz caldoso.",
+          "serving_note": "Sem sal; super suculento e fácil de levar à boca com colher pré-carregada.",
+          "cut_shape": "pincer-dice"
+        },
+        "12_24m": {
+          "cut_and_texture": "Pescada em pedaços macios, camarão cortado ao meio/em quartos e ervilhas macias esmagadas ou tenras no arroz.",
+          "serving_note": "Prato único completo com proteína, legumes e hidratos.",
+          "cut_shape": "pincer-dice"
+        },
+        "2_4y": {
+          "cut_and_texture": "Arroz malandrinho completo com cubos de pescada, camarão cortado e ervilhas.",
+          "serving_note": "Adicione umas gotas de limão fresco na hora de servir.",
+          "cut_shape": "pincer-dice"
+        },
+        "4y_plus": {
+          "cut_and_texture": "Taça completa de arroz de peixe malandrinho com coentros frescos e limão.",
+          "serving_note": "Coma na hora enquanto mantém o caldo rico.",
+          "cut_shape": "flaked-fine"
+        }
+      }
+    },
+    {
+      "id": "corn-flakes-com-bebida-vegetal",
+      "title": "Corn Flakes Sem Açúcar com Bebida Vegetal",
+      "image_url": "meals/corn-flakes-com-bebida-vegetal.webp",
+      "meal_slot": "breakfast",
+      "difficulty": "simples",
+      "chef_tip": "Escolha corn flakes 100% milho sem açúcar nem sal adicionado. Para bebés e crianças pequenas, deixe demolhar 2 a 3 minutos na bebida vegetal morna até amolecerem bem e junte fruta fresca picada ou sementes moídas.",
+      "prep_minutes": 2,
+      "cook_minutes": 0,
+      "base_servings": 1,
+      "min_age_months": 12,
+      "allergens": [
+        "soy"
+      ],
+      "ingredients": [
+        {
+          "canonical_id": "corn_flakes",
+          "name": "Corn flakes (100% milho sem açúcar)",
+          "quantity": 30,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "plant_milk",
+          "name": "Bebida vegetal sem açúcar (soja ou aveia)",
+          "quantity": 125,
+          "unit": "ml",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        }
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "text": "Verifique o rótulo dos corn flakes para garantir que são 100% milho sem açúcar adicionado e com baixo teor de sal.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 2,
+          "text": "Coloque os corn flakes numa taça funda adequada à idade.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 3,
+          "text": "Se preferir para crianças mais novas, aqueça ligeiramente a bebida vegetal para amolecer mais depressa os flocos.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 4,
+          "text": "Verta a bebida vegetal sobre os corn flakes e aguarde 1 a 3 minutos conforme a textura preferida (mais macios para +1 ano, mais crocantes para maiores).",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 5,
+          "text": "Sirva ao natural (ou com fruta fresca picada) para crianças; adultos podem acrescentar canela, sementes ou frutos secos.",
+          "is_seasoning_split_point": true
+        }
+      ],
+      "age_adaptations": {
+        "6_9m": {
+          "cut_and_texture": "Recomendado a partir dos +1 ano; se oferecer mais cedo, amolecer completamente os flocos de milho na bebida vegetal e esmagar em papa macia.",
+          "serving_note": "Usar apenas bebida vegetal fortificada em cálcio sem açúcar.",
+          "cut_shape": "fork-mash"
+        },
+        "9_12m": {
+          "cut_and_texture": "Deixar demolhar bem até ficarem completamente macios e amolecidos antes de oferecer.",
+          "serving_note": "Acompanhar com fruta fresca macia ou iogurte.",
+          "cut_shape": "fork-mash"
+        },
+        "12_24m": {
+          "cut_and_texture": "Flocos de milho bem amolecidos e macios na bebida vegetal (2–3 minutos) para mastigação segura e fácil.",
+          "serving_note": "Pequeno-almoço ultrarrápido de 2 minutos; complemente com fruta fresca.",
+          "cut_shape": "fork-mash"
+        },
+        "2_4y": {
+          "cut_and_texture": "Taça de corn flakes ligeiramente macios com bebida vegetal.",
+          "serving_note": "Pode juntar rodelas de banana, morangos ou uma pitada de canela.",
+          "cut_shape": "fork-mash"
+        },
+        "4y_plus": {
+          "cut_and_texture": "Corn flakes crocantes com bebida vegetal fria ou morna.",
+          "serving_note": "Fácil de enriquecer com sementes de cânhamo ou linhaça moída.",
+          "cut_shape": "fork-mash"
+        }
+      }
+    },
+    {
+      "id": "almondegas-rapidas-atum",
+      "title": "Almôndegas Rápidas de Atum com Arroz e Brócolos",
+      "image_url": "meals/almondegas-rapidas-atum.webp",
+      "meal_slot": "lunch",
+      "appliances": [
+        "ninja-crispi-pro-xl"
+      ],
+      "difficulty": "simples",
+      "chef_tip": "Escorrer muito bem o atum e espremer o excesso de líquido da cebola ralada é o segredo para estas almôndegas de despensa ficarem firmes sem precisar de ovo! Ficam prontas em 8 minutos na Ninja Crispi Pro XL.",
+      "prep_minutes": 10,
+      "cook_minutes": 15,
+      "base_servings": 4,
+      "min_age_months": 12,
+      "allergens": [
+        "fish",
+        "wheat"
+      ],
+      "ingredients": [
+        {
+          "canonical_id": "canned_tuna",
+          "name": "Atum em conserva ao natural ou azeite baixo sal (2 latas escorridas)",
+          "quantity": 160,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "yellow_onion",
+          "name": "Cebola",
+          "quantity": 1,
+          "unit": "pcs",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "garlic_clove",
+          "name": "Dentes de alho",
+          "quantity": 2,
+          "unit": "pcs",
+          "aisle": "Produce",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "parsley",
+          "name": "Salsa fresca picada (2 c. sopa)",
+          "quantity": 10,
+          "unit": "g",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "farro",
+          "name": "Farinha de espelta (ou trigo)",
+          "quantity": 16,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "olive_oil",
+          "name": "Azeite",
+          "quantity": 30,
+          "unit": "ml",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "rice",
+          "name": "Arroz agulha ou carolino (para acompanhar)",
+          "quantity": 200,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "broccoli_florets",
+          "name": "Brócolos em floretes (para acompanhar)",
+          "quantity": 240,
+          "unit": "g",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        }
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "text": "Pré-aqueça o forno a 180 ºC (ou a Ninja Crispi Pro XL a 175 ºC) e coloque o atum num coador para escorrer bem todo o líquido.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 2,
+          "text": "Rale a cebola e os dentes de alho para uma tigela e esprema muito bem com as mãos para retirar o máximo de água da cebola.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 3,
+          "text": "Junte o atum bem escorrido à cebola e esmague com um garfo. Envolva a salsa picada, a farinha de espelta e 2 colheres de sopa do azeite até obter uma massa moldável.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 4,
+          "text": "Molde mini-almôndegas, disponha num tabuleiro com papel vegetal pincelado com o restante azeite e asse 10 a 15 minutos no forno (ou 8 minutos na air fryer a 175 ºC) até dourarem.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 5,
+          "text": "Entretanto, coza o arroz em água sem sal (12 min) e os floretes de brócolos a vapor (6 a 8 min) até ficarem tenros.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 6,
+          "text": "Sirva as almôndegas de atum com o arroz e os brócolos ao natural para crianças; adultos podem temperar o acompanhamento com uma pitada de sal, pimenta preta ou umas gotas de limão.",
+          "is_seasoning_split_point": true
+        }
+      ],
+      "age_adaptations": {
+        "6_9m": {
+          "cut_and_texture": "Recomendadas a partir de +1 ano devido ao atum em conserva (preferir baixo sal); se oferecer mais cedo, esmague bem e acompanhe com arroz macio e floretes grandes de brócolos tenros.",
+          "serving_note": "Escolha atum em água ou azeite com baixo teor de sal.",
+          "cut_shape": "finger-strip"
+        },
+        "9_12m": {
+          "cut_and_texture": "Mini-almôndegas cortadas em quartos macios com arroz cozido e brócolos bem tenros.",
+          "serving_note": "Sem ovo nem laticínios — ótimo almoço rápido de despensa.",
+          "cut_shape": "pincer-dice"
+        },
+        "12_24m": {
+          "cut_and_texture": "Almôndegas cortadas ao meio ou em quartos acompanhadas de arroz solto e brócolos a vapor com azeite.",
+          "serving_note": "Ficam prontas em menos de 20 minutos.",
+          "cut_shape": "quartered-lengthwise"
+        },
+        "2_4y": {
+          "cut_and_texture": "Mini-almôndegas douradas inteiras com arroz e floretes de brócolos.",
+          "serving_note": "Excelentes com molho de tomate caseiro ou iogurte natural.",
+          "cut_shape": "quartered-lengthwise"
+        },
+        "4y_plus": {
+          "cut_and_texture": "Almôndegas completas com arroz, brócolos e gotas de limão.",
+          "serving_note": "Conservam-se até 3 dias no frigorífico ou congeladas após assar.",
+          "cut_shape": "finger-strip"
+        }
+      }
+    },
+    {
+      "id": "bolo-de-aniversario-sem-acucar",
+      "title": "O Melhor Bolo de Aniversário (Sem Açúcar)",
+      "image_url": "meals/bolo-de-aniversario-sem-acucar.webp",
+      "meal_slot": "snack",
+      "appliances": [
+        "ninja-foodi-power"
+      ],
+      "difficulty": "elaborada",
+      "chef_tip": "O bolo perfeito para o 1.º aniversário (e todos os seguintes!): adoçado apenas com puré caseiro de maçã e pera, recheado com morangos picados e coberto com creme fofo de mascarpone e iogurte grego sem açúcar.",
+      "prep_minutes": 30,
+      "cook_minutes": 25,
+      "base_servings": 8,
+      "min_age_months": 6,
+      "allergens": [
+        "egg",
+        "wheat",
+        "dairy"
+      ],
+      "ingredients": [
+        {
+          "canonical_id": "apple",
+          "name": "Maçãs maduras",
+          "quantity": 4,
+          "unit": "pcs",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "pear",
+          "name": "Peras maduras",
+          "quantity": 4,
+          "unit": "pcs",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "egg",
+          "name": "Ovos",
+          "quantity": 4,
+          "unit": "pcs",
+          "aisle": "Dairy & Eggs",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "coconut_oil",
+          "name": "Óleo de coco neutro/sem sabor",
+          "quantity": 130,
+          "unit": "ml",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "apple_cider_vinegar",
+          "name": "Vinagre de maçã",
+          "quantity": 10,
+          "unit": "ml",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "farro",
+          "name": "Farinha de espelta branca (ou trigo)",
+          "quantity": 300,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "baking_soda",
+          "name": "Bicarbonato de sódio",
+          "quantity": 1,
+          "unit": "tsp",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "baking_powder",
+          "name": "Fermento para bolos",
+          "quantity": 1,
+          "unit": "tsp",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "vanilla_extract",
+          "name": "Extrato de baunilha (opcional)",
+          "quantity": 5,
+          "unit": "ml",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "mascarpone",
+          "name": "Queijo mascarpone (1 embalagem)",
+          "quantity": 250,
+          "unit": "g",
+          "aisle": "Dairy & Eggs",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "greek_yogurt",
+          "name": "Iogurte grego natural sem açúcar",
+          "quantity": 240,
+          "unit": "g",
+          "aisle": "Dairy & Eggs",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "strawberry",
+          "name": "Morangos frescos ou descongelados (12 unidades)",
+          "quantity": 200,
+          "unit": "g",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        }
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "text": "Descasque e descaroce as maçãs e as peras, corte em cubos e cozinhe num tacho com 90 a 120 ml de água em lume brando durante 20 minutos até amolecerem bem. Triture na Ninja Foodi Power até obter um puré liso, deixe arrefecer e reserve 1½ chávenas de puré para o bolo.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 2,
+          "text": "Pré-aqueça o forno a 180 ºC e unte e enfarinhe duas formas redondas de 18 a 20 cm.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 3,
+          "text": "Bata os ovos numa tigela grande até ficarem espumosos, junte 1½ chávenas do puré de maçã e pera e o óleo de coco neutro e bata até ficar fofo. Acrescente o vinagre de maçã e o extrato de baunilha.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 4,
+          "text": "Envolva suavemente a farinha de espelta peneirada com o fermento e o bicarbonato de sódio. Divida a massa pelas duas formas e asse 20 a 25 minutos até o palito sair seco; deixe arrefecer totalmente.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 5,
+          "text": "Pique os morangos em pedacinhos pequenos. Bata o queijo mascarpone com o iogurte grego natural e um toque de baunilha até ficar cremoso (mantenha totalmente sem açúcar para o bolo do bebé; adultos podem juntar um fio de xarope de ácer apenas no seu prato se desejarem).",
+          "is_seasoning_split_point": true
+        },
+        {
+          "order": 6,
+          "text": "Fure ligeiramente o bolo da base com um garfo, espalhe os morangos picados e 1/3 do creme de mascarpone, cubra com o segundo bolo, barre todo o bolo com o restante creme, decore com frutos vermelhos e leve ao frigorífico até servir.",
+          "is_seasoning_split_point": false
+        }
+      ],
+      "age_adaptations": {
+        "6_9m": {
+          "cut_and_texture": "Fatia pequena macia de bolo recheado com morangos bem picados e creme de mascarpone com iogurte, cortada em tiras macias.",
+          "serving_note": "100% sem açúcar adicionado — seguro para o smash cake ou festas desde os 6–12 meses!",
+          "cut_shape": "finger-strip"
+        },
+        "9_12m": {
+          "cut_and_texture": "Cubinhos macios de bolo com creme de mascarpone e morangos finamente picados.",
+          "serving_note": "Zero açúcar refinado; aproveite o puré de maçã e pera sobrante para papas.",
+          "cut_shape": "pincer-dice"
+        },
+        "12_24m": {
+          "cut_and_texture": "Fatia festiva macia para o 1.º aniversário, com morangos picados em pedaços pequenos.",
+          "serving_note": "Conserve no frigorífico até 3 dias.",
+          "cut_shape": "finger-strip"
+        },
+        "2_4y": {
+          "cut_and_texture": "Fatia completa de bolo em camadas com morangos e creme de mascarpone.",
+          "serving_note": "Sucesso garantido em festas infantis para crianças e adultos.",
+          "cut_shape": "finger-strip"
+        },
+        "4y_plus": {
+          "cut_and_texture": "Fatia generosa decorada com frutos vermelhos frescos.",
+          "serving_note": "Pode fazer os bolos de véspera e montar o recheio no próprio dia.",
+          "cut_shape": "finger-strip"
+        }
+      }
+    },
+    {
+      "id": "pao-com-azeite",
+      "title": "Pão Torrado com Azeite",
+      "image_url": "meals/pao-com-azeite.webp",
+      "meal_slot": "breakfast",
+      "difficulty": "simples",
+      "chef_tip": "Um clássico mediterrânico pronto em 2 minutos e rico em gorduras saudáveis do azeite virgem extra. Polvilhe sementes de cânhamo descascadas ou acompanhe com tomate maduro e fruta para um pequeno-almoço ainda mais nutritivo.",
+      "prep_minutes": 2,
+      "cook_minutes": 2,
+      "base_servings": 1,
+      "min_age_months": 12,
+      "allergens": [
+        "wheat"
+      ],
+      "ingredients": [
+        {
+          "canonical_id": "whole_wheat_bread",
+          "name": "Fatias de pão (mistura, fermentação lenta ou integral)",
+          "quantity": 2,
+          "unit": "pcs",
+          "aisle": "Bakery",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "olive_oil",
+          "name": "Azeite virgem extra",
+          "quantity": 10,
+          "unit": "ml",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        }
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "text": "Escolha pão de boa qualidade (de mistura, espelta ou fermentação lenta, preferencialmente com pouco sal) e corte 2 fatias.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 2,
+          "text": "Torre ligeiramente as fatias na torradeira ou numa frigideira seca até ficarem apenas douradas e macias por dentro (sem ficarem demasiado rijas para crianças pequenas).",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 3,
+          "text": "Disponha as fatias quentes num prato e regue metade do azeite virgem extra sobre cada fatia para que o miolo absorva o sabor.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 4,
+          "text": "Corte em tiras ou cubos adaptados à idade da criança (retirando côdeas muito duras se necessário).",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 5,
+          "text": "Sirva ao natural (ou com uma pitada de sementes de cânhamo) para bebés e crianças; adultos podem acrescentar flor de sal, orégãos ou tomate ralado.",
+          "is_seasoning_split_point": true
+        }
+      ],
+      "age_adaptations": {
+        "6_9m": {
+          "cut_and_texture": "Torrar apenas ligeiramente, retirar a côdea dura e cortar em tiras largas com azeite virgem extra.",
+          "serving_note": "Atenção ao teor de sal do pão antes dos 12 meses; prefira pão caseiro ou sem sal.",
+          "cut_shape": "finger-strip"
+        },
+        "9_12m": {
+          "cut_and_texture": "Quadradinhos ou tiras de pão ligeiramente tostado e bem regado com azeite.",
+          "serving_note": "Fácil de agarrar e excelente fonte de gorduras boas.",
+          "cut_shape": "pincer-dice"
+        },
+        "12_24m": {
+          "cut_and_texture": "Tiras largas de pão torrado com azeite virgem extra (sem sal extra).",
+          "serving_note": "Acompanhe com fruta fresca ou iogurte natural.",
+          "cut_shape": "finger-strip"
+        },
+        "2_4y": {
+          "cut_and_texture": "Fatias partidas ao meio na diagonal com azeite virgem extra.",
+          "serving_note": "Pode polvilhar sementes de cânhamo ou orégãos secos.",
+          "cut_shape": "finger-strip"
+        },
+        "4y_plus": {
+          "cut_and_texture": "Torradas crocantes regadas com azeite virgem extra e orégãos.",
+          "serving_note": "Pequeno-almoço mediterrânico pronto em 2 minutos.",
+          "cut_shape": "finger-strip"
+        }
+      }
+    },
+    {
+      "id": "lasanha-carne-lentilhas-bechamel",
+      "title": "Lasanha de Carne, Lentilhas e Béchamel Caseiro com Espinafres",
+      "image_url": "meals/lasanha-carne-lentilhas-bechamel.webp",
+      "meal_slot": "dinner",
+      "difficulty": "elaborada",
+      "chef_tip": "Misturar lentilhas vermelhas cozidas na carne picada com cenoura e curgete raladas multiplica o ferro e a fibra e deixa o recheio super suculento. O molho béchamel caseiro com bebida vegetal e levedura nutricional dispensa natas e queijo salgado!",
+      "prep_minutes": 20,
+      "cook_minutes": 35,
+      "base_servings": 4,
+      "min_age_months": 6,
+      "allergens": [
+        "wheat"
+      ],
+      "ingredients": [
+        {
+          "canonical_id": "ground_beef",
+          "name": "Carne de vaca picada",
+          "quantity": 500,
+          "unit": "g",
+          "aisle": "Meat & Fish",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "red_lentils",
+          "name": "Lentilhas vermelhas",
+          "quantity": 100,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "yellow_onion",
+          "name": "Cebola",
+          "quantity": 1,
+          "unit": "pcs",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "garlic_clove",
+          "name": "Dentes de alho",
+          "quantity": 3,
+          "unit": "pcs",
+          "aisle": "Produce",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "carrot",
+          "name": "Cenoura ralada (1/2 unidade)",
+          "quantity": 50,
+          "unit": "g",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "zucchini",
+          "name": "Curgete ralada (1/2 unidade)",
+          "quantity": 100,
+          "unit": "g",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "tomato_paste",
+          "name": "Concentrado de tomate sem sal (1 c. sopa)",
+          "quantity": 15,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "sweet_paprika",
+          "name": "Pimentão-doce",
+          "quantity": 0.5,
+          "unit": "tsp",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "apple_juice",
+          "name": "Sumo de maçã 100% sem açúcar (ou sumo de limão)",
+          "quantity": 40,
+          "unit": "ml",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "tomato_passata",
+          "name": "Molho de tomate natural sem sal",
+          "quantity": 500,
+          "unit": "ml",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "lasagna_sheets",
+          "name": "Folhas de lasanha fresca",
+          "quantity": 250,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "plant_milk",
+          "name": "Bebida vegetal sem açúcar (ou leite, para o béchamel)",
+          "quantity": 500,
+          "unit": "ml",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "wheat_flour",
+          "name": "Farinha de trigo (para o molho béchamel)",
+          "quantity": 40,
+          "unit": "g",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "olive_oil",
+          "name": "Azeite (para refogar e para o béchamel)",
+          "quantity": 40,
+          "unit": "ml",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "nutritional_yeast",
+          "name": "Levedura nutricional (para gratinar)",
+          "quantity": 2,
+          "unit": "tbsp",
+          "aisle": "Pantry",
+          "is_pantry_staple": false
+        },
+        {
+          "canonical_id": "black_pepper",
+          "name": "Pimenta preta moída",
+          "quantity": 0.25,
+          "unit": "tsp",
+          "aisle": "Pantry",
+          "is_pantry_staple": true
+        },
+        {
+          "canonical_id": "baby_spinach",
+          "name": "Espinafres baby (para acompanhar salteados)",
+          "quantity": 120,
+          "unit": "g",
+          "aisle": "Produce",
+          "is_pantry_staple": false
+        }
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "text": "Coza as lentilhas vermelhas num tacho com 240 ml de água em lume médio até absorverem toda a água e ficarem macias; reserve.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 2,
+          "text": "Pique a cebola e os dentes de alho e rale a cenoura e a curgete. Refogue a cebola, a cenoura e a curgete num tacho largo com 15 ml de azeite até amolecerem; junte o alho, o concentrado de tomate e o pimentão-doce e refogue mais 2 minutos.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 3,
+          "text": "Acrescente a carne picada e as lentilhas cozidas, deixando alourar cerca de 8 a 10 minutos. Verta o sumo de maçã e o molho de tomate e deixe apurar em lume brando 10 a 15 minutos.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 4,
+          "text": "Prepare o molho béchamel caseiro: aqueça 25 ml de azeite num tacho, junte a farinha de trigo mexendo 1 minuto e verta aos poucos a bebida vegetal morna mexendo sempre com vara de arames até engrossar.",
+          "is_seasoning_split_point": false
+        },
+        {
+          "order": 5,
+          "text": "Separe primeiro a porção sem sal da carne, do béchamel e 1 folha de lasanha para montar uma mini-porção do bebé (<12m); tempere o restante molho de carne e béchamel com sal marinho e pimenta preta para crianças maiores e adultos.",
+          "is_seasoning_split_point": true
+        },
+        {
+          "order": 6,
+          "text": "Pré-aqueça o forno a 180 ºC. Monte camadas alternadas de folhas de lasanha, carne com lentilhas e béchamel num tabuleiro, termine com béchamel polvilhado com levedura nutricional e asse 15 a 20 minutos até dourar. Salteie os espinafres baby 2 minutos num fio de azeite para acompanhar.",
+          "is_seasoning_split_point": false
+        }
+      ],
+      "age_adaptations": {
+        "6_9m": {
+          "cut_and_texture": "Servir a mini-lasanha sem sal cortada em tiras ou desfeita em pedaços bem macios com espinafres salteados picados finamente.",
+          "serving_note": "Excelente fonte de ferro (carne + lentilhas vermelhas) com legumes integrados.",
+          "cut_shape": "finger-strip"
+        },
+        "9_12m": {
+          "cut_and_texture": "Cortar em cubinhos macios fáceis de apanhar com pinça, acompanhados de espinafres tenros picados.",
+          "serving_note": "A levedura nutricional dá sabor suave a queijo sem adicionar sódio.",
+          "cut_shape": "pincer-dice"
+        },
+        "12_24m": {
+          "cut_and_texture": "Quadrado pequeno de lasanha cortado em cubos cómodos com espinafres salteados.",
+          "serving_note": "Congela perfeitamente em doses individuais.",
+          "cut_shape": "pincer-dice"
+        },
+        "2_4y": {
+          "cut_and_texture": "Porção de lasanha tenra com espinafres salteados ao lado.",
+          "serving_note": "Prato de conforto completo que toda a família adora.",
+          "cut_shape": "finger-strip"
+        },
+        "4y_plus": {
+          "cut_and_texture": "Fatia generosa de lasanha gratinada acompanhada de espinafres salteados.",
+          "serving_note": "Deixe repousar 5 minutos fora do forno para cortar fatias perfeitas.",
           "cut_shape": "finger-strip"
         }
       }

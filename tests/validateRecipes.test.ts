@@ -120,4 +120,37 @@ describe('validateRecipes & seeded week-current.json', () => {
     expect(res.valid).toBe(false);
     expect(res.issues.some((i) => i.rule === 'canonical_id')).toBe(true);
   });
+
+  it('ensures every non-soup lunch and dinner includes balanced starch/carb and vegetable/greens sides', () => {
+    const SOUP_RE = /\b(sopa|creme|caldo|canja|minestrone)\b/i;
+    const STARCH_OR_LEGUME = new Set([
+      'rice', 'carolino_rice', 'basmati_rice', 'brown_rice', 'arborio_rice',
+      'potato', 'white_potato', 'sweet_potato', 'parsnip', 'cassava',
+      'pasta_penne', 'orzo_pasta', 'lentil_pasta', 'rice_noodles', 'lasagna_sheets',
+      'couscous', 'quinoa', 'bulgur', 'barley', 'millet', 'polenta', 'farro', 'cornmeal_harina',
+      'sourdough_bread', 'whole_wheat_bread', 'rye_bread', 'spelt_bread', 'pita_bread', 'tortilla_wraps', 'cornbread_broa',
+      'rolled_oats', 'oat_flour', 'wheat_flour', 'whole_spelt_flour', 'chickpea_flour', 'corn_flour',
+      'canned_chickpeas', 'chickpeas', 'white_beans', 'black_beans', 'black_eyed_peas', 'red_kidney_beans', 'butter_beans', 'red_lentils', 'brown_lentils', 'green_lentils', 'fava_beans', 'chestnuts',
+    ]);
+    const VEG_OR_GREENS = new Set([
+      'broccoli_florets', 'cauliflower', 'green_beans', 'baby_spinach', 'kale', 'kale_greens', 'turnip_greens', 'brussels_sprouts',
+      'zucchini', 'carrot', 'butternut_squash', 'leek', 'asparagus', 'fennel', 'eggplant', 'bell_pepper', 'red_bell_pepper',
+      'fresh_tomato', 'cherry_tomatoes', 'crushed_tomatoes', 'tomato_passata', 'mushrooms', 'green_peas', 'peas', 'sweet_corn',
+      'beetroot', 'turnip', 'chayote', 'cucumber', 'avocado', 'edamame',
+    ]);
+
+    for (const r of weekData.recipes) {
+      if (r.meal_slot !== 'lunch' && r.meal_slot !== 'dinner') continue;
+      if (SOUP_RE.test(`${r.id} ${r.title}`)) continue;
+      const cids = r.ingredients.map((i) => i.canonical_id);
+      expect(
+        cids.some((c) => STARCH_OR_LEGUME.has(c)),
+        `${r.id} (${r.meal_slot}) should include a carb/starch/legume side`,
+      ).toBe(true);
+      expect(
+        cids.some((c) => VEG_OR_GREENS.has(c)),
+        `${r.id} (${r.meal_slot}) should include a vegetable/greens side`,
+      ).toBe(true);
+    }
+  });
 });

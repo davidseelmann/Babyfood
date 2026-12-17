@@ -73,6 +73,7 @@ const SCORE_7_IDS = new Set([
   'fresh_coriander',
   'fresh_mint',
   'fresh_sage',
+  'fresh_rosemary',
   'parsley',
   // Soft stone fruit & delicate produce
   'peach',
@@ -121,6 +122,8 @@ const SCORE_5_IDS = new Set([
   'kefir',
   'milk',
   'tofu',
+  'celery',
+  'mascarpone',
 ]);
 
 const SCORE_2_IDS = new Set([

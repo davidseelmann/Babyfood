@@ -462,6 +462,18 @@ const KITCHEN_RULES: Record<string, MeasureRule> = {
   },
   vegetable_spread: { unit: 'g', perUnit: 15, singular: 'c. sopa', plural: 'c. sopa', step: 0.5 },
   parmesan_cheese: { unit: 'g', perUnit: 10, singular: 'c. sopa', plural: 'c. sopa', step: 0.5 },
+  tomato_paste: { unit: 'g', perUnit: 15, singular: 'c. sopa', plural: 'c. sopa', step: 0.5 },
+  mascarpone: {
+    unit: 'g',
+    perUnit: 250,
+    singular: 'embalagem',
+    plural: 'embalagens',
+    step: 0.5,
+    smallThreshold: 120,
+    smallPerUnit: 20,
+    smallSingular: 'c. sopa',
+    smallPlural: 'c. sopa',
+  },
 };
 
 function roundToStep(value: number, step: 0.25 | 0.5 | 1): number {

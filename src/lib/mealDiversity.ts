@@ -86,6 +86,10 @@ const BASE_STAPLE_IDS = new Set([
   'lime',
   'nutritional_yeast',
   'vegetable_spread',
+  'fresh_rosemary',
+  'celery',
+  'apple_juice',
+  'tomato_paste',
 ]);
 
 const DISTINCTIVE_INGREDIENT_MAP: Record<string, { key: string; family?: string }> = {
@@ -248,6 +252,7 @@ const FLEXIBLE_STAPLE_MAP: Record<string, string> = {
   plant_milk: 'milk',
   heavy_cream: 'heavy_cream',
   creme_fraiche: 'creme_fraiche',
+  mascarpone: 'mascarpone',
   ricotta_cheese: 'ricotta',
   ricotta_requeijao: 'ricotta',
   fresh_cheese_pt: 'fresh_cheese_pt',
